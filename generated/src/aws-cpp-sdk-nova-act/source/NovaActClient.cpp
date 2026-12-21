@@ -197,15 +197,30 @@ CreateActOutcome NovaActClient::CreateAct(const CreateActRequest& request) const
     return CreateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [WorkflowDefinitionName]", false));
   }
+  if (request.GetWorkflowDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAct", "Required field: WorkflowDefinitionName, must not be empty");
+    return CreateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [WorkflowDefinitionName] must not be empty", false));
+  }
   if (!request.WorkflowRunIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAct", "Required field: WorkflowRunId, is not set");
     return CreateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [WorkflowRunId]", false));
   }
+  if (request.GetWorkflowRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAct", "Required field: WorkflowRunId, must not be empty");
+    return CreateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [WorkflowRunId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAct", "Required field: SessionId, is not set");
     return CreateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAct", "Required field: SessionId, must not be empty");
+    return CreateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -229,10 +244,20 @@ CreateSessionOutcome NovaActClient::CreateSession(const CreateSessionRequest& re
     return CreateSessionOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [WorkflowDefinitionName]", false));
   }
+  if (request.GetWorkflowDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSession", "Required field: WorkflowDefinitionName, must not be empty");
+    return CreateSessionOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [WorkflowDefinitionName] must not be empty", false));
+  }
   if (!request.WorkflowRunIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSession", "Required field: WorkflowRunId, is not set");
     return CreateSessionOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [WorkflowRunId]", false));
+  }
+  if (request.GetWorkflowRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSession", "Required field: WorkflowRunId, must not be empty");
+    return CreateSessionOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [WorkflowRunId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -265,6 +290,12 @@ CreateWorkflowRunOutcome NovaActClient::CreateWorkflowRun(const CreateWorkflowRu
     return CreateWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkflowDefinitionName]", false));
   }
+  if (request.GetWorkflowDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateWorkflowRun", "Required field: WorkflowDefinitionName, must not be empty");
+    return CreateWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [WorkflowDefinitionName] must not be empty",
+                                                                         false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -284,6 +315,12 @@ DeleteWorkflowDefinitionOutcome NovaActClient::DeleteWorkflowDefinition(const De
     return DeleteWorkflowDefinitionOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [WorkflowDefinitionName]", false));
   }
+  if (request.GetWorkflowDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkflowDefinition", "Required field: WorkflowDefinitionName, must not be empty");
+    return DeleteWorkflowDefinitionOutcome(
+        Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [WorkflowDefinitionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -302,10 +339,21 @@ DeleteWorkflowRunOutcome NovaActClient::DeleteWorkflowRun(const DeleteWorkflowRu
     return DeleteWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkflowDefinitionName]", false));
   }
+  if (request.GetWorkflowDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkflowRun", "Required field: WorkflowDefinitionName, must not be empty");
+    return DeleteWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [WorkflowDefinitionName] must not be empty",
+                                                                         false));
+  }
   if (!request.WorkflowRunIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteWorkflowRun", "Required field: WorkflowRunId, is not set");
     return DeleteWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkflowRunId]", false));
+  }
+  if (request.GetWorkflowRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkflowRun", "Required field: WorkflowRunId, must not be empty");
+    return DeleteWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [WorkflowRunId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -327,6 +375,12 @@ GetWorkflowDefinitionOutcome NovaActClient::GetWorkflowDefinition(const GetWorkf
     return GetWorkflowDefinitionOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [WorkflowDefinitionName]", false));
   }
+  if (request.GetWorkflowDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflowDefinition", "Required field: WorkflowDefinitionName, must not be empty");
+    return GetWorkflowDefinitionOutcome(
+        Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [WorkflowDefinitionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -345,10 +399,20 @@ GetWorkflowRunOutcome NovaActClient::GetWorkflowRun(const GetWorkflowRunRequest&
     return GetWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [WorkflowDefinitionName]", false));
   }
+  if (request.GetWorkflowDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflowRun", "Required field: WorkflowDefinitionName, must not be empty");
+    return GetWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [WorkflowDefinitionName] must not be empty", false));
+  }
   if (!request.WorkflowRunIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWorkflowRun", "Required field: WorkflowRunId, is not set");
     return GetWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [WorkflowRunId]", false));
+  }
+  if (request.GetWorkflowRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflowRun", "Required field: WorkflowRunId, must not be empty");
+    return GetWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [WorkflowRunId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -369,20 +433,40 @@ InvokeActStepOutcome NovaActClient::InvokeActStep(const InvokeActStepRequest& re
     return InvokeActStepOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [WorkflowDefinitionName]", false));
   }
+  if (request.GetWorkflowDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeActStep", "Required field: WorkflowDefinitionName, must not be empty");
+    return InvokeActStepOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [WorkflowDefinitionName] must not be empty", false));
+  }
   if (!request.WorkflowRunIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("InvokeActStep", "Required field: WorkflowRunId, is not set");
     return InvokeActStepOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [WorkflowRunId]", false));
+  }
+  if (request.GetWorkflowRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeActStep", "Required field: WorkflowRunId, must not be empty");
+    return InvokeActStepOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [WorkflowRunId] must not be empty", false));
   }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("InvokeActStep", "Required field: SessionId, is not set");
     return InvokeActStepOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [SessionId]", false));
   }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeActStep", "Required field: SessionId, must not be empty");
+    return InvokeActStepOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [SessionId] must not be empty", false));
+  }
   if (!request.ActIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("InvokeActStep", "Required field: ActId, is not set");
     return InvokeActStepOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ActId]", false));
+  }
+  if (request.GetActId().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeActStep", "Required field: ActId, must not be empty");
+    return InvokeActStepOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ActId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -407,6 +491,11 @@ ListActsOutcome NovaActClient::ListActs(const ListActsRequest& request) const {
     AWS_LOGSTREAM_ERROR("ListActs", "Required field: WorkflowDefinitionName, is not set");
     return ListActsOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [WorkflowDefinitionName]", false));
+  }
+  if (request.GetWorkflowDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListActs", "Required field: WorkflowDefinitionName, must not be empty");
+    return ListActsOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [WorkflowDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -442,10 +531,20 @@ ListSessionsOutcome NovaActClient::ListSessions(const ListSessionsRequest& reque
     return ListSessionsOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [WorkflowDefinitionName]", false));
   }
+  if (request.GetWorkflowDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessions", "Required field: WorkflowDefinitionName, must not be empty");
+    return ListSessionsOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [WorkflowDefinitionName] must not be empty", false));
+  }
   if (!request.WorkflowRunIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSessions", "Required field: WorkflowRunId, is not set");
     return ListSessionsOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [WorkflowRunId]", false));
+  }
+  if (request.GetWorkflowRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessions", "Required field: WorkflowRunId, must not be empty");
+    return ListSessionsOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [WorkflowRunId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -477,6 +576,12 @@ ListWorkflowRunsOutcome NovaActClient::ListWorkflowRuns(const ListWorkflowRunsRe
     return ListWorkflowRunsOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [WorkflowDefinitionName]", false));
   }
+  if (request.GetWorkflowDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkflowRuns", "Required field: WorkflowDefinitionName, must not be empty");
+    return ListWorkflowRunsOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [WorkflowDefinitionName] must not be empty",
+                                                                        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -496,20 +601,40 @@ UpdateActOutcome NovaActClient::UpdateAct(const UpdateActRequest& request) const
     return UpdateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [WorkflowDefinitionName]", false));
   }
+  if (request.GetWorkflowDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAct", "Required field: WorkflowDefinitionName, must not be empty");
+    return UpdateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [WorkflowDefinitionName] must not be empty", false));
+  }
   if (!request.WorkflowRunIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAct", "Required field: WorkflowRunId, is not set");
     return UpdateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [WorkflowRunId]", false));
+  }
+  if (request.GetWorkflowRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAct", "Required field: WorkflowRunId, must not be empty");
+    return UpdateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [WorkflowRunId] must not be empty", false));
   }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAct", "Required field: SessionId, is not set");
     return UpdateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [SessionId]", false));
   }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAct", "Required field: SessionId, must not be empty");
+    return UpdateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [SessionId] must not be empty", false));
+  }
   if (!request.ActIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAct", "Required field: ActId, is not set");
     return UpdateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [ActId]", false));
+  }
+  if (request.GetActId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAct", "Required field: ActId, must not be empty");
+    return UpdateActOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ActId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -534,10 +659,21 @@ UpdateWorkflowRunOutcome NovaActClient::UpdateWorkflowRun(const UpdateWorkflowRu
     return UpdateWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkflowDefinitionName]", false));
   }
+  if (request.GetWorkflowDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkflowRun", "Required field: WorkflowDefinitionName, must not be empty");
+    return UpdateWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [WorkflowDefinitionName] must not be empty",
+                                                                         false));
+  }
   if (!request.WorkflowRunIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWorkflowRun", "Required field: WorkflowRunId, is not set");
     return UpdateWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkflowRunId]", false));
+  }
+  if (request.GetWorkflowRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkflowRun", "Required field: WorkflowRunId, must not be empty");
+    return UpdateWorkflowRunOutcome(Aws::Client::AWSError<NovaActErrors>(NovaActErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [WorkflowRunId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

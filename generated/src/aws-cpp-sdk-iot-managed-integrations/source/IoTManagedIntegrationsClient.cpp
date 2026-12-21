@@ -400,6 +400,12 @@ DeleteAccountAssociationOutcome IoTManagedIntegrationsClient::DeleteAccountAssoc
     return DeleteAccountAssociationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountAssociationId]", false));
   }
+  if (request.GetAccountAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccountAssociation", "Required field: AccountAssociationId, must not be empty");
+    return DeleteAccountAssociationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [AccountAssociationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -417,6 +423,12 @@ DeleteCloudConnectorOutcome IoTManagedIntegrationsClient::DeleteCloudConnector(c
     AWS_LOGSTREAM_ERROR("DeleteCloudConnector", "Required field: Identifier, is not set");
     return DeleteCloudConnectorOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCloudConnector", "Required field: Identifier, must not be empty");
+    return DeleteCloudConnectorOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -437,6 +449,12 @@ DeleteConnectorDestinationOutcome IoTManagedIntegrationsClient::DeleteConnectorD
     return DeleteConnectorDestinationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConnectorDestination", "Required field: Identifier, must not be empty");
+    return DeleteConnectorDestinationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -455,6 +473,12 @@ DeleteCredentialLockerOutcome IoTManagedIntegrationsClient::DeleteCredentialLock
     return DeleteCredentialLockerOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCredentialLocker", "Required field: Identifier, must not be empty");
+    return DeleteCredentialLockerOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -472,6 +496,12 @@ DeleteDestinationOutcome IoTManagedIntegrationsClient::DeleteDestination(const D
     AWS_LOGSTREAM_ERROR("DeleteDestination", "Required field: Name, is not set");
     return DeleteDestinationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDestination", "Required field: Name, must not be empty");
+    return DeleteDestinationOutcome(
+        Aws::Client::AWSError<IoTManagedIntegrationsErrors>(IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE,
+                                                            "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -492,6 +522,11 @@ DeleteEventLogConfigurationOutcome IoTManagedIntegrationsClient::DeleteEventLogC
     return DeleteEventLogConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEventLogConfiguration", "Required field: Id, must not be empty");
+    return DeleteEventLogConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -509,6 +544,12 @@ DeleteManagedThingOutcome IoTManagedIntegrationsClient::DeleteManagedThing(const
     AWS_LOGSTREAM_ERROR("DeleteManagedThing", "Required field: Identifier, is not set");
     return DeleteManagedThingOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteManagedThing", "Required field: Identifier, must not be empty");
+    return DeleteManagedThingOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -547,6 +588,12 @@ DeleteOtaTaskOutcome IoTManagedIntegrationsClient::DeleteOtaTask(const DeleteOta
     return DeleteOtaTaskOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOtaTask", "Required field: Identifier, must not be empty");
+    return DeleteOtaTaskOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -564,6 +611,12 @@ DeleteOtaTaskConfigurationOutcome IoTManagedIntegrationsClient::DeleteOtaTaskCon
     AWS_LOGSTREAM_ERROR("DeleteOtaTaskConfiguration", "Required field: Identifier, is not set");
     return DeleteOtaTaskConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOtaTaskConfiguration", "Required field: Identifier, must not be empty");
+    return DeleteOtaTaskConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -583,6 +636,12 @@ DeleteProvisioningProfileOutcome IoTManagedIntegrationsClient::DeleteProvisionin
     AWS_LOGSTREAM_ERROR("DeleteProvisioningProfile", "Required field: Identifier, is not set");
     return DeleteProvisioningProfileOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProvisioningProfile", "Required field: Identifier, must not be empty");
+    return DeleteProvisioningProfileOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -614,6 +673,12 @@ GetAccountAssociationOutcome IoTManagedIntegrationsClient::GetAccountAssociation
     return GetAccountAssociationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountAssociationId]", false));
   }
+  if (request.GetAccountAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAccountAssociation", "Required field: AccountAssociationId, must not be empty");
+    return GetAccountAssociationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [AccountAssociationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -631,6 +696,12 @@ GetCloudConnectorOutcome IoTManagedIntegrationsClient::GetCloudConnector(const G
     AWS_LOGSTREAM_ERROR("GetCloudConnector", "Required field: Identifier, is not set");
     return GetCloudConnectorOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCloudConnector", "Required field: Identifier, must not be empty");
+    return GetCloudConnectorOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -650,6 +721,12 @@ GetConnectorDestinationOutcome IoTManagedIntegrationsClient::GetConnectorDestina
     return GetConnectorDestinationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnectorDestination", "Required field: Identifier, must not be empty");
+    return GetConnectorDestinationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -667,6 +744,12 @@ GetCredentialLockerOutcome IoTManagedIntegrationsClient::GetCredentialLocker(con
     AWS_LOGSTREAM_ERROR("GetCredentialLocker", "Required field: Identifier, is not set");
     return GetCredentialLockerOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCredentialLocker", "Required field: Identifier, must not be empty");
+    return GetCredentialLockerOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -709,6 +792,12 @@ GetDestinationOutcome IoTManagedIntegrationsClient::GetDestination(const GetDest
     return GetDestinationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDestination", "Required field: Name, must not be empty");
+    return GetDestinationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE,
+                                                                                     "INVALID_PARAMETER_VALUE",
+                                                                                     "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -725,6 +814,12 @@ GetDeviceDiscoveryOutcome IoTManagedIntegrationsClient::GetDeviceDiscovery(const
     AWS_LOGSTREAM_ERROR("GetDeviceDiscovery", "Required field: Identifier, is not set");
     return GetDeviceDiscoveryOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeviceDiscovery", "Required field: Identifier, must not be empty");
+    return GetDeviceDiscoveryOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -744,6 +839,11 @@ GetEventLogConfigurationOutcome IoTManagedIntegrationsClient::GetEventLogConfigu
     AWS_LOGSTREAM_ERROR("GetEventLogConfiguration", "Required field: Id, is not set");
     return GetEventLogConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEventLogConfiguration", "Required field: Id, must not be empty");
+    return GetEventLogConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -774,6 +874,12 @@ GetManagedThingOutcome IoTManagedIntegrationsClient::GetManagedThing(const GetMa
     return GetManagedThingOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedThing", "Required field: Identifier, must not be empty");
+    return GetManagedThingOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -792,6 +898,12 @@ GetManagedThingCapabilitiesOutcome IoTManagedIntegrationsClient::GetManagedThing
     AWS_LOGSTREAM_ERROR("GetManagedThingCapabilities", "Required field: Identifier, is not set");
     return GetManagedThingCapabilitiesOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedThingCapabilities", "Required field: Identifier, must not be empty");
+    return GetManagedThingCapabilitiesOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -812,6 +924,12 @@ GetManagedThingCertificateOutcome IoTManagedIntegrationsClient::GetManagedThingC
     return GetManagedThingCertificateOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedThingCertificate", "Required field: Identifier, must not be empty");
+    return GetManagedThingCertificateOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -831,6 +949,12 @@ GetManagedThingConnectivityDataOutcome IoTManagedIntegrationsClient::GetManagedT
     return GetManagedThingConnectivityDataOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedThingConnectivityData", "Required field: Identifier, must not be empty");
+    return GetManagedThingConnectivityDataOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -849,6 +973,12 @@ GetManagedThingMetaDataOutcome IoTManagedIntegrationsClient::GetManagedThingMeta
     return GetManagedThingMetaDataOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedThingMetaData", "Required field: Identifier, must not be empty");
+    return GetManagedThingMetaDataOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -866,6 +996,12 @@ GetManagedThingStateOutcome IoTManagedIntegrationsClient::GetManagedThingState(c
     AWS_LOGSTREAM_ERROR("GetManagedThingState", "Required field: ManagedThingId, is not set");
     return GetManagedThingStateOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ManagedThingId]", false));
+  }
+  if (request.GetManagedThingId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedThingState", "Required field: ManagedThingId, must not be empty");
+    return GetManagedThingStateOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ManagedThingId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -904,6 +1040,12 @@ GetOtaTaskOutcome IoTManagedIntegrationsClient::GetOtaTask(const GetOtaTaskReque
     return GetOtaTaskOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOtaTask", "Required field: Identifier, must not be empty");
+    return GetOtaTaskOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -920,6 +1062,12 @@ GetOtaTaskConfigurationOutcome IoTManagedIntegrationsClient::GetOtaTaskConfigura
     AWS_LOGSTREAM_ERROR("GetOtaTaskConfiguration", "Required field: Identifier, is not set");
     return GetOtaTaskConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOtaTaskConfiguration", "Required field: Identifier, must not be empty");
+    return GetOtaTaskConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -939,6 +1087,12 @@ GetProvisioningProfileOutcome IoTManagedIntegrationsClient::GetProvisioningProfi
     return GetProvisioningProfileOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProvisioningProfile", "Required field: Identifier, must not be empty");
+    return GetProvisioningProfileOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -957,6 +1111,12 @@ GetRuntimeLogConfigurationOutcome IoTManagedIntegrationsClient::GetRuntimeLogCon
     AWS_LOGSTREAM_ERROR("GetRuntimeLogConfiguration", "Required field: ManagedThingId, is not set");
     return GetRuntimeLogConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ManagedThingId]", false));
+  }
+  if (request.GetManagedThingId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRuntimeLogConfiguration", "Required field: ManagedThingId, must not be empty");
+    return GetRuntimeLogConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ManagedThingId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -980,6 +1140,12 @@ GetSchemaVersionOutcome IoTManagedIntegrationsClient::GetSchemaVersion(const Get
     AWS_LOGSTREAM_ERROR("GetSchemaVersion", "Required field: SchemaVersionedId, is not set");
     return GetSchemaVersionOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SchemaVersionedId]", false));
+  }
+  if (request.GetSchemaVersionedId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSchemaVersion", "Required field: SchemaVersionedId, must not be empty");
+    return GetSchemaVersionOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [SchemaVersionedId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1067,6 +1233,12 @@ ListDiscoveredDevicesOutcome IoTManagedIntegrationsClient::ListDiscoveredDevices
     return ListDiscoveredDevicesOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDiscoveredDevices", "Required field: Identifier, must not be empty");
+    return ListDiscoveredDevicesOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1109,6 +1281,12 @@ ListManagedThingSchemasOutcome IoTManagedIntegrationsClient::ListManagedThingSch
     AWS_LOGSTREAM_ERROR("ListManagedThingSchemas", "Required field: Identifier, is not set");
     return ListManagedThingSchemasOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListManagedThingSchemas", "Required field: Identifier, must not be empty");
+    return ListManagedThingSchemasOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1162,6 +1340,12 @@ ListOtaTaskExecutionsOutcome IoTManagedIntegrationsClient::ListOtaTaskExecutions
     AWS_LOGSTREAM_ERROR("ListOtaTaskExecutions", "Required field: Identifier, is not set");
     return ListOtaTaskExecutionsOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListOtaTaskExecutions", "Required field: Identifier, must not be empty");
+    return ListOtaTaskExecutionsOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1222,6 +1406,12 @@ ListTagsForResourceOutcome IoTManagedIntegrationsClient::ListTagsForResource(con
     return ListTagsForResourceOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1263,6 +1453,12 @@ PutRuntimeLogConfigurationOutcome IoTManagedIntegrationsClient::PutRuntimeLogCon
     AWS_LOGSTREAM_ERROR("PutRuntimeLogConfiguration", "Required field: ManagedThingId, is not set");
     return PutRuntimeLogConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ManagedThingId]", false));
+  }
+  if (request.GetManagedThingId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutRuntimeLogConfiguration", "Required field: ManagedThingId, must not be empty");
+    return PutRuntimeLogConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ManagedThingId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1306,6 +1502,12 @@ ResetRuntimeLogConfigurationOutcome IoTManagedIntegrationsClient::ResetRuntimeLo
     return ResetRuntimeLogConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ManagedThingId]", false));
   }
+  if (request.GetManagedThingId().empty()) {
+    AWS_LOGSTREAM_ERROR("ResetRuntimeLogConfiguration", "Required field: ManagedThingId, must not be empty");
+    return ResetRuntimeLogConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ManagedThingId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1323,6 +1525,12 @@ SendConnectorEventOutcome IoTManagedIntegrationsClient::SendConnectorEvent(const
     AWS_LOGSTREAM_ERROR("SendConnectorEvent", "Required field: ConnectorId, is not set");
     return SendConnectorEventOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectorId]", false));
+  }
+  if (request.GetConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendConnectorEvent", "Required field: ConnectorId, must not be empty");
+    return SendConnectorEventOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConnectorId] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1342,6 +1550,12 @@ SendManagedThingCommandOutcome IoTManagedIntegrationsClient::SendManagedThingCom
     return SendManagedThingCommandOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ManagedThingId]", false));
   }
+  if (request.GetManagedThingId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendManagedThingCommand", "Required field: ManagedThingId, must not be empty");
+    return SendManagedThingCommandOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ManagedThingId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1360,6 +1574,12 @@ StartAccountAssociationRefreshOutcome IoTManagedIntegrationsClient::StartAccount
     AWS_LOGSTREAM_ERROR("StartAccountAssociationRefresh", "Required field: AccountAssociationId, is not set");
     return StartAccountAssociationRefreshOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountAssociationId]", false));
+  }
+  if (request.GetAccountAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartAccountAssociationRefresh", "Required field: AccountAssociationId, must not be empty");
+    return StartAccountAssociationRefreshOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [AccountAssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1391,6 +1611,12 @@ TagResourceOutcome IoTManagedIntegrationsClient::TagResource(const TagResourceRe
     return TagResourceOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1407,6 +1633,12 @@ UntagResourceOutcome IoTManagedIntegrationsClient::UntagResource(const UntagReso
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty",
+        false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1431,6 +1663,12 @@ UpdateAccountAssociationOutcome IoTManagedIntegrationsClient::UpdateAccountAssoc
     return UpdateAccountAssociationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountAssociationId]", false));
   }
+  if (request.GetAccountAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAccountAssociation", "Required field: AccountAssociationId, must not be empty");
+    return UpdateAccountAssociationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [AccountAssociationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1448,6 +1686,12 @@ UpdateCloudConnectorOutcome IoTManagedIntegrationsClient::UpdateCloudConnector(c
     AWS_LOGSTREAM_ERROR("UpdateCloudConnector", "Required field: Identifier, is not set");
     return UpdateCloudConnectorOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCloudConnector", "Required field: Identifier, must not be empty");
+    return UpdateCloudConnectorOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1468,6 +1712,12 @@ UpdateConnectorDestinationOutcome IoTManagedIntegrationsClient::UpdateConnectorD
     return UpdateConnectorDestinationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConnectorDestination", "Required field: Identifier, must not be empty");
+    return UpdateConnectorDestinationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1485,6 +1735,12 @@ UpdateDestinationOutcome IoTManagedIntegrationsClient::UpdateDestination(const U
     AWS_LOGSTREAM_ERROR("UpdateDestination", "Required field: Name, is not set");
     return UpdateDestinationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDestination", "Required field: Name, must not be empty");
+    return UpdateDestinationOutcome(
+        Aws::Client::AWSError<IoTManagedIntegrationsErrors>(IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE,
+                                                            "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1505,6 +1761,11 @@ UpdateEventLogConfigurationOutcome IoTManagedIntegrationsClient::UpdateEventLogC
     return UpdateEventLogConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEventLogConfiguration", "Required field: Id, must not be empty");
+    return UpdateEventLogConfigurationOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1522,6 +1783,12 @@ UpdateManagedThingOutcome IoTManagedIntegrationsClient::UpdateManagedThing(const
     AWS_LOGSTREAM_ERROR("UpdateManagedThing", "Required field: Identifier, is not set");
     return UpdateManagedThingOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateManagedThing", "Required field: Identifier, must not be empty");
+    return UpdateManagedThingOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1559,6 +1826,12 @@ UpdateOtaTaskOutcome IoTManagedIntegrationsClient::UpdateOtaTask(const UpdateOta
     AWS_LOGSTREAM_ERROR("UpdateOtaTask", "Required field: Identifier, is not set");
     return UpdateOtaTaskOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
         IoTManagedIntegrationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateOtaTask", "Required field: Identifier, must not be empty");
+    return UpdateOtaTaskOutcome(Aws::Client::AWSError<IoTManagedIntegrationsErrors>(
+        IoTManagedIntegrationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -203,6 +203,12 @@ ExecuteSamplingOperationOutcome SageMakerTrainingSessionRuntimeClient::ExecuteSa
         SageMakerTrainingSessionRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainingSessionName]",
         false));
   }
+  if (request.GetTrainingSessionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ExecuteSamplingOperation", "Required field: TrainingSessionName, must not be empty");
+    return ExecuteSamplingOperationOutcome(Aws::Client::AWSError<SageMakerTrainingSessionRuntimeErrors>(
+        SageMakerTrainingSessionRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [TrainingSessionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -223,6 +229,12 @@ ExecuteTrainingOperationOutcome SageMakerTrainingSessionRuntimeClient::ExecuteTr
     return ExecuteTrainingOperationOutcome(Aws::Client::AWSError<SageMakerTrainingSessionRuntimeErrors>(
         SageMakerTrainingSessionRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainingSessionName]",
         false));
+  }
+  if (request.GetTrainingSessionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ExecuteTrainingOperation", "Required field: TrainingSessionName, must not be empty");
+    return ExecuteTrainingOperationOutcome(Aws::Client::AWSError<SageMakerTrainingSessionRuntimeErrors>(
+        SageMakerTrainingSessionRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [TrainingSessionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -245,10 +257,22 @@ GetSamplingOperationResultOutcome SageMakerTrainingSessionRuntimeClient::GetSamp
         SageMakerTrainingSessionRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainingSessionName]",
         false));
   }
+  if (request.GetTrainingSessionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSamplingOperationResult", "Required field: TrainingSessionName, must not be empty");
+    return GetSamplingOperationResultOutcome(Aws::Client::AWSError<SageMakerTrainingSessionRuntimeErrors>(
+        SageMakerTrainingSessionRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [TrainingSessionName] must not be empty", false));
+  }
   if (!request.OperationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSamplingOperationResult", "Required field: OperationId, is not set");
     return GetSamplingOperationResultOutcome(Aws::Client::AWSError<SageMakerTrainingSessionRuntimeErrors>(
         SageMakerTrainingSessionRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OperationId]", false));
+  }
+  if (request.GetOperationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSamplingOperationResult", "Required field: OperationId, must not be empty");
+    return GetSamplingOperationResultOutcome(Aws::Client::AWSError<SageMakerTrainingSessionRuntimeErrors>(
+        SageMakerTrainingSessionRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [OperationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -272,10 +296,22 @@ GetTrainingOperationResultOutcome SageMakerTrainingSessionRuntimeClient::GetTrai
         SageMakerTrainingSessionRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainingSessionName]",
         false));
   }
+  if (request.GetTrainingSessionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrainingOperationResult", "Required field: TrainingSessionName, must not be empty");
+    return GetTrainingOperationResultOutcome(Aws::Client::AWSError<SageMakerTrainingSessionRuntimeErrors>(
+        SageMakerTrainingSessionRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [TrainingSessionName] must not be empty", false));
+  }
   if (!request.OperationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTrainingOperationResult", "Required field: OperationId, is not set");
     return GetTrainingOperationResultOutcome(Aws::Client::AWSError<SageMakerTrainingSessionRuntimeErrors>(
         SageMakerTrainingSessionRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OperationId]", false));
+  }
+  if (request.GetOperationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrainingOperationResult", "Required field: OperationId, must not be empty");
+    return GetTrainingOperationResultOutcome(Aws::Client::AWSError<SageMakerTrainingSessionRuntimeErrors>(
+        SageMakerTrainingSessionRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [OperationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -300,6 +336,12 @@ SampleTrainingSessionOutcome SageMakerTrainingSessionRuntimeClient::SampleTraini
     return SampleTrainingSessionOutcome(Aws::Client::AWSError<SageMakerTrainingSessionRuntimeErrors>(
         SageMakerTrainingSessionRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainingSessionName]",
         false));
+  }
+  if (request.GetTrainingSessionName().empty()) {
+    AWS_LOGSTREAM_ERROR("SampleTrainingSession", "Required field: TrainingSessionName, must not be empty");
+    return SampleTrainingSessionOutcome(Aws::Client::AWSError<SageMakerTrainingSessionRuntimeErrors>(
+        SageMakerTrainingSessionRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [TrainingSessionName] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, SampleTrainingSession, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -341,6 +383,12 @@ SampleTrainingSessionWithResponseStreamOutcome SageMakerTrainingSessionRuntimeCl
     return SampleTrainingSessionWithResponseStreamOutcome(Aws::Client::AWSError<SageMakerTrainingSessionRuntimeErrors>(
         SageMakerTrainingSessionRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainingSessionName]",
         false));
+  }
+  if (request.GetTrainingSessionName().empty()) {
+    AWS_LOGSTREAM_ERROR("SampleTrainingSessionWithResponseStream", "Required field: TrainingSessionName, must not be empty");
+    return SampleTrainingSessionWithResponseStreamOutcome(Aws::Client::AWSError<SageMakerTrainingSessionRuntimeErrors>(
+        SageMakerTrainingSessionRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [TrainingSessionName] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, SampleTrainingSessionWithResponseStream, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});

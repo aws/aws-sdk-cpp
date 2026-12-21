@@ -304,6 +304,11 @@ AcceptInputDeviceTransferOutcome MediaLiveClient::AcceptInputDeviceTransfer(cons
     return AcceptInputDeviceTransferOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [InputDeviceId]", false));
   }
+  if (request.GetInputDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("AcceptInputDeviceTransfer", "Required field: InputDeviceId, must not be empty");
+    return AcceptInputDeviceTransferOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InputDeviceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -353,6 +358,11 @@ BatchUpdateScheduleOutcome MediaLiveClient::BatchUpdateSchedule(const BatchUpdat
     return BatchUpdateScheduleOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ChannelId]", false));
   }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchUpdateSchedule", "Required field: ChannelId, must not be empty");
+    return BatchUpdateScheduleOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -371,6 +381,11 @@ CancelInputDeviceTransferOutcome MediaLiveClient::CancelInputDeviceTransfer(cons
     AWS_LOGSTREAM_ERROR("CancelInputDeviceTransfer", "Required field: InputDeviceId, is not set");
     return CancelInputDeviceTransferOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [InputDeviceId]", false));
+  }
+  if (request.GetInputDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelInputDeviceTransfer", "Required field: InputDeviceId, must not be empty");
+    return CancelInputDeviceTransferOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InputDeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -410,6 +425,11 @@ CreateChannelPlacementGroupOutcome MediaLiveClient::CreateChannelPlacementGroup(
     AWS_LOGSTREAM_ERROR("CreateChannelPlacementGroup", "Required field: ClusterId, is not set");
     return CreateChannelPlacementGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterId]", false));
+  }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateChannelPlacementGroup", "Required field: ClusterId, must not be empty");
+    return CreateChannelPlacementGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -520,6 +540,11 @@ CreateMultiplexProgramOutcome MediaLiveClient::CreateMultiplexProgram(const Crea
     return CreateMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [MultiplexId]", false));
   }
+  if (request.GetMultiplexId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMultiplexProgram", "Required field: MultiplexId, must not be empty");
+    return CreateMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MultiplexId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -549,6 +574,11 @@ CreateNodeOutcome MediaLiveClient::CreateNode(const CreateNodeRequest& request) 
     return CreateNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ClusterId]", false));
   }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateNode", "Required field: ClusterId, must not be empty");
+    return CreateNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ClusterId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -568,6 +598,11 @@ CreateNodeRegistrationScriptOutcome MediaLiveClient::CreateNodeRegistrationScrip
     return CreateNodeRegistrationScriptOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterId]", false));
   }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateNodeRegistrationScript", "Required field: ClusterId, must not be empty");
+    return CreateNodeRegistrationScriptOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -586,6 +621,11 @@ CreatePartnerInputOutcome MediaLiveClient::CreatePartnerInput(const CreatePartne
     AWS_LOGSTREAM_ERROR("CreatePartnerInput", "Required field: InputId, is not set");
     return CreatePartnerInputOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [InputId]", false));
+  }
+  if (request.GetInputId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePartnerInput", "Required field: InputId, must not be empty");
+    return CreatePartnerInputOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InputId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -628,6 +668,11 @@ CreateTagsOutcome MediaLiveClient::CreateTags(const CreateTagsRequest& request) 
     return CreateTagsOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTags", "Required field: ResourceArn, must not be empty");
+    return CreateTagsOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -644,6 +689,11 @@ DeleteChannelOutcome MediaLiveClient::DeleteChannel(const DeleteChannelRequest& 
     AWS_LOGSTREAM_ERROR("DeleteChannel", "Required field: ChannelId, is not set");
     return DeleteChannelOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ChannelId]", false));
+  }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannel", "Required field: ChannelId, must not be empty");
+    return DeleteChannelOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ChannelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -662,10 +712,21 @@ DeleteChannelPlacementGroupOutcome MediaLiveClient::DeleteChannelPlacementGroup(
     return DeleteChannelPlacementGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelPlacementGroupId]", false));
   }
+  if (request.GetChannelPlacementGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelPlacementGroup", "Required field: ChannelPlacementGroupId, must not be empty");
+    return DeleteChannelPlacementGroupOutcome(
+        Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ChannelPlacementGroupId] must not be empty", false));
+  }
   if (!request.ClusterIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannelPlacementGroup", "Required field: ClusterId, is not set");
     return DeleteChannelPlacementGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterId]", false));
+  }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelPlacementGroup", "Required field: ClusterId, must not be empty");
+    return DeleteChannelPlacementGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -688,6 +749,11 @@ DeleteCloudWatchAlarmTemplateOutcome MediaLiveClient::DeleteCloudWatchAlarmTempl
     return DeleteCloudWatchAlarmTemplateOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCloudWatchAlarmTemplate", "Required field: Identifier, must not be empty");
+    return DeleteCloudWatchAlarmTemplateOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -707,6 +773,11 @@ DeleteCloudWatchAlarmTemplateGroupOutcome MediaLiveClient::DeleteCloudWatchAlarm
     return DeleteCloudWatchAlarmTemplateGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCloudWatchAlarmTemplateGroup", "Required field: Identifier, must not be empty");
+    return DeleteCloudWatchAlarmTemplateGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -725,6 +796,11 @@ DeleteClusterOutcome MediaLiveClient::DeleteCluster(const DeleteClusterRequest& 
     return DeleteClusterOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ClusterId]", false));
   }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCluster", "Required field: ClusterId, must not be empty");
+    return DeleteClusterOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ClusterId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -742,6 +818,11 @@ DeleteEventBridgeRuleTemplateOutcome MediaLiveClient::DeleteEventBridgeRuleTempl
     AWS_LOGSTREAM_ERROR("DeleteEventBridgeRuleTemplate", "Required field: Identifier, is not set");
     return DeleteEventBridgeRuleTemplateOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEventBridgeRuleTemplate", "Required field: Identifier, must not be empty");
+    return DeleteEventBridgeRuleTemplateOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -762,6 +843,11 @@ DeleteEventBridgeRuleTemplateGroupOutcome MediaLiveClient::DeleteEventBridgeRule
     return DeleteEventBridgeRuleTemplateGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEventBridgeRuleTemplateGroup", "Required field: Identifier, must not be empty");
+    return DeleteEventBridgeRuleTemplateGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -780,6 +866,11 @@ DeleteInputOutcome MediaLiveClient::DeleteInput(const DeleteInputRequest& reques
     return DeleteInputOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [InputId]", false));
   }
+  if (request.GetInputId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInput", "Required field: InputId, must not be empty");
+    return DeleteInputOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [InputId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -796,6 +887,12 @@ DeleteInputSecurityGroupOutcome MediaLiveClient::DeleteInputSecurityGroup(const 
     AWS_LOGSTREAM_ERROR("DeleteInputSecurityGroup", "Required field: InputSecurityGroupId, is not set");
     return DeleteInputSecurityGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [InputSecurityGroupId]", false));
+  }
+  if (request.GetInputSecurityGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInputSecurityGroup", "Required field: InputSecurityGroupId, must not be empty");
+    return DeleteInputSecurityGroupOutcome(
+        Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [InputSecurityGroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -815,6 +912,11 @@ DeleteMultiplexOutcome MediaLiveClient::DeleteMultiplex(const DeleteMultiplexReq
     return DeleteMultiplexOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MultiplexId]", false));
   }
+  if (request.GetMultiplexId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMultiplex", "Required field: MultiplexId, must not be empty");
+    return DeleteMultiplexOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MultiplexId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -833,10 +935,20 @@ DeleteMultiplexProgramOutcome MediaLiveClient::DeleteMultiplexProgram(const Dele
     return DeleteMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [MultiplexId]", false));
   }
+  if (request.GetMultiplexId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMultiplexProgram", "Required field: MultiplexId, must not be empty");
+    return DeleteMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MultiplexId] must not be empty", false));
+  }
   if (!request.ProgramNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMultiplexProgram", "Required field: ProgramName, is not set");
     return DeleteMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ProgramName]", false));
+  }
+  if (request.GetProgramName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMultiplexProgram", "Required field: ProgramName, must not be empty");
+    return DeleteMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -858,6 +970,11 @@ DeleteNetworkOutcome MediaLiveClient::DeleteNetwork(const DeleteNetworkRequest& 
     return DeleteNetworkOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNetwork", "Required field: NetworkId, must not be empty");
+    return DeleteNetworkOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -875,10 +992,20 @@ DeleteNodeOutcome MediaLiveClient::DeleteNode(const DeleteNodeRequest& request) 
     return DeleteNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ClusterId]", false));
   }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNode", "Required field: ClusterId, must not be empty");
+    return DeleteNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ClusterId] must not be empty", false));
+  }
   if (!request.NodeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteNode", "Required field: NodeId, is not set");
     return DeleteNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [NodeId]", false));
+  }
+  if (request.GetNodeId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNode", "Required field: NodeId, must not be empty");
+    return DeleteNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [NodeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -899,6 +1026,11 @@ DeleteReservationOutcome MediaLiveClient::DeleteReservation(const DeleteReservat
     return DeleteReservationOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ReservationId]", false));
   }
+  if (request.GetReservationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteReservation", "Required field: ReservationId, must not be empty");
+    return DeleteReservationOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReservationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -916,6 +1048,11 @@ DeleteScheduleOutcome MediaLiveClient::DeleteSchedule(const DeleteScheduleReques
     AWS_LOGSTREAM_ERROR("DeleteSchedule", "Required field: ChannelId, is not set");
     return DeleteScheduleOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ChannelId]", false));
+  }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSchedule", "Required field: ChannelId, must not be empty");
+    return DeleteScheduleOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ChannelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -935,6 +1072,11 @@ DeleteSdiSourceOutcome MediaLiveClient::DeleteSdiSource(const DeleteSdiSourceReq
     return DeleteSdiSourceOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SdiSourceId]", false));
   }
+  if (request.GetSdiSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSdiSource", "Required field: SdiSourceId, must not be empty");
+    return DeleteSdiSourceOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SdiSourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -953,6 +1095,11 @@ DeleteSignalMapOutcome MediaLiveClient::DeleteSignalMap(const DeleteSignalMapReq
     return DeleteSignalMapOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSignalMap", "Required field: Identifier, must not be empty");
+    return DeleteSignalMapOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -970,6 +1117,11 @@ DeleteTagsOutcome MediaLiveClient::DeleteTags(const DeleteTagsRequest& request) 
     AWS_LOGSTREAM_ERROR("DeleteTags", "Required field: ResourceArn, is not set");
     return DeleteTagsOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTags", "Required field: ResourceArn, must not be empty");
+    return DeleteTagsOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTags", "Required field: TagKeys, is not set");
@@ -1005,6 +1157,11 @@ DescribeChannelOutcome MediaLiveClient::DescribeChannel(const DescribeChannelReq
     return DescribeChannelOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ChannelId]", false));
   }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannel", "Required field: ChannelId, must not be empty");
+    return DescribeChannelOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1024,10 +1181,21 @@ DescribeChannelPlacementGroupOutcome MediaLiveClient::DescribeChannelPlacementGr
     return DescribeChannelPlacementGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelPlacementGroupId]", false));
   }
+  if (request.GetChannelPlacementGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannelPlacementGroup", "Required field: ChannelPlacementGroupId, must not be empty");
+    return DescribeChannelPlacementGroupOutcome(
+        Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ChannelPlacementGroupId] must not be empty", false));
+  }
   if (!request.ClusterIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeChannelPlacementGroup", "Required field: ClusterId, is not set");
     return DescribeChannelPlacementGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterId]", false));
+  }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannelPlacementGroup", "Required field: ClusterId, must not be empty");
+    return DescribeChannelPlacementGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1049,6 +1217,11 @@ DescribeClusterOutcome MediaLiveClient::DescribeCluster(const DescribeClusterReq
     return DescribeClusterOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ClusterId]", false));
   }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCluster", "Required field: ClusterId, must not be empty");
+    return DescribeClusterOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1067,6 +1240,11 @@ DescribeInputOutcome MediaLiveClient::DescribeInput(const DescribeInputRequest& 
     return DescribeInputOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [InputId]", false));
   }
+  if (request.GetInputId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeInput", "Required field: InputId, must not be empty");
+    return DescribeInputOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [InputId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1083,6 +1261,11 @@ DescribeInputDeviceOutcome MediaLiveClient::DescribeInputDevice(const DescribeIn
     AWS_LOGSTREAM_ERROR("DescribeInputDevice", "Required field: InputDeviceId, is not set");
     return DescribeInputDeviceOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [InputDeviceId]", false));
+  }
+  if (request.GetInputDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeInputDevice", "Required field: InputDeviceId, must not be empty");
+    return DescribeInputDeviceOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InputDeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1104,6 +1287,11 @@ DescribeInputDeviceThumbnailOutcome MediaLiveClient::DescribeInputDeviceThumbnai
     AWS_LOGSTREAM_ERROR("DescribeInputDeviceThumbnail", "Required field: InputDeviceId, is not set");
     return DescribeInputDeviceThumbnailOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InputDeviceId]", false));
+  }
+  if (request.GetInputDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeInputDeviceThumbnail", "Required field: InputDeviceId, must not be empty");
+    return DescribeInputDeviceThumbnailOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InputDeviceId] must not be empty", false));
   }
   if (!request.AcceptHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeInputDeviceThumbnail", "Required field: Accept, is not set");
@@ -1147,6 +1335,12 @@ DescribeInputSecurityGroupOutcome MediaLiveClient::DescribeInputSecurityGroup(co
     return DescribeInputSecurityGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InputSecurityGroupId]", false));
   }
+  if (request.GetInputSecurityGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeInputSecurityGroup", "Required field: InputSecurityGroupId, must not be empty");
+    return DescribeInputSecurityGroupOutcome(
+        Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [InputSecurityGroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1164,6 +1358,11 @@ DescribeMultiplexOutcome MediaLiveClient::DescribeMultiplex(const DescribeMultip
     AWS_LOGSTREAM_ERROR("DescribeMultiplex", "Required field: MultiplexId, is not set");
     return DescribeMultiplexOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MultiplexId]", false));
+  }
+  if (request.GetMultiplexId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeMultiplex", "Required field: MultiplexId, must not be empty");
+    return DescribeMultiplexOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MultiplexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1183,10 +1382,20 @@ DescribeMultiplexProgramOutcome MediaLiveClient::DescribeMultiplexProgram(const 
     return DescribeMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [MultiplexId]", false));
   }
+  if (request.GetMultiplexId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeMultiplexProgram", "Required field: MultiplexId, must not be empty");
+    return DescribeMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MultiplexId] must not be empty", false));
+  }
   if (!request.ProgramNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeMultiplexProgram", "Required field: ProgramName, is not set");
     return DescribeMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [ProgramName]", false));
+  }
+  if (request.GetProgramName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeMultiplexProgram", "Required field: ProgramName, must not be empty");
+    return DescribeMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1208,6 +1417,11 @@ DescribeNetworkOutcome MediaLiveClient::DescribeNetwork(const DescribeNetworkReq
     return DescribeNetworkOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeNetwork", "Required field: NetworkId, must not be empty");
+    return DescribeNetworkOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1226,10 +1440,20 @@ DescribeNodeOutcome MediaLiveClient::DescribeNode(const DescribeNodeRequest& req
     return DescribeNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ClusterId]", false));
   }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeNode", "Required field: ClusterId, must not be empty");
+    return DescribeNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ClusterId] must not be empty", false));
+  }
   if (!request.NodeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeNode", "Required field: NodeId, is not set");
     return DescribeNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [NodeId]", false));
+  }
+  if (request.GetNodeId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeNode", "Required field: NodeId, must not be empty");
+    return DescribeNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [NodeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1250,6 +1474,11 @@ DescribeOfferingOutcome MediaLiveClient::DescribeOffering(const DescribeOffering
     return DescribeOfferingOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [OfferingId]", false));
   }
+  if (request.GetOfferingId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeOffering", "Required field: OfferingId, must not be empty");
+    return DescribeOfferingOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OfferingId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1268,6 +1497,11 @@ DescribeReservationOutcome MediaLiveClient::DescribeReservation(const DescribeRe
     return DescribeReservationOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ReservationId]", false));
   }
+  if (request.GetReservationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeReservation", "Required field: ReservationId, must not be empty");
+    return DescribeReservationOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReservationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1285,6 +1519,11 @@ DescribeScheduleOutcome MediaLiveClient::DescribeSchedule(const DescribeSchedule
     AWS_LOGSTREAM_ERROR("DescribeSchedule", "Required field: ChannelId, is not set");
     return DescribeScheduleOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ChannelId]", false));
+  }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSchedule", "Required field: ChannelId, must not be empty");
+    return DescribeScheduleOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1305,6 +1544,11 @@ DescribeSdiSourceOutcome MediaLiveClient::DescribeSdiSource(const DescribeSdiSou
     return DescribeSdiSourceOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SdiSourceId]", false));
   }
+  if (request.GetSdiSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSdiSource", "Required field: SdiSourceId, must not be empty");
+    return DescribeSdiSourceOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SdiSourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1322,6 +1566,11 @@ DescribeThumbnailsOutcome MediaLiveClient::DescribeThumbnails(const DescribeThum
     AWS_LOGSTREAM_ERROR("DescribeThumbnails", "Required field: ChannelId, is not set");
     return DescribeThumbnailsOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ChannelId]", false));
+  }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeThumbnails", "Required field: ChannelId, must not be empty");
+    return DescribeThumbnailsOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelId] must not be empty", false));
   }
   if (!request.PipelineIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeThumbnails", "Required field: PipelineId, is not set");
@@ -1352,6 +1601,11 @@ GetCloudWatchAlarmTemplateOutcome MediaLiveClient::GetCloudWatchAlarmTemplate(co
     return GetCloudWatchAlarmTemplateOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCloudWatchAlarmTemplate", "Required field: Identifier, must not be empty");
+    return GetCloudWatchAlarmTemplateOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1371,6 +1625,11 @@ GetCloudWatchAlarmTemplateGroupOutcome MediaLiveClient::GetCloudWatchAlarmTempla
     return GetCloudWatchAlarmTemplateGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCloudWatchAlarmTemplateGroup", "Required field: Identifier, must not be empty");
+    return GetCloudWatchAlarmTemplateGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1388,6 +1647,11 @@ GetEventBridgeRuleTemplateOutcome MediaLiveClient::GetEventBridgeRuleTemplate(co
     AWS_LOGSTREAM_ERROR("GetEventBridgeRuleTemplate", "Required field: Identifier, is not set");
     return GetEventBridgeRuleTemplateOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEventBridgeRuleTemplate", "Required field: Identifier, must not be empty");
+    return GetEventBridgeRuleTemplateOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1408,6 +1672,11 @@ GetEventBridgeRuleTemplateGroupOutcome MediaLiveClient::GetEventBridgeRuleTempla
     return GetEventBridgeRuleTemplateGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEventBridgeRuleTemplateGroup", "Required field: Identifier, must not be empty");
+    return GetEventBridgeRuleTemplateGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1426,6 +1695,11 @@ GetSignalMapOutcome MediaLiveClient::GetSignalMap(const GetSignalMapRequest& req
     return GetSignalMapOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSignalMap", "Required field: Identifier, must not be empty");
+    return GetSignalMapOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1442,6 +1716,11 @@ ListAlertsOutcome MediaLiveClient::ListAlerts(const ListAlertsRequest& request) 
     AWS_LOGSTREAM_ERROR("ListAlerts", "Required field: ChannelId, is not set");
     return ListAlertsOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ChannelId]", false));
+  }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAlerts", "Required field: ChannelId, must not be empty");
+    return ListAlertsOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ChannelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1460,6 +1739,11 @@ ListChannelPlacementGroupsOutcome MediaLiveClient::ListChannelPlacementGroups(co
     AWS_LOGSTREAM_ERROR("ListChannelPlacementGroups", "Required field: ClusterId, is not set");
     return ListChannelPlacementGroupsOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [ClusterId]", false));
+  }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChannelPlacementGroups", "Required field: ClusterId, must not be empty");
+    return ListChannelPlacementGroupsOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1513,6 +1797,11 @@ ListClusterAlertsOutcome MediaLiveClient::ListClusterAlerts(const ListClusterAle
     AWS_LOGSTREAM_ERROR("ListClusterAlerts", "Required field: ClusterId, is not set");
     return ListClusterAlertsOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ClusterId]", false));
+  }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListClusterAlerts", "Required field: ClusterId, must not be empty");
+    return ListClusterAlertsOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1616,6 +1905,11 @@ ListMultiplexAlertsOutcome MediaLiveClient::ListMultiplexAlerts(const ListMultip
     return ListMultiplexAlertsOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [MultiplexId]", false));
   }
+  if (request.GetMultiplexId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMultiplexAlerts", "Required field: MultiplexId, must not be empty");
+    return ListMultiplexAlertsOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MultiplexId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1634,6 +1928,11 @@ ListMultiplexProgramsOutcome MediaLiveClient::ListMultiplexPrograms(const ListMu
     AWS_LOGSTREAM_ERROR("ListMultiplexPrograms", "Required field: MultiplexId, is not set");
     return ListMultiplexProgramsOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MultiplexId]", false));
+  }
+  if (request.GetMultiplexId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMultiplexPrograms", "Required field: MultiplexId, must not be empty");
+    return ListMultiplexProgramsOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MultiplexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1674,6 +1973,11 @@ ListNodesOutcome MediaLiveClient::ListNodes(const ListNodesRequest& request) con
     AWS_LOGSTREAM_ERROR("ListNodes", "Required field: ClusterId, is not set");
     return ListNodesOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ClusterId]", false));
+  }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNodes", "Required field: ClusterId, must not be empty");
+    return ListNodesOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1734,6 +2038,11 @@ ListTagsForResourceOutcome MediaLiveClient::ListTagsForResource(const ListTagsFo
     return ListTagsForResourceOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1762,6 +2071,11 @@ PurchaseOfferingOutcome MediaLiveClient::PurchaseOffering(const PurchaseOffering
     return PurchaseOfferingOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [OfferingId]", false));
   }
+  if (request.GetOfferingId().empty()) {
+    AWS_LOGSTREAM_ERROR("PurchaseOffering", "Required field: OfferingId, must not be empty");
+    return PurchaseOfferingOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OfferingId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1780,6 +2094,11 @@ RebootInputDeviceOutcome MediaLiveClient::RebootInputDevice(const RebootInputDev
     AWS_LOGSTREAM_ERROR("RebootInputDevice", "Required field: InputDeviceId, is not set");
     return RebootInputDeviceOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [InputDeviceId]", false));
+  }
+  if (request.GetInputDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("RebootInputDevice", "Required field: InputDeviceId, must not be empty");
+    return RebootInputDeviceOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InputDeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1800,6 +2119,11 @@ RejectInputDeviceTransferOutcome MediaLiveClient::RejectInputDeviceTransfer(cons
     return RejectInputDeviceTransferOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [InputDeviceId]", false));
   }
+  if (request.GetInputDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectInputDeviceTransfer", "Required field: InputDeviceId, must not be empty");
+    return RejectInputDeviceTransferOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InputDeviceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1818,6 +2142,11 @@ RestartChannelPipelinesOutcome MediaLiveClient::RestartChannelPipelines(const Re
     AWS_LOGSTREAM_ERROR("RestartChannelPipelines", "Required field: ChannelId, is not set");
     return RestartChannelPipelinesOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ChannelId]", false));
+  }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("RestartChannelPipelines", "Required field: ChannelId, must not be empty");
+    return RestartChannelPipelinesOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1838,6 +2167,11 @@ StartChannelOutcome MediaLiveClient::StartChannel(const StartChannelRequest& req
     return StartChannelOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ChannelId]", false));
   }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartChannel", "Required field: ChannelId, must not be empty");
+    return StartChannelOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ChannelId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1857,6 +2191,11 @@ StartDeleteMonitorDeploymentOutcome MediaLiveClient::StartDeleteMonitorDeploymen
     return StartDeleteMonitorDeploymentOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDeleteMonitorDeployment", "Required field: Identifier, must not be empty");
+    return StartDeleteMonitorDeploymentOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1875,6 +2214,11 @@ StartInputDeviceOutcome MediaLiveClient::StartInputDevice(const StartInputDevice
     AWS_LOGSTREAM_ERROR("StartInputDevice", "Required field: InputDeviceId, is not set");
     return StartInputDeviceOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [InputDeviceId]", false));
+  }
+  if (request.GetInputDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartInputDevice", "Required field: InputDeviceId, must not be empty");
+    return StartInputDeviceOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InputDeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1896,6 +2240,11 @@ StartInputDeviceMaintenanceWindowOutcome MediaLiveClient::StartInputDeviceMainte
     return StartInputDeviceMaintenanceWindowOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InputDeviceId]", false));
   }
+  if (request.GetInputDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartInputDeviceMaintenanceWindow", "Required field: InputDeviceId, must not be empty");
+    return StartInputDeviceMaintenanceWindowOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InputDeviceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1914,6 +2263,11 @@ StartMonitorDeploymentOutcome MediaLiveClient::StartMonitorDeployment(const Star
     AWS_LOGSTREAM_ERROR("StartMonitorDeployment", "Required field: Identifier, is not set");
     return StartMonitorDeploymentOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartMonitorDeployment", "Required field: Identifier, must not be empty");
+    return StartMonitorDeploymentOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1934,6 +2288,11 @@ StartMultiplexOutcome MediaLiveClient::StartMultiplex(const StartMultiplexReques
     return StartMultiplexOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [MultiplexId]", false));
   }
+  if (request.GetMultiplexId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartMultiplex", "Required field: MultiplexId, must not be empty");
+    return StartMultiplexOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [MultiplexId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1951,6 +2310,11 @@ StartUpdateSignalMapOutcome MediaLiveClient::StartUpdateSignalMap(const StartUpd
     AWS_LOGSTREAM_ERROR("StartUpdateSignalMap", "Required field: Identifier, is not set");
     return StartUpdateSignalMapOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartUpdateSignalMap", "Required field: Identifier, must not be empty");
+    return StartUpdateSignalMapOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1970,6 +2334,11 @@ StopChannelOutcome MediaLiveClient::StopChannel(const StopChannelRequest& reques
     return StopChannelOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ChannelId]", false));
   }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopChannel", "Required field: ChannelId, must not be empty");
+    return StopChannelOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ChannelId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1987,6 +2356,11 @@ StopInputDeviceOutcome MediaLiveClient::StopInputDevice(const StopInputDeviceReq
     AWS_LOGSTREAM_ERROR("StopInputDevice", "Required field: InputDeviceId, is not set");
     return StopInputDeviceOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [InputDeviceId]", false));
+  }
+  if (request.GetInputDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopInputDevice", "Required field: InputDeviceId, must not be empty");
+    return StopInputDeviceOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InputDeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2007,6 +2381,11 @@ StopMultiplexOutcome MediaLiveClient::StopMultiplex(const StopMultiplexRequest& 
     return StopMultiplexOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [MultiplexId]", false));
   }
+  if (request.GetMultiplexId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopMultiplex", "Required field: MultiplexId, must not be empty");
+    return StopMultiplexOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [MultiplexId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2024,6 +2403,11 @@ TransferInputDeviceOutcome MediaLiveClient::TransferInputDevice(const TransferIn
     AWS_LOGSTREAM_ERROR("TransferInputDevice", "Required field: InputDeviceId, is not set");
     return TransferInputDeviceOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [InputDeviceId]", false));
+  }
+  if (request.GetInputDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("TransferInputDevice", "Required field: InputDeviceId, must not be empty");
+    return TransferInputDeviceOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InputDeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2055,6 +2439,11 @@ UpdateChannelOutcome MediaLiveClient::UpdateChannel(const UpdateChannelRequest& 
     return UpdateChannelOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ChannelId]", false));
   }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannel", "Required field: ChannelId, must not be empty");
+    return UpdateChannelOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ChannelId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2071,6 +2460,11 @@ UpdateChannelClassOutcome MediaLiveClient::UpdateChannelClass(const UpdateChanne
     AWS_LOGSTREAM_ERROR("UpdateChannelClass", "Required field: ChannelId, is not set");
     return UpdateChannelClassOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ChannelId]", false));
+  }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannelClass", "Required field: ChannelId, must not be empty");
+    return UpdateChannelClassOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2091,10 +2485,21 @@ UpdateChannelPlacementGroupOutcome MediaLiveClient::UpdateChannelPlacementGroup(
     return UpdateChannelPlacementGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelPlacementGroupId]", false));
   }
+  if (request.GetChannelPlacementGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannelPlacementGroup", "Required field: ChannelPlacementGroupId, must not be empty");
+    return UpdateChannelPlacementGroupOutcome(
+        Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ChannelPlacementGroupId] must not be empty", false));
+  }
   if (!request.ClusterIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateChannelPlacementGroup", "Required field: ClusterId, is not set");
     return UpdateChannelPlacementGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterId]", false));
+  }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannelPlacementGroup", "Required field: ClusterId, must not be empty");
+    return UpdateChannelPlacementGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2117,6 +2522,11 @@ UpdateCloudWatchAlarmTemplateOutcome MediaLiveClient::UpdateCloudWatchAlarmTempl
     return UpdateCloudWatchAlarmTemplateOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCloudWatchAlarmTemplate", "Required field: Identifier, must not be empty");
+    return UpdateCloudWatchAlarmTemplateOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2136,6 +2546,11 @@ UpdateCloudWatchAlarmTemplateGroupOutcome MediaLiveClient::UpdateCloudWatchAlarm
     return UpdateCloudWatchAlarmTemplateGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCloudWatchAlarmTemplateGroup", "Required field: Identifier, must not be empty");
+    return UpdateCloudWatchAlarmTemplateGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2154,6 +2569,11 @@ UpdateClusterOutcome MediaLiveClient::UpdateCluster(const UpdateClusterRequest& 
     return UpdateClusterOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ClusterId]", false));
   }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCluster", "Required field: ClusterId, must not be empty");
+    return UpdateClusterOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ClusterId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2171,6 +2591,11 @@ UpdateEventBridgeRuleTemplateOutcome MediaLiveClient::UpdateEventBridgeRuleTempl
     AWS_LOGSTREAM_ERROR("UpdateEventBridgeRuleTemplate", "Required field: Identifier, is not set");
     return UpdateEventBridgeRuleTemplateOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEventBridgeRuleTemplate", "Required field: Identifier, must not be empty");
+    return UpdateEventBridgeRuleTemplateOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2191,6 +2616,11 @@ UpdateEventBridgeRuleTemplateGroupOutcome MediaLiveClient::UpdateEventBridgeRule
     return UpdateEventBridgeRuleTemplateGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
         MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEventBridgeRuleTemplateGroup", "Required field: Identifier, must not be empty");
+    return UpdateEventBridgeRuleTemplateGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2209,6 +2639,11 @@ UpdateInputOutcome MediaLiveClient::UpdateInput(const UpdateInputRequest& reques
     return UpdateInputOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [InputId]", false));
   }
+  if (request.GetInputId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateInput", "Required field: InputId, must not be empty");
+    return UpdateInputOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [InputId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2225,6 +2660,11 @@ UpdateInputDeviceOutcome MediaLiveClient::UpdateInputDevice(const UpdateInputDev
     AWS_LOGSTREAM_ERROR("UpdateInputDevice", "Required field: InputDeviceId, is not set");
     return UpdateInputDeviceOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [InputDeviceId]", false));
+  }
+  if (request.GetInputDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateInputDevice", "Required field: InputDeviceId, must not be empty");
+    return UpdateInputDeviceOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InputDeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2244,6 +2684,12 @@ UpdateInputSecurityGroupOutcome MediaLiveClient::UpdateInputSecurityGroup(const 
     return UpdateInputSecurityGroupOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [InputSecurityGroupId]", false));
   }
+  if (request.GetInputSecurityGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateInputSecurityGroup", "Required field: InputSecurityGroupId, must not be empty");
+    return UpdateInputSecurityGroupOutcome(
+        Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [InputSecurityGroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2261,6 +2707,11 @@ UpdateMultiplexOutcome MediaLiveClient::UpdateMultiplex(const UpdateMultiplexReq
     AWS_LOGSTREAM_ERROR("UpdateMultiplex", "Required field: MultiplexId, is not set");
     return UpdateMultiplexOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MultiplexId]", false));
+  }
+  if (request.GetMultiplexId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMultiplex", "Required field: MultiplexId, must not be empty");
+    return UpdateMultiplexOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MultiplexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2280,10 +2731,20 @@ UpdateMultiplexProgramOutcome MediaLiveClient::UpdateMultiplexProgram(const Upda
     return UpdateMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [MultiplexId]", false));
   }
+  if (request.GetMultiplexId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMultiplexProgram", "Required field: MultiplexId, must not be empty");
+    return UpdateMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MultiplexId] must not be empty", false));
+  }
   if (!request.ProgramNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateMultiplexProgram", "Required field: ProgramName, is not set");
     return UpdateMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ProgramName]", false));
+  }
+  if (request.GetProgramName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMultiplexProgram", "Required field: ProgramName, must not be empty");
+    return UpdateMultiplexProgramOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2305,6 +2766,11 @@ UpdateNetworkOutcome MediaLiveClient::UpdateNetwork(const UpdateNetworkRequest& 
     return UpdateNetworkOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNetwork", "Required field: NetworkId, must not be empty");
+    return UpdateNetworkOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2322,10 +2788,20 @@ UpdateNodeOutcome MediaLiveClient::UpdateNode(const UpdateNodeRequest& request) 
     return UpdateNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ClusterId]", false));
   }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNode", "Required field: ClusterId, must not be empty");
+    return UpdateNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ClusterId] must not be empty", false));
+  }
   if (!request.NodeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateNode", "Required field: NodeId, is not set");
     return UpdateNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [NodeId]", false));
+  }
+  if (request.GetNodeId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNode", "Required field: NodeId, must not be empty");
+    return UpdateNodeOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [NodeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2346,10 +2822,20 @@ UpdateNodeStateOutcome MediaLiveClient::UpdateNodeState(const UpdateNodeStateReq
     return UpdateNodeStateOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ClusterId]", false));
   }
+  if (request.GetClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNodeState", "Required field: ClusterId, must not be empty");
+    return UpdateNodeStateOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterId] must not be empty", false));
+  }
   if (!request.NodeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateNodeState", "Required field: NodeId, is not set");
     return UpdateNodeStateOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [NodeId]", false));
+  }
+  if (request.GetNodeId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNodeState", "Required field: NodeId, must not be empty");
+    return UpdateNodeStateOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NodeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2372,6 +2858,11 @@ UpdateReservationOutcome MediaLiveClient::UpdateReservation(const UpdateReservat
     return UpdateReservationOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ReservationId]", false));
   }
+  if (request.GetReservationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateReservation", "Required field: ReservationId, must not be empty");
+    return UpdateReservationOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReservationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2389,6 +2880,11 @@ UpdateSdiSourceOutcome MediaLiveClient::UpdateSdiSource(const UpdateSdiSourceReq
     AWS_LOGSTREAM_ERROR("UpdateSdiSource", "Required field: SdiSourceId, is not set");
     return UpdateSdiSourceOutcome(Aws::Client::AWSError<MediaLiveErrors>(MediaLiveErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SdiSourceId]", false));
+  }
+  if (request.GetSdiSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSdiSource", "Required field: SdiSourceId, must not be empty");
+    return UpdateSdiSourceOutcome(Aws::Client::AWSError<MediaLiveErrors>(
+        MediaLiveErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SdiSourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

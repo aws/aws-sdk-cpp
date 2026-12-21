@@ -543,6 +543,11 @@ ListTagsForResourceOutcome IvsrealtimeClient::ListTagsForResource(const ListTags
     return ListTagsForResourceOutcome(Aws::Client::AWSError<IvsrealtimeErrors>(IvsrealtimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<IvsrealtimeErrors>(
+        IvsrealtimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -616,6 +621,11 @@ TagResourceOutcome IvsrealtimeClient::TagResource(const TagResourceRequest& requ
     return TagResourceOutcome(Aws::Client::AWSError<IvsrealtimeErrors>(IvsrealtimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<IvsrealtimeErrors>(
+        IvsrealtimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -632,6 +642,11 @@ UntagResourceOutcome IvsrealtimeClient::UntagResource(const UntagResourceRequest
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<IvsrealtimeErrors>(IvsrealtimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<IvsrealtimeErrors>(
+        IvsrealtimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");

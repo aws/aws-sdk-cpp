@@ -223,6 +223,11 @@ AcceptDataGrantOutcome DataExchangeClient::AcceptDataGrant(const AcceptDataGrant
     return AcceptDataGrantOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DataGrantArn]", false));
   }
+  if (request.GetDataGrantArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AcceptDataGrant", "Required field: DataGrantArn, must not be empty");
+    return AcceptDataGrantOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataGrantArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -241,6 +246,11 @@ CancelJobOutcome DataExchangeClient::CancelJob(const CancelJobRequest& request) 
     AWS_LOGSTREAM_ERROR("CancelJob", "Required field: JobId, is not set");
     return CancelJobOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelJob", "Required field: JobId, must not be empty");
+    return CancelJobOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -301,6 +311,11 @@ CreateRevisionOutcome DataExchangeClient::CreateRevision(const CreateRevisionReq
     return CreateRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRevision", "Required field: DataSetId, must not be empty");
+    return CreateRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -319,15 +334,30 @@ DeleteAssetOutcome DataExchangeClient::DeleteAsset(const DeleteAssetRequest& req
     return DeleteAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAsset", "Required field: AssetId, must not be empty");
+    return DeleteAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
   if (!request.DataSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAsset", "Required field: DataSetId, is not set");
     return DeleteAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAsset", "Required field: DataSetId, must not be empty");
+    return DeleteAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
   if (!request.RevisionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAsset", "Required field: RevisionId, is not set");
     return DeleteAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [RevisionId]", false));
+  }
+  if (request.GetRevisionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAsset", "Required field: RevisionId, must not be empty");
+    return DeleteAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RevisionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -350,6 +380,11 @@ DeleteDataGrantOutcome DataExchangeClient::DeleteDataGrant(const DeleteDataGrant
     return DeleteDataGrantOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DataGrantId]", false));
   }
+  if (request.GetDataGrantId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataGrant", "Required field: DataGrantId, must not be empty");
+    return DeleteDataGrantOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataGrantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -368,6 +403,11 @@ DeleteDataSetOutcome DataExchangeClient::DeleteDataSet(const DeleteDataSetReques
     return DeleteDataSetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSet", "Required field: DataSetId, must not be empty");
+    return DeleteDataSetOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -384,6 +424,11 @@ DeleteEventActionOutcome DataExchangeClient::DeleteEventAction(const DeleteEvent
     AWS_LOGSTREAM_ERROR("DeleteEventAction", "Required field: EventActionId, is not set");
     return DeleteEventActionOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [EventActionId]", false));
+  }
+  if (request.GetEventActionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEventAction", "Required field: EventActionId, must not be empty");
+    return DeleteEventActionOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EventActionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -403,10 +448,20 @@ DeleteRevisionOutcome DataExchangeClient::DeleteRevision(const DeleteRevisionReq
     return DeleteRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRevision", "Required field: DataSetId, must not be empty");
+    return DeleteRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
   if (!request.RevisionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRevision", "Required field: RevisionId, is not set");
     return DeleteRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RevisionId]", false));
+  }
+  if (request.GetRevisionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRevision", "Required field: RevisionId, must not be empty");
+    return DeleteRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RevisionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -427,15 +482,30 @@ GetAssetOutcome DataExchangeClient::GetAsset(const GetAssetRequest& request) con
     return GetAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAsset", "Required field: AssetId, must not be empty");
+    return GetAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AssetId] must not be empty", false));
+  }
   if (!request.DataSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAsset", "Required field: DataSetId, is not set");
     return GetAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAsset", "Required field: DataSetId, must not be empty");
+    return GetAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [DataSetId] must not be empty", false));
+  }
   if (!request.RevisionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAsset", "Required field: RevisionId, is not set");
     return GetAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [RevisionId]", false));
+  }
+  if (request.GetRevisionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAsset", "Required field: RevisionId, must not be empty");
+    return GetAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [RevisionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -458,6 +528,11 @@ GetDataGrantOutcome DataExchangeClient::GetDataGrant(const GetDataGrantRequest& 
     return GetDataGrantOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DataGrantId]", false));
   }
+  if (request.GetDataGrantId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataGrant", "Required field: DataGrantId, must not be empty");
+    return GetDataGrantOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataGrantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -474,6 +549,11 @@ GetDataSetOutcome DataExchangeClient::GetDataSet(const GetDataSetRequest& reques
     AWS_LOGSTREAM_ERROR("GetDataSet", "Required field: DataSetId, is not set");
     return GetDataSetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DataSetId]", false));
+  }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSet", "Required field: DataSetId, must not be empty");
+    return GetDataSetOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -492,6 +572,11 @@ GetEventActionOutcome DataExchangeClient::GetEventAction(const GetEventActionReq
     return GetEventActionOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [EventActionId]", false));
   }
+  if (request.GetEventActionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEventAction", "Required field: EventActionId, must not be empty");
+    return GetEventActionOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EventActionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -509,6 +594,11 @@ GetJobOutcome DataExchangeClient::GetJob(const GetJobRequest& request) const {
     return GetJobOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJob", "Required field: JobId, must not be empty");
+    return GetJobOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [JobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -525,6 +615,11 @@ GetReceivedDataGrantOutcome DataExchangeClient::GetReceivedDataGrant(const GetRe
     AWS_LOGSTREAM_ERROR("GetReceivedDataGrant", "Required field: DataGrantArn, is not set");
     return GetReceivedDataGrantOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DataGrantArn]", false));
+  }
+  if (request.GetDataGrantArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReceivedDataGrant", "Required field: DataGrantArn, must not be empty");
+    return GetReceivedDataGrantOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataGrantArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -544,10 +639,20 @@ GetRevisionOutcome DataExchangeClient::GetRevision(const GetRevisionRequest& req
     return GetRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRevision", "Required field: DataSetId, must not be empty");
+    return GetRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
   if (!request.RevisionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRevision", "Required field: RevisionId, is not set");
     return GetRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [RevisionId]", false));
+  }
+  if (request.GetRevisionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRevision", "Required field: RevisionId, must not be empty");
+    return GetRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RevisionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -577,6 +682,11 @@ ListDataSetRevisionsOutcome DataExchangeClient::ListDataSetRevisions(const ListD
     AWS_LOGSTREAM_ERROR("ListDataSetRevisions", "Required field: DataSetId, is not set");
     return ListDataSetRevisionsOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DataSetId]", false));
+  }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSetRevisions", "Required field: DataSetId, must not be empty");
+    return ListDataSetRevisionsOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -639,10 +749,20 @@ ListRevisionAssetsOutcome DataExchangeClient::ListRevisionAssets(const ListRevis
     return ListRevisionAssetsOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRevisionAssets", "Required field: DataSetId, must not be empty");
+    return ListRevisionAssetsOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
   if (!request.RevisionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRevisionAssets", "Required field: RevisionId, is not set");
     return ListRevisionAssetsOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RevisionId]", false));
+  }
+  if (request.GetRevisionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRevisionAssets", "Required field: RevisionId, must not be empty");
+    return ListRevisionAssetsOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RevisionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -665,6 +785,11 @@ ListTagsForResourceOutcome DataExchangeClient::ListTagsForResource(const ListTag
     return ListTagsForResourceOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -683,10 +808,20 @@ RevokeRevisionOutcome DataExchangeClient::RevokeRevision(const RevokeRevisionReq
     return RevokeRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeRevision", "Required field: DataSetId, must not be empty");
+    return RevokeRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
   if (!request.RevisionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RevokeRevision", "Required field: RevisionId, is not set");
     return RevokeRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RevisionId]", false));
+  }
+  if (request.GetRevisionId().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeRevision", "Required field: RevisionId, must not be empty");
+    return RevokeRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RevisionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -757,6 +892,11 @@ SendDataSetNotificationOutcome DataExchangeClient::SendDataSetNotification(const
     return SendDataSetNotificationOutcome(Aws::Client::AWSError<DataExchangeErrors>(
         DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendDataSetNotification", "Required field: DataSetId, must not be empty");
+    return SendDataSetNotificationOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -776,6 +916,11 @@ StartJobOutcome DataExchangeClient::StartJob(const StartJobRequest& request) con
     return StartJobOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartJob", "Required field: JobId, must not be empty");
+    return StartJobOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [JobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -793,6 +938,11 @@ TagResourceOutcome DataExchangeClient::TagResource(const TagResourceRequest& req
     return TagResourceOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -809,6 +959,11 @@ UntagResourceOutcome DataExchangeClient::UntagResource(const UntagResourceReques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -832,15 +987,30 @@ UpdateAssetOutcome DataExchangeClient::UpdateAsset(const UpdateAssetRequest& req
     return UpdateAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAsset", "Required field: AssetId, must not be empty");
+    return UpdateAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
   if (!request.DataSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAsset", "Required field: DataSetId, is not set");
     return UpdateAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAsset", "Required field: DataSetId, must not be empty");
+    return UpdateAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
   if (!request.RevisionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAsset", "Required field: RevisionId, is not set");
     return UpdateAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [RevisionId]", false));
+  }
+  if (request.GetRevisionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAsset", "Required field: RevisionId, must not be empty");
+    return UpdateAssetOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RevisionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -863,6 +1033,11 @@ UpdateDataSetOutcome DataExchangeClient::UpdateDataSet(const UpdateDataSetReques
     return UpdateDataSetOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataSet", "Required field: DataSetId, must not be empty");
+    return UpdateDataSetOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -879,6 +1054,11 @@ UpdateEventActionOutcome DataExchangeClient::UpdateEventAction(const UpdateEvent
     AWS_LOGSTREAM_ERROR("UpdateEventAction", "Required field: EventActionId, is not set");
     return UpdateEventActionOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [EventActionId]", false));
+  }
+  if (request.GetEventActionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEventAction", "Required field: EventActionId, must not be empty");
+    return UpdateEventActionOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EventActionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -898,10 +1078,20 @@ UpdateRevisionOutcome DataExchangeClient::UpdateRevision(const UpdateRevisionReq
     return UpdateRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRevision", "Required field: DataSetId, must not be empty");
+    return UpdateRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
   if (!request.RevisionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRevision", "Required field: RevisionId, is not set");
     return UpdateRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(DataExchangeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RevisionId]", false));
+  }
+  if (request.GetRevisionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRevision", "Required field: RevisionId, must not be empty");
+    return UpdateRevisionOutcome(Aws::Client::AWSError<DataExchangeErrors>(
+        DataExchangeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RevisionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -255,6 +255,11 @@ AssociateApiOutcome AppSyncClient::AssociateApi(const AssociateApiRequest& reque
     return AssociateApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateApi", "Required field: DomainName, must not be empty");
+    return AssociateApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -272,6 +277,12 @@ AssociateMergedGraphqlApiOutcome AppSyncClient::AssociateMergedGraphqlApi(const 
     AWS_LOGSTREAM_ERROR("AssociateMergedGraphqlApi", "Required field: SourceApiIdentifier, is not set");
     return AssociateMergedGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [SourceApiIdentifier]", false));
+  }
+  if (request.GetSourceApiIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateMergedGraphqlApi", "Required field: SourceApiIdentifier, must not be empty");
+    return AssociateMergedGraphqlApiOutcome(
+        Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [SourceApiIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -291,6 +302,12 @@ AssociateSourceGraphqlApiOutcome AppSyncClient::AssociateSourceGraphqlApi(const 
     AWS_LOGSTREAM_ERROR("AssociateSourceGraphqlApi", "Required field: MergedApiIdentifier, is not set");
     return AssociateSourceGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [MergedApiIdentifier]", false));
+  }
+  if (request.GetMergedApiIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateSourceGraphqlApi", "Required field: MergedApiIdentifier, must not be empty");
+    return AssociateSourceGraphqlApiOutcome(
+        Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [MergedApiIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -321,6 +338,11 @@ CreateApiCacheOutcome AppSyncClient::CreateApiCache(const CreateApiCacheRequest&
     return CreateApiCacheOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateApiCache", "Required field: ApiId, must not be empty");
+    return CreateApiCacheOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -338,6 +360,11 @@ CreateApiKeyOutcome AppSyncClient::CreateApiKey(const CreateApiKeyRequest& reque
     AWS_LOGSTREAM_ERROR("CreateApiKey", "Required field: ApiId, is not set");
     return CreateApiKeyOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ApiId]", false));
+  }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateApiKey", "Required field: ApiId, must not be empty");
+    return CreateApiKeyOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -357,6 +384,11 @@ CreateChannelNamespaceOutcome AppSyncClient::CreateChannelNamespace(const Create
     return CreateChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateChannelNamespace", "Required field: ApiId, must not be empty");
+    return CreateChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -375,6 +407,11 @@ CreateDataSourceOutcome AppSyncClient::CreateDataSource(const CreateDataSourceRe
     AWS_LOGSTREAM_ERROR("CreateDataSource", "Required field: ApiId, is not set");
     return CreateDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
+  }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataSource", "Required field: ApiId, must not be empty");
+    return CreateDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -406,6 +443,11 @@ CreateFunctionOutcome AppSyncClient::CreateFunction(const CreateFunctionRequest&
     return CreateFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFunction", "Required field: ApiId, must not be empty");
+    return CreateFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -435,10 +477,20 @@ CreateResolverOutcome AppSyncClient::CreateResolver(const CreateResolverRequest&
     return CreateResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateResolver", "Required field: ApiId, must not be empty");
+    return CreateResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApiId] must not be empty", false));
+  }
   if (!request.TypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateResolver", "Required field: TypeName, is not set");
     return CreateResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [TypeName]", false));
+  }
+  if (request.GetTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateResolver", "Required field: TypeName, must not be empty");
+    return CreateResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [TypeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -460,6 +512,11 @@ CreateTypeOutcome AppSyncClient::CreateType(const CreateTypeRequest& request) co
     return CreateTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateType", "Required field: ApiId, must not be empty");
+    return CreateTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -478,6 +535,11 @@ DeleteApiOutcome AppSyncClient::DeleteApi(const DeleteApiRequest& request) const
     return DeleteApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApi", "Required field: ApiId, must not be empty");
+    return DeleteApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -494,6 +556,11 @@ DeleteApiCacheOutcome AppSyncClient::DeleteApiCache(const DeleteApiCacheRequest&
     AWS_LOGSTREAM_ERROR("DeleteApiCache", "Required field: ApiId, is not set");
     return DeleteApiCacheOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
+  }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApiCache", "Required field: ApiId, must not be empty");
+    return DeleteApiCacheOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -513,10 +580,20 @@ DeleteApiKeyOutcome AppSyncClient::DeleteApiKey(const DeleteApiKeyRequest& reque
     return DeleteApiKeyOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApiKey", "Required field: ApiId, must not be empty");
+    return DeleteApiKeyOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ApiId] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteApiKey", "Required field: Id, is not set");
     return DeleteApiKeyOutcome(
         Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApiKey", "Required field: Id, must not be empty");
+    return DeleteApiKeyOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -537,10 +614,20 @@ DeleteChannelNamespaceOutcome AppSyncClient::DeleteChannelNamespace(const Delete
     return DeleteChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelNamespace", "Required field: ApiId, must not be empty");
+    return DeleteChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannelNamespace", "Required field: Name, is not set");
     return DeleteChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelNamespace", "Required field: Name, must not be empty");
+    return DeleteChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -562,10 +649,20 @@ DeleteDataSourceOutcome AppSyncClient::DeleteDataSource(const DeleteDataSourceRe
     return DeleteDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: ApiId, must not be empty");
+    return DeleteDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ApiId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: Name, is not set");
     return DeleteDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: Name, must not be empty");
+    return DeleteDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -587,6 +684,11 @@ DeleteDomainNameOutcome AppSyncClient::DeleteDomainName(const DeleteDomainNameRe
     return DeleteDomainNameOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomainName", "Required field: DomainName, must not be empty");
+    return DeleteDomainNameOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -605,10 +707,20 @@ DeleteFunctionOutcome AppSyncClient::DeleteFunction(const DeleteFunctionRequest&
     return DeleteFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFunction", "Required field: ApiId, must not be empty");
+    return DeleteFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApiId] must not be empty", false));
+  }
   if (!request.FunctionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteFunction", "Required field: FunctionId, is not set");
     return DeleteFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [FunctionId]", false));
+  }
+  if (request.GetFunctionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFunction", "Required field: FunctionId, must not be empty");
+    return DeleteFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [FunctionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -629,6 +741,11 @@ DeleteGraphqlApiOutcome AppSyncClient::DeleteGraphqlApi(const DeleteGraphqlApiRe
     return DeleteGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGraphqlApi", "Required field: ApiId, must not be empty");
+    return DeleteGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -647,15 +764,30 @@ DeleteResolverOutcome AppSyncClient::DeleteResolver(const DeleteResolverRequest&
     return DeleteResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResolver", "Required field: ApiId, must not be empty");
+    return DeleteResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApiId] must not be empty", false));
+  }
   if (!request.TypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteResolver", "Required field: TypeName, is not set");
     return DeleteResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [TypeName]", false));
   }
+  if (request.GetTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResolver", "Required field: TypeName, must not be empty");
+    return DeleteResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [TypeName] must not be empty", false));
+  }
   if (!request.FieldNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteResolver", "Required field: FieldName, is not set");
     return DeleteResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [FieldName]", false));
+  }
+  if (request.GetFieldName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResolver", "Required field: FieldName, must not be empty");
+    return DeleteResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [FieldName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -678,10 +810,20 @@ DeleteTypeOutcome AppSyncClient::DeleteType(const DeleteTypeRequest& request) co
     return DeleteTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteType", "Required field: ApiId, must not be empty");
+    return DeleteTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ApiId] must not be empty", false));
+  }
   if (!request.TypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteType", "Required field: TypeName, is not set");
     return DeleteTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [TypeName]", false));
+  }
+  if (request.GetTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteType", "Required field: TypeName, must not be empty");
+    return DeleteTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [TypeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -702,6 +844,11 @@ DisassociateApiOutcome AppSyncClient::DisassociateApi(const DisassociateApiReque
     return DisassociateApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateApi", "Required field: DomainName, must not be empty");
+    return DisassociateApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -721,10 +868,21 @@ DisassociateMergedGraphqlApiOutcome AppSyncClient::DisassociateMergedGraphqlApi(
     return DisassociateMergedGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [SourceApiIdentifier]", false));
   }
+  if (request.GetSourceApiIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMergedGraphqlApi", "Required field: SourceApiIdentifier, must not be empty");
+    return DisassociateMergedGraphqlApiOutcome(
+        Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [SourceApiIdentifier] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateMergedGraphqlApi", "Required field: AssociationId, is not set");
     return DisassociateMergedGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMergedGraphqlApi", "Required field: AssociationId, must not be empty");
+    return DisassociateMergedGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -746,10 +904,21 @@ DisassociateSourceGraphqlApiOutcome AppSyncClient::DisassociateSourceGraphqlApi(
     return DisassociateSourceGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [MergedApiIdentifier]", false));
   }
+  if (request.GetMergedApiIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateSourceGraphqlApi", "Required field: MergedApiIdentifier, must not be empty");
+    return DisassociateSourceGraphqlApiOutcome(
+        Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [MergedApiIdentifier] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateSourceGraphqlApi", "Required field: AssociationId, is not set");
     return DisassociateSourceGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateSourceGraphqlApi", "Required field: AssociationId, must not be empty");
+    return DisassociateSourceGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -792,6 +961,11 @@ FlushApiCacheOutcome AppSyncClient::FlushApiCache(const FlushApiCacheRequest& re
     return FlushApiCacheOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("FlushApiCache", "Required field: ApiId, must not be empty");
+    return FlushApiCacheOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -810,6 +984,11 @@ GetApiOutcome AppSyncClient::GetApi(const GetApiRequest& request) const {
     return GetApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                               "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApi", "Required field: ApiId, must not be empty");
+    return GetApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -826,6 +1005,11 @@ GetApiAssociationOutcome AppSyncClient::GetApiAssociation(const GetApiAssociatio
     AWS_LOGSTREAM_ERROR("GetApiAssociation", "Required field: DomainName, is not set");
     return GetApiAssociationOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApiAssociation", "Required field: DomainName, must not be empty");
+    return GetApiAssociationOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -846,6 +1030,11 @@ GetApiCacheOutcome AppSyncClient::GetApiCache(const GetApiCacheRequest& request)
     return GetApiCacheOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApiCache", "Required field: ApiId, must not be empty");
+    return GetApiCacheOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -864,10 +1053,20 @@ GetChannelNamespaceOutcome AppSyncClient::GetChannelNamespace(const GetChannelNa
     return GetChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannelNamespace", "Required field: ApiId, must not be empty");
+    return GetChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetChannelNamespace", "Required field: Name, is not set");
     return GetChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannelNamespace", "Required field: Name, must not be empty");
+    return GetChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -889,10 +1088,20 @@ GetDataSourceOutcome AppSyncClient::GetDataSource(const GetDataSourceRequest& re
     return GetDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: ApiId, must not be empty");
+    return GetDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApiId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: Name, is not set");
     return GetDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: Name, must not be empty");
+    return GetDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -913,6 +1122,11 @@ GetDataSourceIntrospectionOutcome AppSyncClient::GetDataSourceIntrospection(cons
     return GetDataSourceIntrospectionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [IntrospectionId]", false));
   }
+  if (request.GetIntrospectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSourceIntrospection", "Required field: IntrospectionId, must not be empty");
+    return GetDataSourceIntrospectionOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntrospectionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -931,6 +1145,11 @@ GetDomainNameOutcome AppSyncClient::GetDomainName(const GetDomainNameRequest& re
     return GetDomainNameOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainName", "Required field: DomainName, must not be empty");
+    return GetDomainNameOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -948,10 +1167,20 @@ GetFunctionOutcome AppSyncClient::GetFunction(const GetFunctionRequest& request)
     return GetFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunction", "Required field: ApiId, must not be empty");
+    return GetFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ApiId] must not be empty", false));
+  }
   if (!request.FunctionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetFunction", "Required field: FunctionId, is not set");
     return GetFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [FunctionId]", false));
+  }
+  if (request.GetFunctionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunction", "Required field: FunctionId, must not be empty");
+    return GetFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [FunctionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -972,6 +1201,11 @@ GetGraphqlApiOutcome AppSyncClient::GetGraphqlApi(const GetGraphqlApiRequest& re
     return GetGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGraphqlApi", "Required field: ApiId, must not be empty");
+    return GetGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -989,6 +1223,11 @@ GetGraphqlApiEnvironmentVariablesOutcome AppSyncClient::GetGraphqlApiEnvironment
     AWS_LOGSTREAM_ERROR("GetGraphqlApiEnvironmentVariables", "Required field: ApiId, is not set");
     return GetGraphqlApiEnvironmentVariablesOutcome(Aws::Client::AWSError<AppSyncErrors>(
         AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApiId]", false));
+  }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGraphqlApiEnvironmentVariables", "Required field: ApiId, must not be empty");
+    return GetGraphqlApiEnvironmentVariablesOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1010,6 +1249,11 @@ GetIntrospectionSchemaOutcome AppSyncClient::GetIntrospectionSchema(const GetInt
     AWS_LOGSTREAM_ERROR("GetIntrospectionSchema", "Required field: ApiId, is not set");
     return GetIntrospectionSchemaOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ApiId]", false));
+  }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntrospectionSchema", "Required field: ApiId, must not be empty");
+    return GetIntrospectionSchemaOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
   }
   if (!request.FormatHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntrospectionSchema", "Required field: Format, is not set");
@@ -1053,15 +1297,30 @@ GetResolverOutcome AppSyncClient::GetResolver(const GetResolverRequest& request)
     return GetResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResolver", "Required field: ApiId, must not be empty");
+    return GetResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ApiId] must not be empty", false));
+  }
   if (!request.TypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetResolver", "Required field: TypeName, is not set");
     return GetResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [TypeName]", false));
   }
+  if (request.GetTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResolver", "Required field: TypeName, must not be empty");
+    return GetResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [TypeName] must not be empty", false));
+  }
   if (!request.FieldNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetResolver", "Required field: FieldName, is not set");
     return GetResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [FieldName]", false));
+  }
+  if (request.GetFieldName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResolver", "Required field: FieldName, must not be empty");
+    return GetResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [FieldName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1084,6 +1343,11 @@ GetSchemaCreationStatusOutcome AppSyncClient::GetSchemaCreationStatus(const GetS
     return GetSchemaCreationStatusOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSchemaCreationStatus", "Required field: ApiId, must not be empty");
+    return GetSchemaCreationStatusOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1103,10 +1367,21 @@ GetSourceApiAssociationOutcome AppSyncClient::GetSourceApiAssociation(const GetS
     return GetSourceApiAssociationOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MergedApiIdentifier]", false));
   }
+  if (request.GetMergedApiIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSourceApiAssociation", "Required field: MergedApiIdentifier, must not be empty");
+    return GetSourceApiAssociationOutcome(
+        Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [MergedApiIdentifier] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSourceApiAssociation", "Required field: AssociationId, is not set");
     return GetSourceApiAssociationOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSourceApiAssociation", "Required field: AssociationId, must not be empty");
+    return GetSourceApiAssociationOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1128,10 +1403,20 @@ GetTypeOutcome AppSyncClient::GetType(const GetTypeRequest& request) const {
     return GetTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetType", "Required field: ApiId, must not be empty");
+    return GetTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [ApiId] must not be empty", false));
+  }
   if (!request.TypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetType", "Required field: TypeName, is not set");
     return GetTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [TypeName]", false));
+  }
+  if (request.GetTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetType", "Required field: TypeName, must not be empty");
+    return GetTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [TypeName] must not be empty", false));
   }
   if (!request.FormatHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetType", "Required field: Format, is not set");
@@ -1156,6 +1441,11 @@ ListApiKeysOutcome AppSyncClient::ListApiKeys(const ListApiKeysRequest& request)
     AWS_LOGSTREAM_ERROR("ListApiKeys", "Required field: ApiId, is not set");
     return ListApiKeysOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ApiId]", false));
+  }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListApiKeys", "Required field: ApiId, must not be empty");
+    return ListApiKeysOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1185,6 +1475,11 @@ ListChannelNamespacesOutcome AppSyncClient::ListChannelNamespaces(const ListChan
     return ListChannelNamespacesOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChannelNamespaces", "Required field: ApiId, must not be empty");
+    return ListChannelNamespacesOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1203,6 +1498,11 @@ ListDataSourcesOutcome AppSyncClient::ListDataSources(const ListDataSourcesReque
     AWS_LOGSTREAM_ERROR("ListDataSources", "Required field: ApiId, is not set");
     return ListDataSourcesOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ApiId]", false));
+  }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSources", "Required field: ApiId, must not be empty");
+    return ListDataSourcesOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1234,6 +1534,11 @@ ListFunctionsOutcome AppSyncClient::ListFunctions(const ListFunctionsRequest& re
     return ListFunctionsOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFunctions", "Required field: ApiId, must not be empty");
+    return ListFunctionsOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1263,10 +1568,20 @@ ListResolversOutcome AppSyncClient::ListResolvers(const ListResolversRequest& re
     return ListResolversOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListResolvers", "Required field: ApiId, must not be empty");
+    return ListResolversOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApiId] must not be empty", false));
+  }
   if (!request.TypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListResolvers", "Required field: TypeName, is not set");
     return ListResolversOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [TypeName]", false));
+  }
+  if (request.GetTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListResolvers", "Required field: TypeName, must not be empty");
+    return ListResolversOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [TypeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1288,10 +1603,20 @@ ListResolversByFunctionOutcome AppSyncClient::ListResolversByFunction(const List
     return ListResolversByFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListResolversByFunction", "Required field: ApiId, must not be empty");
+    return ListResolversByFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.FunctionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListResolversByFunction", "Required field: FunctionId, is not set");
     return ListResolversByFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FunctionId]", false));
+  }
+  if (request.GetFunctionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListResolversByFunction", "Required field: FunctionId, must not be empty");
+    return ListResolversByFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1314,6 +1639,11 @@ ListSourceApiAssociationsOutcome AppSyncClient::ListSourceApiAssociations(const 
     return ListSourceApiAssociationsOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSourceApiAssociations", "Required field: ApiId, must not be empty");
+    return ListSourceApiAssociationsOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1333,6 +1663,11 @@ ListTagsForResourceOutcome AppSyncClient::ListTagsForResource(const ListTagsForR
     return ListTagsForResourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1350,6 +1685,11 @@ ListTypesOutcome AppSyncClient::ListTypes(const ListTypesRequest& request) const
     AWS_LOGSTREAM_ERROR("ListTypes", "Required field: ApiId, is not set");
     return ListTypesOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [ApiId]", false));
+  }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTypes", "Required field: ApiId, must not be empty");
+    return ListTypesOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ApiId] must not be empty", false));
   }
   if (!request.FormatHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTypes", "Required field: Format, is not set");
@@ -1374,10 +1714,21 @@ ListTypesByAssociationOutcome AppSyncClient::ListTypesByAssociation(const ListTy
     return ListTypesByAssociationOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MergedApiIdentifier]", false));
   }
+  if (request.GetMergedApiIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTypesByAssociation", "Required field: MergedApiIdentifier, must not be empty");
+    return ListTypesByAssociationOutcome(
+        Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [MergedApiIdentifier] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTypesByAssociation", "Required field: AssociationId, is not set");
     return ListTypesByAssociationOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTypesByAssociation", "Required field: AssociationId, must not be empty");
+    return ListTypesByAssociationOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
   if (!request.FormatHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTypesByAssociation", "Required field: Format, is not set");
@@ -1405,6 +1756,11 @@ PutGraphqlApiEnvironmentVariablesOutcome AppSyncClient::PutGraphqlApiEnvironment
     AWS_LOGSTREAM_ERROR("PutGraphqlApiEnvironmentVariables", "Required field: ApiId, is not set");
     return PutGraphqlApiEnvironmentVariablesOutcome(Aws::Client::AWSError<AppSyncErrors>(
         AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApiId]", false));
+  }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutGraphqlApiEnvironmentVariables", "Required field: ApiId, must not be empty");
+    return PutGraphqlApiEnvironmentVariablesOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1436,6 +1792,11 @@ StartSchemaCreationOutcome AppSyncClient::StartSchemaCreation(const StartSchemaC
     return StartSchemaCreationOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartSchemaCreation", "Required field: ApiId, must not be empty");
+    return StartSchemaCreationOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1455,10 +1816,20 @@ StartSchemaMergeOutcome AppSyncClient::StartSchemaMerge(const StartSchemaMergeRe
     return StartSchemaMergeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AssociationId]", false));
   }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartSchemaMerge", "Required field: AssociationId, must not be empty");
+    return StartSchemaMergeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [AssociationId] must not be empty", false));
+  }
   if (!request.MergedApiIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartSchemaMerge", "Required field: MergedApiIdentifier, is not set");
     return StartSchemaMergeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [MergedApiIdentifier]", false));
+  }
+  if (request.GetMergedApiIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartSchemaMerge", "Required field: MergedApiIdentifier, must not be empty");
+    return StartSchemaMergeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [MergedApiIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1481,6 +1852,11 @@ TagResourceOutcome AppSyncClient::TagResource(const TagResourceRequest& request)
     return TagResourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1497,6 +1873,11 @@ UntagResourceOutcome AppSyncClient::UntagResource(const UntagResourceRequest& re
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1520,6 +1901,11 @@ UpdateApiOutcome AppSyncClient::UpdateApi(const UpdateApiRequest& request) const
     return UpdateApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApi", "Required field: ApiId, must not be empty");
+    return UpdateApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1536,6 +1922,11 @@ UpdateApiCacheOutcome AppSyncClient::UpdateApiCache(const UpdateApiCacheRequest&
     AWS_LOGSTREAM_ERROR("UpdateApiCache", "Required field: ApiId, is not set");
     return UpdateApiCacheOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
+  }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApiCache", "Required field: ApiId, must not be empty");
+    return UpdateApiCacheOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1555,10 +1946,20 @@ UpdateApiKeyOutcome AppSyncClient::UpdateApiKey(const UpdateApiKeyRequest& reque
     return UpdateApiKeyOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApiKey", "Required field: ApiId, must not be empty");
+    return UpdateApiKeyOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ApiId] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateApiKey", "Required field: Id, is not set");
     return UpdateApiKeyOutcome(
         Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApiKey", "Required field: Id, must not be empty");
+    return UpdateApiKeyOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1579,10 +1980,20 @@ UpdateChannelNamespaceOutcome AppSyncClient::UpdateChannelNamespace(const Update
     return UpdateChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannelNamespace", "Required field: ApiId, must not be empty");
+    return UpdateChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateChannelNamespace", "Required field: Name, is not set");
     return UpdateChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannelNamespace", "Required field: Name, must not be empty");
+    return UpdateChannelNamespaceOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1604,10 +2015,20 @@ UpdateDataSourceOutcome AppSyncClient::UpdateDataSource(const UpdateDataSourceRe
     return UpdateDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: ApiId, must not be empty");
+    return UpdateDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ApiId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: Name, is not set");
     return UpdateDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: Name, must not be empty");
+    return UpdateDataSourceOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1629,6 +2050,11 @@ UpdateDomainNameOutcome AppSyncClient::UpdateDomainName(const UpdateDomainNameRe
     return UpdateDomainNameOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainName", "Required field: DomainName, must not be empty");
+    return UpdateDomainNameOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1647,10 +2073,20 @@ UpdateFunctionOutcome AppSyncClient::UpdateFunction(const UpdateFunctionRequest&
     return UpdateFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFunction", "Required field: ApiId, must not be empty");
+    return UpdateFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApiId] must not be empty", false));
+  }
   if (!request.FunctionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateFunction", "Required field: FunctionId, is not set");
     return UpdateFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [FunctionId]", false));
+  }
+  if (request.GetFunctionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFunction", "Required field: FunctionId, must not be empty");
+    return UpdateFunctionOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [FunctionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1671,6 +2107,11 @@ UpdateGraphqlApiOutcome AppSyncClient::UpdateGraphqlApi(const UpdateGraphqlApiRe
     return UpdateGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGraphqlApi", "Required field: ApiId, must not be empty");
+    return UpdateGraphqlApiOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1689,15 +2130,30 @@ UpdateResolverOutcome AppSyncClient::UpdateResolver(const UpdateResolverRequest&
     return UpdateResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateResolver", "Required field: ApiId, must not be empty");
+    return UpdateResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApiId] must not be empty", false));
+  }
   if (!request.TypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateResolver", "Required field: TypeName, is not set");
     return UpdateResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [TypeName]", false));
   }
+  if (request.GetTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateResolver", "Required field: TypeName, must not be empty");
+    return UpdateResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [TypeName] must not be empty", false));
+  }
   if (!request.FieldNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateResolver", "Required field: FieldName, is not set");
     return UpdateResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [FieldName]", false));
+  }
+  if (request.GetFieldName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateResolver", "Required field: FieldName, must not be empty");
+    return UpdateResolverOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [FieldName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1720,10 +2176,21 @@ UpdateSourceApiAssociationOutcome AppSyncClient::UpdateSourceApiAssociation(cons
     return UpdateSourceApiAssociationOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [AssociationId]", false));
   }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSourceApiAssociation", "Required field: AssociationId, must not be empty");
+    return UpdateSourceApiAssociationOutcome(Aws::Client::AWSError<AppSyncErrors>(
+        AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
+  }
   if (!request.MergedApiIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSourceApiAssociation", "Required field: MergedApiIdentifier, is not set");
     return UpdateSourceApiAssociationOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [MergedApiIdentifier]", false));
+  }
+  if (request.GetMergedApiIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSourceApiAssociation", "Required field: MergedApiIdentifier, must not be empty");
+    return UpdateSourceApiAssociationOutcome(
+        Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [MergedApiIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1745,10 +2212,20 @@ UpdateTypeOutcome AppSyncClient::UpdateType(const UpdateTypeRequest& request) co
     return UpdateTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateType", "Required field: ApiId, must not be empty");
+    return UpdateTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ApiId] must not be empty", false));
+  }
   if (!request.TypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateType", "Required field: TypeName, is not set");
     return UpdateTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [TypeName]", false));
+  }
+  if (request.GetTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateType", "Required field: TypeName, must not be empty");
+    return UpdateTypeOutcome(Aws::Client::AWSError<AppSyncErrors>(AppSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [TypeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

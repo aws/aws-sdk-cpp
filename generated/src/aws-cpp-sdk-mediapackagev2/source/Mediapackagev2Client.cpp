@@ -212,20 +212,43 @@ CancelHarvestJobOutcome Mediapackagev2Client::CancelHarvestJob(const CancelHarve
     return CancelHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelHarvestJob", "Required field: ChannelGroupName, must not be empty");
+    return CancelHarvestJobOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelHarvestJob", "Required field: ChannelName, is not set");
     return CancelHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelHarvestJob", "Required field: ChannelName, must not be empty");
+    return CancelHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
   if (!request.OriginEndpointNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelHarvestJob", "Required field: OriginEndpointName, is not set");
     return CancelHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [OriginEndpointName]", false));
   }
+  if (request.GetOriginEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelHarvestJob", "Required field: OriginEndpointName, must not be empty");
+    return CancelHarvestJobOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OriginEndpointName] must not be empty", false));
+  }
   if (!request.HarvestJobNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelHarvestJob", "Required field: HarvestJobName, is not set");
     return CancelHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [HarvestJobName]", false));
+  }
+  if (request.GetHarvestJobName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelHarvestJob", "Required field: HarvestJobName, must not be empty");
+    return CancelHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [HarvestJobName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -250,6 +273,12 @@ CreateChannelOutcome Mediapackagev2Client::CreateChannel(const CreateChannelRequ
     AWS_LOGSTREAM_ERROR("CreateChannel", "Required field: ChannelGroupName, is not set");
     return CreateChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ChannelGroupName]", false));
+  }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateChannel", "Required field: ChannelGroupName, must not be empty");
+    return CreateChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ChannelGroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -280,15 +309,32 @@ CreateHarvestJobOutcome Mediapackagev2Client::CreateHarvestJob(const CreateHarve
     return CreateHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateHarvestJob", "Required field: ChannelGroupName, must not be empty");
+    return CreateHarvestJobOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateHarvestJob", "Required field: ChannelName, is not set");
     return CreateHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateHarvestJob", "Required field: ChannelName, must not be empty");
+    return CreateHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
   if (!request.OriginEndpointNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateHarvestJob", "Required field: OriginEndpointName, is not set");
     return CreateHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [OriginEndpointName]", false));
+  }
+  if (request.GetOriginEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateHarvestJob", "Required field: OriginEndpointName, must not be empty");
+    return CreateHarvestJobOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OriginEndpointName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -313,10 +359,21 @@ CreateOriginEndpointOutcome Mediapackagev2Client::CreateOriginEndpoint(const Cre
     return CreateOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateOriginEndpoint", "Required field: ChannelGroupName, must not be empty");
+    return CreateOriginEndpointOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateOriginEndpoint", "Required field: ChannelName, is not set");
     return CreateOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateOriginEndpoint", "Required field: ChannelName, must not be empty");
+    return CreateOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -339,10 +396,21 @@ DeleteChannelOutcome Mediapackagev2Client::DeleteChannel(const DeleteChannelRequ
     return DeleteChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannel", "Required field: ChannelGroupName, must not be empty");
+    return DeleteChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannel", "Required field: ChannelName, is not set");
     return DeleteChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannel", "Required field: ChannelName, must not be empty");
+    return DeleteChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -363,6 +431,12 @@ DeleteChannelGroupOutcome Mediapackagev2Client::DeleteChannelGroup(const DeleteC
     return DeleteChannelGroupOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelGroup", "Required field: ChannelGroupName, must not be empty");
+    return DeleteChannelGroupOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -381,10 +455,21 @@ DeleteChannelPolicyOutcome Mediapackagev2Client::DeleteChannelPolicy(const Delet
     return DeleteChannelPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelPolicy", "Required field: ChannelGroupName, must not be empty");
+    return DeleteChannelPolicyOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannelPolicy", "Required field: ChannelName, is not set");
     return DeleteChannelPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelPolicy", "Required field: ChannelName, must not be empty");
+    return DeleteChannelPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -407,15 +492,32 @@ DeleteOriginEndpointOutcome Mediapackagev2Client::DeleteOriginEndpoint(const Del
     return DeleteOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOriginEndpoint", "Required field: ChannelGroupName, must not be empty");
+    return DeleteOriginEndpointOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteOriginEndpoint", "Required field: ChannelName, is not set");
     return DeleteOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOriginEndpoint", "Required field: ChannelName, must not be empty");
+    return DeleteOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
   if (!request.OriginEndpointNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteOriginEndpoint", "Required field: OriginEndpointName, is not set");
     return DeleteOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OriginEndpointName]", false));
+  }
+  if (request.GetOriginEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOriginEndpoint", "Required field: OriginEndpointName, must not be empty");
+    return DeleteOriginEndpointOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OriginEndpointName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -439,15 +541,32 @@ DeleteOriginEndpointPolicyOutcome Mediapackagev2Client::DeleteOriginEndpointPoli
     return DeleteOriginEndpointPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOriginEndpointPolicy", "Required field: ChannelGroupName, must not be empty");
+    return DeleteOriginEndpointPolicyOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteOriginEndpointPolicy", "Required field: ChannelName, is not set");
     return DeleteOriginEndpointPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOriginEndpointPolicy", "Required field: ChannelName, must not be empty");
+    return DeleteOriginEndpointPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
   if (!request.OriginEndpointNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteOriginEndpointPolicy", "Required field: OriginEndpointName, is not set");
     return DeleteOriginEndpointPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OriginEndpointName]", false));
+  }
+  if (request.GetOriginEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOriginEndpointPolicy", "Required field: OriginEndpointName, must not be empty");
+    return DeleteOriginEndpointPolicyOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OriginEndpointName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -472,10 +591,21 @@ GetChannelOutcome Mediapackagev2Client::GetChannel(const GetChannelRequest& requ
     return GetChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannel", "Required field: ChannelGroupName, must not be empty");
+    return GetChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetChannel", "Required field: ChannelName, is not set");
     return GetChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannel", "Required field: ChannelName, must not be empty");
+    return GetChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -496,6 +626,12 @@ GetChannelGroupOutcome Mediapackagev2Client::GetChannelGroup(const GetChannelGro
     return GetChannelGroupOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannelGroup", "Required field: ChannelGroupName, must not be empty");
+    return GetChannelGroupOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -514,10 +650,21 @@ GetChannelPolicyOutcome Mediapackagev2Client::GetChannelPolicy(const GetChannelP
     return GetChannelPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannelPolicy", "Required field: ChannelGroupName, must not be empty");
+    return GetChannelPolicyOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetChannelPolicy", "Required field: ChannelName, is not set");
     return GetChannelPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannelPolicy", "Required field: ChannelName, must not be empty");
+    return GetChannelPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -540,20 +687,43 @@ GetHarvestJobOutcome Mediapackagev2Client::GetHarvestJob(const GetHarvestJobRequ
     return GetHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHarvestJob", "Required field: ChannelGroupName, must not be empty");
+    return GetHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetHarvestJob", "Required field: ChannelName, is not set");
     return GetHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHarvestJob", "Required field: ChannelName, must not be empty");
+    return GetHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
   if (!request.OriginEndpointNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetHarvestJob", "Required field: OriginEndpointName, is not set");
     return GetHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [OriginEndpointName]", false));
   }
+  if (request.GetOriginEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHarvestJob", "Required field: OriginEndpointName, must not be empty");
+    return GetHarvestJobOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OriginEndpointName] must not be empty", false));
+  }
   if (!request.HarvestJobNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetHarvestJob", "Required field: HarvestJobName, is not set");
     return GetHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [HarvestJobName]", false));
+  }
+  if (request.GetHarvestJobName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHarvestJob", "Required field: HarvestJobName, must not be empty");
+    return GetHarvestJobOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [HarvestJobName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -578,15 +748,32 @@ GetOriginEndpointOutcome Mediapackagev2Client::GetOriginEndpoint(const GetOrigin
     return GetOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOriginEndpoint", "Required field: ChannelGroupName, must not be empty");
+    return GetOriginEndpointOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetOriginEndpoint", "Required field: ChannelName, is not set");
     return GetOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOriginEndpoint", "Required field: ChannelName, must not be empty");
+    return GetOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
   if (!request.OriginEndpointNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetOriginEndpoint", "Required field: OriginEndpointName, is not set");
     return GetOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OriginEndpointName]", false));
+  }
+  if (request.GetOriginEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOriginEndpoint", "Required field: OriginEndpointName, must not be empty");
+    return GetOriginEndpointOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OriginEndpointName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -610,15 +797,32 @@ GetOriginEndpointPolicyOutcome Mediapackagev2Client::GetOriginEndpointPolicy(con
     return GetOriginEndpointPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOriginEndpointPolicy", "Required field: ChannelGroupName, must not be empty");
+    return GetOriginEndpointPolicyOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetOriginEndpointPolicy", "Required field: ChannelName, is not set");
     return GetOriginEndpointPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOriginEndpointPolicy", "Required field: ChannelName, must not be empty");
+    return GetOriginEndpointPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
   if (!request.OriginEndpointNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetOriginEndpointPolicy", "Required field: OriginEndpointName, is not set");
     return GetOriginEndpointPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OriginEndpointName]", false));
+  }
+  if (request.GetOriginEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOriginEndpointPolicy", "Required field: OriginEndpointName, must not be empty");
+    return GetOriginEndpointPolicyOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OriginEndpointName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -654,6 +858,12 @@ ListChannelsOutcome Mediapackagev2Client::ListChannels(const ListChannelsRequest
     return ListChannelsOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChannels", "Required field: ChannelGroupName, must not be empty");
+    return ListChannelsOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ChannelGroupName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -671,6 +881,12 @@ ListHarvestJobsOutcome Mediapackagev2Client::ListHarvestJobs(const ListHarvestJo
     AWS_LOGSTREAM_ERROR("ListHarvestJobs", "Required field: ChannelGroupName, is not set");
     return ListHarvestJobsOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ChannelGroupName]", false));
+  }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListHarvestJobs", "Required field: ChannelGroupName, must not be empty");
+    return ListHarvestJobsOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -691,10 +907,21 @@ ListOriginEndpointsOutcome Mediapackagev2Client::ListOriginEndpoints(const ListO
     return ListOriginEndpointsOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListOriginEndpoints", "Required field: ChannelGroupName, must not be empty");
+    return ListOriginEndpointsOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListOriginEndpoints", "Required field: ChannelName, is not set");
     return ListOriginEndpointsOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListOriginEndpoints", "Required field: ChannelName, must not be empty");
+    return ListOriginEndpointsOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -717,6 +944,11 @@ ListTagsForResourceOutcome Mediapackagev2Client::ListTagsForResource(const ListT
     return ListTagsForResourceOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -735,10 +967,21 @@ PutChannelPolicyOutcome Mediapackagev2Client::PutChannelPolicy(const PutChannelP
     return PutChannelPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutChannelPolicy", "Required field: ChannelGroupName, must not be empty");
+    return PutChannelPolicyOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutChannelPolicy", "Required field: ChannelName, is not set");
     return PutChannelPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutChannelPolicy", "Required field: ChannelName, must not be empty");
+    return PutChannelPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -761,15 +1004,32 @@ PutOriginEndpointPolicyOutcome Mediapackagev2Client::PutOriginEndpointPolicy(con
     return PutOriginEndpointPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutOriginEndpointPolicy", "Required field: ChannelGroupName, must not be empty");
+    return PutOriginEndpointPolicyOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutOriginEndpointPolicy", "Required field: ChannelName, is not set");
     return PutOriginEndpointPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutOriginEndpointPolicy", "Required field: ChannelName, must not be empty");
+    return PutOriginEndpointPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
   if (!request.OriginEndpointNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutOriginEndpointPolicy", "Required field: OriginEndpointName, is not set");
     return PutOriginEndpointPolicyOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OriginEndpointName]", false));
+  }
+  if (request.GetOriginEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutOriginEndpointPolicy", "Required field: OriginEndpointName, must not be empty");
+    return PutOriginEndpointPolicyOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OriginEndpointName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -794,10 +1054,21 @@ ResetChannelStateOutcome Mediapackagev2Client::ResetChannelState(const ResetChan
     return ResetChannelStateOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("ResetChannelState", "Required field: ChannelGroupName, must not be empty");
+    return ResetChannelStateOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ResetChannelState", "Required field: ChannelName, is not set");
     return ResetChannelStateOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("ResetChannelState", "Required field: ChannelName, must not be empty");
+    return ResetChannelStateOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -820,15 +1091,32 @@ ResetOriginEndpointStateOutcome Mediapackagev2Client::ResetOriginEndpointState(c
     return ResetOriginEndpointStateOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("ResetOriginEndpointState", "Required field: ChannelGroupName, must not be empty");
+    return ResetOriginEndpointStateOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ResetOriginEndpointState", "Required field: ChannelName, is not set");
     return ResetOriginEndpointStateOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("ResetOriginEndpointState", "Required field: ChannelName, must not be empty");
+    return ResetOriginEndpointStateOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
   if (!request.OriginEndpointNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ResetOriginEndpointState", "Required field: OriginEndpointName, is not set");
     return ResetOriginEndpointStateOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OriginEndpointName]", false));
+  }
+  if (request.GetOriginEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("ResetOriginEndpointState", "Required field: OriginEndpointName, must not be empty");
+    return ResetOriginEndpointStateOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OriginEndpointName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -853,6 +1141,11 @@ TagResourceOutcome Mediapackagev2Client::TagResource(const TagResourceRequest& r
     return TagResourceOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -869,6 +1162,11 @@ UntagResourceOutcome Mediapackagev2Client::UntagResource(const UntagResourceRequ
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -892,10 +1190,21 @@ UpdateChannelOutcome Mediapackagev2Client::UpdateChannel(const UpdateChannelRequ
     return UpdateChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannel", "Required field: ChannelGroupName, must not be empty");
+    return UpdateChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateChannel", "Required field: ChannelName, is not set");
     return UpdateChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannel", "Required field: ChannelName, must not be empty");
+    return UpdateChannelOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -916,6 +1225,12 @@ UpdateChannelGroupOutcome Mediapackagev2Client::UpdateChannelGroup(const UpdateC
     return UpdateChannelGroupOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannelGroup", "Required field: ChannelGroupName, must not be empty");
+    return UpdateChannelGroupOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -934,15 +1249,32 @@ UpdateOriginEndpointOutcome Mediapackagev2Client::UpdateOriginEndpoint(const Upd
     return UpdateOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelGroupName]", false));
   }
+  if (request.GetChannelGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateOriginEndpoint", "Required field: ChannelGroupName, must not be empty");
+    return UpdateOriginEndpointOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ChannelGroupName] must not be empty", false));
+  }
   if (!request.ChannelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateOriginEndpoint", "Required field: ChannelName, is not set");
     return UpdateOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateOriginEndpoint", "Required field: ChannelName, must not be empty");
+    return UpdateOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
+        Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
   if (!request.OriginEndpointNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateOriginEndpoint", "Required field: OriginEndpointName, is not set");
     return UpdateOriginEndpointOutcome(Aws::Client::AWSError<Mediapackagev2Errors>(
         Mediapackagev2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OriginEndpointName]", false));
+  }
+  if (request.GetOriginEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateOriginEndpoint", "Required field: OriginEndpointName, must not be empty");
+    return UpdateOriginEndpointOutcome(
+        Aws::Client::AWSError<Mediapackagev2Errors>(Mediapackagev2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OriginEndpointName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

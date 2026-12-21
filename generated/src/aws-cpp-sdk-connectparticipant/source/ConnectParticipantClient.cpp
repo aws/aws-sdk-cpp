@@ -250,6 +250,12 @@ DescribeViewOutcome ConnectParticipantClient::DescribeView(const DescribeViewReq
     return DescribeViewOutcome(Aws::Client::AWSError<ConnectParticipantErrors>(
         ConnectParticipantErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ViewToken]", false));
   }
+  if (request.GetViewToken().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeView", "Required field: ViewToken, must not be empty");
+    return DescribeViewOutcome(Aws::Client::AWSError<ConnectParticipantErrors>(ConnectParticipantErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [ViewToken] must not be empty", false));
+  }
   if (!request.ConnectionTokenHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeView", "Required field: ConnectionToken, is not set");
     return DescribeViewOutcome(Aws::Client::AWSError<ConnectParticipantErrors>(

@@ -333,6 +333,11 @@ AssociateAssetsOutcome IoTSiteWiseClient::AssociateAssets(const AssociateAssetsR
     return AssociateAssetsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateAssets", "Required field: AssetId, must not be empty");
+    return AssociateAssetsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -381,6 +386,11 @@ BatchAssociateDataSegmentsToDatasetOutcome IoTSiteWiseClient::BatchAssociateData
     return BatchAssociateDataSegmentsToDatasetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatasetId]", false));
   }
+  if (request.GetDatasetId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchAssociateDataSegmentsToDataset", "Required field: DatasetId, must not be empty");
+    return BatchAssociateDataSegmentsToDatasetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -399,6 +409,11 @@ BatchAssociateProjectAssetsOutcome IoTSiteWiseClient::BatchAssociateProjectAsset
     AWS_LOGSTREAM_ERROR("BatchAssociateProjectAssets", "Required field: ProjectId, is not set");
     return BatchAssociateProjectAssetsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectId]", false));
+  }
+  if (request.GetProjectId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchAssociateProjectAssets", "Required field: ProjectId, must not be empty");
+    return BatchAssociateProjectAssetsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -420,6 +435,11 @@ BatchDeleteDatasetDataSegmentsOutcome IoTSiteWiseClient::BatchDeleteDatasetDataS
     return BatchDeleteDatasetDataSegmentsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatasetId]", false));
   }
+  if (request.GetDatasetId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteDatasetDataSegments", "Required field: DatasetId, must not be empty");
+    return BatchDeleteDatasetDataSegmentsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -440,6 +460,11 @@ BatchDisassociateDataSegmentsFromDatasetOutcome IoTSiteWiseClient::BatchDisassoc
     return BatchDisassociateDataSegmentsFromDatasetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatasetId]", false));
   }
+  if (request.GetDatasetId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDisassociateDataSegmentsFromDataset", "Required field: DatasetId, must not be empty");
+    return BatchDisassociateDataSegmentsFromDatasetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -459,6 +484,11 @@ BatchDisassociateProjectAssetsOutcome IoTSiteWiseClient::BatchDisassociateProjec
     AWS_LOGSTREAM_ERROR("BatchDisassociateProjectAssets", "Required field: ProjectId, is not set");
     return BatchDisassociateProjectAssetsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectId]", false));
+  }
+  if (request.GetProjectId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDisassociateProjectAssets", "Required field: ProjectId, must not be empty");
+    return BatchDisassociateProjectAssetsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -525,10 +555,20 @@ CancelEnrichmentJobOutcome IoTSiteWiseClient::CancelEnrichmentJob(const CancelEn
     return CancelEnrichmentJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelEnrichmentJob", "Required field: WorkspaceName, must not be empty");
+    return CancelEnrichmentJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelEnrichmentJob", "Required field: JobId, is not set");
     return CancelEnrichmentJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelEnrichmentJob", "Required field: JobId, must not be empty");
+    return CancelEnrichmentJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -551,15 +591,31 @@ CancelPipelineExecutionOutcome IoTSiteWiseClient::CancelPipelineExecution(const 
     return CancelPipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelPipelineExecution", "Required field: WorkspaceName, must not be empty");
+    return CancelPipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.PipelineNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelPipelineExecution", "Required field: PipelineName, is not set");
     return CancelPipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PipelineName]", false));
   }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelPipelineExecution", "Required field: PipelineName, must not be empty");
+    return CancelPipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PipelineName] must not be empty", false));
+  }
   if (!request.PipelineExecutionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelPipelineExecution", "Required field: PipelineExecutionId, is not set");
     return CancelPipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PipelineExecutionId]", false));
+  }
+  if (request.GetPipelineExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelPipelineExecution", "Required field: PipelineExecutionId, must not be empty");
+    return CancelPipelineExecutionOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [PipelineExecutionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -584,10 +640,20 @@ CancelQueryOutcome IoTSiteWiseClient::CancelQuery(const CancelQueryRequest& requ
     return CancelQueryOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelQuery", "Required field: WorkspaceName, must not be empty");
+    return CancelQueryOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelQuery", "Required field: QueryId, is not set");
     return CancelQueryOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelQuery", "Required field: QueryId, must not be empty");
+    return CancelQueryOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -653,6 +719,11 @@ CreateAssetModelCompositeModelOutcome IoTSiteWiseClient::CreateAssetModelComposi
     return CreateAssetModelCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetModelId]", false));
   }
+  if (request.GetAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAssetModelCompositeModel", "Required field: AssetModelId, must not be empty");
+    return CreateAssetModelCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetModelId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -715,6 +786,11 @@ CreateDatasetExportJobOutcome IoTSiteWiseClient::CreateDatasetExportJob(const Cr
     return CreateDatasetExportJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDatasetExportJob", "Required field: WorkspaceName, must not be empty");
+    return CreateDatasetExportJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -733,6 +809,11 @@ CreateEnrichmentJobOutcome IoTSiteWiseClient::CreateEnrichmentJob(const CreateEn
     AWS_LOGSTREAM_ERROR("CreateEnrichmentJob", "Required field: WorkspaceName, is not set");
     return CreateEnrichmentJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [WorkspaceName]", false));
+  }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateEnrichmentJob", "Required field: WorkspaceName, must not be empty");
+    return CreateEnrichmentJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -762,6 +843,11 @@ CreatePipelineOutcome IoTSiteWiseClient::CreatePipeline(const CreatePipelineRequ
     AWS_LOGSTREAM_ERROR("CreatePipeline", "Required field: WorkspaceName, is not set");
     return CreatePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [WorkspaceName]", false));
+  }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePipeline", "Required field: WorkspaceName, must not be empty");
+    return CreatePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -801,6 +887,11 @@ CreateTaskOutcome IoTSiteWiseClient::CreateTask(const CreateTaskRequest& request
     return CreateTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTask", "Required field: WorkspaceName, must not be empty");
+    return CreateTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [WorkspaceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -830,6 +921,11 @@ DeleteAccessPolicyOutcome IoTSiteWiseClient::DeleteAccessPolicy(const DeleteAcce
     return DeleteAccessPolicyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AccessPolicyId]", false));
   }
+  if (request.GetAccessPolicyId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessPolicy", "Required field: AccessPolicyId, must not be empty");
+    return DeleteAccessPolicyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccessPolicyId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -848,10 +944,20 @@ DeleteApplicationOutcome IoTSiteWiseClient::DeleteApplication(const DeleteApplic
     return DeleteApplicationOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: WorkspaceName, must not be empty");
+    return DeleteApplicationOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: Id, is not set");
     return DeleteApplicationOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: Id, must not be empty");
+    return DeleteApplicationOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -873,6 +979,11 @@ DeleteAssetOutcome IoTSiteWiseClient::DeleteAsset(const DeleteAssetRequest& requ
     return DeleteAssetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAsset", "Required field: AssetId, must not be empty");
+    return DeleteAssetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -889,6 +1000,11 @@ DeleteAssetModelOutcome IoTSiteWiseClient::DeleteAssetModel(const DeleteAssetMod
     AWS_LOGSTREAM_ERROR("DeleteAssetModel", "Required field: AssetModelId, is not set");
     return DeleteAssetModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AssetModelId]", false));
+  }
+  if (request.GetAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssetModel", "Required field: AssetModelId, must not be empty");
+    return DeleteAssetModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -909,10 +1025,21 @@ DeleteAssetModelCompositeModelOutcome IoTSiteWiseClient::DeleteAssetModelComposi
     return DeleteAssetModelCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetModelId]", false));
   }
+  if (request.GetAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssetModelCompositeModel", "Required field: AssetModelId, must not be empty");
+    return DeleteAssetModelCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetModelId] must not be empty", false));
+  }
   if (!request.AssetModelCompositeModelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAssetModelCompositeModel", "Required field: AssetModelCompositeModelId, is not set");
     return DeleteAssetModelCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetModelCompositeModelId]", false));
+  }
+  if (request.GetAssetModelCompositeModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssetModelCompositeModel", "Required field: AssetModelCompositeModelId, must not be empty");
+    return DeleteAssetModelCompositeModelOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [AssetModelCompositeModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -935,10 +1062,21 @@ DeleteAssetModelInterfaceRelationshipOutcome IoTSiteWiseClient::DeleteAssetModel
     return DeleteAssetModelInterfaceRelationshipOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetModelId]", false));
   }
+  if (request.GetAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssetModelInterfaceRelationship", "Required field: AssetModelId, must not be empty");
+    return DeleteAssetModelInterfaceRelationshipOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetModelId] must not be empty", false));
+  }
   if (!request.InterfaceAssetModelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAssetModelInterfaceRelationship", "Required field: InterfaceAssetModelId, is not set");
     return DeleteAssetModelInterfaceRelationshipOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InterfaceAssetModelId]", false));
+  }
+  if (request.GetInterfaceAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssetModelInterfaceRelationship", "Required field: InterfaceAssetModelId, must not be empty");
+    return DeleteAssetModelInterfaceRelationshipOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [InterfaceAssetModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -961,6 +1099,12 @@ DeleteComputationModelOutcome IoTSiteWiseClient::DeleteComputationModel(const De
     return DeleteComputationModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [ComputationModelId]", false));
   }
+  if (request.GetComputationModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteComputationModel", "Required field: ComputationModelId, must not be empty");
+    return DeleteComputationModelOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [ComputationModelId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -978,6 +1122,11 @@ DeleteDashboardOutcome IoTSiteWiseClient::DeleteDashboard(const DeleteDashboardR
     AWS_LOGSTREAM_ERROR("DeleteDashboard", "Required field: DashboardId, is not set");
     return DeleteDashboardOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DashboardId]", false));
+  }
+  if (request.GetDashboardId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDashboard", "Required field: DashboardId, must not be empty");
+    return DeleteDashboardOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DashboardId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -997,6 +1146,11 @@ DeleteDatasetOutcome IoTSiteWiseClient::DeleteDataset(const DeleteDatasetRequest
     return DeleteDatasetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DatasetId]", false));
   }
+  if (request.GetDatasetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataset", "Required field: DatasetId, must not be empty");
+    return DeleteDatasetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1013,6 +1167,11 @@ DeleteGatewayOutcome IoTSiteWiseClient::DeleteGateway(const DeleteGatewayRequest
     AWS_LOGSTREAM_ERROR("DeleteGateway", "Required field: GatewayId, is not set");
     return DeleteGatewayOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [GatewayId]", false));
+  }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGateway", "Required field: GatewayId, must not be empty");
+    return DeleteGatewayOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1031,10 +1190,20 @@ DeletePipelineOutcome IoTSiteWiseClient::DeletePipeline(const DeletePipelineRequ
     return DeletePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePipeline", "Required field: WorkspaceName, must not be empty");
+    return DeletePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.PipelineNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeletePipeline", "Required field: PipelineName, is not set");
     return DeletePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [PipelineName]", false));
+  }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePipeline", "Required field: PipelineName, must not be empty");
+    return DeletePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PipelineName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1056,15 +1225,31 @@ DeletePipelineExecutionArtifactsOutcome IoTSiteWiseClient::DeletePipelineExecuti
     return DeletePipelineExecutionArtifactsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePipelineExecutionArtifacts", "Required field: WorkspaceName, must not be empty");
+    return DeletePipelineExecutionArtifactsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.PipelineNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeletePipelineExecutionArtifacts", "Required field: PipelineName, is not set");
     return DeletePipelineExecutionArtifactsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PipelineName]", false));
   }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePipelineExecutionArtifacts", "Required field: PipelineName, must not be empty");
+    return DeletePipelineExecutionArtifactsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PipelineName] must not be empty", false));
+  }
   if (!request.PipelineExecutionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeletePipelineExecutionArtifacts", "Required field: PipelineExecutionId, is not set");
     return DeletePipelineExecutionArtifactsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PipelineExecutionId]", false));
+  }
+  if (request.GetPipelineExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePipelineExecutionArtifacts", "Required field: PipelineExecutionId, must not be empty");
+    return DeletePipelineExecutionArtifactsOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [PipelineExecutionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1089,6 +1274,11 @@ DeletePortalOutcome IoTSiteWiseClient::DeletePortal(const DeletePortalRequest& r
     return DeletePortalOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePortal", "Required field: PortalId, must not be empty");
+    return DeletePortalOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1105,6 +1295,11 @@ DeleteProjectOutcome IoTSiteWiseClient::DeleteProject(const DeleteProjectRequest
     AWS_LOGSTREAM_ERROR("DeleteProject", "Required field: ProjectId, is not set");
     return DeleteProjectOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ProjectId]", false));
+  }
+  if (request.GetProjectId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProject", "Required field: ProjectId, must not be empty");
+    return DeleteProjectOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1123,10 +1318,20 @@ DeleteTaskOutcome IoTSiteWiseClient::DeleteTask(const DeleteTaskRequest& request
     return DeleteTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTask", "Required field: WorkspaceName, must not be empty");
+    return DeleteTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.TaskNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTask", "Required field: TaskName, is not set");
     return DeleteTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [TaskName]", false));
+  }
+  if (request.GetTaskName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTask", "Required field: TaskName, must not be empty");
+    return DeleteTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [TaskName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1158,6 +1363,11 @@ DeleteWorkspaceOutcome IoTSiteWiseClient::DeleteWorkspace(const DeleteWorkspaceR
     return DeleteWorkspaceOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkspace", "Required field: WorkspaceName, must not be empty");
+    return DeleteWorkspaceOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1175,6 +1385,11 @@ DescribeAccessPolicyOutcome IoTSiteWiseClient::DescribeAccessPolicy(const Descri
     AWS_LOGSTREAM_ERROR("DescribeAccessPolicy", "Required field: AccessPolicyId, is not set");
     return DescribeAccessPolicyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AccessPolicyId]", false));
+  }
+  if (request.GetAccessPolicyId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAccessPolicy", "Required field: AccessPolicyId, must not be empty");
+    return DescribeAccessPolicyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccessPolicyId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1194,6 +1409,11 @@ DescribeActionOutcome IoTSiteWiseClient::DescribeAction(const DescribeActionRequ
     return DescribeActionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ActionId]", false));
   }
+  if (request.GetActionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAction", "Required field: ActionId, must not be empty");
+    return DescribeActionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ActionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1211,10 +1431,20 @@ DescribeApplicationOutcome IoTSiteWiseClient::DescribeApplication(const Describe
     return DescribeApplicationOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeApplication", "Required field: WorkspaceName, must not be empty");
+    return DescribeApplicationOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeApplication", "Required field: Id, is not set");
     return DescribeApplicationOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeApplication", "Required field: Id, must not be empty");
+    return DescribeApplicationOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1236,6 +1466,11 @@ DescribeAssetOutcome IoTSiteWiseClient::DescribeAsset(const DescribeAssetRequest
     return DescribeAssetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAsset", "Required field: AssetId, must not be empty");
+    return DescribeAssetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1253,10 +1488,21 @@ DescribeAssetCompositeModelOutcome IoTSiteWiseClient::DescribeAssetCompositeMode
     return DescribeAssetCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAssetCompositeModel", "Required field: AssetId, must not be empty");
+    return DescribeAssetCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
   if (!request.AssetCompositeModelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeAssetCompositeModel", "Required field: AssetCompositeModelId, is not set");
     return DescribeAssetCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetCompositeModelId]", false));
+  }
+  if (request.GetAssetCompositeModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAssetCompositeModel", "Required field: AssetCompositeModelId, must not be empty");
+    return DescribeAssetCompositeModelOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [AssetCompositeModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1278,6 +1524,11 @@ DescribeAssetModelOutcome IoTSiteWiseClient::DescribeAssetModel(const DescribeAs
     return DescribeAssetModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AssetModelId]", false));
   }
+  if (request.GetAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAssetModel", "Required field: AssetModelId, must not be empty");
+    return DescribeAssetModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetModelId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1297,10 +1548,21 @@ DescribeAssetModelCompositeModelOutcome IoTSiteWiseClient::DescribeAssetModelCom
     return DescribeAssetModelCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetModelId]", false));
   }
+  if (request.GetAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAssetModelCompositeModel", "Required field: AssetModelId, must not be empty");
+    return DescribeAssetModelCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetModelId] must not be empty", false));
+  }
   if (!request.AssetModelCompositeModelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeAssetModelCompositeModel", "Required field: AssetModelCompositeModelId, is not set");
     return DescribeAssetModelCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetModelCompositeModelId]", false));
+  }
+  if (request.GetAssetModelCompositeModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAssetModelCompositeModel", "Required field: AssetModelCompositeModelId, must not be empty");
+    return DescribeAssetModelCompositeModelOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [AssetModelCompositeModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1323,10 +1585,21 @@ DescribeAssetModelInterfaceRelationshipOutcome IoTSiteWiseClient::DescribeAssetM
     return DescribeAssetModelInterfaceRelationshipOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetModelId]", false));
   }
+  if (request.GetAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAssetModelInterfaceRelationship", "Required field: AssetModelId, must not be empty");
+    return DescribeAssetModelInterfaceRelationshipOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetModelId] must not be empty", false));
+  }
   if (!request.InterfaceAssetModelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeAssetModelInterfaceRelationship", "Required field: InterfaceAssetModelId, is not set");
     return DescribeAssetModelInterfaceRelationshipOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InterfaceAssetModelId]", false));
+  }
+  if (request.GetInterfaceAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAssetModelInterfaceRelationship", "Required field: InterfaceAssetModelId, must not be empty");
+    return DescribeAssetModelInterfaceRelationshipOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [InterfaceAssetModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1349,10 +1622,20 @@ DescribeAssetPropertyOutcome IoTSiteWiseClient::DescribeAssetProperty(const Desc
     return DescribeAssetPropertyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAssetProperty", "Required field: AssetId, must not be empty");
+    return DescribeAssetPropertyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
   if (!request.PropertyIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeAssetProperty", "Required field: PropertyId, is not set");
     return DescribeAssetPropertyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [PropertyId]", false));
+  }
+  if (request.GetPropertyId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAssetProperty", "Required field: PropertyId, must not be empty");
+    return DescribeAssetPropertyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PropertyId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1374,6 +1657,11 @@ DescribeBulkImportJobOutcome IoTSiteWiseClient::DescribeBulkImportJob(const Desc
     return DescribeBulkImportJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBulkImportJob", "Required field: JobId, must not be empty");
+    return DescribeBulkImportJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1391,6 +1679,12 @@ DescribeComputationModelOutcome IoTSiteWiseClient::DescribeComputationModel(cons
     AWS_LOGSTREAM_ERROR("DescribeComputationModel", "Required field: ComputationModelId, is not set");
     return DescribeComputationModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ComputationModelId]", false));
+  }
+  if (request.GetComputationModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeComputationModel", "Required field: ComputationModelId, must not be empty");
+    return DescribeComputationModelOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [ComputationModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1411,6 +1705,12 @@ DescribeComputationModelExecutionSummaryOutcome IoTSiteWiseClient::DescribeCompu
     return DescribeComputationModelExecutionSummaryOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ComputationModelId]", false));
   }
+  if (request.GetComputationModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeComputationModelExecutionSummary", "Required field: ComputationModelId, must not be empty");
+    return DescribeComputationModelExecutionSummaryOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [ComputationModelId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1430,6 +1730,11 @@ DescribeDashboardOutcome IoTSiteWiseClient::DescribeDashboard(const DescribeDash
     return DescribeDashboardOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DashboardId]", false));
   }
+  if (request.GetDashboardId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDashboard", "Required field: DashboardId, must not be empty");
+    return DescribeDashboardOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DashboardId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1447,6 +1752,11 @@ DescribeDatasetOutcome IoTSiteWiseClient::DescribeDataset(const DescribeDatasetR
     AWS_LOGSTREAM_ERROR("DescribeDataset", "Required field: DatasetId, is not set");
     return DescribeDatasetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DatasetId]", false));
+  }
+  if (request.GetDatasetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDataset", "Required field: DatasetId, must not be empty");
+    return DescribeDatasetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1466,10 +1776,20 @@ DescribeDatasetExportJobOutcome IoTSiteWiseClient::DescribeDatasetExportJob(cons
     return DescribeDatasetExportJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDatasetExportJob", "Required field: WorkspaceName, must not be empty");
+    return DescribeDatasetExportJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeDatasetExportJob", "Required field: JobId, is not set");
     return DescribeDatasetExportJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDatasetExportJob", "Required field: JobId, must not be empty");
+    return DescribeDatasetExportJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1503,10 +1823,20 @@ DescribeEnrichmentJobOutcome IoTSiteWiseClient::DescribeEnrichmentJob(const Desc
     return DescribeEnrichmentJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeEnrichmentJob", "Required field: WorkspaceName, must not be empty");
+    return DescribeEnrichmentJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeEnrichmentJob", "Required field: JobId, is not set");
     return DescribeEnrichmentJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeEnrichmentJob", "Required field: JobId, must not be empty");
+    return DescribeEnrichmentJobOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1528,6 +1858,11 @@ DescribeExecutionOutcome IoTSiteWiseClient::DescribeExecution(const DescribeExec
     return DescribeExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ExecutionId]", false));
   }
+  if (request.GetExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeExecution", "Required field: ExecutionId, must not be empty");
+    return DescribeExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExecutionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1545,6 +1880,11 @@ DescribeGatewayOutcome IoTSiteWiseClient::DescribeGateway(const DescribeGatewayR
     AWS_LOGSTREAM_ERROR("DescribeGateway", "Required field: GatewayId, is not set");
     return DescribeGatewayOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [GatewayId]", false));
+  }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeGateway", "Required field: GatewayId, must not be empty");
+    return DescribeGatewayOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1565,10 +1905,21 @@ DescribeGatewayCapabilityConfigurationOutcome IoTSiteWiseClient::DescribeGateway
     return DescribeGatewayCapabilityConfigurationOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeGatewayCapabilityConfiguration", "Required field: GatewayId, must not be empty");
+    return DescribeGatewayCapabilityConfigurationOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.CapabilityNamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeGatewayCapabilityConfiguration", "Required field: CapabilityNamespace, is not set");
     return DescribeGatewayCapabilityConfigurationOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CapabilityNamespace]", false));
+  }
+  if (request.GetCapabilityNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeGatewayCapabilityConfiguration", "Required field: CapabilityNamespace, must not be empty");
+    return DescribeGatewayCapabilityConfigurationOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [CapabilityNamespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1601,10 +1952,20 @@ DescribePipelineOutcome IoTSiteWiseClient::DescribePipeline(const DescribePipeli
     return DescribePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePipeline", "Required field: WorkspaceName, must not be empty");
+    return DescribePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.PipelineNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribePipeline", "Required field: PipelineName, is not set");
     return DescribePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [PipelineName]", false));
+  }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePipeline", "Required field: PipelineName, must not be empty");
+    return DescribePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PipelineName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1626,15 +1987,31 @@ DescribePipelineExecutionOutcome IoTSiteWiseClient::DescribePipelineExecution(co
     return DescribePipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePipelineExecution", "Required field: WorkspaceName, must not be empty");
+    return DescribePipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.PipelineNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribePipelineExecution", "Required field: PipelineName, is not set");
     return DescribePipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PipelineName]", false));
   }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePipelineExecution", "Required field: PipelineName, must not be empty");
+    return DescribePipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PipelineName] must not be empty", false));
+  }
   if (!request.PipelineExecutionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribePipelineExecution", "Required field: PipelineExecutionId, is not set");
     return DescribePipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PipelineExecutionId]", false));
+  }
+  if (request.GetPipelineExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePipelineExecution", "Required field: PipelineExecutionId, must not be empty");
+    return DescribePipelineExecutionOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [PipelineExecutionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1658,6 +2035,11 @@ DescribePortalOutcome IoTSiteWiseClient::DescribePortal(const DescribePortalRequ
     return DescribePortalOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePortal", "Required field: PortalId, must not be empty");
+    return DescribePortalOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1674,6 +2056,11 @@ DescribeProjectOutcome IoTSiteWiseClient::DescribeProject(const DescribeProjectR
     AWS_LOGSTREAM_ERROR("DescribeProject", "Required field: ProjectId, is not set");
     return DescribeProjectOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProjectId]", false));
+  }
+  if (request.GetProjectId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeProject", "Required field: ProjectId, must not be empty");
+    return DescribeProjectOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1693,10 +2080,20 @@ DescribeQueryOutcome IoTSiteWiseClient::DescribeQuery(const DescribeQueryRequest
     return DescribeQueryOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeQuery", "Required field: WorkspaceName, must not be empty");
+    return DescribeQueryOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeQuery", "Required field: QueryId, is not set");
     return DescribeQueryOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeQuery", "Required field: QueryId, must not be empty");
+    return DescribeQueryOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1717,10 +2114,20 @@ DescribeSearchOutcome IoTSiteWiseClient::DescribeSearch(const DescribeSearchRequ
     return DescribeSearchOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSearch", "Required field: WorkspaceName, must not be empty");
+    return DescribeSearchOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.SearchIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeSearch", "Required field: SearchId, is not set");
     return DescribeSearchOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SearchId]", false));
+  }
+  if (request.GetSearchId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSearch", "Required field: SearchId, must not be empty");
+    return DescribeSearchOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SearchId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1753,10 +2160,20 @@ DescribeTaskOutcome IoTSiteWiseClient::DescribeTask(const DescribeTaskRequest& r
     return DescribeTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTask", "Required field: WorkspaceName, must not be empty");
+    return DescribeTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.TaskNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeTask", "Required field: TaskName, is not set");
     return DescribeTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [TaskName]", false));
+  }
+  if (request.GetTaskName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTask", "Required field: TaskName, must not be empty");
+    return DescribeTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TaskName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1788,6 +2205,11 @@ DescribeWorkspaceOutcome IoTSiteWiseClient::DescribeWorkspace(const DescribeWork
     return DescribeWorkspaceOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeWorkspace", "Required field: WorkspaceName, must not be empty");
+    return DescribeWorkspaceOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1805,6 +2227,11 @@ DisassociateAssetsOutcome IoTSiteWiseClient::DisassociateAssets(const Disassocia
     AWS_LOGSTREAM_ERROR("DisassociateAssets", "Required field: AssetId, is not set");
     return DisassociateAssetsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AssetId]", false));
+  }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateAssets", "Required field: AssetId, must not be empty");
+    return DisassociateAssetsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1928,6 +2355,11 @@ GetCaptureDataOutcome IoTSiteWiseClient::GetCaptureData(const GetCaptureDataRequ
     return GetCaptureDataOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCaptureData", "Required field: WorkspaceName, must not be empty");
+    return GetCaptureDataOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1984,10 +2416,20 @@ GetQueryResultsOutcome IoTSiteWiseClient::GetQueryResults(const GetQueryResultsR
     return GetQueryResultsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResults", "Required field: WorkspaceName, must not be empty");
+    return GetQueryResultsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueryResults", "Required field: QueryId, is not set");
     return GetQueryResultsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResults", "Required field: QueryId, must not be empty");
+    return GetQueryResultsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2010,10 +2452,20 @@ GetSearchResultsOutcome IoTSiteWiseClient::GetSearchResults(const GetSearchResul
     return GetSearchResultsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [SearchId]", false));
   }
+  if (request.GetSearchId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSearchResults", "Required field: SearchId, must not be empty");
+    return GetSearchResultsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SearchId] must not be empty", false));
+  }
   if (!request.WorkspaceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSearchResults", "Required field: WorkspaceName, is not set");
     return GetSearchResultsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [WorkspaceName]", false));
+  }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSearchResults", "Required field: WorkspaceName, must not be empty");
+    return GetSearchResultsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2126,6 +2578,11 @@ ListAssetModelCompositeModelsOutcome IoTSiteWiseClient::ListAssetModelCompositeM
     return ListAssetModelCompositeModelsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetModelId]", false));
   }
+  if (request.GetAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssetModelCompositeModels", "Required field: AssetModelId, must not be empty");
+    return ListAssetModelCompositeModelsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetModelId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2144,6 +2601,11 @@ ListAssetModelPropertiesOutcome IoTSiteWiseClient::ListAssetModelProperties(cons
     AWS_LOGSTREAM_ERROR("ListAssetModelProperties", "Required field: AssetModelId, is not set");
     return ListAssetModelPropertiesOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetModelId]", false));
+  }
+  if (request.GetAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssetModelProperties", "Required field: AssetModelId, must not be empty");
+    return ListAssetModelPropertiesOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2175,6 +2637,11 @@ ListAssetPropertiesOutcome IoTSiteWiseClient::ListAssetProperties(const ListAsse
     return ListAssetPropertiesOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssetProperties", "Required field: AssetId, must not be empty");
+    return ListAssetPropertiesOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2193,6 +2660,11 @@ ListAssetRelationshipsOutcome IoTSiteWiseClient::ListAssetRelationships(const Li
     AWS_LOGSTREAM_ERROR("ListAssetRelationships", "Required field: AssetId, is not set");
     return ListAssetRelationshipsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [AssetId]", false));
+  }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssetRelationships", "Required field: AssetId, must not be empty");
+    return ListAssetRelationshipsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
   }
   if (!request.TraversalTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAssetRelationships", "Required field: TraversalType, is not set");
@@ -2228,6 +2700,11 @@ ListAssociatedAssetsOutcome IoTSiteWiseClient::ListAssociatedAssets(const ListAs
     return ListAssociatedAssetsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssociatedAssets", "Required field: AssetId, must not be empty");
+    return ListAssociatedAssetsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2258,6 +2735,11 @@ ListCompositionRelationshipsOutcome IoTSiteWiseClient::ListCompositionRelationsh
     AWS_LOGSTREAM_ERROR("ListCompositionRelationships", "Required field: AssetModelId, is not set");
     return ListCompositionRelationshipsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetModelId]", false));
+  }
+  if (request.GetAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCompositionRelationships", "Required field: AssetModelId, must not be empty");
+    return ListCompositionRelationshipsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2290,6 +2772,12 @@ ListComputationModelResolveToResourcesOutcome IoTSiteWiseClient::ListComputation
     AWS_LOGSTREAM_ERROR("ListComputationModelResolveToResources", "Required field: ComputationModelId, is not set");
     return ListComputationModelResolveToResourcesOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ComputationModelId]", false));
+  }
+  if (request.GetComputationModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListComputationModelResolveToResources", "Required field: ComputationModelId, must not be empty");
+    return ListComputationModelResolveToResourcesOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [ComputationModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2338,6 +2826,11 @@ ListDatasetDataSegmentRelationshipsOutcome IoTSiteWiseClient::ListDatasetDataSeg
     return ListDatasetDataSegmentRelationshipsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatasetId]", false));
   }
+  if (request.GetDatasetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDatasetDataSegmentRelationships", "Required field: DatasetId, must not be empty");
+    return ListDatasetDataSegmentRelationshipsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetId] must not be empty", false));
+  }
   if (!request.WorkspaceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDatasetDataSegmentRelationships", "Required field: WorkspaceName, is not set");
     return ListDatasetDataSegmentRelationshipsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
@@ -2362,6 +2855,11 @@ ListDatasetDataSegmentsOutcome IoTSiteWiseClient::ListDatasetDataSegments(const 
     return ListDatasetDataSegmentsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatasetId]", false));
   }
+  if (request.GetDatasetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDatasetDataSegments", "Required field: DatasetId, must not be empty");
+    return ListDatasetDataSegmentsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetId] must not be empty", false));
+  }
   if (!request.WorkspaceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDatasetDataSegments", "Required field: WorkspaceName, is not set");
     return ListDatasetDataSegmentsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
@@ -2385,6 +2883,11 @@ ListDatasetExportJobsOutcome IoTSiteWiseClient::ListDatasetExportJobs(const List
     AWS_LOGSTREAM_ERROR("ListDatasetExportJobs", "Required field: WorkspaceName, is not set");
     return ListDatasetExportJobsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [WorkspaceName]", false));
+  }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDatasetExportJobs", "Required field: WorkspaceName, must not be empty");
+    return ListDatasetExportJobsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2420,6 +2923,11 @@ ListEnrichmentJobsOutcome IoTSiteWiseClient::ListEnrichmentJobs(const ListEnrich
     AWS_LOGSTREAM_ERROR("ListEnrichmentJobs", "Required field: WorkspaceName, is not set");
     return ListEnrichmentJobsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [WorkspaceName]", false));
+  }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEnrichmentJobs", "Required field: WorkspaceName, must not be empty");
+    return ListEnrichmentJobsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2471,6 +2979,12 @@ ListInterfaceRelationshipsOutcome IoTSiteWiseClient::ListInterfaceRelationships(
     return ListInterfaceRelationshipsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InterfaceAssetModelId]", false));
   }
+  if (request.GetInterfaceAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListInterfaceRelationships", "Required field: InterfaceAssetModelId, must not be empty");
+    return ListInterfaceRelationshipsOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [InterfaceAssetModelId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2490,10 +3004,20 @@ ListPipelineExecutionsOutcome IoTSiteWiseClient::ListPipelineExecutions(const Li
     return ListPipelineExecutionsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPipelineExecutions", "Required field: WorkspaceName, must not be empty");
+    return ListPipelineExecutionsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.PipelineNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListPipelineExecutions", "Required field: PipelineName, is not set");
     return ListPipelineExecutionsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [PipelineName]", false));
+  }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPipelineExecutions", "Required field: PipelineName, must not be empty");
+    return ListPipelineExecutionsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PipelineName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2515,6 +3039,11 @@ ListPipelinesOutcome IoTSiteWiseClient::ListPipelines(const ListPipelinesRequest
     AWS_LOGSTREAM_ERROR("ListPipelines", "Required field: WorkspaceName, is not set");
     return ListPipelinesOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkspaceName]", false));
+  }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPipelines", "Required field: WorkspaceName, must not be empty");
+    return ListPipelinesOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2543,6 +3072,11 @@ ListProjectAssetsOutcome IoTSiteWiseClient::ListProjectAssets(const ListProjectA
     AWS_LOGSTREAM_ERROR("ListProjectAssets", "Required field: ProjectId, is not set");
     return ListProjectAssetsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ProjectId]", false));
+  }
+  if (request.GetProjectId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProjectAssets", "Required field: ProjectId, must not be empty");
+    return ListProjectAssetsOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2579,6 +3113,11 @@ ListQueriesOutcome IoTSiteWiseClient::ListQueries(const ListQueriesRequest& requ
     return ListQueriesOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQueries", "Required field: WorkspaceName, must not be empty");
+    return ListQueriesOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2596,6 +3135,11 @@ ListSearchesOutcome IoTSiteWiseClient::ListSearches(const ListSearchesRequest& r
     AWS_LOGSTREAM_ERROR("ListSearches", "Required field: WorkspaceName, is not set");
     return ListSearchesOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [WorkspaceName]", false));
+  }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSearches", "Required field: WorkspaceName, must not be empty");
+    return ListSearchesOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2631,6 +3175,11 @@ ListTasksOutcome IoTSiteWiseClient::ListTasks(const ListTasksRequest& request) c
     AWS_LOGSTREAM_ERROR("ListTasks", "Required field: WorkspaceName, is not set");
     return ListTasksOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [WorkspaceName]", false));
+  }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTasks", "Required field: WorkspaceName, must not be empty");
+    return ListTasksOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [WorkspaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2671,10 +3220,21 @@ PutAssetModelInterfaceRelationshipOutcome IoTSiteWiseClient::PutAssetModelInterf
     return PutAssetModelInterfaceRelationshipOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetModelId]", false));
   }
+  if (request.GetAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutAssetModelInterfaceRelationship", "Required field: AssetModelId, must not be empty");
+    return PutAssetModelInterfaceRelationshipOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetModelId] must not be empty", false));
+  }
   if (!request.InterfaceAssetModelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutAssetModelInterfaceRelationship", "Required field: InterfaceAssetModelId, is not set");
     return PutAssetModelInterfaceRelationshipOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InterfaceAssetModelId]", false));
+  }
+  if (request.GetInterfaceAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutAssetModelInterfaceRelationship", "Required field: InterfaceAssetModelId, must not be empty");
+    return PutAssetModelInterfaceRelationshipOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [InterfaceAssetModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2731,15 +3291,31 @@ RedrivePipelineExecutionOutcome IoTSiteWiseClient::RedrivePipelineExecution(cons
     return RedrivePipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("RedrivePipelineExecution", "Required field: WorkspaceName, must not be empty");
+    return RedrivePipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.PipelineNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RedrivePipelineExecution", "Required field: PipelineName, is not set");
     return RedrivePipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PipelineName]", false));
   }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("RedrivePipelineExecution", "Required field: PipelineName, must not be empty");
+    return RedrivePipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PipelineName] must not be empty", false));
+  }
   if (!request.PipelineExecutionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RedrivePipelineExecution", "Required field: PipelineExecutionId, is not set");
     return RedrivePipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PipelineExecutionId]", false));
+  }
+  if (request.GetPipelineExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("RedrivePipelineExecution", "Required field: PipelineExecutionId, must not be empty");
+    return RedrivePipelineExecutionOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [PipelineExecutionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2764,10 +3340,20 @@ StartPipelineExecutionOutcome IoTSiteWiseClient::StartPipelineExecution(const St
     return StartPipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartPipelineExecution", "Required field: WorkspaceName, must not be empty");
+    return StartPipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.PipelineNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartPipelineExecution", "Required field: PipelineName, is not set");
     return StartPipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [PipelineName]", false));
+  }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartPipelineExecution", "Required field: PipelineName, must not be empty");
+    return StartPipelineExecutionOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PipelineName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2790,6 +3376,11 @@ StartQueryOutcome IoTSiteWiseClient::StartQuery(const StartQueryRequest& request
     return StartQueryOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartQuery", "Required field: WorkspaceName, must not be empty");
+    return StartQueryOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [WorkspaceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2807,6 +3398,11 @@ StartSearchOutcome IoTSiteWiseClient::StartSearch(const StartSearchRequest& requ
     AWS_LOGSTREAM_ERROR("StartSearch", "Required field: WorkspaceName, is not set");
     return StartSearchOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [WorkspaceName]", false));
+  }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartSearch", "Required field: WorkspaceName, must not be empty");
+    return StartSearchOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2863,6 +3459,11 @@ UpdateAccessPolicyOutcome IoTSiteWiseClient::UpdateAccessPolicy(const UpdateAcce
     return UpdateAccessPolicyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AccessPolicyId]", false));
   }
+  if (request.GetAccessPolicyId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAccessPolicy", "Required field: AccessPolicyId, must not be empty");
+    return UpdateAccessPolicyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccessPolicyId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2881,6 +3482,11 @@ UpdateAssetOutcome IoTSiteWiseClient::UpdateAsset(const UpdateAssetRequest& requ
     return UpdateAssetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAsset", "Required field: AssetId, must not be empty");
+    return UpdateAssetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2897,6 +3503,11 @@ UpdateAssetModelOutcome IoTSiteWiseClient::UpdateAssetModel(const UpdateAssetMod
     AWS_LOGSTREAM_ERROR("UpdateAssetModel", "Required field: AssetModelId, is not set");
     return UpdateAssetModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AssetModelId]", false));
+  }
+  if (request.GetAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssetModel", "Required field: AssetModelId, must not be empty");
+    return UpdateAssetModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2917,10 +3528,21 @@ UpdateAssetModelCompositeModelOutcome IoTSiteWiseClient::UpdateAssetModelComposi
     return UpdateAssetModelCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetModelId]", false));
   }
+  if (request.GetAssetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssetModelCompositeModel", "Required field: AssetModelId, must not be empty");
+    return UpdateAssetModelCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetModelId] must not be empty", false));
+  }
   if (!request.AssetModelCompositeModelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAssetModelCompositeModel", "Required field: AssetModelCompositeModelId, is not set");
     return UpdateAssetModelCompositeModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetModelCompositeModelId]", false));
+  }
+  if (request.GetAssetModelCompositeModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssetModelCompositeModel", "Required field: AssetModelCompositeModelId, must not be empty");
+    return UpdateAssetModelCompositeModelOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [AssetModelCompositeModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2942,10 +3564,20 @@ UpdateAssetPropertyOutcome IoTSiteWiseClient::UpdateAssetProperty(const UpdateAs
     return UpdateAssetPropertyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssetProperty", "Required field: AssetId, must not be empty");
+    return UpdateAssetPropertyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
   if (!request.PropertyIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAssetProperty", "Required field: PropertyId, is not set");
     return UpdateAssetPropertyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [PropertyId]", false));
+  }
+  if (request.GetPropertyId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssetProperty", "Required field: PropertyId, must not be empty");
+    return UpdateAssetPropertyOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PropertyId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2967,6 +3599,12 @@ UpdateComputationModelOutcome IoTSiteWiseClient::UpdateComputationModel(const Up
     return UpdateComputationModelOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [ComputationModelId]", false));
   }
+  if (request.GetComputationModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateComputationModel", "Required field: ComputationModelId, must not be empty");
+    return UpdateComputationModelOutcome(
+        Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [ComputationModelId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2984,6 +3622,11 @@ UpdateDashboardOutcome IoTSiteWiseClient::UpdateDashboard(const UpdateDashboardR
     AWS_LOGSTREAM_ERROR("UpdateDashboard", "Required field: DashboardId, is not set");
     return UpdateDashboardOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DashboardId]", false));
+  }
+  if (request.GetDashboardId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDashboard", "Required field: DashboardId, must not be empty");
+    return UpdateDashboardOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DashboardId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3003,6 +3646,11 @@ UpdateDatasetOutcome IoTSiteWiseClient::UpdateDataset(const UpdateDatasetRequest
     return UpdateDatasetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DatasetId]", false));
   }
+  if (request.GetDatasetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataset", "Required field: DatasetId, must not be empty");
+    return UpdateDatasetOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3019,6 +3667,11 @@ UpdateGatewayOutcome IoTSiteWiseClient::UpdateGateway(const UpdateGatewayRequest
     AWS_LOGSTREAM_ERROR("UpdateGateway", "Required field: GatewayId, is not set");
     return UpdateGatewayOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [GatewayId]", false));
+  }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGateway", "Required field: GatewayId, must not be empty");
+    return UpdateGatewayOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3037,6 +3690,11 @@ UpdateGatewayCapabilityConfigurationOutcome IoTSiteWiseClient::UpdateGatewayCapa
     AWS_LOGSTREAM_ERROR("UpdateGatewayCapabilityConfiguration", "Required field: GatewayId, is not set");
     return UpdateGatewayCapabilityConfigurationOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
         IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GatewayId]", false));
+  }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGatewayCapabilityConfiguration", "Required field: GatewayId, must not be empty");
+    return UpdateGatewayCapabilityConfigurationOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3057,10 +3715,20 @@ UpdatePipelineOutcome IoTSiteWiseClient::UpdatePipeline(const UpdatePipelineRequ
     return UpdatePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePipeline", "Required field: WorkspaceName, must not be empty");
+    return UpdatePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.PipelineNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdatePipeline", "Required field: PipelineName, is not set");
     return UpdatePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [PipelineName]", false));
+  }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePipeline", "Required field: PipelineName, must not be empty");
+    return UpdatePipelineOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PipelineName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3081,6 +3749,11 @@ UpdatePortalOutcome IoTSiteWiseClient::UpdatePortal(const UpdatePortalRequest& r
     return UpdatePortalOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePortal", "Required field: PortalId, must not be empty");
+    return UpdatePortalOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3097,6 +3770,11 @@ UpdateProjectOutcome IoTSiteWiseClient::UpdateProject(const UpdateProjectRequest
     AWS_LOGSTREAM_ERROR("UpdateProject", "Required field: ProjectId, is not set");
     return UpdateProjectOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ProjectId]", false));
+  }
+  if (request.GetProjectId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProject", "Required field: ProjectId, must not be empty");
+    return UpdateProjectOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3115,10 +3793,20 @@ UpdateTaskOutcome IoTSiteWiseClient::UpdateTask(const UpdateTaskRequest& request
     return UpdateTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [WorkspaceName]", false));
   }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTask", "Required field: WorkspaceName, must not be empty");
+    return UpdateTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [WorkspaceName] must not be empty", false));
+  }
   if (!request.TaskNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTask", "Required field: TaskName, is not set");
     return UpdateTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [TaskName]", false));
+  }
+  if (request.GetTaskName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTask", "Required field: TaskName, must not be empty");
+    return UpdateTaskOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [TaskName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3138,6 +3826,11 @@ UpdateWorkspaceOutcome IoTSiteWiseClient::UpdateWorkspace(const UpdateWorkspaceR
     AWS_LOGSTREAM_ERROR("UpdateWorkspace", "Required field: WorkspaceName, is not set");
     return UpdateWorkspaceOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(IoTSiteWiseErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkspaceName]", false));
+  }
+  if (request.GetWorkspaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkspace", "Required field: WorkspaceName, must not be empty");
+    return UpdateWorkspaceOutcome(Aws::Client::AWSError<IoTSiteWiseErrors>(
+        IoTSiteWiseErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

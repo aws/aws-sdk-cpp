@@ -295,6 +295,11 @@ CreateApiMappingOutcome ApiGatewayV2Client::CreateApiMapping(const CreateApiMapp
     return CreateApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateApiMapping", "Required field: DomainName, must not be empty");
+    return CreateApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -314,6 +319,11 @@ CreateAuthorizerOutcome ApiGatewayV2Client::CreateAuthorizer(const CreateAuthori
     return CreateAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAuthorizer", "Required field: ApiId, must not be empty");
+    return CreateAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -332,6 +342,11 @@ CreateDeploymentOutcome ApiGatewayV2Client::CreateDeployment(const CreateDeploym
     AWS_LOGSTREAM_ERROR("CreateDeployment", "Required field: ApiId, is not set");
     return CreateDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApiId]", false));
+  }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDeployment", "Required field: ApiId, must not be empty");
+    return CreateDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -363,6 +378,11 @@ CreateIntegrationOutcome ApiGatewayV2Client::CreateIntegration(const CreateInteg
     return CreateIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIntegration", "Required field: ApiId, must not be empty");
+    return CreateIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -382,10 +402,20 @@ CreateIntegrationResponseOutcome ApiGatewayV2Client::CreateIntegrationResponse(c
     return CreateIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIntegrationResponse", "Required field: ApiId, must not be empty");
+    return CreateIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.IntegrationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateIntegrationResponse", "Required field: IntegrationId, is not set");
     return CreateIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntegrationId]", false));
+  }
+  if (request.GetIntegrationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIntegrationResponse", "Required field: IntegrationId, must not be empty");
+    return CreateIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntegrationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -407,6 +437,11 @@ CreateModelOutcome ApiGatewayV2Client::CreateModel(const CreateModelRequest& req
     AWS_LOGSTREAM_ERROR("CreateModel", "Required field: ApiId, is not set");
     return CreateModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
+  }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateModel", "Required field: ApiId, must not be empty");
+    return CreateModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -447,6 +482,12 @@ CreateProductPageOutcome ApiGatewayV2Client::CreateProductPage(const CreateProdu
     return CreateProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [PortalProductId]", false));
   }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProductPage", "Required field: PortalProductId, must not be empty");
+    return CreateProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [PortalProductId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -467,6 +508,12 @@ CreateProductRestEndpointPageOutcome ApiGatewayV2Client::CreateProductRestEndpoi
     return CreateProductRestEndpointPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalProductId]", false));
   }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProductRestEndpointPage", "Required field: PortalProductId, must not be empty");
+    return CreateProductRestEndpointPageOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [PortalProductId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -486,6 +533,11 @@ CreateRouteOutcome ApiGatewayV2Client::CreateRoute(const CreateRouteRequest& req
     return CreateRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRoute", "Required field: ApiId, must not be empty");
+    return CreateRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -504,10 +556,20 @@ CreateRouteResponseOutcome ApiGatewayV2Client::CreateRouteResponse(const CreateR
     return CreateRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRouteResponse", "Required field: ApiId, must not be empty");
+    return CreateRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.RouteIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateRouteResponse", "Required field: RouteId, is not set");
     return CreateRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RouteId]", false));
+  }
+  if (request.GetRouteId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRouteResponse", "Required field: RouteId, must not be empty");
+    return CreateRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RouteId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -530,6 +592,11 @@ CreateRoutingRuleOutcome ApiGatewayV2Client::CreateRoutingRule(const CreateRouti
     return CreateRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRoutingRule", "Required field: DomainName, must not be empty");
+    return CreateRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -548,6 +615,11 @@ CreateStageOutcome ApiGatewayV2Client::CreateStage(const CreateStageRequest& req
     AWS_LOGSTREAM_ERROR("CreateStage", "Required field: ApiId, is not set");
     return CreateStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
+  }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateStage", "Required field: ApiId, must not be empty");
+    return CreateStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -577,10 +649,20 @@ DeleteAccessLogSettingsOutcome ApiGatewayV2Client::DeleteAccessLogSettings(const
     return DeleteAccessLogSettingsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessLogSettings", "Required field: ApiId, must not be empty");
+    return DeleteAccessLogSettingsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.StageNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAccessLogSettings", "Required field: StageName, is not set");
     return DeleteAccessLogSettingsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StageName]", false));
+  }
+  if (request.GetStageName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessLogSettings", "Required field: StageName, must not be empty");
+    return DeleteAccessLogSettingsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StageName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -603,6 +685,11 @@ DeleteApiOutcome ApiGatewayV2Client::DeleteApi(const DeleteApiRequest& request) 
     return DeleteApiOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApi", "Required field: ApiId, must not be empty");
+    return DeleteApiOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -620,10 +707,20 @@ DeleteApiMappingOutcome ApiGatewayV2Client::DeleteApiMapping(const DeleteApiMapp
     return DeleteApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApiMappingId]", false));
   }
+  if (request.GetApiMappingId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApiMapping", "Required field: ApiMappingId, must not be empty");
+    return DeleteApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiMappingId] must not be empty", false));
+  }
   if (!request.DomainNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteApiMapping", "Required field: DomainName, is not set");
     return DeleteApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApiMapping", "Required field: DomainName, must not be empty");
+    return DeleteApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -645,10 +742,20 @@ DeleteAuthorizerOutcome ApiGatewayV2Client::DeleteAuthorizer(const DeleteAuthori
     return DeleteAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAuthorizer", "Required field: ApiId, must not be empty");
+    return DeleteAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.AuthorizerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAuthorizer", "Required field: AuthorizerId, is not set");
     return DeleteAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AuthorizerId]", false));
+  }
+  if (request.GetAuthorizerId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAuthorizer", "Required field: AuthorizerId, must not be empty");
+    return DeleteAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AuthorizerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -670,6 +777,11 @@ DeleteCorsConfigurationOutcome ApiGatewayV2Client::DeleteCorsConfiguration(const
     return DeleteCorsConfigurationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCorsConfiguration", "Required field: ApiId, must not be empty");
+    return DeleteCorsConfigurationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -689,10 +801,20 @@ DeleteDeploymentOutcome ApiGatewayV2Client::DeleteDeployment(const DeleteDeploym
     return DeleteDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDeployment", "Required field: ApiId, must not be empty");
+    return DeleteDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.DeploymentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDeployment", "Required field: DeploymentId, is not set");
     return DeleteDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DeploymentId]", false));
+  }
+  if (request.GetDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDeployment", "Required field: DeploymentId, must not be empty");
+    return DeleteDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeploymentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -714,6 +836,11 @@ DeleteDomainNameOutcome ApiGatewayV2Client::DeleteDomainName(const DeleteDomainN
     return DeleteDomainNameOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomainName", "Required field: DomainName, must not be empty");
+    return DeleteDomainNameOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -732,10 +859,20 @@ DeleteIntegrationOutcome ApiGatewayV2Client::DeleteIntegration(const DeleteInteg
     return DeleteIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegration", "Required field: ApiId, must not be empty");
+    return DeleteIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.IntegrationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntegration", "Required field: IntegrationId, is not set");
     return DeleteIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [IntegrationId]", false));
+  }
+  if (request.GetIntegrationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegration", "Required field: IntegrationId, must not be empty");
+    return DeleteIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntegrationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -757,15 +894,31 @@ DeleteIntegrationResponseOutcome ApiGatewayV2Client::DeleteIntegrationResponse(c
     return DeleteIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegrationResponse", "Required field: ApiId, must not be empty");
+    return DeleteIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.IntegrationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntegrationResponse", "Required field: IntegrationId, is not set");
     return DeleteIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntegrationId]", false));
   }
+  if (request.GetIntegrationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegrationResponse", "Required field: IntegrationId, must not be empty");
+    return DeleteIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntegrationId] must not be empty", false));
+  }
   if (!request.IntegrationResponseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntegrationResponse", "Required field: IntegrationResponseId, is not set");
     return DeleteIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntegrationResponseId]", false));
+  }
+  if (request.GetIntegrationResponseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegrationResponse", "Required field: IntegrationResponseId, must not be empty");
+    return DeleteIntegrationResponseOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [IntegrationResponseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -789,10 +942,20 @@ DeleteModelOutcome ApiGatewayV2Client::DeleteModel(const DeleteModelRequest& req
     return DeleteModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteModel", "Required field: ApiId, must not be empty");
+    return DeleteModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.ModelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteModel", "Required field: ModelId, is not set");
     return DeleteModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ModelId]", false));
+  }
+  if (request.GetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteModel", "Required field: ModelId, must not be empty");
+    return DeleteModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -813,6 +976,11 @@ DeletePortalOutcome ApiGatewayV2Client::DeletePortal(const DeletePortalRequest& 
     return DeletePortalOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePortal", "Required field: PortalId, must not be empty");
+    return DeletePortalOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -829,6 +997,12 @@ DeletePortalProductOutcome ApiGatewayV2Client::DeletePortalProduct(const DeleteP
     AWS_LOGSTREAM_ERROR("DeletePortalProduct", "Required field: PortalProductId, is not set");
     return DeletePortalProductOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [PortalProductId]", false));
+  }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePortalProduct", "Required field: PortalProductId, must not be empty");
+    return DeletePortalProductOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [PortalProductId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -849,6 +1023,12 @@ DeletePortalProductSharingPolicyOutcome ApiGatewayV2Client::DeletePortalProductS
     return DeletePortalProductSharingPolicyOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalProductId]", false));
   }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePortalProductSharingPolicy", "Required field: PortalProductId, must not be empty");
+    return DeletePortalProductSharingPolicyOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [PortalProductId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -868,10 +1048,21 @@ DeleteProductPageOutcome ApiGatewayV2Client::DeleteProductPage(const DeleteProdu
     return DeleteProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [PortalProductId]", false));
   }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProductPage", "Required field: PortalProductId, must not be empty");
+    return DeleteProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [PortalProductId] must not be empty", false));
+  }
   if (!request.ProductPageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProductPage", "Required field: ProductPageId, is not set");
     return DeleteProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ProductPageId]", false));
+  }
+  if (request.GetProductPageId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProductPage", "Required field: ProductPageId, must not be empty");
+    return DeleteProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductPageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -894,10 +1085,22 @@ DeleteProductRestEndpointPageOutcome ApiGatewayV2Client::DeleteProductRestEndpoi
     return DeleteProductRestEndpointPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalProductId]", false));
   }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProductRestEndpointPage", "Required field: PortalProductId, must not be empty");
+    return DeleteProductRestEndpointPageOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [PortalProductId] must not be empty", false));
+  }
   if (!request.ProductRestEndpointPageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProductRestEndpointPage", "Required field: ProductRestEndpointPageId, is not set");
     return DeleteProductRestEndpointPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProductRestEndpointPageId]", false));
+  }
+  if (request.GetProductRestEndpointPageId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProductRestEndpointPage", "Required field: ProductRestEndpointPageId, must not be empty");
+    return DeleteProductRestEndpointPageOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ProductRestEndpointPageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -919,10 +1122,20 @@ DeleteRouteOutcome ApiGatewayV2Client::DeleteRoute(const DeleteRouteRequest& req
     return DeleteRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoute", "Required field: ApiId, must not be empty");
+    return DeleteRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.RouteIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRoute", "Required field: RouteId, is not set");
     return DeleteRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [RouteId]", false));
+  }
+  if (request.GetRouteId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoute", "Required field: RouteId, must not be empty");
+    return DeleteRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RouteId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -944,15 +1157,31 @@ DeleteRouteRequestParameterOutcome ApiGatewayV2Client::DeleteRouteRequestParamet
     return DeleteRouteRequestParameterOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRouteRequestParameter", "Required field: ApiId, must not be empty");
+    return DeleteRouteRequestParameterOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.RequestParameterKeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRouteRequestParameter", "Required field: RequestParameterKey, is not set");
     return DeleteRouteRequestParameterOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RequestParameterKey]", false));
   }
+  if (request.GetRequestParameterKey().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRouteRequestParameter", "Required field: RequestParameterKey, must not be empty");
+    return DeleteRouteRequestParameterOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [RequestParameterKey] must not be empty", false));
+  }
   if (!request.RouteIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRouteRequestParameter", "Required field: RouteId, is not set");
     return DeleteRouteRequestParameterOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RouteId]", false));
+  }
+  if (request.GetRouteId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRouteRequestParameter", "Required field: RouteId, must not be empty");
+    return DeleteRouteRequestParameterOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RouteId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -976,15 +1205,31 @@ DeleteRouteResponseOutcome ApiGatewayV2Client::DeleteRouteResponse(const DeleteR
     return DeleteRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRouteResponse", "Required field: ApiId, must not be empty");
+    return DeleteRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.RouteIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRouteResponse", "Required field: RouteId, is not set");
     return DeleteRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RouteId]", false));
   }
+  if (request.GetRouteId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRouteResponse", "Required field: RouteId, must not be empty");
+    return DeleteRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RouteId] must not be empty", false));
+  }
   if (!request.RouteResponseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRouteResponse", "Required field: RouteResponseId, is not set");
     return DeleteRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RouteResponseId]", false));
+  }
+  if (request.GetRouteResponseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRouteResponse", "Required field: RouteResponseId, must not be empty");
+    return DeleteRouteResponseOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [RouteResponseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1008,15 +1253,30 @@ DeleteRouteSettingsOutcome ApiGatewayV2Client::DeleteRouteSettings(const DeleteR
     return DeleteRouteSettingsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRouteSettings", "Required field: ApiId, must not be empty");
+    return DeleteRouteSettingsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.RouteKeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRouteSettings", "Required field: RouteKey, is not set");
     return DeleteRouteSettingsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RouteKey]", false));
   }
+  if (request.GetRouteKey().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRouteSettings", "Required field: RouteKey, must not be empty");
+    return DeleteRouteSettingsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RouteKey] must not be empty", false));
+  }
   if (!request.StageNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRouteSettings", "Required field: StageName, is not set");
     return DeleteRouteSettingsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [StageName]", false));
+  }
+  if (request.GetStageName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRouteSettings", "Required field: StageName, must not be empty");
+    return DeleteRouteSettingsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StageName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1040,10 +1300,20 @@ DeleteRoutingRuleOutcome ApiGatewayV2Client::DeleteRoutingRule(const DeleteRouti
     return DeleteRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoutingRule", "Required field: DomainName, must not be empty");
+    return DeleteRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RoutingRuleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRoutingRule", "Required field: RoutingRuleId, is not set");
     return DeleteRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [RoutingRuleId]", false));
+  }
+  if (request.GetRoutingRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoutingRule", "Required field: RoutingRuleId, must not be empty");
+    return DeleteRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RoutingRuleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1065,10 +1335,20 @@ DeleteStageOutcome ApiGatewayV2Client::DeleteStage(const DeleteStageRequest& req
     return DeleteStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteStage", "Required field: ApiId, must not be empty");
+    return DeleteStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.StageNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteStage", "Required field: StageName, is not set");
     return DeleteStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [StageName]", false));
+  }
+  if (request.GetStageName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteStage", "Required field: StageName, must not be empty");
+    return DeleteStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StageName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1089,6 +1369,11 @@ DeleteVpcLinkOutcome ApiGatewayV2Client::DeleteVpcLink(const DeleteVpcLinkReques
     return DeleteVpcLinkOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [VpcLinkId]", false));
   }
+  if (request.GetVpcLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVpcLink", "Required field: VpcLinkId, must not be empty");
+    return DeleteVpcLinkOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VpcLinkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1105,6 +1390,11 @@ DisablePortalOutcome ApiGatewayV2Client::DisablePortal(const DisablePortalReques
     AWS_LOGSTREAM_ERROR("DisablePortal", "Required field: PortalId, is not set");
     return DisablePortalOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [PortalId]", false));
+  }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisablePortal", "Required field: PortalId, must not be empty");
+    return DisablePortalOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1126,6 +1416,11 @@ ExportApiOutcome ApiGatewayV2Client::ExportApi(const ExportApiRequest& request) 
     return ExportApiOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportApi", "Required field: ApiId, must not be empty");
+    return ExportApiOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.OutputTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ExportApi", "Required field: OutputType, is not set");
     return ExportApiOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -1135,6 +1430,11 @@ ExportApiOutcome ApiGatewayV2Client::ExportApi(const ExportApiRequest& request) 
     AWS_LOGSTREAM_ERROR("ExportApi", "Required field: Specification, is not set");
     return ExportApiOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [Specification]", false));
+  }
+  if (request.GetSpecification().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportApi", "Required field: Specification, must not be empty");
+    return ExportApiOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Specification] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, ExportApi, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -1173,6 +1473,11 @@ GetApiOutcome ApiGatewayV2Client::GetApi(const GetApiRequest& request) const {
     return GetApiOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApi", "Required field: ApiId, must not be empty");
+    return GetApiOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1190,10 +1495,20 @@ GetApiMappingOutcome ApiGatewayV2Client::GetApiMapping(const GetApiMappingReques
     return GetApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ApiMappingId]", false));
   }
+  if (request.GetApiMappingId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApiMapping", "Required field: ApiMappingId, must not be empty");
+    return GetApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiMappingId] must not be empty", false));
+  }
   if (!request.DomainNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetApiMapping", "Required field: DomainName, is not set");
     return GetApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApiMapping", "Required field: DomainName, must not be empty");
+    return GetApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1213,6 +1528,11 @@ GetApiMappingsOutcome ApiGatewayV2Client::GetApiMappings(const GetApiMappingsReq
     AWS_LOGSTREAM_ERROR("GetApiMappings", "Required field: DomainName, is not set");
     return GetApiMappingsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApiMappings", "Required field: DomainName, must not be empty");
+    return GetApiMappingsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1242,10 +1562,20 @@ GetAuthorizerOutcome ApiGatewayV2Client::GetAuthorizer(const GetAuthorizerReques
     return GetAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAuthorizer", "Required field: ApiId, must not be empty");
+    return GetAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.AuthorizerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAuthorizer", "Required field: AuthorizerId, is not set");
     return GetAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AuthorizerId]", false));
+  }
+  if (request.GetAuthorizerId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAuthorizer", "Required field: AuthorizerId, must not be empty");
+    return GetAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AuthorizerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1266,6 +1596,11 @@ GetAuthorizersOutcome ApiGatewayV2Client::GetAuthorizers(const GetAuthorizersReq
     return GetAuthorizersOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAuthorizers", "Required field: ApiId, must not be empty");
+    return GetAuthorizersOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1284,10 +1619,20 @@ GetDeploymentOutcome ApiGatewayV2Client::GetDeployment(const GetDeploymentReques
     return GetDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: ApiId, must not be empty");
+    return GetDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.DeploymentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: DeploymentId, is not set");
     return GetDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DeploymentId]", false));
+  }
+  if (request.GetDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: DeploymentId, must not be empty");
+    return GetDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeploymentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1308,6 +1653,11 @@ GetDeploymentsOutcome ApiGatewayV2Client::GetDeployments(const GetDeploymentsReq
     return GetDeploymentsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeployments", "Required field: ApiId, must not be empty");
+    return GetDeploymentsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1325,6 +1675,11 @@ GetDomainNameOutcome ApiGatewayV2Client::GetDomainName(const GetDomainNameReques
     AWS_LOGSTREAM_ERROR("GetDomainName", "Required field: DomainName, is not set");
     return GetDomainNameOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainName", "Required field: DomainName, must not be empty");
+    return GetDomainNameOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1353,10 +1708,20 @@ GetIntegrationOutcome ApiGatewayV2Client::GetIntegration(const GetIntegrationReq
     return GetIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegration", "Required field: ApiId, must not be empty");
+    return GetIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.IntegrationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntegration", "Required field: IntegrationId, is not set");
     return GetIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [IntegrationId]", false));
+  }
+  if (request.GetIntegrationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegration", "Required field: IntegrationId, must not be empty");
+    return GetIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntegrationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1377,15 +1742,31 @@ GetIntegrationResponseOutcome ApiGatewayV2Client::GetIntegrationResponse(const G
     return GetIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegrationResponse", "Required field: ApiId, must not be empty");
+    return GetIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.IntegrationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntegrationResponse", "Required field: IntegrationId, is not set");
     return GetIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntegrationId]", false));
   }
+  if (request.GetIntegrationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegrationResponse", "Required field: IntegrationId, must not be empty");
+    return GetIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntegrationId] must not be empty", false));
+  }
   if (!request.IntegrationResponseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntegrationResponse", "Required field: IntegrationResponseId, is not set");
     return GetIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntegrationResponseId]", false));
+  }
+  if (request.GetIntegrationResponseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegrationResponse", "Required field: IntegrationResponseId, must not be empty");
+    return GetIntegrationResponseOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [IntegrationResponseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1409,10 +1790,20 @@ GetIntegrationResponsesOutcome ApiGatewayV2Client::GetIntegrationResponses(const
     return GetIntegrationResponsesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegrationResponses", "Required field: ApiId, must not be empty");
+    return GetIntegrationResponsesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.IntegrationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntegrationResponses", "Required field: IntegrationId, is not set");
     return GetIntegrationResponsesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntegrationId]", false));
+  }
+  if (request.GetIntegrationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegrationResponses", "Required field: IntegrationId, must not be empty");
+    return GetIntegrationResponsesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntegrationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1435,6 +1826,11 @@ GetIntegrationsOutcome ApiGatewayV2Client::GetIntegrations(const GetIntegrations
     return GetIntegrationsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegrations", "Required field: ApiId, must not be empty");
+    return GetIntegrationsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1454,10 +1850,20 @@ GetModelOutcome ApiGatewayV2Client::GetModel(const GetModelRequest& request) con
     return GetModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModel", "Required field: ApiId, must not be empty");
+    return GetModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApiId] must not be empty", false));
+  }
   if (!request.ModelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetModel", "Required field: ModelId, is not set");
     return GetModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ModelId]", false));
+  }
+  if (request.GetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModel", "Required field: ModelId, must not be empty");
+    return GetModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1478,10 +1884,20 @@ GetModelTemplateOutcome ApiGatewayV2Client::GetModelTemplate(const GetModelTempl
     return GetModelTemplateOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModelTemplate", "Required field: ApiId, must not be empty");
+    return GetModelTemplateOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.ModelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetModelTemplate", "Required field: ModelId, is not set");
     return GetModelTemplateOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ModelId]", false));
+  }
+  if (request.GetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModelTemplate", "Required field: ModelId, must not be empty");
+    return GetModelTemplateOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1504,6 +1920,11 @@ GetModelsOutcome ApiGatewayV2Client::GetModels(const GetModelsRequest& request) 
     return GetModelsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModels", "Required field: ApiId, must not be empty");
+    return GetModelsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1522,6 +1943,11 @@ GetPortalOutcome ApiGatewayV2Client::GetPortal(const GetPortalRequest& request) 
     return GetPortalOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPortal", "Required field: PortalId, must not be empty");
+    return GetPortalOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1538,6 +1964,12 @@ GetPortalProductOutcome ApiGatewayV2Client::GetPortalProduct(const GetPortalProd
     AWS_LOGSTREAM_ERROR("GetPortalProduct", "Required field: PortalProductId, is not set");
     return GetPortalProductOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [PortalProductId]", false));
+  }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPortalProduct", "Required field: PortalProductId, must not be empty");
+    return GetPortalProductOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [PortalProductId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1558,6 +1990,12 @@ GetPortalProductSharingPolicyOutcome ApiGatewayV2Client::GetPortalProductSharing
     return GetPortalProductSharingPolicyOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalProductId]", false));
   }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPortalProductSharingPolicy", "Required field: PortalProductId, must not be empty");
+    return GetPortalProductSharingPolicyOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [PortalProductId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1577,10 +2015,21 @@ GetProductPageOutcome ApiGatewayV2Client::GetProductPage(const GetProductPageReq
     return GetProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [PortalProductId]", false));
   }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProductPage", "Required field: PortalProductId, must not be empty");
+    return GetProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [PortalProductId] must not be empty", false));
+  }
   if (!request.ProductPageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProductPage", "Required field: ProductPageId, is not set");
     return GetProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProductPageId]", false));
+  }
+  if (request.GetProductPageId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProductPage", "Required field: ProductPageId, must not be empty");
+    return GetProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductPageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1601,10 +2050,22 @@ GetProductRestEndpointPageOutcome ApiGatewayV2Client::GetProductRestEndpointPage
     return GetProductRestEndpointPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalProductId]", false));
   }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProductRestEndpointPage", "Required field: PortalProductId, must not be empty");
+    return GetProductRestEndpointPageOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [PortalProductId] must not be empty", false));
+  }
   if (!request.ProductRestEndpointPageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProductRestEndpointPage", "Required field: ProductRestEndpointPageId, is not set");
     return GetProductRestEndpointPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProductRestEndpointPageId]", false));
+  }
+  if (request.GetProductRestEndpointPageId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProductRestEndpointPage", "Required field: ProductRestEndpointPageId, must not be empty");
+    return GetProductRestEndpointPageOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ProductRestEndpointPageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1626,10 +2087,20 @@ GetRouteOutcome ApiGatewayV2Client::GetRoute(const GetRouteRequest& request) con
     return GetRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRoute", "Required field: ApiId, must not be empty");
+    return GetRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApiId] must not be empty", false));
+  }
   if (!request.RouteIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRoute", "Required field: RouteId, is not set");
     return GetRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [RouteId]", false));
+  }
+  if (request.GetRouteId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRoute", "Required field: RouteId, must not be empty");
+    return GetRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [RouteId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1650,15 +2121,31 @@ GetRouteResponseOutcome ApiGatewayV2Client::GetRouteResponse(const GetRouteRespo
     return GetRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRouteResponse", "Required field: ApiId, must not be empty");
+    return GetRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.RouteIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRouteResponse", "Required field: RouteId, is not set");
     return GetRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [RouteId]", false));
   }
+  if (request.GetRouteId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRouteResponse", "Required field: RouteId, must not be empty");
+    return GetRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RouteId] must not be empty", false));
+  }
   if (!request.RouteResponseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRouteResponse", "Required field: RouteResponseId, is not set");
     return GetRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [RouteResponseId]", false));
+  }
+  if (request.GetRouteResponseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRouteResponse", "Required field: RouteResponseId, must not be empty");
+    return GetRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [RouteResponseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1682,10 +2169,20 @@ GetRouteResponsesOutcome ApiGatewayV2Client::GetRouteResponses(const GetRouteRes
     return GetRouteResponsesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRouteResponses", "Required field: ApiId, must not be empty");
+    return GetRouteResponsesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.RouteIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRouteResponses", "Required field: RouteId, is not set");
     return GetRouteResponsesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [RouteId]", false));
+  }
+  if (request.GetRouteId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRouteResponses", "Required field: RouteId, must not be empty");
+    return GetRouteResponsesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RouteId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1708,6 +2205,11 @@ GetRoutesOutcome ApiGatewayV2Client::GetRoutes(const GetRoutesRequest& request) 
     return GetRoutesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRoutes", "Required field: ApiId, must not be empty");
+    return GetRoutesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1726,10 +2228,20 @@ GetRoutingRuleOutcome ApiGatewayV2Client::GetRoutingRule(const GetRoutingRuleReq
     return GetRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRoutingRule", "Required field: DomainName, must not be empty");
+    return GetRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RoutingRuleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRoutingRule", "Required field: RoutingRuleId, is not set");
     return GetRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RoutingRuleId]", false));
+  }
+  if (request.GetRoutingRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRoutingRule", "Required field: RoutingRuleId, must not be empty");
+    return GetRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RoutingRuleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1750,10 +2262,20 @@ GetStageOutcome ApiGatewayV2Client::GetStage(const GetStageRequest& request) con
     return GetStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStage", "Required field: ApiId, must not be empty");
+    return GetStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApiId] must not be empty", false));
+  }
   if (!request.StageNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetStage", "Required field: StageName, is not set");
     return GetStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [StageName]", false));
+  }
+  if (request.GetStageName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStage", "Required field: StageName, must not be empty");
+    return GetStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [StageName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1774,6 +2296,11 @@ GetStagesOutcome ApiGatewayV2Client::GetStages(const GetStagesRequest& request) 
     return GetStagesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStages", "Required field: ApiId, must not be empty");
+    return GetStagesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1792,6 +2319,11 @@ GetTagsOutcome ApiGatewayV2Client::GetTags(const GetTagsRequest& request) const 
     return GetTagsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTags", "Required field: ResourceArn, must not be empty");
+    return GetTagsOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1808,6 +2340,11 @@ GetVpcLinkOutcome ApiGatewayV2Client::GetVpcLink(const GetVpcLinkRequest& reques
     AWS_LOGSTREAM_ERROR("GetVpcLink", "Required field: VpcLinkId, is not set");
     return GetVpcLinkOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [VpcLinkId]", false));
+  }
+  if (request.GetVpcLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVpcLink", "Required field: VpcLinkId, must not be empty");
+    return GetVpcLinkOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VpcLinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1867,6 +2404,12 @@ ListProductPagesOutcome ApiGatewayV2Client::ListProductPages(const ListProductPa
     return ListProductPagesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [PortalProductId]", false));
   }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProductPages", "Required field: PortalProductId, must not be empty");
+    return ListProductPagesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [PortalProductId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1887,6 +2430,12 @@ ListProductRestEndpointPagesOutcome ApiGatewayV2Client::ListProductRestEndpointP
     return ListProductRestEndpointPagesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalProductId]", false));
   }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProductRestEndpointPages", "Required field: PortalProductId, must not be empty");
+    return ListProductRestEndpointPagesOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [PortalProductId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1905,6 +2454,11 @@ ListRoutingRulesOutcome ApiGatewayV2Client::ListRoutingRules(const ListRoutingRu
     AWS_LOGSTREAM_ERROR("ListRoutingRules", "Required field: DomainName, is not set");
     return ListRoutingRulesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRoutingRules", "Required field: DomainName, must not be empty");
+    return ListRoutingRulesOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1925,6 +2479,11 @@ PreviewPortalOutcome ApiGatewayV2Client::PreviewPortal(const PreviewPortalReques
     return PreviewPortalOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("PreviewPortal", "Required field: PortalId, must not be empty");
+    return PreviewPortalOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1942,6 +2501,11 @@ PublishPortalOutcome ApiGatewayV2Client::PublishPortal(const PublishPortalReques
     AWS_LOGSTREAM_ERROR("PublishPortal", "Required field: PortalId, is not set");
     return PublishPortalOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [PortalId]", false));
+  }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("PublishPortal", "Required field: PortalId, must not be empty");
+    return PublishPortalOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1962,6 +2526,12 @@ PutPortalProductSharingPolicyOutcome ApiGatewayV2Client::PutPortalProductSharing
     return PutPortalProductSharingPolicyOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalProductId]", false));
   }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutPortalProductSharingPolicy", "Required field: PortalProductId, must not be empty");
+    return PutPortalProductSharingPolicyOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [PortalProductId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1981,10 +2551,20 @@ PutRoutingRuleOutcome ApiGatewayV2Client::PutRoutingRule(const PutRoutingRuleReq
     return PutRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutRoutingRule", "Required field: DomainName, must not be empty");
+    return PutRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RoutingRuleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutRoutingRule", "Required field: RoutingRuleId, is not set");
     return PutRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RoutingRuleId]", false));
+  }
+  if (request.GetRoutingRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutRoutingRule", "Required field: RoutingRuleId, must not be empty");
+    return PutRoutingRuleOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RoutingRuleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2005,6 +2585,11 @@ ReimportApiOutcome ApiGatewayV2Client::ReimportApi(const ReimportApiRequest& req
     return ReimportApiOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("ReimportApi", "Required field: ApiId, must not be empty");
+    return ReimportApiOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2022,10 +2607,20 @@ ResetAuthorizersCacheOutcome ApiGatewayV2Client::ResetAuthorizersCache(const Res
     return ResetAuthorizersCacheOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("ResetAuthorizersCache", "Required field: ApiId, must not be empty");
+    return ResetAuthorizersCacheOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.StageNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ResetAuthorizersCache", "Required field: StageName, is not set");
     return ResetAuthorizersCacheOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StageName]", false));
+  }
+  if (request.GetStageName().empty()) {
+    AWS_LOGSTREAM_ERROR("ResetAuthorizersCache", "Required field: StageName, must not be empty");
+    return ResetAuthorizersCacheOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StageName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2048,6 +2643,11 @@ TagResourceOutcome ApiGatewayV2Client::TagResource(const TagResourceRequest& req
     return TagResourceOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2064,6 +2664,11 @@ UntagResourceOutcome ApiGatewayV2Client::UntagResource(const UntagResourceReques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -2087,6 +2692,11 @@ UpdateApiOutcome ApiGatewayV2Client::UpdateApi(const UpdateApiRequest& request) 
     return UpdateApiOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApi", "Required field: ApiId, must not be empty");
+    return UpdateApiOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2104,10 +2714,20 @@ UpdateApiMappingOutcome ApiGatewayV2Client::UpdateApiMapping(const UpdateApiMapp
     return UpdateApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApiMappingId]", false));
   }
+  if (request.GetApiMappingId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApiMapping", "Required field: ApiMappingId, must not be empty");
+    return UpdateApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiMappingId] must not be empty", false));
+  }
   if (!request.DomainNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateApiMapping", "Required field: DomainName, is not set");
     return UpdateApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApiMapping", "Required field: DomainName, must not be empty");
+    return UpdateApiMappingOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2129,10 +2749,20 @@ UpdateAuthorizerOutcome ApiGatewayV2Client::UpdateAuthorizer(const UpdateAuthori
     return UpdateAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAuthorizer", "Required field: ApiId, must not be empty");
+    return UpdateAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.AuthorizerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAuthorizer", "Required field: AuthorizerId, is not set");
     return UpdateAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AuthorizerId]", false));
+  }
+  if (request.GetAuthorizerId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAuthorizer", "Required field: AuthorizerId, must not be empty");
+    return UpdateAuthorizerOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AuthorizerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2154,10 +2784,20 @@ UpdateDeploymentOutcome ApiGatewayV2Client::UpdateDeployment(const UpdateDeploym
     return UpdateDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDeployment", "Required field: ApiId, must not be empty");
+    return UpdateDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.DeploymentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDeployment", "Required field: DeploymentId, is not set");
     return UpdateDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DeploymentId]", false));
+  }
+  if (request.GetDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDeployment", "Required field: DeploymentId, must not be empty");
+    return UpdateDeploymentOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeploymentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2179,6 +2819,11 @@ UpdateDomainNameOutcome ApiGatewayV2Client::UpdateDomainName(const UpdateDomainN
     return UpdateDomainNameOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainName", "Required field: DomainName, must not be empty");
+    return UpdateDomainNameOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2197,10 +2842,20 @@ UpdateIntegrationOutcome ApiGatewayV2Client::UpdateIntegration(const UpdateInteg
     return UpdateIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegration", "Required field: ApiId, must not be empty");
+    return UpdateIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.IntegrationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntegration", "Required field: IntegrationId, is not set");
     return UpdateIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [IntegrationId]", false));
+  }
+  if (request.GetIntegrationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegration", "Required field: IntegrationId, must not be empty");
+    return UpdateIntegrationOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntegrationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2222,15 +2877,31 @@ UpdateIntegrationResponseOutcome ApiGatewayV2Client::UpdateIntegrationResponse(c
     return UpdateIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegrationResponse", "Required field: ApiId, must not be empty");
+    return UpdateIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.IntegrationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntegrationResponse", "Required field: IntegrationId, is not set");
     return UpdateIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntegrationId]", false));
   }
+  if (request.GetIntegrationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegrationResponse", "Required field: IntegrationId, must not be empty");
+    return UpdateIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntegrationId] must not be empty", false));
+  }
   if (!request.IntegrationResponseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntegrationResponse", "Required field: IntegrationResponseId, is not set");
     return UpdateIntegrationResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntegrationResponseId]", false));
+  }
+  if (request.GetIntegrationResponseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegrationResponse", "Required field: IntegrationResponseId, must not be empty");
+    return UpdateIntegrationResponseOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [IntegrationResponseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2254,10 +2925,20 @@ UpdateModelOutcome ApiGatewayV2Client::UpdateModel(const UpdateModelRequest& req
     return UpdateModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateModel", "Required field: ApiId, must not be empty");
+    return UpdateModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.ModelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateModel", "Required field: ModelId, is not set");
     return UpdateModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ModelId]", false));
+  }
+  if (request.GetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateModel", "Required field: ModelId, must not be empty");
+    return UpdateModelOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2278,6 +2959,11 @@ UpdatePortalOutcome ApiGatewayV2Client::UpdatePortal(const UpdatePortalRequest& 
     return UpdatePortalOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePortal", "Required field: PortalId, must not be empty");
+    return UpdatePortalOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2294,6 +2980,12 @@ UpdatePortalProductOutcome ApiGatewayV2Client::UpdatePortalProduct(const UpdateP
     AWS_LOGSTREAM_ERROR("UpdatePortalProduct", "Required field: PortalProductId, is not set");
     return UpdatePortalProductOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [PortalProductId]", false));
+  }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePortalProduct", "Required field: PortalProductId, must not be empty");
+    return UpdatePortalProductOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [PortalProductId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2313,10 +3005,21 @@ UpdateProductPageOutcome ApiGatewayV2Client::UpdateProductPage(const UpdateProdu
     return UpdateProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [PortalProductId]", false));
   }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProductPage", "Required field: PortalProductId, must not be empty");
+    return UpdateProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [PortalProductId] must not be empty", false));
+  }
   if (!request.ProductPageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateProductPage", "Required field: ProductPageId, is not set");
     return UpdateProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ProductPageId]", false));
+  }
+  if (request.GetProductPageId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProductPage", "Required field: ProductPageId, must not be empty");
+    return UpdateProductPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductPageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2339,10 +3042,22 @@ UpdateProductRestEndpointPageOutcome ApiGatewayV2Client::UpdateProductRestEndpoi
     return UpdateProductRestEndpointPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalProductId]", false));
   }
+  if (request.GetPortalProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProductRestEndpointPage", "Required field: PortalProductId, must not be empty");
+    return UpdateProductRestEndpointPageOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [PortalProductId] must not be empty", false));
+  }
   if (!request.ProductRestEndpointPageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateProductRestEndpointPage", "Required field: ProductRestEndpointPageId, is not set");
     return UpdateProductRestEndpointPageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
         ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProductRestEndpointPageId]", false));
+  }
+  if (request.GetProductRestEndpointPageId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProductRestEndpointPage", "Required field: ProductRestEndpointPageId, must not be empty");
+    return UpdateProductRestEndpointPageOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ProductRestEndpointPageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2364,10 +3079,20 @@ UpdateRouteOutcome ApiGatewayV2Client::UpdateRoute(const UpdateRouteRequest& req
     return UpdateRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRoute", "Required field: ApiId, must not be empty");
+    return UpdateRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.RouteIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRoute", "Required field: RouteId, is not set");
     return UpdateRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [RouteId]", false));
+  }
+  if (request.GetRouteId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRoute", "Required field: RouteId, must not be empty");
+    return UpdateRouteOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RouteId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2388,15 +3113,31 @@ UpdateRouteResponseOutcome ApiGatewayV2Client::UpdateRouteResponse(const UpdateR
     return UpdateRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRouteResponse", "Required field: ApiId, must not be empty");
+    return UpdateRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.RouteIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRouteResponse", "Required field: RouteId, is not set");
     return UpdateRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RouteId]", false));
   }
+  if (request.GetRouteId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRouteResponse", "Required field: RouteId, must not be empty");
+    return UpdateRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RouteId] must not be empty", false));
+  }
   if (!request.RouteResponseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRouteResponse", "Required field: RouteResponseId, is not set");
     return UpdateRouteResponseOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RouteResponseId]", false));
+  }
+  if (request.GetRouteResponseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRouteResponse", "Required field: RouteResponseId, must not be empty");
+    return UpdateRouteResponseOutcome(
+        Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [RouteResponseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2420,10 +3161,20 @@ UpdateStageOutcome ApiGatewayV2Client::UpdateStage(const UpdateStageRequest& req
     return UpdateStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApiId]", false));
   }
+  if (request.GetApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateStage", "Required field: ApiId, must not be empty");
+    return UpdateStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApiId] must not be empty", false));
+  }
   if (!request.StageNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateStage", "Required field: StageName, is not set");
     return UpdateStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [StageName]", false));
+  }
+  if (request.GetStageName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateStage", "Required field: StageName, must not be empty");
+    return UpdateStageOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StageName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2443,6 +3194,11 @@ UpdateVpcLinkOutcome ApiGatewayV2Client::UpdateVpcLink(const UpdateVpcLinkReques
     AWS_LOGSTREAM_ERROR("UpdateVpcLink", "Required field: VpcLinkId, is not set");
     return UpdateVpcLinkOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(ApiGatewayV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [VpcLinkId]", false));
+  }
+  if (request.GetVpcLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVpcLink", "Required field: VpcLinkId, must not be empty");
+    return UpdateVpcLinkOutcome(Aws::Client::AWSError<ApiGatewayV2Errors>(
+        ApiGatewayV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VpcLinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

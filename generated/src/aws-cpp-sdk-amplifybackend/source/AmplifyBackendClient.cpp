@@ -213,10 +213,21 @@ CloneBackendOutcome AmplifyBackendClient::CloneBackend(const CloneBackendRequest
     return CloneBackendOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CloneBackend", "Required field: AppId, must not be empty");
+    return CloneBackendOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CloneBackend", "Required field: BackendEnvironmentName, is not set");
     return CloneBackendOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("CloneBackend", "Required field: BackendEnvironmentName, must not be empty");
+    return CloneBackendOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -248,6 +259,11 @@ CreateBackendAPIOutcome AmplifyBackendClient::CreateBackendAPI(const CreateBacke
     return CreateBackendAPIOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBackendAPI", "Required field: AppId, must not be empty");
+    return CreateBackendAPIOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -266,6 +282,11 @@ CreateBackendAuthOutcome AmplifyBackendClient::CreateBackendAuth(const CreateBac
     AWS_LOGSTREAM_ERROR("CreateBackendAuth", "Required field: AppId, is not set");
     return CreateBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBackendAuth", "Required field: AppId, must not be empty");
+    return CreateBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -286,6 +307,11 @@ CreateBackendConfigOutcome AmplifyBackendClient::CreateBackendConfig(const Creat
     return CreateBackendConfigOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBackendConfig", "Required field: AppId, must not be empty");
+    return CreateBackendConfigOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -304,6 +330,11 @@ CreateBackendStorageOutcome AmplifyBackendClient::CreateBackendStorage(const Cre
     AWS_LOGSTREAM_ERROR("CreateBackendStorage", "Required field: AppId, is not set");
     return CreateBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBackendStorage", "Required field: AppId, must not be empty");
+    return CreateBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -324,6 +355,11 @@ CreateTokenOutcome AmplifyBackendClient::CreateToken(const CreateTokenRequest& r
     return CreateTokenOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateToken", "Required field: AppId, must not be empty");
+    return CreateTokenOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -342,10 +378,21 @@ DeleteBackendOutcome AmplifyBackendClient::DeleteBackend(const DeleteBackendRequ
     return DeleteBackendOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackend", "Required field: AppId, must not be empty");
+    return DeleteBackendOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBackend", "Required field: BackendEnvironmentName, is not set");
     return DeleteBackendOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackend", "Required field: BackendEnvironmentName, must not be empty");
+    return DeleteBackendOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -367,10 +414,21 @@ DeleteBackendAPIOutcome AmplifyBackendClient::DeleteBackendAPI(const DeleteBacke
     return DeleteBackendAPIOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackendAPI", "Required field: AppId, must not be empty");
+    return DeleteBackendAPIOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBackendAPI", "Required field: BackendEnvironmentName, is not set");
     return DeleteBackendAPIOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackendAPI", "Required field: BackendEnvironmentName, must not be empty");
+    return DeleteBackendAPIOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -393,10 +451,21 @@ DeleteBackendAuthOutcome AmplifyBackendClient::DeleteBackendAuth(const DeleteBac
     return DeleteBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackendAuth", "Required field: AppId, must not be empty");
+    return DeleteBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBackendAuth", "Required field: BackendEnvironmentName, is not set");
     return DeleteBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackendAuth", "Required field: BackendEnvironmentName, must not be empty");
+    return DeleteBackendAuthOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -419,10 +488,21 @@ DeleteBackendStorageOutcome AmplifyBackendClient::DeleteBackendStorage(const Del
     return DeleteBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackendStorage", "Required field: AppId, must not be empty");
+    return DeleteBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBackendStorage", "Required field: BackendEnvironmentName, is not set");
     return DeleteBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackendStorage", "Required field: BackendEnvironmentName, must not be empty");
+    return DeleteBackendStorageOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -445,10 +525,20 @@ DeleteTokenOutcome AmplifyBackendClient::DeleteToken(const DeleteTokenRequest& r
     return DeleteTokenOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteToken", "Required field: AppId, must not be empty");
+    return DeleteTokenOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteToken", "Required field: SessionId, is not set");
     return DeleteTokenOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteToken", "Required field: SessionId, must not be empty");
+    return DeleteTokenOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -470,10 +560,21 @@ GenerateBackendAPIModelsOutcome AmplifyBackendClient::GenerateBackendAPIModels(c
     return GenerateBackendAPIModelsOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GenerateBackendAPIModels", "Required field: AppId, must not be empty");
+    return GenerateBackendAPIModelsOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GenerateBackendAPIModels", "Required field: BackendEnvironmentName, is not set");
     return GenerateBackendAPIModelsOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("GenerateBackendAPIModels", "Required field: BackendEnvironmentName, must not be empty");
+    return GenerateBackendAPIModelsOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -496,6 +597,11 @@ GetBackendOutcome AmplifyBackendClient::GetBackend(const GetBackendRequest& requ
     return GetBackendOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackend", "Required field: AppId, must not be empty");
+    return GetBackendOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -514,10 +620,21 @@ GetBackendAPIOutcome AmplifyBackendClient::GetBackendAPI(const GetBackendAPIRequ
     return GetBackendAPIOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackendAPI", "Required field: AppId, must not be empty");
+    return GetBackendAPIOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBackendAPI", "Required field: BackendEnvironmentName, is not set");
     return GetBackendAPIOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackendAPI", "Required field: BackendEnvironmentName, must not be empty");
+    return GetBackendAPIOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -539,10 +656,21 @@ GetBackendAPIModelsOutcome AmplifyBackendClient::GetBackendAPIModels(const GetBa
     return GetBackendAPIModelsOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackendAPIModels", "Required field: AppId, must not be empty");
+    return GetBackendAPIModelsOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBackendAPIModels", "Required field: BackendEnvironmentName, is not set");
     return GetBackendAPIModelsOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackendAPIModels", "Required field: BackendEnvironmentName, must not be empty");
+    return GetBackendAPIModelsOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -565,10 +693,21 @@ GetBackendAuthOutcome AmplifyBackendClient::GetBackendAuth(const GetBackendAuthR
     return GetBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackendAuth", "Required field: AppId, must not be empty");
+    return GetBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBackendAuth", "Required field: BackendEnvironmentName, is not set");
     return GetBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackendAuth", "Required field: BackendEnvironmentName, must not be empty");
+    return GetBackendAuthOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -590,15 +729,31 @@ GetBackendJobOutcome AmplifyBackendClient::GetBackendJob(const GetBackendJobRequ
     return GetBackendJobOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackendJob", "Required field: AppId, must not be empty");
+    return GetBackendJobOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBackendJob", "Required field: BackendEnvironmentName, is not set");
     return GetBackendJobOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BackendEnvironmentName]", false));
   }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackendJob", "Required field: BackendEnvironmentName, must not be empty");
+    return GetBackendJobOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBackendJob", "Required field: JobId, is not set");
     return GetBackendJobOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackendJob", "Required field: JobId, must not be empty");
+    return GetBackendJobOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -620,10 +775,21 @@ GetBackendStorageOutcome AmplifyBackendClient::GetBackendStorage(const GetBacken
     return GetBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackendStorage", "Required field: AppId, must not be empty");
+    return GetBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBackendStorage", "Required field: BackendEnvironmentName, is not set");
     return GetBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackendStorage", "Required field: BackendEnvironmentName, must not be empty");
+    return GetBackendStorageOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -646,10 +812,20 @@ GetTokenOutcome AmplifyBackendClient::GetToken(const GetTokenRequest& request) c
     return GetTokenOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetToken", "Required field: AppId, must not be empty");
+    return GetTokenOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetToken", "Required field: SessionId, is not set");
     return GetTokenOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetToken", "Required field: SessionId, must not be empty");
+    return GetTokenOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -670,10 +846,21 @@ ImportBackendAuthOutcome AmplifyBackendClient::ImportBackendAuth(const ImportBac
     return ImportBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ImportBackendAuth", "Required field: AppId, must not be empty");
+    return ImportBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ImportBackendAuth", "Required field: BackendEnvironmentName, is not set");
     return ImportBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("ImportBackendAuth", "Required field: BackendEnvironmentName, must not be empty");
+    return ImportBackendAuthOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -696,10 +883,21 @@ ImportBackendStorageOutcome AmplifyBackendClient::ImportBackendStorage(const Imp
     return ImportBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ImportBackendStorage", "Required field: AppId, must not be empty");
+    return ImportBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ImportBackendStorage", "Required field: BackendEnvironmentName, is not set");
     return ImportBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("ImportBackendStorage", "Required field: BackendEnvironmentName, must not be empty");
+    return ImportBackendStorageOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -722,10 +920,21 @@ ListBackendJobsOutcome AmplifyBackendClient::ListBackendJobs(const ListBackendJo
     return ListBackendJobsOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBackendJobs", "Required field: AppId, must not be empty");
+    return ListBackendJobsOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListBackendJobs", "Required field: BackendEnvironmentName, is not set");
     return ListBackendJobsOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBackendJobs", "Required field: BackendEnvironmentName, must not be empty");
+    return ListBackendJobsOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -757,6 +966,11 @@ RemoveAllBackendsOutcome AmplifyBackendClient::RemoveAllBackends(const RemoveAll
     return RemoveAllBackendsOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveAllBackends", "Required field: AppId, must not be empty");
+    return RemoveAllBackendsOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -775,6 +989,11 @@ RemoveBackendConfigOutcome AmplifyBackendClient::RemoveBackendConfig(const Remov
     AWS_LOGSTREAM_ERROR("RemoveBackendConfig", "Required field: AppId, is not set");
     return RemoveBackendConfigOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveBackendConfig", "Required field: AppId, must not be empty");
+    return RemoveBackendConfigOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -795,10 +1014,21 @@ UpdateBackendAPIOutcome AmplifyBackendClient::UpdateBackendAPI(const UpdateBacke
     return UpdateBackendAPIOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBackendAPI", "Required field: AppId, must not be empty");
+    return UpdateBackendAPIOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBackendAPI", "Required field: BackendEnvironmentName, is not set");
     return UpdateBackendAPIOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBackendAPI", "Required field: BackendEnvironmentName, must not be empty");
+    return UpdateBackendAPIOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -820,10 +1050,21 @@ UpdateBackendAuthOutcome AmplifyBackendClient::UpdateBackendAuth(const UpdateBac
     return UpdateBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBackendAuth", "Required field: AppId, must not be empty");
+    return UpdateBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBackendAuth", "Required field: BackendEnvironmentName, is not set");
     return UpdateBackendAuthOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBackendAuth", "Required field: BackendEnvironmentName, must not be empty");
+    return UpdateBackendAuthOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -845,6 +1086,11 @@ UpdateBackendConfigOutcome AmplifyBackendClient::UpdateBackendConfig(const Updat
     return UpdateBackendConfigOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBackendConfig", "Required field: AppId, must not be empty");
+    return UpdateBackendConfigOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -864,15 +1110,31 @@ UpdateBackendJobOutcome AmplifyBackendClient::UpdateBackendJob(const UpdateBacke
     return UpdateBackendJobOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBackendJob", "Required field: AppId, must not be empty");
+    return UpdateBackendJobOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBackendJob", "Required field: BackendEnvironmentName, is not set");
     return UpdateBackendJobOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [BackendEnvironmentName]", false));
   }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBackendJob", "Required field: BackendEnvironmentName, must not be empty");
+    return UpdateBackendJobOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBackendJob", "Required field: JobId, is not set");
     return UpdateBackendJobOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBackendJob", "Required field: JobId, must not be empty");
+    return UpdateBackendJobOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -895,10 +1157,21 @@ UpdateBackendStorageOutcome AmplifyBackendClient::UpdateBackendStorage(const Upd
     return UpdateBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBackendStorage", "Required field: AppId, must not be empty");
+    return UpdateBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
+        AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.BackendEnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBackendStorage", "Required field: BackendEnvironmentName, is not set");
     return UpdateBackendStorageOutcome(Aws::Client::AWSError<AmplifyBackendErrors>(
         AmplifyBackendErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackendEnvironmentName]", false));
+  }
+  if (request.GetBackendEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBackendStorage", "Required field: BackendEnvironmentName, must not be empty");
+    return UpdateBackendStorageOutcome(
+        Aws::Client::AWSError<AmplifyBackendErrors>(AmplifyBackendErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [BackendEnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

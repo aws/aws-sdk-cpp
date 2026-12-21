@@ -282,10 +282,20 @@ BatchCreateTopicReviewedAnswerOutcome QuickSightClient::BatchCreateTopicReviewed
     return BatchCreateTopicReviewedAnswerOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchCreateTopicReviewedAnswer", "Required field: AwsAccountId, must not be empty");
+    return BatchCreateTopicReviewedAnswerOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.TopicIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchCreateTopicReviewedAnswer", "Required field: TopicId, is not set");
     return BatchCreateTopicReviewedAnswerOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TopicId]", false));
+  }
+  if (request.GetTopicId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchCreateTopicReviewedAnswer", "Required field: TopicId, must not be empty");
+    return BatchCreateTopicReviewedAnswerOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TopicId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -308,6 +318,11 @@ BatchDeleteKnowledgeBaseOutcome QuickSightClient::BatchDeleteKnowledgeBase(const
     return BatchDeleteKnowledgeBaseOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteKnowledgeBase", "Required field: AwsAccountId, must not be empty");
+    return BatchDeleteKnowledgeBaseOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -327,6 +342,11 @@ BatchDeletePolicyAssignmentByPolicyOutcome QuickSightClient::BatchDeletePolicyAs
     AWS_LOGSTREAM_ERROR("BatchDeletePolicyAssignmentByPolicy", "Required field: AccountId, is not set");
     return BatchDeletePolicyAssignmentByPolicyOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeletePolicyAssignmentByPolicy", "Required field: AccountId, must not be empty");
+    return BatchDeletePolicyAssignmentByPolicyOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -348,10 +368,20 @@ BatchDeleteTopicReviewedAnswerOutcome QuickSightClient::BatchDeleteTopicReviewed
     return BatchDeleteTopicReviewedAnswerOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteTopicReviewedAnswer", "Required field: AwsAccountId, must not be empty");
+    return BatchDeleteTopicReviewedAnswerOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.TopicIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchDeleteTopicReviewedAnswer", "Required field: TopicId, is not set");
     return BatchDeleteTopicReviewedAnswerOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TopicId]", false));
+  }
+  if (request.GetTopicId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteTopicReviewedAnswer", "Required field: TopicId, must not be empty");
+    return BatchDeleteTopicReviewedAnswerOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TopicId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -374,6 +404,11 @@ BatchDescribeUserLimitsOutcome QuickSightClient::BatchDescribeUserLimits(const B
     return BatchDescribeUserLimitsOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDescribeUserLimits", "Required field: AccountId, must not be empty");
+    return BatchDescribeUserLimitsOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -394,6 +429,11 @@ BatchPutPolicyAssignmentByPolicyOutcome QuickSightClient::BatchPutPolicyAssignme
     return BatchPutPolicyAssignmentByPolicyOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchPutPolicyAssignmentByPolicy", "Required field: AccountId, must not be empty");
+    return BatchPutPolicyAssignmentByPolicyOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -413,15 +453,30 @@ CancelIngestionOutcome QuickSightClient::CancelIngestion(const CancelIngestionRe
     return CancelIngestionOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelIngestion", "Required field: AwsAccountId, must not be empty");
+    return CancelIngestionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.DataSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelIngestion", "Required field: DataSetId, is not set");
     return CancelIngestionOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelIngestion", "Required field: DataSetId, must not be empty");
+    return CancelIngestionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
   if (!request.IngestionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelIngestion", "Required field: IngestionId, is not set");
     return CancelIngestionOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [IngestionId]", false));
+  }
+  if (request.GetIngestionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelIngestion", "Required field: IngestionId, must not be empty");
+    return CancelIngestionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IngestionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -446,6 +501,11 @@ CreateAccessControlApplicationOutcome QuickSightClient::CreateAccessControlAppli
     return CreateAccessControlApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAccessControlApplication", "Required field: AwsAccountId, must not be empty");
+    return CreateAccessControlApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -466,10 +526,20 @@ CreateAccessControlApplicationSecretOutcome QuickSightClient::CreateAccessContro
     return CreateAccessControlApplicationSecretOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAccessControlApplicationSecret", "Required field: AwsAccountId, must not be empty");
+    return CreateAccessControlApplicationSecretOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.ApplicationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAccessControlApplicationSecret", "Required field: ApplicationId, is not set");
     return CreateAccessControlApplicationSecretOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAccessControlApplicationSecret", "Required field: ApplicationId, must not be empty");
+    return CreateAccessControlApplicationSecretOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -492,6 +562,11 @@ CreateAccountCustomizationOutcome QuickSightClient::CreateAccountCustomization(c
     return CreateAccountCustomizationOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAccountCustomization", "Required field: AwsAccountId, must not be empty");
+    return CreateAccountCustomizationOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -511,6 +586,11 @@ CreateAccountSubscriptionOutcome QuickSightClient::CreateAccountSubscription(con
     return CreateAccountSubscriptionOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAccountSubscription", "Required field: AwsAccountId, must not be empty");
+    return CreateAccountSubscriptionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -528,6 +608,11 @@ CreateActionConnectorOutcome QuickSightClient::CreateActionConnector(const Creat
     AWS_LOGSTREAM_ERROR("CreateActionConnector", "Required field: AwsAccountId, is not set");
     return CreateActionConnectorOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AwsAccountId]", false));
+  }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateActionConnector", "Required field: AwsAccountId, must not be empty");
+    return CreateActionConnectorOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -548,6 +633,11 @@ CreateAgentOutcome QuickSightClient::CreateAgent(const CreateAgentRequest& reque
     return CreateAgentOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAgent", "Required field: AwsAccountId, must not be empty");
+    return CreateAgentOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -566,10 +656,20 @@ CreateAnalysisOutcome QuickSightClient::CreateAnalysis(const CreateAnalysisReque
     return CreateAnalysisOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAnalysis", "Required field: AwsAccountId, must not be empty");
+    return CreateAnalysisOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.AnalysisIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAnalysis", "Required field: AnalysisId, is not set");
     return CreateAnalysisOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AnalysisId]", false));
+  }
+  if (request.GetAnalysisId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAnalysis", "Required field: AnalysisId, must not be empty");
+    return CreateAnalysisOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AnalysisId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -601,10 +701,20 @@ CreateBrandOutcome QuickSightClient::CreateBrand(const CreateBrandRequest& reque
     return CreateBrandOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBrand", "Required field: AwsAccountId, must not be empty");
+    return CreateBrandOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.BrandIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateBrand", "Required field: BrandId, is not set");
     return CreateBrandOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [BrandId]", false));
+  }
+  if (request.GetBrandId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBrand", "Required field: BrandId, must not be empty");
+    return CreateBrandOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [BrandId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -625,6 +735,11 @@ CreateCustomPermissionsOutcome QuickSightClient::CreateCustomPermissions(const C
     return CreateCustomPermissionsOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCustomPermissions", "Required field: AwsAccountId, must not be empty");
+    return CreateCustomPermissionsOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -644,10 +759,20 @@ CreateDashboardOutcome QuickSightClient::CreateDashboard(const CreateDashboardRe
     return CreateDashboardOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDashboard", "Required field: AwsAccountId, must not be empty");
+    return CreateDashboardOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.DashboardIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateDashboard", "Required field: DashboardId, is not set");
     return CreateDashboardOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DashboardId]", false));
+  }
+  if (request.GetDashboardId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDashboard", "Required field: DashboardId, must not be empty");
+    return CreateDashboardOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DashboardId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -669,6 +794,11 @@ CreateDataSetOutcome QuickSightClient::CreateDataSet(const CreateDataSetRequest&
     return CreateDataSetOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataSet", "Required field: AwsAccountId, must not be empty");
+    return CreateDataSetOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -686,6 +816,11 @@ CreateDataSourceOutcome QuickSightClient::CreateDataSource(const CreateDataSourc
     AWS_LOGSTREAM_ERROR("CreateDataSource", "Required field: AwsAccountId, is not set");
     return CreateDataSourceOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AwsAccountId]", false));
+  }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataSource", "Required field: AwsAccountId, must not be empty");
+    return CreateDataSourceOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -706,10 +841,20 @@ CreateDlpSettingOutcome QuickSightClient::CreateDlpSetting(const CreateDlpSettin
     return CreateDlpSettingOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDlpSetting", "Required field: AwsAccountId, must not be empty");
+    return CreateDlpSettingOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.DlpSettingIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateDlpSetting", "Required field: DlpSettingId, is not set");
     return CreateDlpSettingOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DlpSettingId]", false));
+  }
+  if (request.GetDlpSettingId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDlpSetting", "Required field: DlpSettingId, must not be empty");
+    return CreateDlpSettingOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DlpSettingId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -731,6 +876,11 @@ CreateFlowOutcome QuickSightClient::CreateFlow(const CreateFlowRequest& request)
     return CreateFlowOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFlow", "Required field: AwsAccountId, must not be empty");
+    return CreateFlowOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -749,10 +899,20 @@ CreateFolderOutcome QuickSightClient::CreateFolder(const CreateFolderRequest& re
     return CreateFolderOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFolder", "Required field: AwsAccountId, must not be empty");
+    return CreateFolderOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.FolderIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateFolder", "Required field: FolderId, is not set");
     return CreateFolderOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [FolderId]", false));
+  }
+  if (request.GetFolderId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFolder", "Required field: FolderId, must not be empty");
+    return CreateFolderOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [FolderId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -773,15 +933,30 @@ CreateFolderMembershipOutcome QuickSightClient::CreateFolderMembership(const Cre
     return CreateFolderMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFolderMembership", "Required field: AwsAccountId, must not be empty");
+    return CreateFolderMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.FolderIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateFolderMembership", "Required field: FolderId, is not set");
     return CreateFolderMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FolderId]", false));
   }
+  if (request.GetFolderId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFolderMembership", "Required field: FolderId, must not be empty");
+    return CreateFolderMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FolderId] must not be empty", false));
+  }
   if (!request.MemberIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateFolderMembership", "Required field: MemberId, is not set");
     return CreateFolderMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [MemberId]", false));
+  }
+  if (request.GetMemberId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFolderMembership", "Required field: MemberId, must not be empty");
+    return CreateFolderMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MemberId] must not be empty", false));
   }
   if (!request.MemberTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateFolderMembership", "Required field: MemberType, is not set");
@@ -811,10 +986,20 @@ CreateGroupOutcome QuickSightClient::CreateGroup(const CreateGroupRequest& reque
     return CreateGroupOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGroup", "Required field: AwsAccountId, must not be empty");
+    return CreateGroupOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateGroup", "Required field: Namespace, is not set");
     return CreateGroupOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGroup", "Required field: Namespace, must not be empty");
+    return CreateGroupOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -836,20 +1021,40 @@ CreateGroupMembershipOutcome QuickSightClient::CreateGroupMembership(const Creat
     return CreateGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [MemberName]", false));
   }
+  if (request.GetMemberName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGroupMembership", "Required field: MemberName, must not be empty");
+    return CreateGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MemberName] must not be empty", false));
+  }
   if (!request.GroupNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateGroupMembership", "Required field: GroupName, is not set");
     return CreateGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [GroupName]", false));
+  }
+  if (request.GetGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGroupMembership", "Required field: GroupName, must not be empty");
+    return CreateGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupName] must not be empty", false));
   }
   if (!request.AwsAccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateGroupMembership", "Required field: AwsAccountId, is not set");
     return CreateGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGroupMembership", "Required field: AwsAccountId, must not be empty");
+    return CreateGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateGroupMembership", "Required field: Namespace, is not set");
     return CreateGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGroupMembership", "Required field: Namespace, must not be empty");
+    return CreateGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -875,10 +1080,20 @@ CreateIAMPolicyAssignmentOutcome QuickSightClient::CreateIAMPolicyAssignment(con
     return CreateIAMPolicyAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIAMPolicyAssignment", "Required field: AwsAccountId, must not be empty");
+    return CreateIAMPolicyAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateIAMPolicyAssignment", "Required field: Namespace, is not set");
     return CreateIAMPolicyAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIAMPolicyAssignment", "Required field: Namespace, must not be empty");
+    return CreateIAMPolicyAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -901,6 +1116,11 @@ CreateInboundConnectorOutcome QuickSightClient::CreateInboundConnector(const Cre
     return CreateInboundConnectorOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateInboundConnector", "Required field: AwsAccountId, must not be empty");
+    return CreateInboundConnectorOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -920,15 +1140,30 @@ CreateIngestionOutcome QuickSightClient::CreateIngestion(const CreateIngestionRe
     return CreateIngestionOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIngestion", "Required field: DataSetId, must not be empty");
+    return CreateIngestionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
   if (!request.IngestionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateIngestion", "Required field: IngestionId, is not set");
     return CreateIngestionOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [IngestionId]", false));
   }
+  if (request.GetIngestionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIngestion", "Required field: IngestionId, must not be empty");
+    return CreateIngestionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IngestionId] must not be empty", false));
+  }
   if (!request.AwsAccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateIngestion", "Required field: AwsAccountId, is not set");
     return CreateIngestionOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AwsAccountId]", false));
+  }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIngestion", "Required field: AwsAccountId, must not be empty");
+    return CreateIngestionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -952,6 +1187,11 @@ CreateKnowledgeBaseOutcome QuickSightClient::CreateKnowledgeBase(const CreateKno
     return CreateKnowledgeBaseOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateKnowledgeBase", "Required field: AwsAccountId, must not be empty");
+    return CreateKnowledgeBaseOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -972,10 +1212,20 @@ CreateKnowledgeBaseRefreshScheduleOutcome QuickSightClient::CreateKnowledgeBaseR
     return CreateKnowledgeBaseRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateKnowledgeBaseRefreshSchedule", "Required field: AwsAccountId, must not be empty");
+    return CreateKnowledgeBaseRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateKnowledgeBaseRefreshSchedule", "Required field: KnowledgeBaseId, is not set");
     return CreateKnowledgeBaseRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateKnowledgeBaseRefreshSchedule", "Required field: KnowledgeBaseId, must not be empty");
+    return CreateKnowledgeBaseRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -998,6 +1248,11 @@ CreateLimitsProfileOutcome QuickSightClient::CreateLimitsProfile(const CreateLim
     return CreateLimitsProfileOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLimitsProfile", "Required field: AccountId, must not be empty");
+    return CreateLimitsProfileOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1016,6 +1271,11 @@ CreateNamespaceOutcome QuickSightClient::CreateNamespace(const CreateNamespaceRe
     AWS_LOGSTREAM_ERROR("CreateNamespace", "Required field: AwsAccountId, is not set");
     return CreateNamespaceOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AwsAccountId]", false));
+  }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateNamespace", "Required field: AwsAccountId, must not be empty");
+    return CreateNamespaceOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1036,6 +1296,11 @@ CreateOAuthClientApplicationOutcome QuickSightClient::CreateOAuthClientApplicati
     return CreateOAuthClientApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateOAuthClientApplication", "Required field: AwsAccountId, must not be empty");
+    return CreateOAuthClientApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1055,10 +1320,20 @@ CreateRefreshScheduleOutcome QuickSightClient::CreateRefreshSchedule(const Creat
     return CreateRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRefreshSchedule", "Required field: DataSetId, must not be empty");
+    return CreateRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
   if (!request.AwsAccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateRefreshSchedule", "Required field: AwsAccountId, is not set");
     return CreateRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AwsAccountId]", false));
+  }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRefreshSchedule", "Required field: AwsAccountId, must not be empty");
+    return CreateRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1081,15 +1356,30 @@ CreateRoleMembershipOutcome QuickSightClient::CreateRoleMembership(const CreateR
     return CreateRoleMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MemberName]", false));
   }
+  if (request.GetMemberName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRoleMembership", "Required field: MemberName, must not be empty");
+    return CreateRoleMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MemberName] must not be empty", false));
+  }
   if (!request.AwsAccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateRoleMembership", "Required field: AwsAccountId, is not set");
     return CreateRoleMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRoleMembership", "Required field: AwsAccountId, must not be empty");
+    return CreateRoleMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateRoleMembership", "Required field: Namespace, is not set");
     return CreateRoleMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRoleMembership", "Required field: Namespace, must not be empty");
+    return CreateRoleMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
   }
   if (!request.RoleHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateRoleMembership", "Required field: Role, is not set");
@@ -1120,6 +1410,11 @@ CreateSpaceOutcome QuickSightClient::CreateSpace(const CreateSpaceRequest& reque
     return CreateSpaceOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSpace", "Required field: AwsAccountId, must not be empty");
+    return CreateSpaceOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1138,10 +1433,20 @@ CreateTemplateOutcome QuickSightClient::CreateTemplate(const CreateTemplateReque
     return CreateTemplateOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTemplate", "Required field: AwsAccountId, must not be empty");
+    return CreateTemplateOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.TemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateTemplate", "Required field: TemplateId, is not set");
     return CreateTemplateOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [TemplateId]", false));
+  }
+  if (request.GetTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTemplate", "Required field: TemplateId, must not be empty");
+    return CreateTemplateOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1162,15 +1467,30 @@ CreateTemplateAliasOutcome QuickSightClient::CreateTemplateAlias(const CreateTem
     return CreateTemplateAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTemplateAlias", "Required field: AwsAccountId, must not be empty");
+    return CreateTemplateAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.TemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateTemplateAlias", "Required field: TemplateId, is not set");
     return CreateTemplateAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [TemplateId]", false));
   }
+  if (request.GetTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTemplateAlias", "Required field: TemplateId, must not be empty");
+    return CreateTemplateAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateId] must not be empty", false));
+  }
   if (!request.AliasNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateTemplateAlias", "Required field: AliasName, is not set");
     return CreateTemplateAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AliasName]", false));
+  }
+  if (request.GetAliasName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTemplateAlias", "Required field: AliasName, must not be empty");
+    return CreateTemplateAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AliasName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1194,10 +1514,20 @@ CreateThemeOutcome QuickSightClient::CreateTheme(const CreateThemeRequest& reque
     return CreateThemeOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTheme", "Required field: AwsAccountId, must not be empty");
+    return CreateThemeOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.ThemeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateTheme", "Required field: ThemeId, is not set");
     return CreateThemeOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ThemeId]", false));
+  }
+  if (request.GetThemeId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTheme", "Required field: ThemeId, must not be empty");
+    return CreateThemeOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ThemeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1218,15 +1548,30 @@ CreateThemeAliasOutcome QuickSightClient::CreateThemeAlias(const CreateThemeAlia
     return CreateThemeAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateThemeAlias", "Required field: AwsAccountId, must not be empty");
+    return CreateThemeAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.ThemeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateThemeAlias", "Required field: ThemeId, is not set");
     return CreateThemeAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ThemeId]", false));
   }
+  if (request.GetThemeId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateThemeAlias", "Required field: ThemeId, must not be empty");
+    return CreateThemeAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThemeId] must not be empty", false));
+  }
   if (!request.AliasNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateThemeAlias", "Required field: AliasName, is not set");
     return CreateThemeAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AliasName]", false));
+  }
+  if (request.GetAliasName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateThemeAlias", "Required field: AliasName, must not be empty");
+    return CreateThemeAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AliasName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1250,6 +1595,11 @@ CreateTopicOutcome QuickSightClient::CreateTopic(const CreateTopicRequest& reque
     return CreateTopicOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTopic", "Required field: AwsAccountId, must not be empty");
+    return CreateTopicOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1268,10 +1618,20 @@ CreateTopicRefreshScheduleOutcome QuickSightClient::CreateTopicRefreshSchedule(c
     return CreateTopicRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTopicRefreshSchedule", "Required field: AwsAccountId, must not be empty");
+    return CreateTopicRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.TopicIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateTopicRefreshSchedule", "Required field: TopicId, is not set");
     return CreateTopicRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TopicId]", false));
+  }
+  if (request.GetTopicId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTopicRefreshSchedule", "Required field: TopicId, must not be empty");
+    return CreateTopicRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TopicId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1294,6 +1654,11 @@ CreateTopicV2Outcome QuickSightClient::CreateTopicV2(const CreateTopicV2Request&
     return CreateTopicV2Outcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTopicV2", "Required field: AwsAccountId, must not be empty");
+    return CreateTopicV2Outcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1311,6 +1676,11 @@ CreateVPCConnectionOutcome QuickSightClient::CreateVPCConnection(const CreateVPC
     AWS_LOGSTREAM_ERROR("CreateVPCConnection", "Required field: AwsAccountId, is not set");
     return CreateVPCConnectionOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AwsAccountId]", false));
+  }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateVPCConnection", "Required field: AwsAccountId, must not be empty");
+    return CreateVPCConnectionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1332,6 +1702,11 @@ DeleteAccessControlApplicationOutcome QuickSightClient::DeleteAccessControlAppli
     return DeleteAccessControlApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessControlApplication", "Required field: AwsAccountId, must not be empty");
+    return DeleteAccessControlApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1352,15 +1727,30 @@ DeleteAccessControlApplicationSecretOutcome QuickSightClient::DeleteAccessContro
     return DeleteAccessControlApplicationSecretOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessControlApplicationSecret", "Required field: AwsAccountId, must not be empty");
+    return DeleteAccessControlApplicationSecretOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.ApplicationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAccessControlApplicationSecret", "Required field: ApplicationId, is not set");
     return DeleteAccessControlApplicationSecretOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessControlApplicationSecret", "Required field: ApplicationId, must not be empty");
+    return DeleteAccessControlApplicationSecretOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ClientSecretIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAccessControlApplicationSecret", "Required field: ClientSecretId, is not set");
     return DeleteAccessControlApplicationSecretOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClientSecretId]", false));
+  }
+  if (request.GetClientSecretId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessControlApplicationSecret", "Required field: ClientSecretId, must not be empty");
+    return DeleteAccessControlApplicationSecretOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClientSecretId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1385,6 +1775,11 @@ DeleteAccountCustomPermissionOutcome QuickSightClient::DeleteAccountCustomPermis
     return DeleteAccountCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccountCustomPermission", "Required field: AwsAccountId, must not be empty");
+    return DeleteAccountCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1403,6 +1798,11 @@ DeleteAccountCustomizationOutcome QuickSightClient::DeleteAccountCustomization(c
     AWS_LOGSTREAM_ERROR("DeleteAccountCustomization", "Required field: AwsAccountId, is not set");
     return DeleteAccountCustomizationOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
+  }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccountCustomization", "Required field: AwsAccountId, must not be empty");
+    return DeleteAccountCustomizationOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1423,6 +1823,11 @@ DeleteAccountSubscriptionOutcome QuickSightClient::DeleteAccountSubscription(con
     return DeleteAccountSubscriptionOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccountSubscription", "Required field: AwsAccountId, must not be empty");
+    return DeleteAccountSubscriptionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1441,10 +1846,21 @@ DeleteActionConnectorOutcome QuickSightClient::DeleteActionConnector(const Delet
     return DeleteActionConnectorOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteActionConnector", "Required field: AwsAccountId, must not be empty");
+    return DeleteActionConnectorOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.ActionConnectorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteActionConnector", "Required field: ActionConnectorId, is not set");
     return DeleteActionConnectorOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ActionConnectorId]", false));
+  }
+  if (request.GetActionConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteActionConnector", "Required field: ActionConnectorId, must not be empty");
+    return DeleteActionConnectorOutcome(
+        Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ActionConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1466,10 +1882,20 @@ DeleteAgentOutcome QuickSightClient::DeleteAgent(const DeleteAgentRequest& reque
     return DeleteAgentOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgent", "Required field: AgentId, must not be empty");
+    return DeleteAgentOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AwsAccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAgent", "Required field: AwsAccountId, is not set");
     return DeleteAgentOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AwsAccountId]", false));
+  }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgent", "Required field: AwsAccountId, must not be empty");
+    return DeleteAgentOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AwsAccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1490,10 +1916,20 @@ DeleteAnalysisOutcome QuickSightClient::DeleteAnalysis(const DeleteAnalysisReque
     return DeleteAnalysisOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnalysis", "Required field: AwsAccountId, must not be empty");
+    return DeleteAnalysisOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.AnalysisIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAnalysis", "Required field: AnalysisId, is not set");
     return DeleteAnalysisOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AnalysisId]", false));
+  }
+  if (request.GetAnalysisId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnalysis", "Required field: AnalysisId, must not be empty");
+    return DeleteAnalysisOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AnalysisId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1514,10 +1950,20 @@ DeleteAppOutcome QuickSightClient::DeleteApp(const DeleteAppRequest& request) co
     return DeleteAppOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApp", "Required field: AwsAccountId, must not be empty");
+    return DeleteAppOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.AppIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteApp", "Required field: AppId, is not set");
     return DeleteAppOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApp", "Required field: AppId, must not be empty");
+    return DeleteAppOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AppId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1538,6 +1984,11 @@ DeleteApprovalPolicyOutcome QuickSightClient::DeleteApprovalPolicy(const DeleteA
     return DeleteApprovalPolicyOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [PolicyId]", false));
   }
+  if (request.GetPolicyId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApprovalPolicy", "Required field: PolicyId, must not be empty");
+    return DeleteApprovalPolicyOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1556,10 +2007,20 @@ DeleteBrandOutcome QuickSightClient::DeleteBrand(const DeleteBrandRequest& reque
     return DeleteBrandOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBrand", "Required field: AwsAccountId, must not be empty");
+    return DeleteBrandOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.BrandIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBrand", "Required field: BrandId, is not set");
     return DeleteBrandOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [BrandId]", false));
+  }
+  if (request.GetBrandId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBrand", "Required field: BrandId, must not be empty");
+    return DeleteBrandOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [BrandId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1580,6 +2041,11 @@ DeleteBrandAssignmentOutcome QuickSightClient::DeleteBrandAssignment(const Delet
     return DeleteBrandAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBrandAssignment", "Required field: AwsAccountId, must not be empty");
+    return DeleteBrandAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1599,10 +2065,21 @@ DeleteCustomPermissionsOutcome QuickSightClient::DeleteCustomPermissions(const D
     return DeleteCustomPermissionsOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCustomPermissions", "Required field: AwsAccountId, must not be empty");
+    return DeleteCustomPermissionsOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.CustomPermissionsNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteCustomPermissions", "Required field: CustomPermissionsName, is not set");
     return DeleteCustomPermissionsOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [CustomPermissionsName]", false));
+  }
+  if (request.GetCustomPermissionsName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCustomPermissions", "Required field: CustomPermissionsName, must not be empty");
+    return DeleteCustomPermissionsOutcome(
+        Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CustomPermissionsName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1624,10 +2101,20 @@ DeleteDashboardOutcome QuickSightClient::DeleteDashboard(const DeleteDashboardRe
     return DeleteDashboardOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDashboard", "Required field: AwsAccountId, must not be empty");
+    return DeleteDashboardOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.DashboardIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDashboard", "Required field: DashboardId, is not set");
     return DeleteDashboardOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DashboardId]", false));
+  }
+  if (request.GetDashboardId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDashboard", "Required field: DashboardId, must not be empty");
+    return DeleteDashboardOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DashboardId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1649,10 +2136,20 @@ DeleteDataSetOutcome QuickSightClient::DeleteDataSet(const DeleteDataSetRequest&
     return DeleteDataSetOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSet", "Required field: AwsAccountId, must not be empty");
+    return DeleteDataSetOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.DataSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataSet", "Required field: DataSetId, is not set");
     return DeleteDataSetOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DataSetId]", false));
+  }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSet", "Required field: DataSetId, must not be empty");
+    return DeleteDataSetOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1674,10 +2171,20 @@ DeleteDataSetRefreshPropertiesOutcome QuickSightClient::DeleteDataSetRefreshProp
     return DeleteDataSetRefreshPropertiesOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSetRefreshProperties", "Required field: AwsAccountId, must not be empty");
+    return DeleteDataSetRefreshPropertiesOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.DataSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataSetRefreshProperties", "Required field: DataSetId, is not set");
     return DeleteDataSetRefreshPropertiesOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataSetId]", false));
+  }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSetRefreshProperties", "Required field: DataSetId, must not be empty");
+    return DeleteDataSetRefreshPropertiesOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1700,10 +2207,20 @@ DeleteDataSourceOutcome QuickSightClient::DeleteDataSource(const DeleteDataSourc
     return DeleteDataSourceOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: AwsAccountId, must not be empty");
+    return DeleteDataSourceOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: DataSourceId, is not set");
     return DeleteDataSourceOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DataSourceId]", false));
+  }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: DataSourceId, must not be empty");
+    return DeleteDataSourceOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1726,6 +2243,11 @@ DeleteDefaultQBusinessApplicationOutcome QuickSightClient::DeleteDefaultQBusines
     return DeleteDefaultQBusinessApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDefaultQBusinessApplication", "Required field: AwsAccountId, must not be empty");
+    return DeleteDefaultQBusinessApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1745,10 +2267,20 @@ DeleteDlpSettingOutcome QuickSightClient::DeleteDlpSetting(const DeleteDlpSettin
     return DeleteDlpSettingOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDlpSetting", "Required field: AwsAccountId, must not be empty");
+    return DeleteDlpSettingOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.DlpSettingIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDlpSetting", "Required field: DlpSettingId, is not set");
     return DeleteDlpSettingOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DlpSettingId]", false));
+  }
+  if (request.GetDlpSettingId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDlpSetting", "Required field: DlpSettingId, must not be empty");
+    return DeleteDlpSettingOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DlpSettingId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1770,10 +2302,20 @@ DeleteFlowOutcome QuickSightClient::DeleteFlow(const DeleteFlowRequest& request)
     return DeleteFlowOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFlow", "Required field: AwsAccountId, must not be empty");
+    return DeleteFlowOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.FlowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteFlow", "Required field: FlowId, is not set");
     return DeleteFlowOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FlowId]", false));
+  }
+  if (request.GetFlowId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFlow", "Required field: FlowId, must not be empty");
+    return DeleteFlowOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FlowId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1794,10 +2336,20 @@ DeleteFolderOutcome QuickSightClient::DeleteFolder(const DeleteFolderRequest& re
     return DeleteFolderOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFolder", "Required field: AwsAccountId, must not be empty");
+    return DeleteFolderOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.FolderIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteFolder", "Required field: FolderId, is not set");
     return DeleteFolderOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [FolderId]", false));
+  }
+  if (request.GetFolderId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFolder", "Required field: FolderId, must not be empty");
+    return DeleteFolderOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [FolderId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1818,15 +2370,30 @@ DeleteFolderMembershipOutcome QuickSightClient::DeleteFolderMembership(const Del
     return DeleteFolderMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFolderMembership", "Required field: AwsAccountId, must not be empty");
+    return DeleteFolderMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.FolderIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteFolderMembership", "Required field: FolderId, is not set");
     return DeleteFolderMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FolderId]", false));
   }
+  if (request.GetFolderId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFolderMembership", "Required field: FolderId, must not be empty");
+    return DeleteFolderMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FolderId] must not be empty", false));
+  }
   if (!request.MemberIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteFolderMembership", "Required field: MemberId, is not set");
     return DeleteFolderMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [MemberId]", false));
+  }
+  if (request.GetMemberId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFolderMembership", "Required field: MemberId, must not be empty");
+    return DeleteFolderMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MemberId] must not be empty", false));
   }
   if (!request.MemberTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteFolderMembership", "Required field: MemberType, is not set");
@@ -1856,15 +2423,30 @@ DeleteGroupOutcome QuickSightClient::DeleteGroup(const DeleteGroupRequest& reque
     return DeleteGroupOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [GroupName]", false));
   }
+  if (request.GetGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGroup", "Required field: GroupName, must not be empty");
+    return DeleteGroupOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [GroupName] must not be empty", false));
+  }
   if (!request.AwsAccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteGroup", "Required field: AwsAccountId, is not set");
     return DeleteGroupOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGroup", "Required field: AwsAccountId, must not be empty");
+    return DeleteGroupOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteGroup", "Required field: Namespace, is not set");
     return DeleteGroupOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGroup", "Required field: Namespace, must not be empty");
+    return DeleteGroupOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1887,20 +2469,40 @@ DeleteGroupMembershipOutcome QuickSightClient::DeleteGroupMembership(const Delet
     return DeleteGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [MemberName]", false));
   }
+  if (request.GetMemberName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGroupMembership", "Required field: MemberName, must not be empty");
+    return DeleteGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MemberName] must not be empty", false));
+  }
   if (!request.GroupNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteGroupMembership", "Required field: GroupName, is not set");
     return DeleteGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [GroupName]", false));
+  }
+  if (request.GetGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGroupMembership", "Required field: GroupName, must not be empty");
+    return DeleteGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupName] must not be empty", false));
   }
   if (!request.AwsAccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteGroupMembership", "Required field: AwsAccountId, is not set");
     return DeleteGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGroupMembership", "Required field: AwsAccountId, must not be empty");
+    return DeleteGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteGroupMembership", "Required field: Namespace, is not set");
     return DeleteGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGroupMembership", "Required field: Namespace, must not be empty");
+    return DeleteGroupMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1926,15 +2528,30 @@ DeleteIAMPolicyAssignmentOutcome QuickSightClient::DeleteIAMPolicyAssignment(con
     return DeleteIAMPolicyAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIAMPolicyAssignment", "Required field: AwsAccountId, must not be empty");
+    return DeleteIAMPolicyAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.AssignmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIAMPolicyAssignment", "Required field: AssignmentName, is not set");
     return DeleteIAMPolicyAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssignmentName]", false));
   }
+  if (request.GetAssignmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIAMPolicyAssignment", "Required field: AssignmentName, must not be empty");
+    return DeleteIAMPolicyAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssignmentName] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIAMPolicyAssignment", "Required field: Namespace, is not set");
     return DeleteIAMPolicyAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIAMPolicyAssignment", "Required field: Namespace, must not be empty");
+    return DeleteIAMPolicyAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1958,6 +2575,11 @@ DeleteIdentityPropagationConfigOutcome QuickSightClient::DeleteIdentityPropagati
     AWS_LOGSTREAM_ERROR("DeleteIdentityPropagationConfig", "Required field: AwsAccountId, is not set");
     return DeleteIdentityPropagationConfigOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
+  }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIdentityPropagationConfig", "Required field: AwsAccountId, must not be empty");
+    return DeleteIdentityPropagationConfigOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
   }
   if (!request.ServiceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIdentityPropagationConfig", "Required field: Service, is not set");
@@ -1984,10 +2606,21 @@ DeleteInboundConnectorOutcome QuickSightClient::DeleteInboundConnector(const Del
     return DeleteInboundConnectorOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInboundConnector", "Required field: AwsAccountId, must not be empty");
+    return DeleteInboundConnectorOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.InboundConnectorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteInboundConnector", "Required field: InboundConnectorId, is not set");
     return DeleteInboundConnectorOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [InboundConnectorId]", false));
+  }
+  if (request.GetInboundConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInboundConnector", "Required field: InboundConnectorId, must not be empty");
+    return DeleteInboundConnectorOutcome(
+        Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [InboundConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2009,10 +2642,20 @@ DeleteKnowledgeBaseOutcome QuickSightClient::DeleteKnowledgeBase(const DeleteKno
     return DeleteKnowledgeBaseOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKnowledgeBase", "Required field: AwsAccountId, must not be empty");
+    return DeleteKnowledgeBaseOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteKnowledgeBase", "Required field: KnowledgeBaseId, is not set");
     return DeleteKnowledgeBaseOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKnowledgeBase", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteKnowledgeBaseOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2035,15 +2678,30 @@ DeleteKnowledgeBaseRefreshScheduleOutcome QuickSightClient::DeleteKnowledgeBaseR
     return DeleteKnowledgeBaseRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKnowledgeBaseRefreshSchedule", "Required field: AwsAccountId, must not be empty");
+    return DeleteKnowledgeBaseRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteKnowledgeBaseRefreshSchedule", "Required field: KnowledgeBaseId, is not set");
     return DeleteKnowledgeBaseRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKnowledgeBaseRefreshSchedule", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteKnowledgeBaseRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.ScheduleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteKnowledgeBaseRefreshSchedule", "Required field: ScheduleId, is not set");
     return DeleteKnowledgeBaseRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScheduleId]", false));
+  }
+  if (request.GetScheduleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKnowledgeBaseRefreshSchedule", "Required field: ScheduleId, must not be empty");
+    return DeleteKnowledgeBaseRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ScheduleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2067,10 +2725,20 @@ DeleteLimitsProfileOutcome QuickSightClient::DeleteLimitsProfile(const DeleteLim
     return DeleteLimitsProfileOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLimitsProfile", "Required field: ProfileId, must not be empty");
+    return DeleteLimitsProfileOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
   if (!request.AccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLimitsProfile", "Required field: AccountId, is not set");
     return DeleteLimitsProfileOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLimitsProfile", "Required field: AccountId, must not be empty");
+    return DeleteLimitsProfileOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2092,10 +2760,20 @@ DeleteNamespaceOutcome QuickSightClient::DeleteNamespace(const DeleteNamespaceRe
     return DeleteNamespaceOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNamespace", "Required field: AwsAccountId, must not be empty");
+    return DeleteNamespaceOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteNamespace", "Required field: Namespace, is not set");
     return DeleteNamespaceOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNamespace", "Required field: Namespace, must not be empty");
+    return DeleteNamespaceOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2118,10 +2796,21 @@ DeleteOAuthClientApplicationOutcome QuickSightClient::DeleteOAuthClientApplicati
     return DeleteOAuthClientApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOAuthClientApplication", "Required field: AwsAccountId, must not be empty");
+    return DeleteOAuthClientApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.OAuthClientApplicationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteOAuthClientApplication", "Required field: OAuthClientApplicationId, is not set");
     return DeleteOAuthClientApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OAuthClientApplicationId]", false));
+  }
+  if (request.GetOAuthClientApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOAuthClientApplication", "Required field: OAuthClientApplicationId, must not be empty");
+    return DeleteOAuthClientApplicationOutcome(
+        Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [OAuthClientApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2142,6 +2831,11 @@ DeletePolicyAssignmentOutcome QuickSightClient::DeletePolicyAssignment(const Del
     AWS_LOGSTREAM_ERROR("DeletePolicyAssignment", "Required field: AccountId, is not set");
     return DeletePolicyAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePolicyAssignment", "Required field: AccountId, must not be empty");
+    return DeletePolicyAssignmentOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
   }
   if (!request.PolicyArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeletePolicyAssignment", "Required field: PolicyArn, is not set");
@@ -2172,15 +2866,30 @@ DeleteRefreshScheduleOutcome QuickSightClient::DeleteRefreshSchedule(const Delet
     return DeleteRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DataSetId]", false));
   }
+  if (request.GetDataSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRefreshSchedule", "Required field: DataSetId, must not be empty");
+    return DeleteRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetId] must not be empty", false));
+  }
   if (!request.AwsAccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRefreshSchedule", "Required field: AwsAccountId, is not set");
     return DeleteRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRefreshSchedule", "Required field: AwsAccountId, must not be empty");
+    return DeleteRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.ScheduleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRefreshSchedule", "Required field: ScheduleId, is not set");
     return DeleteRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ScheduleId]", false));
+  }
+  if (request.GetScheduleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRefreshSchedule", "Required field: ScheduleId, must not be empty");
+    return DeleteRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ScheduleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2209,10 +2918,20 @@ DeleteRoleCustomPermissionOutcome QuickSightClient::DeleteRoleCustomPermission(c
     return DeleteRoleCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoleCustomPermission", "Required field: AwsAccountId, must not be empty");
+    return DeleteRoleCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRoleCustomPermission", "Required field: Namespace, is not set");
     return DeleteRoleCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoleCustomPermission", "Required field: Namespace, must not be empty");
+    return DeleteRoleCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2237,6 +2956,11 @@ DeleteRoleMembershipOutcome QuickSightClient::DeleteRoleMembership(const DeleteR
     return DeleteRoleMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MemberName]", false));
   }
+  if (request.GetMemberName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoleMembership", "Required field: MemberName, must not be empty");
+    return DeleteRoleMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MemberName] must not be empty", false));
+  }
   if (!request.RoleHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRoleMembership", "Required field: Role, is not set");
     return DeleteRoleMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -2247,10 +2971,20 @@ DeleteRoleMembershipOutcome QuickSightClient::DeleteRoleMembership(const DeleteR
     return DeleteRoleMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoleMembership", "Required field: AwsAccountId, must not be empty");
+    return DeleteRoleMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRoleMembership", "Required field: Namespace, is not set");
     return DeleteRoleMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoleMembership", "Required field: Namespace, must not be empty");
+    return DeleteRoleMembershipOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2276,10 +3010,20 @@ DeleteSpaceOutcome QuickSightClient::DeleteSpace(const DeleteSpaceRequest& reque
     return DeleteSpaceOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSpace", "Required field: AwsAccountId, must not be empty");
+    return DeleteSpaceOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.SpaceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSpace", "Required field: SpaceId, is not set");
     return DeleteSpaceOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [SpaceId]", false));
+  }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSpace", "Required field: SpaceId, must not be empty");
+    return DeleteSpaceOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [SpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2300,10 +3044,20 @@ DeleteTemplateOutcome QuickSightClient::DeleteTemplate(const DeleteTemplateReque
     return DeleteTemplateOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplate", "Required field: AwsAccountId, must not be empty");
+    return DeleteTemplateOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.TemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTemplate", "Required field: TemplateId, is not set");
     return DeleteTemplateOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [TemplateId]", false));
+  }
+  if (request.GetTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplate", "Required field: TemplateId, must not be empty");
+    return DeleteTemplateOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2324,15 +3078,30 @@ DeleteTemplateAliasOutcome QuickSightClient::DeleteTemplateAlias(const DeleteTem
     return DeleteTemplateAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplateAlias", "Required field: AwsAccountId, must not be empty");
+    return DeleteTemplateAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.TemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTemplateAlias", "Required field: TemplateId, is not set");
     return DeleteTemplateAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [TemplateId]", false));
   }
+  if (request.GetTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplateAlias", "Required field: TemplateId, must not be empty");
+    return DeleteTemplateAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateId] must not be empty", false));
+  }
   if (!request.AliasNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTemplateAlias", "Required field: AliasName, is not set");
     return DeleteTemplateAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AliasName]", false));
+  }
+  if (request.GetAliasName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplateAlias", "Required field: AliasName, must not be empty");
+    return DeleteTemplateAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AliasName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2356,10 +3125,20 @@ DeleteThemeOutcome QuickSightClient::DeleteTheme(const DeleteThemeRequest& reque
     return DeleteThemeOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTheme", "Required field: AwsAccountId, must not be empty");
+    return DeleteThemeOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.ThemeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTheme", "Required field: ThemeId, is not set");
     return DeleteThemeOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ThemeId]", false));
+  }
+  if (request.GetThemeId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTheme", "Required field: ThemeId, must not be empty");
+    return DeleteThemeOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ThemeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2380,15 +3159,30 @@ DeleteThemeAliasOutcome QuickSightClient::DeleteThemeAlias(const DeleteThemeAlia
     return DeleteThemeAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteThemeAlias", "Required field: AwsAccountId, must not be empty");
+    return DeleteThemeAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.ThemeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteThemeAlias", "Required field: ThemeId, is not set");
     return DeleteThemeAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ThemeId]", false));
   }
+  if (request.GetThemeId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteThemeAlias", "Required field: ThemeId, must not be empty");
+    return DeleteThemeAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThemeId] must not be empty", false));
+  }
   if (!request.AliasNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteThemeAlias", "Required field: AliasName, is not set");
     return DeleteThemeAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AliasName]", false));
+  }
+  if (request.GetAliasName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteThemeAlias", "Required field: AliasName, must not be empty");
+    return DeleteThemeAliasOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AliasName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2412,10 +3206,20 @@ DeleteTopicOutcome QuickSightClient::DeleteTopic(const DeleteTopicRequest& reque
     return DeleteTopicOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTopic", "Required field: AwsAccountId, must not be empty");
+    return DeleteTopicOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.TopicIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTopic", "Required field: TopicId, is not set");
     return DeleteTopicOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [TopicId]", false));
+  }
+  if (request.GetTopicId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTopic", "Required field: TopicId, must not be empty");
+    return DeleteTopicOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [TopicId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2436,15 +3240,30 @@ DeleteTopicRefreshScheduleOutcome QuickSightClient::DeleteTopicRefreshSchedule(c
     return DeleteTopicRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTopicRefreshSchedule", "Required field: AwsAccountId, must not be empty");
+    return DeleteTopicRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.TopicIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTopicRefreshSchedule", "Required field: TopicId, is not set");
     return DeleteTopicRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TopicId]", false));
   }
+  if (request.GetTopicId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTopicRefreshSchedule", "Required field: TopicId, must not be empty");
+    return DeleteTopicRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TopicId] must not be empty", false));
+  }
   if (!request.DatasetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTopicRefreshSchedule", "Required field: DatasetId, is not set");
     return DeleteTopicRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatasetId]", false));
+  }
+  if (request.GetDatasetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTopicRefreshSchedule", "Required field: DatasetId, must not be empty");
+    return DeleteTopicRefreshScheduleOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2468,10 +3287,20 @@ DeleteTopicV2Outcome QuickSightClient::DeleteTopicV2(const DeleteTopicV2Request&
     return DeleteTopicV2Outcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTopicV2", "Required field: AwsAccountId, must not be empty");
+    return DeleteTopicV2Outcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.TopicIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTopicV2", "Required field: TopicId, is not set");
     return DeleteTopicV2Outcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [TopicId]", false));
+  }
+  if (request.GetTopicId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTopicV2", "Required field: TopicId, must not be empty");
+    return DeleteTopicV2Outcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TopicId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2492,15 +3321,30 @@ DeleteUserOutcome QuickSightClient::DeleteUser(const DeleteUserRequest& request)
     return DeleteUserOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [UserName]", false));
   }
+  if (request.GetUserName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUser", "Required field: UserName, must not be empty");
+    return DeleteUserOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [UserName] must not be empty", false));
+  }
   if (!request.AwsAccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteUser", "Required field: AwsAccountId, is not set");
     return DeleteUserOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUser", "Required field: AwsAccountId, must not be empty");
+    return DeleteUserOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteUser", "Required field: Namespace, is not set");
     return DeleteUserOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUser", "Required field: Namespace, must not be empty");
+    return DeleteUserOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2523,15 +3367,30 @@ DeleteUserByPrincipalIdOutcome QuickSightClient::DeleteUserByPrincipalId(const D
     return DeleteUserByPrincipalIdOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [PrincipalId]", false));
   }
+  if (request.GetPrincipalId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUserByPrincipalId", "Required field: PrincipalId, must not be empty");
+    return DeleteUserByPrincipalIdOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PrincipalId] must not be empty", false));
+  }
   if (!request.AwsAccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteUserByPrincipalId", "Required field: AwsAccountId, is not set");
     return DeleteUserByPrincipalIdOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUserByPrincipalId", "Required field: AwsAccountId, must not be empty");
+    return DeleteUserByPrincipalIdOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteUserByPrincipalId", "Required field: Namespace, is not set");
     return DeleteUserByPrincipalIdOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUserByPrincipalId", "Required field: Namespace, must not be empty");
+    return DeleteUserByPrincipalIdOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2555,15 +3414,30 @@ DeleteUserCustomPermissionOutcome QuickSightClient::DeleteUserCustomPermission(c
     return DeleteUserCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserName]", false));
   }
+  if (request.GetUserName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUserCustomPermission", "Required field: UserName, must not be empty");
+    return DeleteUserCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserName] must not be empty", false));
+  }
   if (!request.AwsAccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteUserCustomPermission", "Required field: AwsAccountId, is not set");
     return DeleteUserCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUserCustomPermission", "Required field: AwsAccountId, must not be empty");
+    return DeleteUserCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteUserCustomPermission", "Required field: Namespace, is not set");
     return DeleteUserCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUserCustomPermission", "Required field: Namespace, must not be empty");
+    return DeleteUserCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2588,10 +3462,20 @@ DeleteVPCConnectionOutcome QuickSightClient::DeleteVPCConnection(const DeleteVPC
     return DeleteVPCConnectionOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVPCConnection", "Required field: AwsAccountId, must not be empty");
+    return DeleteVPCConnectionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.VPCConnectionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteVPCConnection", "Required field: VPCConnectionId, is not set");
     return DeleteVPCConnectionOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [VPCConnectionId]", false));
+  }
+  if (request.GetVPCConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVPCConnection", "Required field: VPCConnectionId, must not be empty");
+    return DeleteVPCConnectionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VPCConnectionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2614,10 +3498,20 @@ DescribeAccessControlApplicationOutcome QuickSightClient::DescribeAccessControlA
     return DescribeAccessControlApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAccessControlApplication", "Required field: AwsAccountId, must not be empty");
+    return DescribeAccessControlApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.ApplicationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeAccessControlApplication", "Required field: ApplicationId, is not set");
     return DescribeAccessControlApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAccessControlApplication", "Required field: ApplicationId, must not be empty");
+    return DescribeAccessControlApplicationOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2640,6 +3534,11 @@ DescribeAccountCustomPermissionOutcome QuickSightClient::DescribeAccountCustomPe
     return DescribeAccountCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAccountCustomPermission", "Required field: AwsAccountId, must not be empty");
+    return DescribeAccountCustomPermissionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2660,6 +3559,11 @@ DescribeAccountCustomizationOutcome QuickSightClient::DescribeAccountCustomizati
     return DescribeAccountCustomizationOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAccountCustomization", "Required field: AwsAccountId, must not be empty");
+    return DescribeAccountCustomizationOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2678,6 +3582,11 @@ DescribeAccountSettingsOutcome QuickSightClient::DescribeAccountSettings(const D
     AWS_LOGSTREAM_ERROR("DescribeAccountSettings", "Required field: AwsAccountId, is not set");
     return DescribeAccountSettingsOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [AwsAccountId]", false));
+  }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAccountSettings", "Required field: AwsAccountId, must not be empty");
+    return DescribeAccountSettingsOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2698,6 +3607,11 @@ DescribeAccountSubscriptionOutcome QuickSightClient::DescribeAccountSubscription
     return DescribeAccountSubscriptionOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAccountSubscription", "Required field: AwsAccountId, must not be empty");
+    return DescribeAccountSubscriptionOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2716,10 +3630,21 @@ DescribeActionConnectorOutcome QuickSightClient::DescribeActionConnector(const D
     return DescribeActionConnectorOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeActionConnector", "Required field: AwsAccountId, must not be empty");
+    return DescribeActionConnectorOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.ActionConnectorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeActionConnector", "Required field: ActionConnectorId, is not set");
     return DescribeActionConnectorOutcome(Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [ActionConnectorId]", false));
+  }
+  if (request.GetActionConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeActionConnector", "Required field: ActionConnectorId, must not be empty");
+    return DescribeActionConnectorOutcome(
+        Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ActionConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2742,10 +3667,21 @@ DescribeActionConnectorPermissionsOutcome QuickSightClient::DescribeActionConnec
     return DescribeActionConnectorPermissionsOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsAccountId]", false));
   }
+  if (request.GetAwsAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeActionConnectorPermissions", "Required field: AwsAccountId, must not be empty");
+    return DescribeActionConnectorPermissionsOutcome(Aws::Client::AWSError<QuickSightErrors>(
+        QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AwsAccountId] must not be empty", false));
+  }
   if (!request.ActionConnectorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeActionConnectorPermissions", "Required field: ActionConnectorId, is not set");
     return DescribeActionConnectorPermissionsOutcome(Aws::Client::AWSError<QuickSightErrors>(
         QuickSightErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ActionConnectorId]", false));
+  }
+  if (request.GetActionConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeActionConnectorPermissions", "Required field: ActionConnectorId, must not be empty");
+    return DescribeActionConnectorPermissionsOutcome(
+        Aws::Client::AWSError<QuickSightErrors>(QuickSightErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ActionConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

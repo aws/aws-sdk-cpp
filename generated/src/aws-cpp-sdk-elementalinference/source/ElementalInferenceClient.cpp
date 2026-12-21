@@ -223,6 +223,11 @@ AssociateFeedOutcome ElementalInferenceClient::AssociateFeed(const AssociateFeed
     return AssociateFeedOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(ElementalInferenceErrors::MISSING_PARAMETER,
                                                                                 "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateFeed", "Required field: Id, must not be empty");
+    return AssociateFeedOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -283,6 +288,11 @@ CreateQuestionSetVersionOutcome ElementalInferenceClient::CreateQuestionSetVersi
     return CreateQuestionSetVersionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateQuestionSetVersion", "Required field: Id, must not be empty");
+    return CreateQuestionSetVersionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -301,6 +311,11 @@ CreateScheduleActionOutcome ElementalInferenceClient::CreateScheduleAction(const
     AWS_LOGSTREAM_ERROR("CreateScheduleAction", "Required field: Id, is not set");
     return CreateScheduleActionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateScheduleAction", "Required field: Id, must not be empty");
+    return CreateScheduleActionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -321,6 +336,11 @@ DeleteDictionaryOutcome ElementalInferenceClient::DeleteDictionary(const DeleteD
     return DeleteDictionaryOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDictionary", "Required field: Id, must not be empty");
+    return DeleteDictionaryOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -339,6 +359,11 @@ DeleteFeedOutcome ElementalInferenceClient::DeleteFeed(const DeleteFeedRequest& 
     return DeleteFeedOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(ElementalInferenceErrors::MISSING_PARAMETER,
                                                                              "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFeed", "Required field: Id, must not be empty");
+    return DeleteFeedOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -355,6 +380,11 @@ DeleteFeedPolicyOutcome ElementalInferenceClient::DeleteFeedPolicy(const DeleteF
     AWS_LOGSTREAM_ERROR("DeleteFeedPolicy", "Required field: Id, is not set");
     return DeleteFeedPolicyOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFeedPolicy", "Required field: Id, must not be empty");
+    return DeleteFeedPolicyOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -375,6 +405,11 @@ DeleteFunctionOutcome ElementalInferenceClient::DeleteFunction(const DeleteFunct
     return DeleteFunctionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFunction", "Required field: Id, must not be empty");
+    return DeleteFunctionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -391,6 +426,11 @@ DeleteQuestionSetOutcome ElementalInferenceClient::DeleteQuestionSet(const Delet
     AWS_LOGSTREAM_ERROR("DeleteQuestionSet", "Required field: Id, is not set");
     return DeleteQuestionSetOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQuestionSet", "Required field: Id, must not be empty");
+    return DeleteQuestionSetOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -410,10 +450,21 @@ DeleteQuestionSetVersionOutcome ElementalInferenceClient::DeleteQuestionSetVersi
     return DeleteQuestionSetVersionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQuestionSetVersion", "Required field: Id, must not be empty");
+    return DeleteQuestionSetVersionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
   if (!request.QuestionSetVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteQuestionSetVersion", "Required field: QuestionSetVersion, is not set");
     return DeleteQuestionSetVersionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QuestionSetVersion]", false));
+  }
+  if (request.GetQuestionSetVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQuestionSetVersion", "Required field: QuestionSetVersion, must not be empty");
+    return DeleteQuestionSetVersionOutcome(
+        Aws::Client::AWSError<ElementalInferenceErrors>(ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [QuestionSetVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -434,6 +485,11 @@ DeleteScheduleActionOutcome ElementalInferenceClient::DeleteScheduleAction(const
     AWS_LOGSTREAM_ERROR("DeleteScheduleAction", "Required field: Id, is not set");
     return DeleteScheduleActionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteScheduleAction", "Required field: Id, must not be empty");
+    return DeleteScheduleActionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
   if (!request.ActionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteScheduleAction", "Required field: ActionName, is not set");
@@ -459,6 +515,11 @@ DisassociateFeedOutcome ElementalInferenceClient::DisassociateFeed(const Disasso
     return DisassociateFeedOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateFeed", "Required field: Id, must not be empty");
+    return DisassociateFeedOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -477,6 +538,11 @@ ExportDictionaryEntriesOutcome ElementalInferenceClient::ExportDictionaryEntries
     AWS_LOGSTREAM_ERROR("ExportDictionaryEntries", "Required field: Id, is not set");
     return ExportDictionaryEntriesOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportDictionaryEntries", "Required field: Id, must not be empty");
+    return ExportDictionaryEntriesOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -497,6 +563,11 @@ GetDictionaryOutcome ElementalInferenceClient::GetDictionary(const GetDictionary
     return GetDictionaryOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(ElementalInferenceErrors::MISSING_PARAMETER,
                                                                                 "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDictionary", "Required field: Id, must not be empty");
+    return GetDictionaryOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -514,6 +585,11 @@ GetFeedOutcome ElementalInferenceClient::GetFeed(const GetFeedRequest& request) 
     return GetFeedOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFeed", "Required field: Id, must not be empty");
+    return GetFeedOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -530,6 +606,11 @@ GetFeedPolicyOutcome ElementalInferenceClient::GetFeedPolicy(const GetFeedPolicy
     AWS_LOGSTREAM_ERROR("GetFeedPolicy", "Required field: Id, is not set");
     return GetFeedPolicyOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(ElementalInferenceErrors::MISSING_PARAMETER,
                                                                                 "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFeedPolicy", "Required field: Id, must not be empty");
+    return GetFeedPolicyOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -549,6 +630,12 @@ GetFixtureOutcome ElementalInferenceClient::GetFixture(const GetFixtureRequest& 
     return GetFixtureOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FixtureId]", false));
   }
+  if (request.GetFixtureId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFixture", "Required field: FixtureId, must not be empty");
+    return GetFixtureOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(ElementalInferenceErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [FixtureId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -566,6 +653,11 @@ GetFunctionOutcome ElementalInferenceClient::GetFunction(const GetFunctionReques
     return GetFunctionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(ElementalInferenceErrors::MISSING_PARAMETER,
                                                                               "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunction", "Required field: Id, must not be empty");
+    return GetFunctionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -582,6 +674,11 @@ GetQuestionSetOutcome ElementalInferenceClient::GetQuestionSet(const GetQuestion
     AWS_LOGSTREAM_ERROR("GetQuestionSet", "Required field: Id, is not set");
     return GetQuestionSetOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQuestionSet", "Required field: Id, must not be empty");
+    return GetQuestionSetOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -631,6 +728,11 @@ ListQuestionSetVersionsOutcome ElementalInferenceClient::ListQuestionSetVersions
     return ListQuestionSetVersionsOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQuestionSetVersions", "Required field: Id, must not be empty");
+    return ListQuestionSetVersionsOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -661,6 +763,11 @@ ListScheduleActionsOutcome ElementalInferenceClient::ListScheduleActions(const L
     return ListScheduleActionsOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListScheduleActions", "Required field: Id, must not be empty");
+    return ListScheduleActionsOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -680,6 +787,12 @@ ListTagsForResourceOutcome ElementalInferenceClient::ListTagsForResource(const L
     return ListTagsForResourceOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<ElementalInferenceErrors>(ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -697,6 +810,11 @@ PutFeedPolicyOutcome ElementalInferenceClient::PutFeedPolicy(const PutFeedPolicy
     AWS_LOGSTREAM_ERROR("PutFeedPolicy", "Required field: Id, is not set");
     return PutFeedPolicyOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(ElementalInferenceErrors::MISSING_PARAMETER,
                                                                                 "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutFeedPolicy", "Required field: Id, must not be empty");
+    return PutFeedPolicyOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -726,6 +844,12 @@ TagResourceOutcome ElementalInferenceClient::TagResource(const TagResourceReques
     return TagResourceOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(ElementalInferenceErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -742,6 +866,12 @@ UntagResourceOutcome ElementalInferenceClient::UntagResource(const UntagResource
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(ElementalInferenceErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -765,6 +895,11 @@ UpdateDictionaryOutcome ElementalInferenceClient::UpdateDictionary(const UpdateD
     return UpdateDictionaryOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDictionary", "Required field: Id, must not be empty");
+    return UpdateDictionaryOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -783,6 +918,11 @@ UpdateFeedOutcome ElementalInferenceClient::UpdateFeed(const UpdateFeedRequest& 
     return UpdateFeedOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(ElementalInferenceErrors::MISSING_PARAMETER,
                                                                              "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFeed", "Required field: Id, must not be empty");
+    return UpdateFeedOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -800,6 +940,11 @@ UpdateFunctionOutcome ElementalInferenceClient::UpdateFunction(const UpdateFunct
     return UpdateFunctionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFunction", "Required field: Id, must not be empty");
+    return UpdateFunctionOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -816,6 +961,11 @@ UpdateQuestionSetOutcome ElementalInferenceClient::UpdateQuestionSet(const Updat
     AWS_LOGSTREAM_ERROR("UpdateQuestionSet", "Required field: Id, is not set");
     return UpdateQuestionSetOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
         ElementalInferenceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQuestionSet", "Required field: Id, must not be empty");
+    return UpdateQuestionSetOutcome(Aws::Client::AWSError<ElementalInferenceErrors>(
+        ElementalInferenceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -288,6 +288,11 @@ GetTagsOutcome ResourceGroupsClient::GetTags(const GetTagsRequest& request) cons
     return GetTagsOutcome(Aws::Client::AWSError<ResourceGroupsErrors>(ResourceGroupsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTags", "Required field: Arn, must not be empty");
+    return GetTagsOutcome(Aws::Client::AWSError<ResourceGroupsErrors>(
+        ResourceGroupsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -392,6 +397,11 @@ TagOutcome ResourceGroupsClient::Tag(const TagRequest& request) const {
     return TagOutcome(Aws::Client::AWSError<ResourceGroupsErrors>(ResourceGroupsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("Tag", "Required field: Arn, must not be empty");
+    return TagOutcome(Aws::Client::AWSError<ResourceGroupsErrors>(ResourceGroupsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -420,6 +430,11 @@ UntagOutcome ResourceGroupsClient::Untag(const UntagRequest& request) const {
     AWS_LOGSTREAM_ERROR("Untag", "Required field: Arn, is not set");
     return UntagOutcome(Aws::Client::AWSError<ResourceGroupsErrors>(ResourceGroupsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("Untag", "Required field: Arn, must not be empty");
+    return UntagOutcome(Aws::Client::AWSError<ResourceGroupsErrors>(
+        ResourceGroupsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

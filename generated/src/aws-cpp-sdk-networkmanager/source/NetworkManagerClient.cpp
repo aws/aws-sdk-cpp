@@ -314,6 +314,12 @@ AcceptAttachmentOutcome NetworkManagerClient::AcceptAttachment(const AcceptAttac
     return AcceptAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AttachmentId]", false));
   }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("AcceptAttachment", "Required field: AttachmentId, must not be empty");
+    return AcceptAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [AttachmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -332,6 +338,12 @@ AssociateConnectPeerOutcome NetworkManagerClient::AssociateConnectPeer(const Ass
     AWS_LOGSTREAM_ERROR("AssociateConnectPeer", "Required field: GlobalNetworkId, is not set");
     return AssociateConnectPeerOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateConnectPeer", "Required field: GlobalNetworkId, must not be empty");
+    return AssociateConnectPeerOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -352,6 +364,12 @@ AssociateContextStoreOutcome NetworkManagerClient::AssociateContextStore(const A
     return AssociateContextStoreOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContextStoreId]", false));
   }
+  if (request.GetContextStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateContextStore", "Required field: ContextStoreId, must not be empty");
+    return AssociateContextStoreOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ContextStoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -370,6 +388,12 @@ AssociateCustomerGatewayOutcome NetworkManagerClient::AssociateCustomerGateway(c
     AWS_LOGSTREAM_ERROR("AssociateCustomerGateway", "Required field: GlobalNetworkId, is not set");
     return AssociateCustomerGatewayOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateCustomerGateway", "Required field: GlobalNetworkId, must not be empty");
+    return AssociateCustomerGatewayOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -390,6 +414,12 @@ AssociateLinkOutcome NetworkManagerClient::AssociateLink(const AssociateLinkRequ
     return AssociateLinkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateLink", "Required field: GlobalNetworkId, must not be empty");
+    return AssociateLinkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [GlobalNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -408,6 +438,12 @@ AssociateNetworkScopePrincipalOutcome NetworkManagerClient::AssociateNetworkScop
     AWS_LOGSTREAM_ERROR("AssociateNetworkScopePrincipal", "Required field: NetworkScopeId, is not set");
     return AssociateNetworkScopePrincipalOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkScopeId]", false));
+  }
+  if (request.GetNetworkScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateNetworkScopePrincipal", "Required field: NetworkScopeId, must not be empty");
+    return AssociateNetworkScopePrincipalOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [NetworkScopeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -428,6 +464,12 @@ AssociateTransitGatewayConnectPeerOutcome NetworkManagerClient::AssociateTransit
     AWS_LOGSTREAM_ERROR("AssociateTransitGatewayConnectPeer", "Required field: GlobalNetworkId, is not set");
     return AssociateTransitGatewayConnectPeerOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateTransitGatewayConnectPeer", "Required field: GlobalNetworkId, must not be empty");
+    return AssociateTransitGatewayConnectPeerOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -470,6 +512,12 @@ CreateConnectionOutcome NetworkManagerClient::CreateConnection(const CreateConne
     return CreateConnectionOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateConnection", "Required field: GlobalNetworkId, must not be empty");
+    return CreateConnectionOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -488,6 +536,12 @@ CreateContextStoreOutcome NetworkManagerClient::CreateContextStore(const CreateC
     AWS_LOGSTREAM_ERROR("CreateContextStore", "Required field: GlobalNetworkId, is not set");
     return CreateContextStoreOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateContextStore", "Required field: GlobalNetworkId, must not be empty");
+    return CreateContextStoreOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -531,6 +585,12 @@ CreateDeviceOutcome NetworkManagerClient::CreateDevice(const CreateDeviceRequest
     return CreateDeviceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDevice", "Required field: GlobalNetworkId, must not be empty");
+    return CreateDeviceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [GlobalNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -572,6 +632,12 @@ CreateLinkOutcome NetworkManagerClient::CreateLink(const CreateLinkRequest& requ
     return CreateLinkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLink", "Required field: GlobalNetworkId, must not be empty");
+    return CreateLinkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [GlobalNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -600,6 +666,12 @@ CreateSiteOutcome NetworkManagerClient::CreateSite(const CreateSiteRequest& requ
     AWS_LOGSTREAM_ERROR("CreateSite", "Required field: GlobalNetworkId, is not set");
     return CreateSiteOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSite", "Required field: GlobalNetworkId, must not be empty");
+    return CreateSiteOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -700,6 +772,12 @@ DeleteAttachmentOutcome NetworkManagerClient::DeleteAttachment(const DeleteAttac
     return DeleteAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AttachmentId]", false));
   }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAttachment", "Required field: AttachmentId, must not be empty");
+    return DeleteAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [AttachmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -717,6 +795,12 @@ DeleteConnectPeerOutcome NetworkManagerClient::DeleteConnectPeer(const DeleteCon
     AWS_LOGSTREAM_ERROR("DeleteConnectPeer", "Required field: ConnectPeerId, is not set");
     return DeleteConnectPeerOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectPeerId]", false));
+  }
+  if (request.GetConnectPeerId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConnectPeer", "Required field: ConnectPeerId, must not be empty");
+    return DeleteConnectPeerOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [ConnectPeerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -736,10 +820,22 @@ DeleteConnectionOutcome NetworkManagerClient::DeleteConnection(const DeleteConne
     return DeleteConnectionOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConnection", "Required field: GlobalNetworkId, must not be empty");
+    return DeleteConnectionOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.ConnectionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteConnection", "Required field: ConnectionId, is not set");
     return DeleteConnectionOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ConnectionId]", false));
+  }
+  if (request.GetConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConnection", "Required field: ConnectionId, must not be empty");
+    return DeleteConnectionOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [ConnectionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -761,6 +857,12 @@ DeleteContextStoreOutcome NetworkManagerClient::DeleteContextStore(const DeleteC
     return DeleteContextStoreOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContextStoreId]", false));
   }
+  if (request.GetContextStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteContextStore", "Required field: ContextStoreId, must not be empty");
+    return DeleteContextStoreOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ContextStoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -778,6 +880,12 @@ DeleteCoreNetworkOutcome NetworkManagerClient::DeleteCoreNetwork(const DeleteCor
     AWS_LOGSTREAM_ERROR("DeleteCoreNetwork", "Required field: CoreNetworkId, is not set");
     return DeleteCoreNetworkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
+  }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCoreNetwork", "Required field: CoreNetworkId, must not be empty");
+    return DeleteCoreNetworkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [CoreNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -797,6 +905,12 @@ DeleteCoreNetworkPolicyVersionOutcome NetworkManagerClient::DeleteCoreNetworkPol
     AWS_LOGSTREAM_ERROR("DeleteCoreNetworkPolicyVersion", "Required field: CoreNetworkId, is not set");
     return DeleteCoreNetworkPolicyVersionOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
+  }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCoreNetworkPolicyVersion", "Required field: CoreNetworkId, must not be empty");
+    return DeleteCoreNetworkPolicyVersionOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
   }
   if (!request.PolicyVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteCoreNetworkPolicyVersion", "Required field: PolicyVersionId, is not set");
@@ -824,10 +938,22 @@ DeleteCoreNetworkPrefixListAssociationOutcome NetworkManagerClient::DeleteCoreNe
     return DeleteCoreNetworkPrefixListAssociationOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
   }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCoreNetworkPrefixListAssociation", "Required field: CoreNetworkId, must not be empty");
+    return DeleteCoreNetworkPrefixListAssociationOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
+  }
   if (!request.PrefixListArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteCoreNetworkPrefixListAssociation", "Required field: PrefixListArn, is not set");
     return DeleteCoreNetworkPrefixListAssociationOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PrefixListArn]", false));
+  }
+  if (request.GetPrefixListArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCoreNetworkPrefixListAssociation", "Required field: PrefixListArn, must not be empty");
+    return DeleteCoreNetworkPrefixListAssociationOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [PrefixListArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -849,10 +975,21 @@ DeleteDeviceOutcome NetworkManagerClient::DeleteDevice(const DeleteDeviceRequest
     return DeleteDeviceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDevice", "Required field: GlobalNetworkId, must not be empty");
+    return DeleteDeviceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.DeviceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDevice", "Required field: DeviceId, is not set");
     return DeleteDeviceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DeviceId]", false));
+  }
+  if (request.GetDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDevice", "Required field: DeviceId, must not be empty");
+    return DeleteDeviceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -873,6 +1010,12 @@ DeleteGlobalNetworkOutcome NetworkManagerClient::DeleteGlobalNetwork(const Delet
     return DeleteGlobalNetworkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGlobalNetwork", "Required field: GlobalNetworkId, must not be empty");
+    return DeleteGlobalNetworkOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -891,10 +1034,21 @@ DeleteLinkOutcome NetworkManagerClient::DeleteLink(const DeleteLinkRequest& requ
     return DeleteLinkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLink", "Required field: GlobalNetworkId, must not be empty");
+    return DeleteLinkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLink", "Required field: LinkId, is not set");
     return DeleteLinkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLink", "Required field: LinkId, must not be empty");
+    return DeleteLinkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -915,6 +1069,12 @@ DeleteNetworkScopeOutcome NetworkManagerClient::DeleteNetworkScope(const DeleteN
     return DeleteNetworkScopeOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkScopeId]", false));
   }
+  if (request.GetNetworkScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNetworkScope", "Required field: NetworkScopeId, must not be empty");
+    return DeleteNetworkScopeOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [NetworkScopeId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -933,6 +1093,11 @@ DeletePeeringOutcome NetworkManagerClient::DeletePeering(const DeletePeeringRequ
     return DeletePeeringOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [PeeringId]", false));
   }
+  if (request.GetPeeringId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePeering", "Required field: PeeringId, must not be empty");
+    return DeletePeeringOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PeeringId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -949,6 +1114,11 @@ DeleteResourcePolicyOutcome NetworkManagerClient::DeleteResourcePolicy(const Del
     AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: ResourceArn, is not set");
     return DeleteResourcePolicyOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return DeleteResourcePolicyOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -968,10 +1138,21 @@ DeleteSiteOutcome NetworkManagerClient::DeleteSite(const DeleteSiteRequest& requ
     return DeleteSiteOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSite", "Required field: GlobalNetworkId, must not be empty");
+    return DeleteSiteOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.SiteIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSite", "Required field: SiteId, is not set");
     return DeleteSiteOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SiteId]", false));
+  }
+  if (request.GetSiteId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSite", "Required field: SiteId, must not be empty");
+    return DeleteSiteOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SiteId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -991,6 +1172,12 @@ DeleteSseConnectOutcome NetworkManagerClient::DeleteSseConnect(const DeleteSseCo
     AWS_LOGSTREAM_ERROR("DeleteSseConnect", "Required field: SseConnectId, is not set");
     return DeleteSseConnectOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [SseConnectId]", false));
+  }
+  if (request.GetSseConnectId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSseConnect", "Required field: SseConnectId, must not be empty");
+    return DeleteSseConnectOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [SseConnectId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1012,6 +1199,13 @@ DeleteSseConnectTransitGatewayAttachmentOutcome NetworkManagerClient::DeleteSseC
         Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                     "Missing required field [SseConnectTransitGatewayAttachmentId]", false));
   }
+  if (request.GetSseConnectTransitGatewayAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSseConnectTransitGatewayAttachment",
+                        "Required field: SseConnectTransitGatewayAttachmentId, must not be empty");
+    return DeleteSseConnectTransitGatewayAttachmentOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [SseConnectTransitGatewayAttachmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1030,10 +1224,22 @@ DeregisterTransitGatewayOutcome NetworkManagerClient::DeregisterTransitGateway(c
     return DeregisterTransitGatewayOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterTransitGateway", "Required field: GlobalNetworkId, must not be empty");
+    return DeregisterTransitGatewayOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.TransitGatewayArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeregisterTransitGateway", "Required field: TransitGatewayArn, is not set");
     return DeregisterTransitGatewayOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TransitGatewayArn]", false));
+  }
+  if (request.GetTransitGatewayArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterTransitGateway", "Required field: TransitGatewayArn, must not be empty");
+    return DeregisterTransitGatewayOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [TransitGatewayArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1066,10 +1272,22 @@ DisassociateConnectPeerOutcome NetworkManagerClient::DisassociateConnectPeer(con
     return DisassociateConnectPeerOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateConnectPeer", "Required field: GlobalNetworkId, must not be empty");
+    return DisassociateConnectPeerOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.ConnectPeerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateConnectPeer", "Required field: ConnectPeerId, is not set");
     return DisassociateConnectPeerOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectPeerId]", false));
+  }
+  if (request.GetConnectPeerId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateConnectPeer", "Required field: ConnectPeerId, must not be empty");
+    return DisassociateConnectPeerOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ConnectPeerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1091,10 +1309,22 @@ DisassociateContextStoreOutcome NetworkManagerClient::DisassociateContextStore(c
     return DisassociateContextStoreOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContextStoreId]", false));
   }
+  if (request.GetContextStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateContextStore", "Required field: ContextStoreId, must not be empty");
+    return DisassociateContextStoreOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ContextStoreId] must not be empty", false));
+  }
   if (!request.TransitGatewayArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateContextStore", "Required field: TransitGatewayArn, is not set");
     return DisassociateContextStoreOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TransitGatewayArn]", false));
+  }
+  if (request.GetTransitGatewayArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateContextStore", "Required field: TransitGatewayArn, must not be empty");
+    return DisassociateContextStoreOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [TransitGatewayArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1117,10 +1347,22 @@ DisassociateCustomerGatewayOutcome NetworkManagerClient::DisassociateCustomerGat
     return DisassociateCustomerGatewayOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateCustomerGateway", "Required field: GlobalNetworkId, must not be empty");
+    return DisassociateCustomerGatewayOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.CustomerGatewayArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateCustomerGateway", "Required field: CustomerGatewayArn, is not set");
     return DisassociateCustomerGatewayOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CustomerGatewayArn]", false));
+  }
+  if (request.GetCustomerGatewayArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateCustomerGateway", "Required field: CustomerGatewayArn, must not be empty");
+    return DisassociateCustomerGatewayOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CustomerGatewayArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1141,6 +1383,12 @@ DisassociateLinkOutcome NetworkManagerClient::DisassociateLink(const Disassociat
     AWS_LOGSTREAM_ERROR("DisassociateLink", "Required field: GlobalNetworkId, is not set");
     return DisassociateLinkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateLink", "Required field: GlobalNetworkId, must not be empty");
+    return DisassociateLinkOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
   if (!request.DeviceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateLink", "Required field: DeviceId, is not set");
@@ -1172,10 +1420,21 @@ DisassociateNetworkScopePrincipalOutcome NetworkManagerClient::DisassociateNetwo
     return DisassociateNetworkScopePrincipalOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkScopeId]", false));
   }
+  if (request.GetNetworkScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateNetworkScopePrincipal", "Required field: NetworkScopeId, must not be empty");
+    return DisassociateNetworkScopePrincipalOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [NetworkScopeId] must not be empty", false));
+  }
   if (!request.PrincipalHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateNetworkScopePrincipal", "Required field: Principal, is not set");
     return DisassociateNetworkScopePrincipalOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Principal]", false));
+  }
+  if (request.GetPrincipal().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateNetworkScopePrincipal", "Required field: Principal, must not be empty");
+    return DisassociateNetworkScopePrincipalOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Principal] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1198,10 +1457,22 @@ DisassociateTransitGatewayConnectPeerOutcome NetworkManagerClient::DisassociateT
     return DisassociateTransitGatewayConnectPeerOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateTransitGatewayConnectPeer", "Required field: GlobalNetworkId, must not be empty");
+    return DisassociateTransitGatewayConnectPeerOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.TransitGatewayConnectPeerArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateTransitGatewayConnectPeer", "Required field: TransitGatewayConnectPeerArn, is not set");
     return DisassociateTransitGatewayConnectPeerOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TransitGatewayConnectPeerArn]", false));
+  }
+  if (request.GetTransitGatewayConnectPeerArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateTransitGatewayConnectPeer", "Required field: TransitGatewayConnectPeerArn, must not be empty");
+    return DisassociateTransitGatewayConnectPeerOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [TransitGatewayConnectPeerArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1223,6 +1494,12 @@ ExecuteCoreNetworkChangeSetOutcome NetworkManagerClient::ExecuteCoreNetworkChang
     AWS_LOGSTREAM_ERROR("ExecuteCoreNetworkChangeSet", "Required field: CoreNetworkId, is not set");
     return ExecuteCoreNetworkChangeSetOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
+  }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ExecuteCoreNetworkChangeSet", "Required field: CoreNetworkId, must not be empty");
+    return ExecuteCoreNetworkChangeSetOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
   }
   if (!request.PolicyVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ExecuteCoreNetworkChangeSet", "Required field: PolicyVersionId, is not set");
@@ -1250,6 +1527,12 @@ GetConnectAttachmentOutcome NetworkManagerClient::GetConnectAttachment(const Get
     return GetConnectAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttachmentId]", false));
   }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnectAttachment", "Required field: AttachmentId, must not be empty");
+    return GetConnectAttachmentOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [AttachmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1268,6 +1551,12 @@ GetConnectPeerOutcome NetworkManagerClient::GetConnectPeer(const GetConnectPeerR
     return GetConnectPeerOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ConnectPeerId]", false));
   }
+  if (request.GetConnectPeerId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnectPeer", "Required field: ConnectPeerId, must not be empty");
+    return GetConnectPeerOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ConnectPeerId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1284,6 +1573,12 @@ GetConnectPeerAssociationsOutcome NetworkManagerClient::GetConnectPeerAssociatio
     AWS_LOGSTREAM_ERROR("GetConnectPeerAssociations", "Required field: GlobalNetworkId, is not set");
     return GetConnectPeerAssociationsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnectPeerAssociations", "Required field: GlobalNetworkId, must not be empty");
+    return GetConnectPeerAssociationsOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1304,6 +1599,12 @@ GetConnectionsOutcome NetworkManagerClient::GetConnections(const GetConnectionsR
     return GetConnectionsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnections", "Required field: GlobalNetworkId, must not be empty");
+    return GetConnectionsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [GlobalNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1321,6 +1622,12 @@ GetContextStoreOutcome NetworkManagerClient::GetContextStore(const GetContextSto
     AWS_LOGSTREAM_ERROR("GetContextStore", "Required field: ContextStoreId, is not set");
     return GetContextStoreOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ContextStoreId]", false));
+  }
+  if (request.GetContextStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContextStore", "Required field: ContextStoreId, must not be empty");
+    return GetContextStoreOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ContextStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1340,10 +1647,22 @@ GetContextStoreAssociationOutcome NetworkManagerClient::GetContextStoreAssociati
     return GetContextStoreAssociationOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContextStoreId]", false));
   }
+  if (request.GetContextStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContextStoreAssociation", "Required field: ContextStoreId, must not be empty");
+    return GetContextStoreAssociationOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ContextStoreId] must not be empty", false));
+  }
   if (!request.TransitGatewayArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetContextStoreAssociation", "Required field: TransitGatewayArn, is not set");
     return GetContextStoreAssociationOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TransitGatewayArn]", false));
+  }
+  if (request.GetTransitGatewayArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContextStoreAssociation", "Required field: TransitGatewayArn, must not be empty");
+    return GetContextStoreAssociationOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [TransitGatewayArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1365,6 +1684,12 @@ GetContextVersionOutcome NetworkManagerClient::GetContextVersion(const GetContex
     return GetContextVersionOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContextStoreId]", false));
   }
+  if (request.GetContextStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContextVersion", "Required field: ContextStoreId, must not be empty");
+    return GetContextVersionOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ContextStoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1384,6 +1709,12 @@ GetCoreNetworkOutcome NetworkManagerClient::GetCoreNetwork(const GetCoreNetworkR
     return GetCoreNetworkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [CoreNetworkId]", false));
   }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCoreNetwork", "Required field: CoreNetworkId, must not be empty");
+    return GetCoreNetworkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [CoreNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1400,6 +1731,12 @@ GetCoreNetworkChangeEventsOutcome NetworkManagerClient::GetCoreNetworkChangeEven
     AWS_LOGSTREAM_ERROR("GetCoreNetworkChangeEvents", "Required field: CoreNetworkId, is not set");
     return GetCoreNetworkChangeEventsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
+  }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCoreNetworkChangeEvents", "Required field: CoreNetworkId, must not be empty");
+    return GetCoreNetworkChangeEventsOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
   }
   if (!request.PolicyVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCoreNetworkChangeEvents", "Required field: PolicyVersionId, is not set");
@@ -1426,6 +1763,12 @@ GetCoreNetworkChangeSetOutcome NetworkManagerClient::GetCoreNetworkChangeSet(con
     return GetCoreNetworkChangeSetOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
   }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCoreNetworkChangeSet", "Required field: CoreNetworkId, must not be empty");
+    return GetCoreNetworkChangeSetOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
+  }
   if (!request.PolicyVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCoreNetworkChangeSet", "Required field: PolicyVersionId, is not set");
     return GetCoreNetworkChangeSetOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
@@ -1451,6 +1794,12 @@ GetCoreNetworkPolicyOutcome NetworkManagerClient::GetCoreNetworkPolicy(const Get
     return GetCoreNetworkPolicyOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
   }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCoreNetworkPolicy", "Required field: CoreNetworkId, must not be empty");
+    return GetCoreNetworkPolicyOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1471,6 +1820,12 @@ GetCustomerGatewayAssociationsOutcome NetworkManagerClient::GetCustomerGatewayAs
     return GetCustomerGatewayAssociationsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCustomerGatewayAssociations", "Required field: GlobalNetworkId, must not be empty");
+    return GetCustomerGatewayAssociationsOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1489,6 +1844,12 @@ GetDevicesOutcome NetworkManagerClient::GetDevices(const GetDevicesRequest& requ
     AWS_LOGSTREAM_ERROR("GetDevices", "Required field: GlobalNetworkId, is not set");
     return GetDevicesOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDevices", "Required field: GlobalNetworkId, must not be empty");
+    return GetDevicesOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1509,6 +1870,12 @@ GetDirectConnectGatewayAttachmentOutcome NetworkManagerClient::GetDirectConnectG
     return GetDirectConnectGatewayAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttachmentId]", false));
   }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDirectConnectGatewayAttachment", "Required field: AttachmentId, must not be empty");
+    return GetDirectConnectGatewayAttachmentOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [AttachmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1526,6 +1893,12 @@ GetLinkAssociationsOutcome NetworkManagerClient::GetLinkAssociations(const GetLi
     AWS_LOGSTREAM_ERROR("GetLinkAssociations", "Required field: GlobalNetworkId, is not set");
     return GetLinkAssociationsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLinkAssociations", "Required field: GlobalNetworkId, must not be empty");
+    return GetLinkAssociationsOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1546,6 +1919,12 @@ GetLinksOutcome NetworkManagerClient::GetLinks(const GetLinksRequest& request) c
     return GetLinksOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLinks", "Required field: GlobalNetworkId, must not be empty");
+    return GetLinksOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                       "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [GlobalNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1563,6 +1942,12 @@ GetNetworkResourceCountsOutcome NetworkManagerClient::GetNetworkResourceCounts(c
     AWS_LOGSTREAM_ERROR("GetNetworkResourceCounts", "Required field: GlobalNetworkId, is not set");
     return GetNetworkResourceCountsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNetworkResourceCounts", "Required field: GlobalNetworkId, must not be empty");
+    return GetNetworkResourceCountsOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1584,6 +1969,12 @@ GetNetworkResourceRelationshipsOutcome NetworkManagerClient::GetNetworkResourceR
     return GetNetworkResourceRelationshipsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNetworkResourceRelationships", "Required field: GlobalNetworkId, must not be empty");
+    return GetNetworkResourceRelationshipsOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1602,6 +1993,12 @@ GetNetworkResourcesOutcome NetworkManagerClient::GetNetworkResources(const GetNe
     AWS_LOGSTREAM_ERROR("GetNetworkResources", "Required field: GlobalNetworkId, is not set");
     return GetNetworkResourcesOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNetworkResources", "Required field: GlobalNetworkId, must not be empty");
+    return GetNetworkResourcesOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1622,6 +2019,12 @@ GetNetworkRoutesOutcome NetworkManagerClient::GetNetworkRoutes(const GetNetworkR
     return GetNetworkRoutesOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNetworkRoutes", "Required field: GlobalNetworkId, must not be empty");
+    return GetNetworkRoutesOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1641,6 +2044,12 @@ GetNetworkScopeOutcome NetworkManagerClient::GetNetworkScope(const GetNetworkSco
     return GetNetworkScopeOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [NetworkScopeId]", false));
   }
+  if (request.GetNetworkScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNetworkScope", "Required field: NetworkScopeId, must not be empty");
+    return GetNetworkScopeOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [NetworkScopeId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1658,6 +2067,12 @@ GetNetworkTelemetryOutcome NetworkManagerClient::GetNetworkTelemetry(const GetNe
     AWS_LOGSTREAM_ERROR("GetNetworkTelemetry", "Required field: GlobalNetworkId, is not set");
     return GetNetworkTelemetryOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNetworkTelemetry", "Required field: GlobalNetworkId, must not be empty");
+    return GetNetworkTelemetryOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1678,6 +2093,11 @@ GetResourcePolicyOutcome NetworkManagerClient::GetResourcePolicy(const GetResour
     return GetResourcePolicyOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return GetResourcePolicyOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1696,10 +2116,22 @@ GetRouteAnalysisOutcome NetworkManagerClient::GetRouteAnalysis(const GetRouteAna
     return GetRouteAnalysisOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRouteAnalysis", "Required field: GlobalNetworkId, must not be empty");
+    return GetRouteAnalysisOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.RouteAnalysisIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRouteAnalysis", "Required field: RouteAnalysisId, is not set");
     return GetRouteAnalysisOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RouteAnalysisId]", false));
+  }
+  if (request.GetRouteAnalysisId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRouteAnalysis", "Required field: RouteAnalysisId, must not be empty");
+    return GetRouteAnalysisOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [RouteAnalysisId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1721,6 +2153,12 @@ GetSiteToSiteVpnAttachmentOutcome NetworkManagerClient::GetSiteToSiteVpnAttachme
     return GetSiteToSiteVpnAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttachmentId]", false));
   }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSiteToSiteVpnAttachment", "Required field: AttachmentId, must not be empty");
+    return GetSiteToSiteVpnAttachmentOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [AttachmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1738,6 +2176,12 @@ GetSitesOutcome NetworkManagerClient::GetSites(const GetSitesRequest& request) c
     AWS_LOGSTREAM_ERROR("GetSites", "Required field: GlobalNetworkId, is not set");
     return GetSitesOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSites", "Required field: GlobalNetworkId, must not be empty");
+    return GetSitesOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                       "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1757,6 +2201,12 @@ GetSseConnectOutcome NetworkManagerClient::GetSseConnect(const GetSseConnectRequ
     return GetSseConnectOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [SseConnectId]", false));
   }
+  if (request.GetSseConnectId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSseConnect", "Required field: SseConnectId, must not be empty");
+    return GetSseConnectOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [SseConnectId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1773,6 +2223,12 @@ GetSseConnectAttachmentOutcome NetworkManagerClient::GetSseConnectAttachment(con
     AWS_LOGSTREAM_ERROR("GetSseConnectAttachment", "Required field: AttachmentId, is not set");
     return GetSseConnectAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttachmentId]", false));
+  }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSseConnectAttachment", "Required field: AttachmentId, must not be empty");
+    return GetSseConnectAttachmentOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [AttachmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1791,6 +2247,12 @@ GetSseConnectRoutesOutcome NetworkManagerClient::GetSseConnectRoutes(const GetSs
     AWS_LOGSTREAM_ERROR("GetSseConnectRoutes", "Required field: SseConnectId, is not set");
     return GetSseConnectRoutesOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SseConnectId]", false));
+  }
+  if (request.GetSseConnectId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSseConnectRoutes", "Required field: SseConnectId, must not be empty");
+    return GetSseConnectRoutesOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [SseConnectId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1813,6 +2275,12 @@ GetSseConnectTransitGatewayAttachmentOutcome NetworkManagerClient::GetSseConnect
         Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                     "Missing required field [SseConnectTransitGatewayAttachmentId]", false));
   }
+  if (request.GetSseConnectTransitGatewayAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSseConnectTransitGatewayAttachment", "Required field: SseConnectTransitGatewayAttachmentId, must not be empty");
+    return GetSseConnectTransitGatewayAttachmentOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [SseConnectTransitGatewayAttachmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1831,6 +2299,12 @@ GetTransitGatewayConnectPeerAssociationsOutcome NetworkManagerClient::GetTransit
     AWS_LOGSTREAM_ERROR("GetTransitGatewayConnectPeerAssociations", "Required field: GlobalNetworkId, is not set");
     return GetTransitGatewayConnectPeerAssociationsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTransitGatewayConnectPeerAssociations", "Required field: GlobalNetworkId, must not be empty");
+    return GetTransitGatewayConnectPeerAssociationsOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1851,6 +2325,11 @@ GetTransitGatewayPeeringOutcome NetworkManagerClient::GetTransitGatewayPeering(c
     return GetTransitGatewayPeeringOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PeeringId]", false));
   }
+  if (request.GetPeeringId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTransitGatewayPeering", "Required field: PeeringId, must not be empty");
+    return GetTransitGatewayPeeringOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PeeringId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1869,6 +2348,12 @@ GetTransitGatewayRegistrationsOutcome NetworkManagerClient::GetTransitGatewayReg
     AWS_LOGSTREAM_ERROR("GetTransitGatewayRegistrations", "Required field: GlobalNetworkId, is not set");
     return GetTransitGatewayRegistrationsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTransitGatewayRegistrations", "Required field: GlobalNetworkId, must not be empty");
+    return GetTransitGatewayRegistrationsOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1890,6 +2375,12 @@ GetTransitGatewayRouteTableAttachmentOutcome NetworkManagerClient::GetTransitGat
     return GetTransitGatewayRouteTableAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttachmentId]", false));
   }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTransitGatewayRouteTableAttachment", "Required field: AttachmentId, must not be empty");
+    return GetTransitGatewayRouteTableAttachmentOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [AttachmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1907,6 +2398,12 @@ GetVpcAttachmentOutcome NetworkManagerClient::GetVpcAttachment(const GetVpcAttac
     AWS_LOGSTREAM_ERROR("GetVpcAttachment", "Required field: AttachmentId, is not set");
     return GetVpcAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AttachmentId]", false));
+  }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVpcAttachment", "Required field: AttachmentId, must not be empty");
+    return GetVpcAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [AttachmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1938,6 +2435,12 @@ ListAttachmentRoutingPolicyAssociationsOutcome NetworkManagerClient::ListAttachm
     AWS_LOGSTREAM_ERROR("ListAttachmentRoutingPolicyAssociations", "Required field: CoreNetworkId, is not set");
     return ListAttachmentRoutingPolicyAssociationsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
+  }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAttachmentRoutingPolicyAssociations", "Required field: CoreNetworkId, must not be empty");
+    return ListAttachmentRoutingPolicyAssociationsOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1979,6 +2482,12 @@ ListContextChangesOutcome NetworkManagerClient::ListContextChanges(const ListCon
     return ListContextChangesOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContextStoreId]", false));
   }
+  if (request.GetContextStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContextChanges", "Required field: ContextStoreId, must not be empty");
+    return ListContextChangesOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ContextStoreId] must not be empty", false));
+  }
   if (!request.FromVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListContextChanges", "Required field: FromVersionId, is not set");
     return ListContextChangesOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
@@ -2003,6 +2512,12 @@ ListContextStoreAssociationsOutcome NetworkManagerClient::ListContextStoreAssoci
     AWS_LOGSTREAM_ERROR("ListContextStoreAssociations", "Required field: ContextStoreId, is not set");
     return ListContextStoreAssociationsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContextStoreId]", false));
+  }
+  if (request.GetContextStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContextStoreAssociations", "Required field: ContextStoreId, must not be empty");
+    return ListContextStoreAssociationsOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ContextStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2034,6 +2549,12 @@ ListContextsOutcome NetworkManagerClient::ListContexts(const ListContextsRequest
     return ListContextsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ContextStoreId]", false));
   }
+  if (request.GetContextStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContexts", "Required field: ContextStoreId, must not be empty");
+    return ListContextsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ContextStoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2052,6 +2573,12 @@ ListCoreNetworkDryRunRoutesOutcome NetworkManagerClient::ListCoreNetworkDryRunRo
     AWS_LOGSTREAM_ERROR("ListCoreNetworkDryRunRoutes", "Required field: CoreNetworkId, is not set");
     return ListCoreNetworkDryRunRoutesOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
+  }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCoreNetworkDryRunRoutes", "Required field: CoreNetworkId, must not be empty");
+    return ListCoreNetworkDryRunRoutesOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2073,6 +2600,12 @@ ListCoreNetworkPolicyVersionsOutcome NetworkManagerClient::ListCoreNetworkPolicy
     return ListCoreNetworkPolicyVersionsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
   }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCoreNetworkPolicyVersions", "Required field: CoreNetworkId, must not be empty");
+    return ListCoreNetworkPolicyVersionsOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2093,6 +2626,12 @@ ListCoreNetworkPrefixListAssociationsOutcome NetworkManagerClient::ListCoreNetwo
     return ListCoreNetworkPrefixListAssociationsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
   }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCoreNetworkPrefixListAssociations", "Required field: CoreNetworkId, must not be empty");
+    return ListCoreNetworkPrefixListAssociationsOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2111,6 +2650,12 @@ ListCoreNetworkRoutingInformationOutcome NetworkManagerClient::ListCoreNetworkRo
     AWS_LOGSTREAM_ERROR("ListCoreNetworkRoutingInformation", "Required field: CoreNetworkId, is not set");
     return ListCoreNetworkRoutingInformationOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
+  }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCoreNetworkRoutingInformation", "Required field: CoreNetworkId, must not be empty");
+    return ListCoreNetworkRoutingInformationOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2141,6 +2686,12 @@ ListNetworkScopePrincipalsOutcome NetworkManagerClient::ListNetworkScopePrincipa
     AWS_LOGSTREAM_ERROR("ListNetworkScopePrincipals", "Required field: NetworkScopeId, is not set");
     return ListNetworkScopePrincipalsOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkScopeId]", false));
+  }
+  if (request.GetNetworkScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNetworkScopePrincipals", "Required field: NetworkScopeId, must not be empty");
+    return ListNetworkScopePrincipalsOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [NetworkScopeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2233,6 +2784,11 @@ ListTagsForResourceOutcome NetworkManagerClient::ListTagsForResource(const ListT
     return ListTagsForResourceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2263,6 +2819,12 @@ PutCoreNetworkPolicyOutcome NetworkManagerClient::PutCoreNetworkPolicy(const Put
     return PutCoreNetworkPolicyOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
   }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutCoreNetworkPolicy", "Required field: CoreNetworkId, must not be empty");
+    return PutCoreNetworkPolicyOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2282,6 +2844,11 @@ PutResourcePolicyOutcome NetworkManagerClient::PutResourcePolicy(const PutResour
     return PutResourcePolicyOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return PutResourcePolicyOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2299,6 +2866,12 @@ RegisterTransitGatewayOutcome NetworkManagerClient::RegisterTransitGateway(const
     AWS_LOGSTREAM_ERROR("RegisterTransitGateway", "Required field: GlobalNetworkId, is not set");
     return RegisterTransitGatewayOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterTransitGateway", "Required field: GlobalNetworkId, must not be empty");
+    return RegisterTransitGatewayOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2318,6 +2891,12 @@ RejectAttachmentOutcome NetworkManagerClient::RejectAttachment(const RejectAttac
     AWS_LOGSTREAM_ERROR("RejectAttachment", "Required field: AttachmentId, is not set");
     return RejectAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AttachmentId]", false));
+  }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectAttachment", "Required field: AttachmentId, must not be empty");
+    return RejectAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [AttachmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2339,10 +2918,22 @@ RemoveAttachmentRoutingPolicyLabelOutcome NetworkManagerClient::RemoveAttachment
     return RemoveAttachmentRoutingPolicyLabelOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
   }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveAttachmentRoutingPolicyLabel", "Required field: CoreNetworkId, must not be empty");
+    return RemoveAttachmentRoutingPolicyLabelOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
+  }
   if (!request.AttachmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveAttachmentRoutingPolicyLabel", "Required field: AttachmentId, is not set");
     return RemoveAttachmentRoutingPolicyLabelOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttachmentId]", false));
+  }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveAttachmentRoutingPolicyLabel", "Required field: AttachmentId, must not be empty");
+    return RemoveAttachmentRoutingPolicyLabelOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [AttachmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2364,6 +2955,12 @@ RestoreCoreNetworkPolicyVersionOutcome NetworkManagerClient::RestoreCoreNetworkP
     AWS_LOGSTREAM_ERROR("RestoreCoreNetworkPolicyVersion", "Required field: CoreNetworkId, is not set");
     return RestoreCoreNetworkPolicyVersionOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
+  }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("RestoreCoreNetworkPolicyVersion", "Required field: CoreNetworkId, must not be empty");
+    return RestoreCoreNetworkPolicyVersionOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
   }
   if (!request.PolicyVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RestoreCoreNetworkPolicyVersion", "Required field: PolicyVersionId, is not set");
@@ -2391,6 +2988,12 @@ StartCoreNetworkPolicyDryRunOutcome NetworkManagerClient::StartCoreNetworkPolicy
     AWS_LOGSTREAM_ERROR("StartCoreNetworkPolicyDryRun", "Required field: CoreNetworkId, is not set");
     return StartCoreNetworkPolicyDryRunOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
+  }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartCoreNetworkPolicyDryRun", "Required field: CoreNetworkId, must not be empty");
+    return StartCoreNetworkPolicyDryRunOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [CoreNetworkId] must not be empty", false));
   }
   if (!request.PolicyVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartCoreNetworkPolicyDryRun", "Required field: PolicyVersionId, is not set");
@@ -2430,6 +3033,12 @@ StartRouteAnalysisOutcome NetworkManagerClient::StartRouteAnalysis(const StartRo
     return StartRouteAnalysisOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartRouteAnalysis", "Required field: GlobalNetworkId, must not be empty");
+    return StartRouteAnalysisOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2449,6 +3058,11 @@ TagResourceOutcome NetworkManagerClient::TagResource(const TagResourceRequest& r
     return TagResourceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2465,6 +3079,11 @@ UntagResourceOutcome NetworkManagerClient::UntagResource(const UntagResourceRequ
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -2489,6 +3108,12 @@ UpdateAttachmentNatConfigurationOutcome NetworkManagerClient::UpdateAttachmentNa
     return UpdateAttachmentNatConfigurationOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttachmentId]", false));
   }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAttachmentNatConfiguration", "Required field: AttachmentId, must not be empty");
+    return UpdateAttachmentNatConfigurationOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [AttachmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2508,10 +3133,22 @@ UpdateConnectionOutcome NetworkManagerClient::UpdateConnection(const UpdateConne
     return UpdateConnectionOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConnection", "Required field: GlobalNetworkId, must not be empty");
+    return UpdateConnectionOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.ConnectionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateConnection", "Required field: ConnectionId, is not set");
     return UpdateConnectionOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ConnectionId]", false));
+  }
+  if (request.GetConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConnection", "Required field: ConnectionId, must not be empty");
+    return UpdateConnectionOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [ConnectionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2533,6 +3170,12 @@ UpdateContextStoreOutcome NetworkManagerClient::UpdateContextStore(const UpdateC
     return UpdateContextStoreOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContextStoreId]", false));
   }
+  if (request.GetContextStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateContextStore", "Required field: ContextStoreId, must not be empty");
+    return UpdateContextStoreOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ContextStoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2550,6 +3193,12 @@ UpdateCoreNetworkOutcome NetworkManagerClient::UpdateCoreNetwork(const UpdateCor
     AWS_LOGSTREAM_ERROR("UpdateCoreNetwork", "Required field: CoreNetworkId, is not set");
     return UpdateCoreNetworkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkId]", false));
+  }
+  if (request.GetCoreNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCoreNetwork", "Required field: CoreNetworkId, must not be empty");
+    return UpdateCoreNetworkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [CoreNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2569,10 +3218,21 @@ UpdateDeviceOutcome NetworkManagerClient::UpdateDevice(const UpdateDeviceRequest
     return UpdateDeviceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDevice", "Required field: GlobalNetworkId, must not be empty");
+    return UpdateDeviceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.DeviceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDevice", "Required field: DeviceId, is not set");
     return UpdateDeviceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DeviceId]", false));
+  }
+  if (request.GetDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDevice", "Required field: DeviceId, must not be empty");
+    return UpdateDeviceOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2594,6 +3254,12 @@ UpdateDirectConnectGatewayAttachmentOutcome NetworkManagerClient::UpdateDirectCo
     return UpdateDirectConnectGatewayAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttachmentId]", false));
   }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDirectConnectGatewayAttachment", "Required field: AttachmentId, must not be empty");
+    return UpdateDirectConnectGatewayAttachmentOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [AttachmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2611,6 +3277,12 @@ UpdateGlobalNetworkOutcome NetworkManagerClient::UpdateGlobalNetwork(const Updat
     AWS_LOGSTREAM_ERROR("UpdateGlobalNetwork", "Required field: GlobalNetworkId, is not set");
     return UpdateGlobalNetworkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
+  }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGlobalNetwork", "Required field: GlobalNetworkId, must not be empty");
+    return UpdateGlobalNetworkOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2630,10 +3302,21 @@ UpdateLinkOutcome NetworkManagerClient::UpdateLink(const UpdateLinkRequest& requ
     return UpdateLinkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLink", "Required field: GlobalNetworkId, must not be empty");
+    return UpdateLinkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateLink", "Required field: LinkId, is not set");
     return UpdateLinkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLink", "Required field: LinkId, must not be empty");
+    return UpdateLinkOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2655,10 +3338,21 @@ UpdateNetworkResourceMetadataOutcome NetworkManagerClient::UpdateNetworkResource
     return UpdateNetworkResourceMetadataOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNetworkResourceMetadata", "Required field: GlobalNetworkId, must not be empty");
+    return UpdateNetworkResourceMetadataOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.ResourceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateNetworkResourceMetadata", "Required field: ResourceArn, is not set");
     return UpdateNetworkResourceMetadataOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNetworkResourceMetadata", "Required field: ResourceArn, must not be empty");
+    return UpdateNetworkResourceMetadataOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2681,6 +3375,12 @@ UpdateNetworkScopeOutcome NetworkManagerClient::UpdateNetworkScope(const UpdateN
     return UpdateNetworkScopeOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkScopeId]", false));
   }
+  if (request.GetNetworkScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNetworkScope", "Required field: NetworkScopeId, must not be empty");
+    return UpdateNetworkScopeOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [NetworkScopeId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2699,10 +3399,21 @@ UpdateSiteOutcome NetworkManagerClient::UpdateSite(const UpdateSiteRequest& requ
     return UpdateSiteOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [GlobalNetworkId]", false));
   }
+  if (request.GetGlobalNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSite", "Required field: GlobalNetworkId, must not be empty");
+    return UpdateSiteOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [GlobalNetworkId] must not be empty", false));
+  }
   if (!request.SiteIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSite", "Required field: SiteId, is not set");
     return UpdateSiteOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SiteId]", false));
+  }
+  if (request.GetSiteId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSite", "Required field: SiteId, must not be empty");
+    return UpdateSiteOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
+        NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SiteId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2723,6 +3434,12 @@ UpdateSseConnectOutcome NetworkManagerClient::UpdateSseConnect(const UpdateSseCo
     return UpdateSseConnectOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [SseConnectId]", false));
   }
+  if (request.GetSseConnectId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSseConnect", "Required field: SseConnectId, must not be empty");
+    return UpdateSseConnectOutcome(Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [SseConnectId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2740,6 +3457,12 @@ UpdateVpcAttachmentOutcome NetworkManagerClient::UpdateVpcAttachment(const Updat
     AWS_LOGSTREAM_ERROR("UpdateVpcAttachment", "Required field: AttachmentId, is not set");
     return UpdateVpcAttachmentOutcome(Aws::Client::AWSError<NetworkManagerErrors>(
         NetworkManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttachmentId]", false));
+  }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVpcAttachment", "Required field: AttachmentId, must not be empty");
+    return UpdateVpcAttachmentOutcome(
+        Aws::Client::AWSError<NetworkManagerErrors>(NetworkManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [AttachmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

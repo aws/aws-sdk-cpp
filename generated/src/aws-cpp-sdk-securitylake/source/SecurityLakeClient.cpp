@@ -281,6 +281,11 @@ CreateSubscriberNotificationOutcome SecurityLakeClient::CreateSubscriberNotifica
     return CreateSubscriberNotificationOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
         SecurityLakeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriberId]", false));
   }
+  if (request.GetSubscriberId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSubscriberNotification", "Required field: SubscriberId, must not be empty");
+    return CreateSubscriberNotificationOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
+        SecurityLakeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SubscriberId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -310,6 +315,11 @@ DeleteCustomLogSourceOutcome SecurityLakeClient::DeleteCustomLogSource(const Del
     AWS_LOGSTREAM_ERROR("DeleteCustomLogSource", "Required field: SourceName, is not set");
     return DeleteCustomLogSourceOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
         SecurityLakeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SourceName]", false));
+  }
+  if (request.GetSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCustomLogSource", "Required field: SourceName, must not be empty");
+    return DeleteCustomLogSourceOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
+        SecurityLakeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SourceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -363,6 +373,11 @@ DeleteSubscriberOutcome SecurityLakeClient::DeleteSubscriber(const DeleteSubscri
     return DeleteSubscriberOutcome(Aws::Client::AWSError<SecurityLakeErrors>(SecurityLakeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [SubscriberId]", false));
   }
+  if (request.GetSubscriberId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSubscriber", "Required field: SubscriberId, must not be empty");
+    return DeleteSubscriberOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
+        SecurityLakeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SubscriberId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -381,6 +396,11 @@ DeleteSubscriberNotificationOutcome SecurityLakeClient::DeleteSubscriberNotifica
     AWS_LOGSTREAM_ERROR("DeleteSubscriberNotification", "Required field: SubscriberId, is not set");
     return DeleteSubscriberNotificationOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
         SecurityLakeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriberId]", false));
+  }
+  if (request.GetSubscriberId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSubscriberNotification", "Required field: SubscriberId, must not be empty");
+    return DeleteSubscriberNotificationOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
+        SecurityLakeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SubscriberId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -448,6 +468,11 @@ GetSubscriberOutcome SecurityLakeClient::GetSubscriber(const GetSubscriberReques
     return GetSubscriberOutcome(Aws::Client::AWSError<SecurityLakeErrors>(SecurityLakeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SubscriberId]", false));
   }
+  if (request.GetSubscriberId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscriber", "Required field: SubscriberId, must not be empty");
+    return GetSubscriberOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
+        SecurityLakeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SubscriberId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -507,6 +532,11 @@ ListTagsForResourceOutcome SecurityLakeClient::ListTagsForResource(const ListTag
     return ListTagsForResourceOutcome(Aws::Client::AWSError<SecurityLakeErrors>(SecurityLakeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
+        SecurityLakeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -537,6 +567,11 @@ TagResourceOutcome SecurityLakeClient::TagResource(const TagResourceRequest& req
     return TagResourceOutcome(Aws::Client::AWSError<SecurityLakeErrors>(SecurityLakeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
+        SecurityLakeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -553,6 +588,11 @@ UntagResourceOutcome SecurityLakeClient::UntagResource(const UntagResourceReques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<SecurityLakeErrors>(SecurityLakeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
+        SecurityLakeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -598,6 +638,11 @@ UpdateSubscriberOutcome SecurityLakeClient::UpdateSubscriber(const UpdateSubscri
     return UpdateSubscriberOutcome(Aws::Client::AWSError<SecurityLakeErrors>(SecurityLakeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [SubscriberId]", false));
   }
+  if (request.GetSubscriberId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSubscriber", "Required field: SubscriberId, must not be empty");
+    return UpdateSubscriberOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
+        SecurityLakeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SubscriberId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -616,6 +661,11 @@ UpdateSubscriberNotificationOutcome SecurityLakeClient::UpdateSubscriberNotifica
     AWS_LOGSTREAM_ERROR("UpdateSubscriberNotification", "Required field: SubscriberId, is not set");
     return UpdateSubscriberNotificationOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
         SecurityLakeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriberId]", false));
+  }
+  if (request.GetSubscriberId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSubscriberNotification", "Required field: SubscriberId, must not be empty");
+    return UpdateSubscriberNotificationOutcome(Aws::Client::AWSError<SecurityLakeErrors>(
+        SecurityLakeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SubscriberId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

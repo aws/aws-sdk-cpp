@@ -243,6 +243,12 @@ AssociateHostedZoneOutcome Route53GlobalResolverClient::AssociateHostedZone(cons
     return AssociateHostedZoneOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateHostedZone", "Required field: HostedZoneId, must not be empty");
+    return AssociateHostedZoneOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [HostedZoneId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -305,6 +311,12 @@ CreateAccessTokenOutcome Route53GlobalResolverClient::CreateAccessToken(const Cr
     return CreateAccessTokenOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DnsViewId]", false));
   }
+  if (request.GetDnsViewId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAccessToken", "Required field: DnsViewId, must not be empty");
+    return CreateAccessTokenOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [DnsViewId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -335,6 +347,12 @@ CreateDNSViewOutcome Route53GlobalResolverClient::CreateDNSView(const CreateDNSV
     return CreateDNSViewOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalResolverId]", false));
   }
+  if (request.GetGlobalResolverId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDNSView", "Required field: GlobalResolverId, must not be empty");
+    return CreateDNSViewOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [GlobalResolverId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -352,6 +370,12 @@ CreateFirewallDomainListOutcome Route53GlobalResolverClient::CreateFirewallDomai
     AWS_LOGSTREAM_ERROR("CreateFirewallDomainList", "Required field: GlobalResolverId, is not set");
     return CreateFirewallDomainListOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalResolverId]", false));
+  }
+  if (request.GetGlobalResolverId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFirewallDomainList", "Required field: GlobalResolverId, must not be empty");
+    return CreateFirewallDomainListOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [GlobalResolverId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -393,6 +417,12 @@ DeleteAccessSourceOutcome Route53GlobalResolverClient::DeleteAccessSource(const 
     return DeleteAccessSourceOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccessSourceId]", false));
   }
+  if (request.GetAccessSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessSource", "Required field: AccessSourceId, must not be empty");
+    return DeleteAccessSourceOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [AccessSourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -410,6 +440,12 @@ DeleteAccessTokenOutcome Route53GlobalResolverClient::DeleteAccessToken(const De
     AWS_LOGSTREAM_ERROR("DeleteAccessToken", "Required field: AccessTokenId, is not set");
     return DeleteAccessTokenOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccessTokenId]", false));
+  }
+  if (request.GetAccessTokenId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessToken", "Required field: AccessTokenId, must not be empty");
+    return DeleteAccessTokenOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [AccessTokenId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -430,6 +466,12 @@ DeleteCoreNetworkEndpointOutcome Route53GlobalResolverClient::DeleteCoreNetworkE
     return DeleteCoreNetworkEndpointOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkEndpointId]", false));
   }
+  if (request.GetCoreNetworkEndpointId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCoreNetworkEndpoint", "Required field: CoreNetworkEndpointId, must not be empty");
+    return DeleteCoreNetworkEndpointOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [CoreNetworkEndpointId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -447,6 +489,12 @@ DeleteDNSViewOutcome Route53GlobalResolverClient::DeleteDNSView(const DeleteDNSV
     AWS_LOGSTREAM_ERROR("DeleteDNSView", "Required field: DnsViewId, is not set");
     return DeleteDNSViewOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DnsViewId]", false));
+  }
+  if (request.GetDnsViewId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDNSView", "Required field: DnsViewId, must not be empty");
+    return DeleteDNSViewOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DnsViewId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -466,6 +514,12 @@ DeleteFirewallDomainListOutcome Route53GlobalResolverClient::DeleteFirewallDomai
     return DeleteFirewallDomainListOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FirewallDomainListId]", false));
   }
+  if (request.GetFirewallDomainListId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFirewallDomainList", "Required field: FirewallDomainListId, must not be empty");
+    return DeleteFirewallDomainListOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [FirewallDomainListId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -483,6 +537,12 @@ DeleteFirewallRuleOutcome Route53GlobalResolverClient::DeleteFirewallRule(const 
     AWS_LOGSTREAM_ERROR("DeleteFirewallRule", "Required field: FirewallRuleId, is not set");
     return DeleteFirewallRuleOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FirewallRuleId]", false));
+  }
+  if (request.GetFirewallRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFirewallRule", "Required field: FirewallRuleId, must not be empty");
+    return DeleteFirewallRuleOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [FirewallRuleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -502,6 +562,12 @@ DeleteGlobalResolverOutcome Route53GlobalResolverClient::DeleteGlobalResolver(co
     return DeleteGlobalResolverOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalResolverId]", false));
   }
+  if (request.GetGlobalResolverId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGlobalResolver", "Required field: GlobalResolverId, must not be empty");
+    return DeleteGlobalResolverOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [GlobalResolverId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -519,6 +585,12 @@ DisableDNSViewOutcome Route53GlobalResolverClient::DisableDNSView(const DisableD
     AWS_LOGSTREAM_ERROR("DisableDNSView", "Required field: DnsViewId, is not set");
     return DisableDNSViewOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DnsViewId]", false));
+  }
+  if (request.GetDnsViewId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisableDNSView", "Required field: DnsViewId, must not be empty");
+    return DisableDNSViewOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE,
+                                                                                    "INVALID_PARAMETER_VALUE",
+                                                                                    "Required field [DnsViewId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -538,10 +610,22 @@ DisassociateHostedZoneOutcome Route53GlobalResolverClient::DisassociateHostedZon
     return DisassociateHostedZoneOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateHostedZone", "Required field: HostedZoneId, must not be empty");
+    return DisassociateHostedZoneOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [HostedZoneId] must not be empty", false));
+  }
   if (!request.ResourceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateHostedZone", "Required field: ResourceArn, is not set");
     return DisassociateHostedZoneOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateHostedZone", "Required field: ResourceArn, must not be empty");
+    return DisassociateHostedZoneOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -564,6 +648,12 @@ EnableDNSViewOutcome Route53GlobalResolverClient::EnableDNSView(const EnableDNSV
     return EnableDNSViewOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DnsViewId]", false));
   }
+  if (request.GetDnsViewId().empty()) {
+    AWS_LOGSTREAM_ERROR("EnableDNSView", "Required field: DnsViewId, must not be empty");
+    return EnableDNSViewOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DnsViewId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -581,6 +671,12 @@ GetAccessSourceOutcome Route53GlobalResolverClient::GetAccessSource(const GetAcc
     AWS_LOGSTREAM_ERROR("GetAccessSource", "Required field: AccessSourceId, is not set");
     return GetAccessSourceOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccessSourceId]", false));
+  }
+  if (request.GetAccessSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAccessSource", "Required field: AccessSourceId, must not be empty");
+    return GetAccessSourceOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [AccessSourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -600,6 +696,12 @@ GetAccessTokenOutcome Route53GlobalResolverClient::GetAccessToken(const GetAcces
     return GetAccessTokenOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccessTokenId]", false));
   }
+  if (request.GetAccessTokenId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAccessToken", "Required field: AccessTokenId, must not be empty");
+    return GetAccessTokenOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [AccessTokenId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -616,6 +718,12 @@ GetCoreNetworkEndpointOutcome Route53GlobalResolverClient::GetCoreNetworkEndpoin
     AWS_LOGSTREAM_ERROR("GetCoreNetworkEndpoint", "Required field: CoreNetworkEndpointId, is not set");
     return GetCoreNetworkEndpointOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkEndpointId]", false));
+  }
+  if (request.GetCoreNetworkEndpointId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCoreNetworkEndpoint", "Required field: CoreNetworkEndpointId, must not be empty");
+    return GetCoreNetworkEndpointOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [CoreNetworkEndpointId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -635,6 +743,12 @@ GetDNSViewOutcome Route53GlobalResolverClient::GetDNSView(const GetDNSViewReques
     return GetDNSViewOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DnsViewId]", false));
   }
+  if (request.GetDnsViewId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDNSView", "Required field: DnsViewId, must not be empty");
+    return GetDNSViewOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [DnsViewId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -651,6 +765,12 @@ GetFirewallDomainListOutcome Route53GlobalResolverClient::GetFirewallDomainList(
     AWS_LOGSTREAM_ERROR("GetFirewallDomainList", "Required field: FirewallDomainListId, is not set");
     return GetFirewallDomainListOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FirewallDomainListId]", false));
+  }
+  if (request.GetFirewallDomainListId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFirewallDomainList", "Required field: FirewallDomainListId, must not be empty");
+    return GetFirewallDomainListOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [FirewallDomainListId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -670,6 +790,12 @@ GetFirewallRuleOutcome Route53GlobalResolverClient::GetFirewallRule(const GetFir
     return GetFirewallRuleOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FirewallRuleId]", false));
   }
+  if (request.GetFirewallRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFirewallRule", "Required field: FirewallRuleId, must not be empty");
+    return GetFirewallRuleOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [FirewallRuleId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -687,6 +813,12 @@ GetGlobalResolverOutcome Route53GlobalResolverClient::GetGlobalResolver(const Ge
     AWS_LOGSTREAM_ERROR("GetGlobalResolver", "Required field: GlobalResolverId, is not set");
     return GetGlobalResolverOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalResolverId]", false));
+  }
+  if (request.GetGlobalResolverId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGlobalResolver", "Required field: GlobalResolverId, must not be empty");
+    return GetGlobalResolverOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [GlobalResolverId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -706,6 +838,12 @@ GetHostedZoneAssociationOutcome Route53GlobalResolverClient::GetHostedZoneAssoci
     AWS_LOGSTREAM_ERROR("GetHostedZoneAssociation", "Required field: HostedZoneAssociationId, is not set");
     return GetHostedZoneAssociationOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HostedZoneAssociationId]", false));
+  }
+  if (request.GetHostedZoneAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHostedZoneAssociation", "Required field: HostedZoneAssociationId, must not be empty");
+    return GetHostedZoneAssociationOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [HostedZoneAssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -727,6 +865,12 @@ GetManagedFirewallDomainListOutcome Route53GlobalResolverClient::GetManagedFirew
         Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                            "Missing required field [ManagedFirewallDomainListId]", false));
   }
+  if (request.GetManagedFirewallDomainListId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedFirewallDomainList", "Required field: ManagedFirewallDomainListId, must not be empty");
+    return GetManagedFirewallDomainListOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ManagedFirewallDomainListId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -744,6 +888,12 @@ ImportFirewallDomainsOutcome Route53GlobalResolverClient::ImportFirewallDomains(
     AWS_LOGSTREAM_ERROR("ImportFirewallDomains", "Required field: FirewallDomainListId, is not set");
     return ImportFirewallDomainsOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FirewallDomainListId]", false));
+  }
+  if (request.GetFirewallDomainListId().empty()) {
+    AWS_LOGSTREAM_ERROR("ImportFirewallDomains", "Required field: FirewallDomainListId, must not be empty");
+    return ImportFirewallDomainsOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [FirewallDomainListId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -775,6 +925,12 @@ ListAccessTokensOutcome Route53GlobalResolverClient::ListAccessTokens(const List
     return ListAccessTokensOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DnsViewId]", false));
   }
+  if (request.GetDnsViewId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAccessTokens", "Required field: DnsViewId, must not be empty");
+    return ListAccessTokensOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [DnsViewId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -805,6 +961,12 @@ ListDNSViewsOutcome Route53GlobalResolverClient::ListDNSViews(const ListDNSViews
     return ListDNSViewsOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalResolverId]", false));
   }
+  if (request.GetGlobalResolverId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDNSViews", "Required field: GlobalResolverId, must not be empty");
+    return ListDNSViewsOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [GlobalResolverId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -832,6 +994,12 @@ ListFirewallDomainsOutcome Route53GlobalResolverClient::ListFirewallDomains(cons
     AWS_LOGSTREAM_ERROR("ListFirewallDomains", "Required field: FirewallDomainListId, is not set");
     return ListFirewallDomainsOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FirewallDomainListId]", false));
+  }
+  if (request.GetFirewallDomainListId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFirewallDomains", "Required field: FirewallDomainListId, must not be empty");
+    return ListFirewallDomainsOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [FirewallDomainListId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -894,6 +1062,12 @@ ListManagedFirewallDomainListsOutcome Route53GlobalResolverClient::ListManagedFi
         Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                            "Missing required field [ManagedFirewallDomainListType]", false));
   }
+  if (request.GetManagedFirewallDomainListType().empty()) {
+    AWS_LOGSTREAM_ERROR("ListManagedFirewallDomainLists", "Required field: ManagedFirewallDomainListType, must not be empty");
+    return ListManagedFirewallDomainListsOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ManagedFirewallDomainListType] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -954,6 +1128,12 @@ UpdateAccessSourceOutcome Route53GlobalResolverClient::UpdateAccessSource(const 
     return UpdateAccessSourceOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccessSourceId]", false));
   }
+  if (request.GetAccessSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAccessSource", "Required field: AccessSourceId, must not be empty");
+    return UpdateAccessSourceOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [AccessSourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -971,6 +1151,12 @@ UpdateAccessTokenOutcome Route53GlobalResolverClient::UpdateAccessToken(const Up
     AWS_LOGSTREAM_ERROR("UpdateAccessToken", "Required field: AccessTokenId, is not set");
     return UpdateAccessTokenOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccessTokenId]", false));
+  }
+  if (request.GetAccessTokenId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAccessToken", "Required field: AccessTokenId, must not be empty");
+    return UpdateAccessTokenOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [AccessTokenId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -991,6 +1177,12 @@ UpdateCoreNetworkEndpointOutcome Route53GlobalResolverClient::UpdateCoreNetworkE
     return UpdateCoreNetworkEndpointOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreNetworkEndpointId]", false));
   }
+  if (request.GetCoreNetworkEndpointId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCoreNetworkEndpoint", "Required field: CoreNetworkEndpointId, must not be empty");
+    return UpdateCoreNetworkEndpointOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [CoreNetworkEndpointId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1009,6 +1201,12 @@ UpdateDNSViewOutcome Route53GlobalResolverClient::UpdateDNSView(const UpdateDNSV
     return UpdateDNSViewOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DnsViewId]", false));
   }
+  if (request.GetDnsViewId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDNSView", "Required field: DnsViewId, must not be empty");
+    return UpdateDNSViewOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DnsViewId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1025,6 +1223,12 @@ UpdateFirewallDomainsOutcome Route53GlobalResolverClient::UpdateFirewallDomains(
     AWS_LOGSTREAM_ERROR("UpdateFirewallDomains", "Required field: FirewallDomainListId, is not set");
     return UpdateFirewallDomainsOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FirewallDomainListId]", false));
+  }
+  if (request.GetFirewallDomainListId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFirewallDomains", "Required field: FirewallDomainListId, must not be empty");
+    return UpdateFirewallDomainsOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [FirewallDomainListId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1045,6 +1249,12 @@ UpdateFirewallRuleOutcome Route53GlobalResolverClient::UpdateFirewallRule(const 
     return UpdateFirewallRuleOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FirewallRuleId]", false));
   }
+  if (request.GetFirewallRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFirewallRule", "Required field: FirewallRuleId, must not be empty");
+    return UpdateFirewallRuleOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [FirewallRuleId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1062,6 +1272,12 @@ UpdateGlobalResolverOutcome Route53GlobalResolverClient::UpdateGlobalResolver(co
     AWS_LOGSTREAM_ERROR("UpdateGlobalResolver", "Required field: GlobalResolverId, is not set");
     return UpdateGlobalResolverOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GlobalResolverId]", false));
+  }
+  if (request.GetGlobalResolverId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGlobalResolver", "Required field: GlobalResolverId, must not be empty");
+    return UpdateGlobalResolverOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [GlobalResolverId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1081,6 +1297,12 @@ UpdateHostedZoneAssociationOutcome Route53GlobalResolverClient::UpdateHostedZone
     AWS_LOGSTREAM_ERROR("UpdateHostedZoneAssociation", "Required field: HostedZoneAssociationId, is not set");
     return UpdateHostedZoneAssociationOutcome(Aws::Client::AWSError<Route53GlobalResolverErrors>(
         Route53GlobalResolverErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HostedZoneAssociationId]", false));
+  }
+  if (request.GetHostedZoneAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateHostedZoneAssociation", "Required field: HostedZoneAssociationId, must not be empty");
+    return UpdateHostedZoneAssociationOutcome(
+        Aws::Client::AWSError<Route53GlobalResolverErrors>(Route53GlobalResolverErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [HostedZoneAssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

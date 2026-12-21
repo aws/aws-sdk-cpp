@@ -198,6 +198,11 @@ CancelJobOutcome BraketClient::CancelJob(const CancelJobRequest& request) const 
     return CancelJobOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [JobArn]", false));
   }
+  if (request.GetJobArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelJob", "Required field: JobArn, must not be empty");
+    return CancelJobOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [JobArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -215,6 +220,11 @@ CancelQuantumTaskOutcome BraketClient::CancelQuantumTask(const CancelQuantumTask
     AWS_LOGSTREAM_ERROR("CancelQuantumTask", "Required field: QuantumTaskArn, is not set");
     return CancelQuantumTaskOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [QuantumTaskArn]", false));
+  }
+  if (request.GetQuantumTaskArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelQuantumTask", "Required field: QuantumTaskArn, must not be empty");
+    return CancelQuantumTaskOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [QuantumTaskArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -267,6 +277,11 @@ DeleteSpendingLimitOutcome BraketClient::DeleteSpendingLimit(const DeleteSpendin
     return DeleteSpendingLimitOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SpendingLimitArn]", false));
   }
+  if (request.GetSpendingLimitArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSpendingLimit", "Required field: SpendingLimitArn, must not be empty");
+    return DeleteSpendingLimitOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [SpendingLimitArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -286,6 +301,11 @@ GetDeviceOutcome BraketClient::GetDevice(const GetDeviceRequest& request) const 
     return GetDeviceOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [DeviceArn]", false));
   }
+  if (request.GetDeviceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDevice", "Required field: DeviceArn, must not be empty");
+    return GetDeviceOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [DeviceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -302,6 +322,11 @@ GetJobOutcome BraketClient::GetJob(const GetJobRequest& request) const {
     AWS_LOGSTREAM_ERROR("GetJob", "Required field: JobArn, is not set");
     return GetJobOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                              "Missing required field [JobArn]", false));
+  }
+  if (request.GetJobArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJob", "Required field: JobArn, must not be empty");
+    return GetJobOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [JobArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -320,6 +345,11 @@ GetQuantumTaskOutcome BraketClient::GetQuantumTask(const GetQuantumTaskRequest& 
     return GetQuantumTaskOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [QuantumTaskArn]", false));
   }
+  if (request.GetQuantumTaskArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQuantumTask", "Required field: QuantumTaskArn, must not be empty");
+    return GetQuantumTaskOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [QuantumTaskArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -336,6 +366,11 @@ ListTagsForResourceOutcome BraketClient::ListTagsForResource(const ListTagsForRe
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -397,6 +432,11 @@ TagResourceOutcome BraketClient::TagResource(const TagResourceRequest& request) 
     return TagResourceOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -413,6 +453,11 @@ UntagResourceOutcome BraketClient::UntagResource(const UntagResourceRequest& req
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -435,6 +480,11 @@ UpdateSpendingLimitOutcome BraketClient::UpdateSpendingLimit(const UpdateSpendin
     AWS_LOGSTREAM_ERROR("UpdateSpendingLimit", "Required field: SpendingLimitArn, is not set");
     return UpdateSpendingLimitOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SpendingLimitArn]", false));
+  }
+  if (request.GetSpendingLimitArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSpendingLimit", "Required field: SpendingLimitArn, must not be empty");
+    return UpdateSpendingLimitOutcome(Aws::Client::AWSError<BraketErrors>(BraketErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [SpendingLimitArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -206,6 +206,11 @@ DeleteEarthObservationJobOutcome SageMakerGeospatialClient::DeleteEarthObservati
     return DeleteEarthObservationJobOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(
         SageMakerGeospatialErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEarthObservationJob", "Required field: Arn, must not be empty");
+    return DeleteEarthObservationJobOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(
+        SageMakerGeospatialErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -224,6 +229,11 @@ DeleteVectorEnrichmentJobOutcome SageMakerGeospatialClient::DeleteVectorEnrichme
     AWS_LOGSTREAM_ERROR("DeleteVectorEnrichmentJob", "Required field: Arn, is not set");
     return DeleteVectorEnrichmentJobOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(
         SageMakerGeospatialErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVectorEnrichmentJob", "Required field: Arn, must not be empty");
+    return DeleteVectorEnrichmentJobOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(
+        SageMakerGeospatialErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -267,6 +277,11 @@ GetEarthObservationJobOutcome SageMakerGeospatialClient::GetEarthObservationJob(
     return GetEarthObservationJobOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(
         SageMakerGeospatialErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEarthObservationJob", "Required field: Arn, must not be empty");
+    return GetEarthObservationJobOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(
+        SageMakerGeospatialErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -284,6 +299,11 @@ GetRasterDataCollectionOutcome SageMakerGeospatialClient::GetRasterDataCollectio
     AWS_LOGSTREAM_ERROR("GetRasterDataCollection", "Required field: Arn, is not set");
     return GetRasterDataCollectionOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(
         SageMakerGeospatialErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRasterDataCollection", "Required field: Arn, must not be empty");
+    return GetRasterDataCollectionOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(
+        SageMakerGeospatialErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -367,6 +387,11 @@ GetVectorEnrichmentJobOutcome SageMakerGeospatialClient::GetVectorEnrichmentJob(
     return GetVectorEnrichmentJobOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(
         SageMakerGeospatialErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVectorEnrichmentJob", "Required field: Arn, must not be empty");
+    return GetVectorEnrichmentJobOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(
+        SageMakerGeospatialErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -407,6 +432,12 @@ ListTagsForResourceOutcome SageMakerGeospatialClient::ListTagsForResource(const 
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(
         SageMakerGeospatialErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<SageMakerGeospatialErrors>(SageMakerGeospatialErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                         "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -493,6 +524,12 @@ TagResourceOutcome SageMakerGeospatialClient::TagResource(const TagResourceReque
     return TagResourceOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(
         SageMakerGeospatialErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(SageMakerGeospatialErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -509,6 +546,12 @@ UntagResourceOutcome SageMakerGeospatialClient::UntagResource(const UntagResourc
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(
         SageMakerGeospatialErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<SageMakerGeospatialErrors>(SageMakerGeospatialErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");

@@ -199,6 +199,11 @@ GetAbuseReportStatusOutcome AbuseSignalClient::GetAbuseReportStatus(const GetAbu
     return GetAbuseReportStatusOutcome(Aws::Client::AWSError<AbuseSignalErrors>(AbuseSignalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ReportId]", false));
   }
+  if (request.GetReportId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAbuseReportStatus", "Required field: ReportId, must not be empty");
+    return GetAbuseReportStatusOutcome(Aws::Client::AWSError<AbuseSignalErrors>(
+        AbuseSignalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReportId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;

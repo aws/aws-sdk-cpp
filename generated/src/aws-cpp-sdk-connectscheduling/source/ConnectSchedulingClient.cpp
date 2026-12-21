@@ -192,15 +192,32 @@ ApproveTimeOffOutcome ConnectSchedulingClient::ApproveTimeOff(const ApproveTimeO
     return ApproveTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ApproveTimeOff", "Required field: InstanceId, must not be empty");
+    return ApproveTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ApproveTimeOff", "Required field: UserId, is not set");
     return ApproveTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
   }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("ApproveTimeOff", "Required field: UserId, must not be empty");
+    return ApproveTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
+        ConnectSchedulingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
+  }
   if (!request.TimeOffIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ApproveTimeOff", "Required field: TimeOffId, is not set");
     return ApproveTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TimeOffId]", false));
+  }
+  if (request.GetTimeOffId().empty()) {
+    AWS_LOGSTREAM_ERROR("ApproveTimeOff", "Required field: TimeOffId, must not be empty");
+    return ApproveTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [TimeOffId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -224,15 +241,32 @@ CancelTimeOffOutcome ConnectSchedulingClient::CancelTimeOff(const CancelTimeOffR
     return CancelTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelTimeOff", "Required field: InstanceId, must not be empty");
+    return CancelTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelTimeOff", "Required field: UserId, is not set");
     return CancelTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
   }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelTimeOff", "Required field: UserId, must not be empty");
+    return CancelTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
+        ConnectSchedulingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
+  }
   if (!request.TimeOffIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelTimeOff", "Required field: TimeOffId, is not set");
     return CancelTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TimeOffId]", false));
+  }
+  if (request.GetTimeOffId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelTimeOff", "Required field: TimeOffId, must not be empty");
+    return CancelTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [TimeOffId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -256,10 +290,21 @@ CreateTimeOffOutcome ConnectSchedulingClient::CreateTimeOff(const CreateTimeOffR
     return CreateTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTimeOff", "Required field: InstanceId, must not be empty");
+    return CreateTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateTimeOff", "Required field: UserId, is not set");
     return CreateTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTimeOff", "Required field: UserId, must not be empty");
+    return CreateTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
+        ConnectSchedulingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -281,15 +326,32 @@ GetTimeOffOutcome ConnectSchedulingClient::GetTimeOff(const GetTimeOffRequest& r
     return GetTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTimeOff", "Required field: InstanceId, must not be empty");
+    return GetTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTimeOff", "Required field: UserId, is not set");
     return GetTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [UserId]", false));
   }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTimeOff", "Required field: UserId, must not be empty");
+    return GetTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
+        ConnectSchedulingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
+  }
   if (!request.TimeOffIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTimeOff", "Required field: TimeOffId, is not set");
     return GetTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [TimeOffId]", false));
+  }
+  if (request.GetTimeOffId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTimeOff", "Required field: TimeOffId, must not be empty");
+    return GetTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [TimeOffId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -312,15 +374,32 @@ PutTimeOffBalanceOutcome ConnectSchedulingClient::PutTimeOffBalance(const PutTim
     return PutTimeOffBalanceOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTimeOffBalance", "Required field: InstanceId, must not be empty");
+    return PutTimeOffBalanceOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutTimeOffBalance", "Required field: UserId, is not set");
     return PutTimeOffBalanceOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
   }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTimeOffBalance", "Required field: UserId, must not be empty");
+    return PutTimeOffBalanceOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
+        ConnectSchedulingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
+  }
   if (!request.ShiftActivityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutTimeOffBalance", "Required field: ShiftActivityId, is not set");
     return PutTimeOffBalanceOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ShiftActivityId]", false));
+  }
+  if (request.GetShiftActivityId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTimeOffBalance", "Required field: ShiftActivityId, must not be empty");
+    return PutTimeOffBalanceOutcome(
+        Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ShiftActivityId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -344,15 +423,32 @@ RejectTimeOffOutcome ConnectSchedulingClient::RejectTimeOff(const RejectTimeOffR
     return RejectTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectTimeOff", "Required field: InstanceId, must not be empty");
+    return RejectTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RejectTimeOff", "Required field: UserId, is not set");
     return RejectTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
   }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectTimeOff", "Required field: UserId, must not be empty");
+    return RejectTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
+        ConnectSchedulingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
+  }
   if (!request.TimeOffIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RejectTimeOff", "Required field: TimeOffId, is not set");
     return RejectTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(
         ConnectSchedulingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TimeOffId]", false));
+  }
+  if (request.GetTimeOffId().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectTimeOff", "Required field: TimeOffId, must not be empty");
+    return RejectTimeOffOutcome(Aws::Client::AWSError<ConnectSchedulingErrors>(ConnectSchedulingErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [TimeOffId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -230,6 +230,11 @@ CreateMountSessionOutcome EFSClient::CreateMountSession(const CreateMountSession
     return CreateMountSessionOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [FileSystemId]", false));
   }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMountSession", "Required field: FileSystemId, must not be empty");
+    return CreateMountSessionOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [FileSystemId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -261,6 +266,11 @@ CreateReplicationConfigurationOutcome EFSClient::CreateReplicationConfiguration(
     return CreateReplicationConfigurationOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [SourceFileSystemId]", false));
   }
+  if (request.GetSourceFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateReplicationConfiguration", "Required field: SourceFileSystemId, must not be empty");
+    return CreateReplicationConfigurationOutcome(Aws::Client::AWSError<EFSErrors>(
+        EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SourceFileSystemId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -280,6 +290,11 @@ DeleteAccessPointOutcome EFSClient::DeleteAccessPoint(const DeleteAccessPointReq
     return DeleteAccessPointOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AccessPointId]", false));
   }
+  if (request.GetAccessPointId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessPoint", "Required field: AccessPointId, must not be empty");
+    return DeleteAccessPointOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AccessPointId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -298,6 +313,11 @@ DeleteFileSystemOutcome EFSClient::DeleteFileSystem(const DeleteFileSystemReques
     return DeleteFileSystemOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FileSystemId]", false));
   }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFileSystem", "Required field: FileSystemId, must not be empty");
+    return DeleteFileSystemOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FileSystemId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -315,6 +335,11 @@ DeleteFileSystemPolicyOutcome EFSClient::DeleteFileSystemPolicy(const DeleteFile
     AWS_LOGSTREAM_ERROR("DeleteFileSystemPolicy", "Required field: FileSystemId, is not set");
     return DeleteFileSystemPolicyOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [FileSystemId]", false));
+  }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFileSystemPolicy", "Required field: FileSystemId, must not be empty");
+    return DeleteFileSystemPolicyOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [FileSystemId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -335,6 +360,11 @@ DeleteMountTargetOutcome EFSClient::DeleteMountTarget(const DeleteMountTargetReq
     return DeleteMountTargetOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [MountTargetId]", false));
   }
+  if (request.GetMountTargetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMountTarget", "Required field: MountTargetId, must not be empty");
+    return DeleteMountTargetOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [MountTargetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -353,6 +383,11 @@ DeleteReplicationConfigurationOutcome EFSClient::DeleteReplicationConfiguration(
     AWS_LOGSTREAM_ERROR("DeleteReplicationConfiguration", "Required field: SourceFileSystemId, is not set");
     return DeleteReplicationConfigurationOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [SourceFileSystemId]", false));
+  }
+  if (request.GetSourceFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteReplicationConfiguration", "Required field: SourceFileSystemId, must not be empty");
+    return DeleteReplicationConfigurationOutcome(Aws::Client::AWSError<EFSErrors>(
+        EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SourceFileSystemId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -395,6 +430,11 @@ DescribeBackupPolicyOutcome EFSClient::DescribeBackupPolicy(const DescribeBackup
     return DescribeBackupPolicyOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [FileSystemId]", false));
   }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBackupPolicy", "Required field: FileSystemId, must not be empty");
+    return DescribeBackupPolicyOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [FileSystemId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -413,6 +453,11 @@ DescribeFileSystemPolicyOutcome EFSClient::DescribeFileSystemPolicy(const Descri
     AWS_LOGSTREAM_ERROR("DescribeFileSystemPolicy", "Required field: FileSystemId, is not set");
     return DescribeFileSystemPolicyOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [FileSystemId]", false));
+  }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeFileSystemPolicy", "Required field: FileSystemId, must not be empty");
+    return DescribeFileSystemPolicyOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [FileSystemId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -445,6 +490,11 @@ DescribeLifecycleConfigurationOutcome EFSClient::DescribeLifecycleConfiguration(
     return DescribeLifecycleConfigurationOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [FileSystemId]", false));
   }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeLifecycleConfiguration", "Required field: FileSystemId, must not be empty");
+    return DescribeLifecycleConfigurationOutcome(Aws::Client::AWSError<EFSErrors>(
+        EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FileSystemId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -464,6 +514,11 @@ DescribeMountTargetSecurityGroupsOutcome EFSClient::DescribeMountTargetSecurityG
     AWS_LOGSTREAM_ERROR("DescribeMountTargetSecurityGroups", "Required field: MountTargetId, is not set");
     return DescribeMountTargetSecurityGroupsOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [MountTargetId]", false));
+  }
+  if (request.GetMountTargetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeMountTargetSecurityGroups", "Required field: MountTargetId, must not be empty");
+    return DescribeMountTargetSecurityGroupsOutcome(Aws::Client::AWSError<EFSErrors>(
+        EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MountTargetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -507,6 +562,11 @@ ListTagsForResourceOutcome EFSClient::ListTagsForResource(const ListTagsForResou
     return ListTagsForResourceOutcome(
         Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceId, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -525,6 +585,11 @@ ModifyMountTargetSecurityGroupsOutcome EFSClient::ModifyMountTargetSecurityGroup
     AWS_LOGSTREAM_ERROR("ModifyMountTargetSecurityGroups", "Required field: MountTargetId, is not set");
     return ModifyMountTargetSecurityGroupsOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [MountTargetId]", false));
+  }
+  if (request.GetMountTargetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ModifyMountTargetSecurityGroups", "Required field: MountTargetId, must not be empty");
+    return ModifyMountTargetSecurityGroupsOutcome(Aws::Client::AWSError<EFSErrors>(
+        EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MountTargetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -556,6 +621,11 @@ PutBackupPolicyOutcome EFSClient::PutBackupPolicy(const PutBackupPolicyRequest& 
     return PutBackupPolicyOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [FileSystemId]", false));
   }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBackupPolicy", "Required field: FileSystemId, must not be empty");
+    return PutBackupPolicyOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [FileSystemId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -574,6 +644,11 @@ PutFileSystemPolicyOutcome EFSClient::PutFileSystemPolicy(const PutFileSystemPol
     AWS_LOGSTREAM_ERROR("PutFileSystemPolicy", "Required field: FileSystemId, is not set");
     return PutFileSystemPolicyOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [FileSystemId]", false));
+  }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutFileSystemPolicy", "Required field: FileSystemId, must not be empty");
+    return PutFileSystemPolicyOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [FileSystemId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -594,6 +669,11 @@ PutLifecycleConfigurationOutcome EFSClient::PutLifecycleConfiguration(const PutL
     return PutLifecycleConfigurationOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FileSystemId]", false));
   }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutLifecycleConfiguration", "Required field: FileSystemId, must not be empty");
+    return PutLifecycleConfigurationOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [FileSystemId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -613,6 +693,11 @@ TagResourceOutcome EFSClient::TagResource(const TagResourceRequest& request) con
     return TagResourceOutcome(
         Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceId, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [ResourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -629,6 +714,11 @@ UntagResourceOutcome EFSClient::UntagResource(const UntagResourceRequest& reques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceId, is not set");
     return UntagResourceOutcome(
         Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceId, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ResourceId] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -652,6 +742,11 @@ UpdateFileSystemOutcome EFSClient::UpdateFileSystem(const UpdateFileSystemReques
     return UpdateFileSystemOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FileSystemId]", false));
   }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFileSystem", "Required field: FileSystemId, must not be empty");
+    return UpdateFileSystemOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FileSystemId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -669,6 +764,11 @@ UpdateFileSystemProtectionOutcome EFSClient::UpdateFileSystemProtection(const Up
     AWS_LOGSTREAM_ERROR("UpdateFileSystemProtection", "Required field: FileSystemId, is not set");
     return UpdateFileSystemProtectionOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [FileSystemId]", false));
+  }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFileSystemProtection", "Required field: FileSystemId, must not be empty");
+    return UpdateFileSystemProtectionOutcome(Aws::Client::AWSError<EFSErrors>(EFSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [FileSystemId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -227,10 +227,22 @@ CancelBatchJobExecutionOutcome MainframeModernizationClient::CancelBatchJobExecu
     return CancelBatchJobExecutionOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelBatchJobExecution", "Required field: ApplicationId, must not be empty");
+    return CancelBatchJobExecutionOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ExecutionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelBatchJobExecution", "Required field: ExecutionId, is not set");
     return CancelBatchJobExecutionOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExecutionId]", false));
+  }
+  if (request.GetExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelBatchJobExecution", "Required field: ExecutionId, must not be empty");
+    return CancelBatchJobExecutionOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExecutionId] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -264,6 +276,12 @@ CreateDataSetExportTaskOutcome MainframeModernizationClient::CreateDataSetExport
     return CreateDataSetExportTaskOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataSetExportTask", "Required field: ApplicationId, must not be empty");
+    return CreateDataSetExportTaskOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -283,6 +301,12 @@ CreateDataSetImportTaskOutcome MainframeModernizationClient::CreateDataSetImport
     return CreateDataSetImportTaskOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataSetImportTask", "Required field: ApplicationId, must not be empty");
+    return CreateDataSetImportTaskOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -301,6 +325,12 @@ CreateDeploymentOutcome MainframeModernizationClient::CreateDeployment(const Cre
     AWS_LOGSTREAM_ERROR("CreateDeployment", "Required field: ApplicationId, is not set");
     return CreateDeploymentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDeployment", "Required field: ApplicationId, must not be empty");
+    return CreateDeploymentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -332,6 +362,12 @@ DeleteApplicationOutcome MainframeModernizationClient::DeleteApplication(const D
     return DeleteApplicationOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: ApplicationId, must not be empty");
+    return DeleteApplicationOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -351,10 +387,22 @@ DeleteApplicationFromEnvironmentOutcome MainframeModernizationClient::DeleteAppl
     return DeleteApplicationFromEnvironmentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplicationFromEnvironment", "Required field: ApplicationId, must not be empty");
+    return DeleteApplicationFromEnvironmentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.EnvironmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteApplicationFromEnvironment", "Required field: EnvironmentId, is not set");
     return DeleteApplicationFromEnvironmentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplicationFromEnvironment", "Required field: EnvironmentId, must not be empty");
+    return DeleteApplicationFromEnvironmentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -376,6 +424,12 @@ DeleteEnvironmentOutcome MainframeModernizationClient::DeleteEnvironment(const D
     return DeleteEnvironmentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentId]", false));
   }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironment", "Required field: EnvironmentId, must not be empty");
+    return DeleteEnvironmentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -394,6 +448,12 @@ GetApplicationOutcome MainframeModernizationClient::GetApplication(const GetAppl
     return GetApplicationOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplication", "Required field: ApplicationId, must not be empty");
+    return GetApplicationOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -410,6 +470,12 @@ GetApplicationVersionOutcome MainframeModernizationClient::GetApplicationVersion
     AWS_LOGSTREAM_ERROR("GetApplicationVersion", "Required field: ApplicationId, is not set");
     return GetApplicationVersionOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplicationVersion", "Required field: ApplicationId, must not be empty");
+    return GetApplicationVersionOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
   }
   if (!request.ApplicationVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetApplicationVersion", "Required field: ApplicationVersion, is not set");
@@ -436,10 +502,22 @@ GetBatchJobExecutionOutcome MainframeModernizationClient::GetBatchJobExecution(c
     return GetBatchJobExecutionOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBatchJobExecution", "Required field: ApplicationId, must not be empty");
+    return GetBatchJobExecutionOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ExecutionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBatchJobExecution", "Required field: ExecutionId, is not set");
     return GetBatchJobExecutionOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExecutionId]", false));
+  }
+  if (request.GetExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBatchJobExecution", "Required field: ExecutionId, must not be empty");
+    return GetBatchJobExecutionOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExecutionId] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -461,10 +539,22 @@ GetDataSetDetailsOutcome MainframeModernizationClient::GetDataSetDetails(const G
     return GetDataSetDetailsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSetDetails", "Required field: ApplicationId, must not be empty");
+    return GetDataSetDetailsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.DataSetNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataSetDetails", "Required field: DataSetName, is not set");
     return GetDataSetDetailsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataSetName]", false));
+  }
+  if (request.GetDataSetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSetDetails", "Required field: DataSetName, must not be empty");
+    return GetDataSetDetailsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSetName] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -486,10 +576,22 @@ GetDataSetExportTaskOutcome MainframeModernizationClient::GetDataSetExportTask(c
     return GetDataSetExportTaskOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSetExportTask", "Required field: ApplicationId, must not be empty");
+    return GetDataSetExportTaskOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.TaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataSetExportTask", "Required field: TaskId, is not set");
     return GetDataSetExportTaskOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TaskId]", false));
+  }
+  if (request.GetTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSetExportTask", "Required field: TaskId, must not be empty");
+    return GetDataSetExportTaskOutcome(
+        Aws::Client::AWSError<MainframeModernizationErrors>(MainframeModernizationErrors::INVALID_PARAMETER_VALUE,
+                                                            "INVALID_PARAMETER_VALUE", "Required field [TaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -511,10 +613,22 @@ GetDataSetImportTaskOutcome MainframeModernizationClient::GetDataSetImportTask(c
     return GetDataSetImportTaskOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSetImportTask", "Required field: ApplicationId, must not be empty");
+    return GetDataSetImportTaskOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.TaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataSetImportTask", "Required field: TaskId, is not set");
     return GetDataSetImportTaskOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TaskId]", false));
+  }
+  if (request.GetTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSetImportTask", "Required field: TaskId, must not be empty");
+    return GetDataSetImportTaskOutcome(
+        Aws::Client::AWSError<MainframeModernizationErrors>(MainframeModernizationErrors::INVALID_PARAMETER_VALUE,
+                                                            "INVALID_PARAMETER_VALUE", "Required field [TaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -536,10 +650,22 @@ GetDeploymentOutcome MainframeModernizationClient::GetDeployment(const GetDeploy
     return GetDeploymentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: ApplicationId, must not be empty");
+    return GetDeploymentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.DeploymentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: DeploymentId, is not set");
     return GetDeploymentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeploymentId]", false));
+  }
+  if (request.GetDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: DeploymentId, must not be empty");
+    return GetDeploymentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeploymentId] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -559,6 +685,12 @@ GetEnvironmentOutcome MainframeModernizationClient::GetEnvironment(const GetEnvi
     AWS_LOGSTREAM_ERROR("GetEnvironment", "Required field: EnvironmentId, is not set");
     return GetEnvironmentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironment", "Required field: EnvironmentId, must not be empty");
+    return GetEnvironmentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -587,6 +719,12 @@ ListApplicationVersionsOutcome MainframeModernizationClient::ListApplicationVers
     AWS_LOGSTREAM_ERROR("ListApplicationVersions", "Required field: ApplicationId, is not set");
     return ListApplicationVersionsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListApplicationVersions", "Required field: ApplicationId, must not be empty");
+    return ListApplicationVersionsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -618,6 +756,12 @@ ListBatchJobDefinitionsOutcome MainframeModernizationClient::ListBatchJobDefinit
     return ListBatchJobDefinitionsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBatchJobDefinitions", "Required field: ApplicationId, must not be empty");
+    return ListBatchJobDefinitionsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -636,6 +780,12 @@ ListBatchJobExecutionsOutcome MainframeModernizationClient::ListBatchJobExecutio
     AWS_LOGSTREAM_ERROR("ListBatchJobExecutions", "Required field: ApplicationId, is not set");
     return ListBatchJobExecutionsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBatchJobExecutions", "Required field: ApplicationId, must not be empty");
+    return ListBatchJobExecutionsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -657,10 +807,22 @@ ListBatchJobRestartPointsOutcome MainframeModernizationClient::ListBatchJobResta
     return ListBatchJobRestartPointsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBatchJobRestartPoints", "Required field: ApplicationId, must not be empty");
+    return ListBatchJobRestartPointsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ExecutionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListBatchJobRestartPoints", "Required field: ExecutionId, is not set");
     return ListBatchJobRestartPointsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExecutionId]", false));
+  }
+  if (request.GetExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBatchJobRestartPoints", "Required field: ExecutionId, must not be empty");
+    return ListBatchJobRestartPointsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExecutionId] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -684,6 +846,12 @@ ListDataSetExportHistoryOutcome MainframeModernizationClient::ListDataSetExportH
     return ListDataSetExportHistoryOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSetExportHistory", "Required field: ApplicationId, must not be empty");
+    return ListDataSetExportHistoryOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -704,6 +872,12 @@ ListDataSetImportHistoryOutcome MainframeModernizationClient::ListDataSetImportH
     return ListDataSetImportHistoryOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSetImportHistory", "Required field: ApplicationId, must not be empty");
+    return ListDataSetImportHistoryOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -723,6 +897,12 @@ ListDataSetsOutcome MainframeModernizationClient::ListDataSets(const ListDataSet
     return ListDataSetsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSets", "Required field: ApplicationId, must not be empty");
+    return ListDataSetsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -740,6 +920,12 @@ ListDeploymentsOutcome MainframeModernizationClient::ListDeployments(const ListD
     AWS_LOGSTREAM_ERROR("ListDeployments", "Required field: ApplicationId, is not set");
     return ListDeploymentsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDeployments", "Required field: ApplicationId, must not be empty");
+    return ListDeploymentsOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -782,6 +968,12 @@ ListTagsForResourceOutcome MainframeModernizationClient::ListTagsForResource(con
     return ListTagsForResourceOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -799,6 +991,12 @@ StartApplicationOutcome MainframeModernizationClient::StartApplication(const Sta
     AWS_LOGSTREAM_ERROR("StartApplication", "Required field: ApplicationId, is not set");
     return StartApplicationOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartApplication", "Required field: ApplicationId, must not be empty");
+    return StartApplicationOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -819,6 +1017,12 @@ StartBatchJobOutcome MainframeModernizationClient::StartBatchJob(const StartBatc
     return StartBatchJobOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartBatchJob", "Required field: ApplicationId, must not be empty");
+    return StartBatchJobOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -836,6 +1040,12 @@ StopApplicationOutcome MainframeModernizationClient::StopApplication(const StopA
     AWS_LOGSTREAM_ERROR("StopApplication", "Required field: ApplicationId, is not set");
     return StopApplicationOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopApplication", "Required field: ApplicationId, must not be empty");
+    return StopApplicationOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -856,6 +1066,12 @@ TagResourceOutcome MainframeModernizationClient::TagResource(const TagResourceRe
     return TagResourceOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(MainframeModernizationErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -872,6 +1088,12 @@ UntagResourceOutcome MainframeModernizationClient::UntagResource(const UntagReso
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty",
+        false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -895,6 +1117,12 @@ UpdateApplicationOutcome MainframeModernizationClient::UpdateApplication(const U
     return UpdateApplicationOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApplication", "Required field: ApplicationId, must not be empty");
+    return UpdateApplicationOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -912,6 +1140,12 @@ UpdateEnvironmentOutcome MainframeModernizationClient::UpdateEnvironment(const U
     AWS_LOGSTREAM_ERROR("UpdateEnvironment", "Required field: EnvironmentId, is not set");
     return UpdateEnvironmentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
         MainframeModernizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironment", "Required field: EnvironmentId, must not be empty");
+    return UpdateEnvironmentOutcome(Aws::Client::AWSError<MainframeModernizationErrors>(
+        MainframeModernizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

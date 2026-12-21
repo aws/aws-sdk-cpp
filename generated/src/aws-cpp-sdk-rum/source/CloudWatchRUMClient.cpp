@@ -203,6 +203,12 @@ BatchCreateRumMetricDefinitionsOutcome CloudWatchRUMClient::BatchCreateRumMetric
     return BatchCreateRumMetricDefinitionsOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
         CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppMonitorName]", false));
   }
+  if (request.GetAppMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchCreateRumMetricDefinitions", "Required field: AppMonitorName, must not be empty");
+    return BatchCreateRumMetricDefinitionsOutcome(
+        Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [AppMonitorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -222,6 +228,12 @@ BatchDeleteRumMetricDefinitionsOutcome CloudWatchRUMClient::BatchDeleteRumMetric
     AWS_LOGSTREAM_ERROR("BatchDeleteRumMetricDefinitions", "Required field: AppMonitorName, is not set");
     return BatchDeleteRumMetricDefinitionsOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
         CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppMonitorName]", false));
+  }
+  if (request.GetAppMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteRumMetricDefinitions", "Required field: AppMonitorName, must not be empty");
+    return BatchDeleteRumMetricDefinitionsOutcome(
+        Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [AppMonitorName] must not be empty", false));
   }
   if (!request.DestinationHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchDeleteRumMetricDefinitions", "Required field: Destination, is not set");
@@ -252,6 +264,12 @@ BatchGetRumMetricDefinitionsOutcome CloudWatchRUMClient::BatchGetRumMetricDefini
     AWS_LOGSTREAM_ERROR("BatchGetRumMetricDefinitions", "Required field: AppMonitorName, is not set");
     return BatchGetRumMetricDefinitionsOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
         CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppMonitorName]", false));
+  }
+  if (request.GetAppMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetRumMetricDefinitions", "Required field: AppMonitorName, must not be empty");
+    return BatchGetRumMetricDefinitionsOutcome(
+        Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [AppMonitorName] must not be empty", false));
   }
   if (!request.DestinationHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchGetRumMetricDefinitions", "Required field: Destination, is not set");
@@ -288,6 +306,11 @@ DeleteAppMonitorOutcome CloudWatchRUMClient::DeleteAppMonitor(const DeleteAppMon
     return DeleteAppMonitorOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAppMonitor", "Required field: Name, must not be empty");
+    return DeleteAppMonitorOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
+        CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -305,6 +328,11 @@ DeleteResourcePolicyOutcome CloudWatchRUMClient::DeleteResourcePolicy(const Dele
     AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: Name, is not set");
     return DeleteResourcePolicyOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
         CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: Name, must not be empty");
+    return DeleteResourcePolicyOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
+        CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -325,6 +353,12 @@ DeleteRumMetricsDestinationOutcome CloudWatchRUMClient::DeleteRumMetricsDestinat
     AWS_LOGSTREAM_ERROR("DeleteRumMetricsDestination", "Required field: AppMonitorName, is not set");
     return DeleteRumMetricsDestinationOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
         CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppMonitorName]", false));
+  }
+  if (request.GetAppMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRumMetricsDestination", "Required field: AppMonitorName, must not be empty");
+    return DeleteRumMetricsDestinationOutcome(
+        Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [AppMonitorName] must not be empty", false));
   }
   if (!request.DestinationHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRumMetricsDestination", "Required field: Destination, is not set");
@@ -350,6 +384,11 @@ GetAppMonitorOutcome CloudWatchRUMClient::GetAppMonitor(const GetAppMonitorReque
     return GetAppMonitorOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAppMonitor", "Required field: Name, must not be empty");
+    return GetAppMonitorOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
+        CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -366,6 +405,11 @@ GetAppMonitorDataOutcome CloudWatchRUMClient::GetAppMonitorData(const GetAppMoni
     AWS_LOGSTREAM_ERROR("GetAppMonitorData", "Required field: Name, is not set");
     return GetAppMonitorDataOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAppMonitorData", "Required field: Name, must not be empty");
+    return GetAppMonitorDataOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
+        CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -385,6 +429,11 @@ GetResourcePolicyOutcome CloudWatchRUMClient::GetResourcePolicy(const GetResourc
     AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: Name, is not set");
     return GetResourcePolicyOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: Name, must not be empty");
+    return GetResourcePolicyOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
+        CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -416,6 +465,12 @@ ListRumMetricsDestinationsOutcome CloudWatchRUMClient::ListRumMetricsDestination
     return ListRumMetricsDestinationsOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
         CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppMonitorName]", false));
   }
+  if (request.GetAppMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRumMetricsDestinations", "Required field: AppMonitorName, must not be empty");
+    return ListRumMetricsDestinationsOutcome(
+        Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [AppMonitorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -435,6 +490,11 @@ ListTagsForResourceOutcome CloudWatchRUMClient::ListTagsForResource(const ListTa
     return ListTagsForResourceOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
         CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
+        CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -452,6 +512,11 @@ PutResourcePolicyOutcome CloudWatchRUMClient::PutResourcePolicy(const PutResourc
     AWS_LOGSTREAM_ERROR("PutResourcePolicy", "Required field: Name, is not set");
     return PutResourcePolicyOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutResourcePolicy", "Required field: Name, must not be empty");
+    return PutResourcePolicyOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
+        CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -472,6 +537,11 @@ PutRumEventsOutcome CloudWatchRUMClient::PutRumEvents(const PutRumEventsRequest&
     return PutRumEventsOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutRumEvents", "Required field: Id, must not be empty");
+    return PutRumEventsOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
+        CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -488,6 +558,12 @@ PutRumMetricsDestinationOutcome CloudWatchRUMClient::PutRumMetricsDestination(co
     AWS_LOGSTREAM_ERROR("PutRumMetricsDestination", "Required field: AppMonitorName, is not set");
     return PutRumMetricsDestinationOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
         CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppMonitorName]", false));
+  }
+  if (request.GetAppMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutRumMetricsDestination", "Required field: AppMonitorName, must not be empty");
+    return PutRumMetricsDestinationOutcome(
+        Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [AppMonitorName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -508,6 +584,11 @@ TagResourceOutcome CloudWatchRUMClient::TagResource(const TagResourceRequest& re
     return TagResourceOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
+        CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -524,6 +605,11 @@ UntagResourceOutcome CloudWatchRUMClient::UntagResource(const UntagResourceReque
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
+        CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -547,6 +633,11 @@ UpdateAppMonitorOutcome CloudWatchRUMClient::UpdateAppMonitor(const UpdateAppMon
     return UpdateAppMonitorOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAppMonitor", "Required field: Name, must not be empty");
+    return UpdateAppMonitorOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
+        CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -564,6 +655,12 @@ UpdateRumMetricDefinitionOutcome CloudWatchRUMClient::UpdateRumMetricDefinition(
     AWS_LOGSTREAM_ERROR("UpdateRumMetricDefinition", "Required field: AppMonitorName, is not set");
     return UpdateRumMetricDefinitionOutcome(Aws::Client::AWSError<CloudWatchRUMErrors>(
         CloudWatchRUMErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppMonitorName]", false));
+  }
+  if (request.GetAppMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRumMetricDefinition", "Required field: AppMonitorName, must not be empty");
+    return UpdateRumMetricDefinitionOutcome(
+        Aws::Client::AWSError<CloudWatchRUMErrors>(CloudWatchRUMErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [AppMonitorName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -197,6 +197,12 @@ DeleteConnectionOutcome ApiGatewayManagementApiClient::DeleteConnection(const De
     return DeleteConnectionOutcome(Aws::Client::AWSError<ApiGatewayManagementApiErrors>(
         ApiGatewayManagementApiErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectionId]", false));
   }
+  if (request.GetConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConnection", "Required field: ConnectionId, must not be empty");
+    return DeleteConnectionOutcome(Aws::Client::AWSError<ApiGatewayManagementApiErrors>(
+        ApiGatewayManagementApiErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ConnectionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -215,6 +221,12 @@ GetConnectionOutcome ApiGatewayManagementApiClient::GetConnection(const GetConne
     return GetConnectionOutcome(Aws::Client::AWSError<ApiGatewayManagementApiErrors>(
         ApiGatewayManagementApiErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectionId]", false));
   }
+  if (request.GetConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnection", "Required field: ConnectionId, must not be empty");
+    return GetConnectionOutcome(Aws::Client::AWSError<ApiGatewayManagementApiErrors>(
+        ApiGatewayManagementApiErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ConnectionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -231,6 +243,12 @@ PostToConnectionOutcome ApiGatewayManagementApiClient::PostToConnection(const Po
     AWS_LOGSTREAM_ERROR("PostToConnection", "Required field: ConnectionId, is not set");
     return PostToConnectionOutcome(Aws::Client::AWSError<ApiGatewayManagementApiErrors>(
         ApiGatewayManagementApiErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectionId]", false));
+  }
+  if (request.GetConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("PostToConnection", "Required field: ConnectionId, must not be empty");
+    return PostToConnectionOutcome(Aws::Client::AWSError<ApiGatewayManagementApiErrors>(
+        ApiGatewayManagementApiErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ConnectionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

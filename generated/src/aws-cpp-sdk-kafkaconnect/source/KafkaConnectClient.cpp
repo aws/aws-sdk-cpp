@@ -236,6 +236,11 @@ DeleteConnectorOutcome KafkaConnectClient::DeleteConnector(const DeleteConnector
     return DeleteConnectorOutcome(Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ConnectorArn]", false));
   }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConnector", "Required field: ConnectorArn, must not be empty");
+    return DeleteConnectorOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
+        KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConnectorArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -253,6 +258,12 @@ DeleteCustomPluginOutcome KafkaConnectClient::DeleteCustomPlugin(const DeleteCus
     AWS_LOGSTREAM_ERROR("DeleteCustomPlugin", "Required field: CustomPluginArn, is not set");
     return DeleteCustomPluginOutcome(Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [CustomPluginArn]", false));
+  }
+  if (request.GetCustomPluginArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCustomPlugin", "Required field: CustomPluginArn, must not be empty");
+    return DeleteCustomPluginOutcome(
+        Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CustomPluginArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -272,6 +283,12 @@ DeleteWorkerConfigurationOutcome KafkaConnectClient::DeleteWorkerConfiguration(c
     return DeleteWorkerConfigurationOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
         KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkerConfigurationArn]", false));
   }
+  if (request.GetWorkerConfigurationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkerConfiguration", "Required field: WorkerConfigurationArn, must not be empty");
+    return DeleteWorkerConfigurationOutcome(
+        Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [WorkerConfigurationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -289,6 +306,11 @@ DescribeConnectorOutcome KafkaConnectClient::DescribeConnector(const DescribeCon
     AWS_LOGSTREAM_ERROR("DescribeConnector", "Required field: ConnectorArn, is not set");
     return DescribeConnectorOutcome(Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ConnectorArn]", false));
+  }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeConnector", "Required field: ConnectorArn, must not be empty");
+    return DescribeConnectorOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
+        KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConnectorArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -308,6 +330,12 @@ DescribeConnectorOperationOutcome KafkaConnectClient::DescribeConnectorOperation
     return DescribeConnectorOperationOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
         KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectorOperationArn]", false));
   }
+  if (request.GetConnectorOperationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeConnectorOperation", "Required field: ConnectorOperationArn, must not be empty");
+    return DescribeConnectorOperationOutcome(
+        Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ConnectorOperationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -325,6 +353,12 @@ DescribeCustomPluginOutcome KafkaConnectClient::DescribeCustomPlugin(const Descr
     AWS_LOGSTREAM_ERROR("DescribeCustomPlugin", "Required field: CustomPluginArn, is not set");
     return DescribeCustomPluginOutcome(Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [CustomPluginArn]", false));
+  }
+  if (request.GetCustomPluginArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCustomPlugin", "Required field: CustomPluginArn, must not be empty");
+    return DescribeCustomPluginOutcome(
+        Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CustomPluginArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -345,6 +379,12 @@ DescribeWorkerConfigurationOutcome KafkaConnectClient::DescribeWorkerConfigurati
     return DescribeWorkerConfigurationOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
         KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkerConfigurationArn]", false));
   }
+  if (request.GetWorkerConfigurationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeWorkerConfiguration", "Required field: WorkerConfigurationArn, must not be empty");
+    return DescribeWorkerConfigurationOutcome(
+        Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [WorkerConfigurationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -362,6 +402,11 @@ ListConnectorOperationsOutcome KafkaConnectClient::ListConnectorOperations(const
     AWS_LOGSTREAM_ERROR("ListConnectorOperations", "Required field: ConnectorArn, is not set");
     return ListConnectorOperationsOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
         KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectorArn]", false));
+  }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListConnectorOperations", "Required field: ConnectorArn, must not be empty");
+    return ListConnectorOperationsOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
+        KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConnectorArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -403,6 +448,11 @@ ListTagsForResourceOutcome KafkaConnectClient::ListTagsForResource(const ListTag
     return ListTagsForResourceOutcome(Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
+        KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -432,6 +482,11 @@ PauseConnectorOutcome KafkaConnectClient::PauseConnector(const PauseConnectorReq
     return PauseConnectorOutcome(Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ConnectorArn]", false));
   }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PauseConnector", "Required field: ConnectorArn, must not be empty");
+    return PauseConnectorOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
+        KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConnectorArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -449,6 +504,11 @@ RestartConnectorOutcome KafkaConnectClient::RestartConnector(const RestartConnec
     AWS_LOGSTREAM_ERROR("RestartConnector", "Required field: ConnectorArn, is not set");
     return RestartConnectorOutcome(Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ConnectorArn]", false));
+  }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RestartConnector", "Required field: ConnectorArn, must not be empty");
+    return RestartConnectorOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
+        KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConnectorArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -469,6 +529,11 @@ ResumeConnectorOutcome KafkaConnectClient::ResumeConnector(const ResumeConnector
     return ResumeConnectorOutcome(Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ConnectorArn]", false));
   }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ResumeConnector", "Required field: ConnectorArn, must not be empty");
+    return ResumeConnectorOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
+        KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConnectorArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -488,6 +553,11 @@ TagResourceOutcome KafkaConnectClient::TagResource(const TagResourceRequest& req
     return TagResourceOutcome(Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
+        KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -504,6 +574,11 @@ UntagResourceOutcome KafkaConnectClient::UntagResource(const UntagResourceReques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
+        KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -526,6 +601,11 @@ UpdateConnectorOutcome KafkaConnectClient::UpdateConnector(const UpdateConnector
     AWS_LOGSTREAM_ERROR("UpdateConnector", "Required field: ConnectorArn, is not set");
     return UpdateConnectorOutcome(Aws::Client::AWSError<KafkaConnectErrors>(KafkaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ConnectorArn]", false));
+  }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConnector", "Required field: ConnectorArn, must not be empty");
+    return UpdateConnectorOutcome(Aws::Client::AWSError<KafkaConnectErrors>(
+        KafkaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConnectorArn] must not be empty", false));
   }
   if (!request.CurrentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateConnector", "Required field: CurrentVersion, is not set");

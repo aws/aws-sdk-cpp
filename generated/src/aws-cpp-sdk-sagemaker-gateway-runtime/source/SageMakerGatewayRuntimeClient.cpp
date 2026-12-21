@@ -200,6 +200,12 @@ InvokeGlobalInferenceGatewayOutcome SageMakerGatewayRuntimeClient::InvokeGlobalI
     return InvokeGlobalInferenceGatewayOutcome(Aws::Client::AWSError<SageMakerGatewayRuntimeErrors>(
         SageMakerGatewayRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeGlobalInferenceGateway", "Required field: GatewayId, must not be empty");
+    return InvokeGlobalInferenceGatewayOutcome(Aws::Client::AWSError<SageMakerGatewayRuntimeErrors>(
+        SageMakerGatewayRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty",
+        false));
+  }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, InvokeGlobalInferenceGateway, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
   auto meter = m_telemetryProvider->getMeter(this->GetServiceClientName(), {});
@@ -240,6 +246,12 @@ InvokeGlobalInferenceGatewayWithResponseStreamOutcome SageMakerGatewayRuntimeCli
     AWS_LOGSTREAM_ERROR("InvokeGlobalInferenceGatewayWithResponseStream", "Required field: GatewayId, is not set");
     return InvokeGlobalInferenceGatewayWithResponseStreamOutcome(Aws::Client::AWSError<SageMakerGatewayRuntimeErrors>(
         SageMakerGatewayRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GatewayId]", false));
+  }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeGlobalInferenceGatewayWithResponseStream", "Required field: GatewayId, must not be empty");
+    return InvokeGlobalInferenceGatewayWithResponseStreamOutcome(Aws::Client::AWSError<SageMakerGatewayRuntimeErrors>(
+        SageMakerGatewayRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty",
+        false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, InvokeGlobalInferenceGatewayWithResponseStream, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});

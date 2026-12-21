@@ -268,6 +268,11 @@ BatchGetPreparedStatementOutcome AthenaClient::BatchGetPreparedStatement(const B
     return BatchGetPreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [WorkGroup]", false));
   }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetPreparedStatement", "Required field: WorkGroup, must not be empty");
+    return BatchGetPreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkGroup] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -297,6 +302,11 @@ CancelCapacityReservationOutcome AthenaClient::CancelCapacityReservation(const C
     AWS_LOGSTREAM_ERROR("CancelCapacityReservation", "Required field: Name, is not set");
     return CancelCapacityReservationOutcome(
         Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelCapacityReservation", "Required field: Name, must not be empty");
+    return CancelCapacityReservationOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -350,6 +360,11 @@ CreateNotebookOutcome AthenaClient::CreateNotebook(const CreateNotebookRequest& 
     return CreateNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [WorkGroup]", false));
   }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateNotebook", "Required field: WorkGroup, must not be empty");
+    return CreateNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [WorkGroup] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -367,6 +382,11 @@ CreatePreparedStatementOutcome AthenaClient::CreatePreparedStatement(const Creat
     AWS_LOGSTREAM_ERROR("CreatePreparedStatement", "Required field: WorkGroup, is not set");
     return CreatePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [WorkGroup]", false));
+  }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePreparedStatement", "Required field: WorkGroup, must not be empty");
+    return CreatePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkGroup] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -386,6 +406,11 @@ CreatePresignedNotebookUrlOutcome AthenaClient::CreatePresignedNotebookUrl(const
     AWS_LOGSTREAM_ERROR("CreatePresignedNotebookUrl", "Required field: SessionId, is not set");
     return CreatePresignedNotebookUrlOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePresignedNotebookUrl", "Required field: SessionId, must not be empty");
+    return CreatePresignedNotebookUrlOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -429,6 +454,11 @@ DeleteCapacityReservationOutcome AthenaClient::DeleteCapacityReservation(const D
     return DeleteCapacityReservationOutcome(
         Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCapacityReservation", "Required field: Name, must not be empty");
+    return DeleteCapacityReservationOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -446,6 +476,11 @@ DeleteDataCatalogOutcome AthenaClient::DeleteDataCatalog(const DeleteDataCatalog
     AWS_LOGSTREAM_ERROR("DeleteDataCatalog", "Required field: Name, is not set");
     return DeleteDataCatalogOutcome(
         Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataCatalog", "Required field: Name, must not be empty");
+    return DeleteDataCatalogOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -465,6 +500,11 @@ DeleteNamedQueryOutcome AthenaClient::DeleteNamedQuery(const DeleteNamedQueryReq
     return DeleteNamedQueryOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [NamedQueryId]", false));
   }
+  if (request.GetNamedQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNamedQuery", "Required field: NamedQueryId, must not be empty");
+    return DeleteNamedQueryOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [NamedQueryId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -483,6 +523,11 @@ DeleteNotebookOutcome AthenaClient::DeleteNotebook(const DeleteNotebookRequest& 
     return DeleteNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [NotebookId]", false));
   }
+  if (request.GetNotebookId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNotebook", "Required field: NotebookId, must not be empty");
+    return DeleteNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [NotebookId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -500,10 +545,20 @@ DeletePreparedStatementOutcome AthenaClient::DeletePreparedStatement(const Delet
     return DeletePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [StatementName]", false));
   }
+  if (request.GetStatementName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePreparedStatement", "Required field: StatementName, must not be empty");
+    return DeletePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatementName] must not be empty", false));
+  }
   if (!request.WorkGroupHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeletePreparedStatement", "Required field: WorkGroup, is not set");
     return DeletePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [WorkGroup]", false));
+  }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePreparedStatement", "Required field: WorkGroup, must not be empty");
+    return DeletePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkGroup] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -544,6 +599,11 @@ DeleteWorkGroupOutcome AthenaClient::DeleteWorkGroup(const DeleteWorkGroupReques
     return DeleteWorkGroupOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [WorkGroup]", false));
   }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkGroup", "Required field: WorkGroup, must not be empty");
+    return DeleteWorkGroupOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [WorkGroup] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -561,6 +621,11 @@ ExportNotebookOutcome AthenaClient::ExportNotebook(const ExportNotebookRequest& 
     AWS_LOGSTREAM_ERROR("ExportNotebook", "Required field: NotebookId, is not set");
     return ExportNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [NotebookId]", false));
+  }
+  if (request.GetNotebookId().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportNotebook", "Required field: NotebookId, must not be empty");
+    return ExportNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [NotebookId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -580,6 +645,12 @@ GetCalculationExecutionOutcome AthenaClient::GetCalculationExecution(const GetCa
     return GetCalculationExecutionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [CalculationExecutionId]", false));
   }
+  if (request.GetCalculationExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCalculationExecution", "Required field: CalculationExecutionId, must not be empty");
+    return GetCalculationExecutionOutcome(
+        Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [CalculationExecutionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -597,6 +668,12 @@ GetCalculationExecutionCodeOutcome AthenaClient::GetCalculationExecutionCode(con
     AWS_LOGSTREAM_ERROR("GetCalculationExecutionCode", "Required field: CalculationExecutionId, is not set");
     return GetCalculationExecutionCodeOutcome(Aws::Client::AWSError<AthenaErrors>(
         AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculationExecutionId]", false));
+  }
+  if (request.GetCalculationExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCalculationExecutionCode", "Required field: CalculationExecutionId, must not be empty");
+    return GetCalculationExecutionCodeOutcome(
+        Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [CalculationExecutionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -618,6 +695,12 @@ GetCalculationExecutionStatusOutcome AthenaClient::GetCalculationExecutionStatus
     return GetCalculationExecutionStatusOutcome(Aws::Client::AWSError<AthenaErrors>(
         AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculationExecutionId]", false));
   }
+  if (request.GetCalculationExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCalculationExecutionStatus", "Required field: CalculationExecutionId, must not be empty");
+    return GetCalculationExecutionStatusOutcome(
+        Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [CalculationExecutionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -638,6 +721,12 @@ GetCapacityAssignmentConfigurationOutcome AthenaClient::GetCapacityAssignmentCon
     return GetCapacityAssignmentConfigurationOutcome(Aws::Client::AWSError<AthenaErrors>(
         AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CapacityReservationName]", false));
   }
+  if (request.GetCapacityReservationName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCapacityAssignmentConfiguration", "Required field: CapacityReservationName, must not be empty");
+    return GetCapacityAssignmentConfigurationOutcome(
+        Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [CapacityReservationName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -657,6 +746,11 @@ GetCapacityReservationOutcome AthenaClient::GetCapacityReservation(const GetCapa
     return GetCapacityReservationOutcome(
         Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCapacityReservation", "Required field: Name, must not be empty");
+    return GetCapacityReservationOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -675,6 +769,11 @@ GetDataCatalogOutcome AthenaClient::GetDataCatalog(const GetDataCatalogRequest& 
     return GetDataCatalogOutcome(
         Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataCatalog", "Required field: Name, must not be empty");
+    return GetDataCatalogOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -692,10 +791,20 @@ GetDatabaseOutcome AthenaClient::GetDatabase(const GetDatabaseRequest& request) 
     return GetDatabaseOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [CatalogName]", false));
   }
+  if (request.GetCatalogName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDatabase", "Required field: CatalogName, must not be empty");
+    return GetDatabaseOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [CatalogName] must not be empty", false));
+  }
   if (!request.DatabaseNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDatabase", "Required field: DatabaseName, is not set");
     return GetDatabaseOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [DatabaseName]", false));
+  }
+  if (request.GetDatabaseName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDatabase", "Required field: DatabaseName, must not be empty");
+    return GetDatabaseOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [DatabaseName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -716,6 +825,11 @@ GetNamedQueryOutcome AthenaClient::GetNamedQuery(const GetNamedQueryRequest& req
     return GetNamedQueryOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [NamedQueryId]", false));
   }
+  if (request.GetNamedQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNamedQuery", "Required field: NamedQueryId, must not be empty");
+    return GetNamedQueryOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [NamedQueryId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -732,6 +846,11 @@ GetNotebookMetadataOutcome AthenaClient::GetNotebookMetadata(const GetNotebookMe
     AWS_LOGSTREAM_ERROR("GetNotebookMetadata", "Required field: NotebookId, is not set");
     return GetNotebookMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [NotebookId]", false));
+  }
+  if (request.GetNotebookId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNotebookMetadata", "Required field: NotebookId, must not be empty");
+    return GetNotebookMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [NotebookId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -752,10 +871,20 @@ GetPreparedStatementOutcome AthenaClient::GetPreparedStatement(const GetPrepared
     return GetPreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [StatementName]", false));
   }
+  if (request.GetStatementName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPreparedStatement", "Required field: StatementName, must not be empty");
+    return GetPreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [StatementName] must not be empty", false));
+  }
   if (!request.WorkGroupHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPreparedStatement", "Required field: WorkGroup, is not set");
     return GetPreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkGroup]", false));
+  }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPreparedStatement", "Required field: WorkGroup, must not be empty");
+    return GetPreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [WorkGroup] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -777,6 +906,11 @@ GetQueryExecutionOutcome AthenaClient::GetQueryExecution(const GetQueryExecution
     return GetQueryExecutionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [QueryExecutionId]", false));
   }
+  if (request.GetQueryExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryExecution", "Required field: QueryExecutionId, must not be empty");
+    return GetQueryExecutionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [QueryExecutionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -796,6 +930,11 @@ GetQueryResultStreamOutcome AthenaClient::GetQueryResultStream(const GetQueryRes
     AWS_LOGSTREAM_ERROR("GetQueryResultStream", "Required field: QueryExecutionId, is not set");
     return GetQueryResultStreamOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [QueryExecutionId]", false));
+  }
+  if (request.GetQueryExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResultStream", "Required field: QueryExecutionId, must not be empty");
+    return GetQueryResultStreamOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [QueryExecutionId] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetQueryResultStream, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -834,6 +973,11 @@ GetQueryResultsOutcome AthenaClient::GetQueryResults(const GetQueryResultsReques
     return GetQueryResultsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [QueryExecutionId]", false));
   }
+  if (request.GetQueryExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResults", "Required field: QueryExecutionId, must not be empty");
+    return GetQueryResultsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [QueryExecutionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -852,6 +996,11 @@ GetQueryRuntimeStatisticsOutcome AthenaClient::GetQueryRuntimeStatistics(const G
     AWS_LOGSTREAM_ERROR("GetQueryRuntimeStatistics", "Required field: QueryExecutionId, is not set");
     return GetQueryRuntimeStatisticsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [QueryExecutionId]", false));
+  }
+  if (request.GetQueryExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryRuntimeStatistics", "Required field: QueryExecutionId, must not be empty");
+    return GetQueryRuntimeStatisticsOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryExecutionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -872,6 +1021,11 @@ GetResourceDashboardOutcome AthenaClient::GetResourceDashboard(const GetResource
     return GetResourceDashboardOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceARN]", false));
   }
+  if (request.GetResourceARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourceDashboard", "Required field: ResourceARN, must not be empty");
+    return GetResourceDashboardOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ResourceARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -890,6 +1044,11 @@ GetSessionOutcome AthenaClient::GetSession(const GetSessionRequest& request) con
     return GetSessionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [SessionId]", false));
   }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: SessionId, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [SessionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -906,6 +1065,11 @@ GetSessionEndpointOutcome AthenaClient::GetSessionEndpoint(const GetSessionEndpo
     AWS_LOGSTREAM_ERROR("GetSessionEndpoint", "Required field: SessionId, is not set");
     return GetSessionEndpointOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSessionEndpoint", "Required field: SessionId, must not be empty");
+    return GetSessionEndpointOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -925,6 +1089,11 @@ GetSessionStatusOutcome AthenaClient::GetSessionStatus(const GetSessionStatusReq
     AWS_LOGSTREAM_ERROR("GetSessionStatus", "Required field: SessionId, is not set");
     return GetSessionStatusOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSessionStatus", "Required field: SessionId, must not be empty");
+    return GetSessionStatusOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -963,15 +1132,30 @@ GetTableMetadataOutcome AthenaClient::GetTableMetadata(const GetTableMetadataReq
     return GetTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [CatalogName]", false));
   }
+  if (request.GetCatalogName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableMetadata", "Required field: CatalogName, must not be empty");
+    return GetTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [CatalogName] must not be empty", false));
+  }
   if (!request.DatabaseNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTableMetadata", "Required field: DatabaseName, is not set");
     return GetTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DatabaseName]", false));
   }
+  if (request.GetDatabaseName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableMetadata", "Required field: DatabaseName, must not be empty");
+    return GetTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DatabaseName] must not be empty", false));
+  }
   if (!request.TableNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTableMetadata", "Required field: TableName, is not set");
     return GetTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [TableName]", false));
+  }
+  if (request.GetTableName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableMetadata", "Required field: TableName, must not be empty");
+    return GetTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [TableName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -995,6 +1179,11 @@ GetWorkGroupOutcome AthenaClient::GetWorkGroup(const GetWorkGroupRequest& reques
     return GetWorkGroupOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [WorkGroup]", false));
   }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkGroup", "Required field: WorkGroup, must not be empty");
+    return GetWorkGroupOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [WorkGroup] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1011,6 +1200,11 @@ ImportNotebookOutcome AthenaClient::ImportNotebook(const ImportNotebookRequest& 
     AWS_LOGSTREAM_ERROR("ImportNotebook", "Required field: WorkGroup, is not set");
     return ImportNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [WorkGroup]", false));
+  }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("ImportNotebook", "Required field: WorkGroup, must not be empty");
+    return ImportNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [WorkGroup] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1040,6 +1234,11 @@ ListCalculationExecutionsOutcome AthenaClient::ListCalculationExecutions(const L
     AWS_LOGSTREAM_ERROR("ListCalculationExecutions", "Required field: SessionId, is not set");
     return ListCalculationExecutionsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCalculationExecutions", "Required field: SessionId, must not be empty");
+    return ListCalculationExecutionsOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1082,6 +1281,11 @@ ListDatabasesOutcome AthenaClient::ListDatabases(const ListDatabasesRequest& req
     return ListDatabasesOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [CatalogName]", false));
   }
+  if (request.GetCatalogName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDatabases", "Required field: CatalogName, must not be empty");
+    return ListDatabasesOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [CatalogName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1110,6 +1314,11 @@ ListExecutorsOutcome AthenaClient::ListExecutors(const ListExecutorsRequest& req
     AWS_LOGSTREAM_ERROR("ListExecutors", "Required field: SessionId, is not set");
     return ListExecutorsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListExecutors", "Required field: SessionId, must not be empty");
+    return ListExecutorsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1140,6 +1349,11 @@ ListNotebookMetadataOutcome AthenaClient::ListNotebookMetadata(const ListNoteboo
     return ListNotebookMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkGroup]", false));
   }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNotebookMetadata", "Required field: WorkGroup, must not be empty");
+    return ListNotebookMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [WorkGroup] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1159,6 +1373,11 @@ ListNotebookSessionsOutcome AthenaClient::ListNotebookSessions(const ListNoteboo
     return ListNotebookSessionsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [NotebookId]", false));
   }
+  if (request.GetNotebookId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNotebookSessions", "Required field: NotebookId, must not be empty");
+    return ListNotebookSessionsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [NotebookId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1177,6 +1396,11 @@ ListPreparedStatementsOutcome AthenaClient::ListPreparedStatements(const ListPre
     AWS_LOGSTREAM_ERROR("ListPreparedStatements", "Required field: WorkGroup, is not set");
     return ListPreparedStatementsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [WorkGroup]", false));
+  }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPreparedStatements", "Required field: WorkGroup, must not be empty");
+    return ListPreparedStatementsOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkGroup] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1208,6 +1432,11 @@ ListSessionsOutcome AthenaClient::ListSessions(const ListSessionsRequest& reques
     return ListSessionsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [WorkGroup]", false));
   }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessions", "Required field: WorkGroup, must not be empty");
+    return ListSessionsOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [WorkGroup] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1237,10 +1466,20 @@ ListTableMetadataOutcome AthenaClient::ListTableMetadata(const ListTableMetadata
     return ListTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [CatalogName]", false));
   }
+  if (request.GetCatalogName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTableMetadata", "Required field: CatalogName, must not be empty");
+    return ListTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [CatalogName] must not be empty", false));
+  }
   if (!request.DatabaseNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTableMetadata", "Required field: DatabaseName, is not set");
     return ListTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DatabaseName]", false));
+  }
+  if (request.GetDatabaseName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTableMetadata", "Required field: DatabaseName, must not be empty");
+    return ListTableMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DatabaseName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1262,6 +1501,11 @@ ListTagsForResourceOutcome AthenaClient::ListTagsForResource(const ListTagsForRe
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceARN, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceARN]", false));
+  }
+  if (request.GetResourceARN().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceARN, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [ResourceARN] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1292,6 +1536,12 @@ PutCapacityAssignmentConfigurationOutcome AthenaClient::PutCapacityAssignmentCon
     return PutCapacityAssignmentConfigurationOutcome(Aws::Client::AWSError<AthenaErrors>(
         AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CapacityReservationName]", false));
   }
+  if (request.GetCapacityReservationName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutCapacityAssignmentConfiguration", "Required field: CapacityReservationName, must not be empty");
+    return PutCapacityAssignmentConfigurationOutcome(
+        Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [CapacityReservationName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1310,6 +1560,11 @@ StartCalculationExecutionOutcome AthenaClient::StartCalculationExecution(const S
     AWS_LOGSTREAM_ERROR("StartCalculationExecution", "Required field: SessionId, is not set");
     return StartCalculationExecutionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartCalculationExecution", "Required field: SessionId, must not be empty");
+    return StartCalculationExecutionOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1341,6 +1596,11 @@ StartSessionOutcome AthenaClient::StartSession(const StartSessionRequest& reques
     return StartSessionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [WorkGroup]", false));
   }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("StartSession", "Required field: WorkGroup, must not be empty");
+    return StartSessionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [WorkGroup] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1358,6 +1618,12 @@ StopCalculationExecutionOutcome AthenaClient::StopCalculationExecution(const Sto
     AWS_LOGSTREAM_ERROR("StopCalculationExecution", "Required field: CalculationExecutionId, is not set");
     return StopCalculationExecutionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [CalculationExecutionId]", false));
+  }
+  if (request.GetCalculationExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopCalculationExecution", "Required field: CalculationExecutionId, must not be empty");
+    return StopCalculationExecutionOutcome(
+        Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [CalculationExecutionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1378,6 +1644,11 @@ StopQueryExecutionOutcome AthenaClient::StopQueryExecution(const StopQueryExecut
     return StopQueryExecutionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [QueryExecutionId]", false));
   }
+  if (request.GetQueryExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopQueryExecution", "Required field: QueryExecutionId, must not be empty");
+    return StopQueryExecutionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [QueryExecutionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1397,6 +1668,11 @@ TagResourceOutcome AthenaClient::TagResource(const TagResourceRequest& request) 
     return TagResourceOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ResourceARN]", false));
   }
+  if (request.GetResourceARN().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceARN, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ResourceARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1413,6 +1689,11 @@ TerminateSessionOutcome AthenaClient::TerminateSession(const TerminateSessionReq
     AWS_LOGSTREAM_ERROR("TerminateSession", "Required field: SessionId, is not set");
     return TerminateSessionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("TerminateSession", "Required field: SessionId, must not be empty");
+    return TerminateSessionOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1432,6 +1713,11 @@ UntagResourceOutcome AthenaClient::UntagResource(const UntagResourceRequest& req
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceARN, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceARN]", false));
+  }
+  if (request.GetResourceARN().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceARN, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceARN] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1455,6 +1741,11 @@ UpdateCapacityReservationOutcome AthenaClient::UpdateCapacityReservation(const U
     return UpdateCapacityReservationOutcome(
         Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCapacityReservation", "Required field: Name, must not be empty");
+    return UpdateCapacityReservationOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1472,6 +1763,11 @@ UpdateDataCatalogOutcome AthenaClient::UpdateDataCatalog(const UpdateDataCatalog
     AWS_LOGSTREAM_ERROR("UpdateDataCatalog", "Required field: Name, is not set");
     return UpdateDataCatalogOutcome(
         Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataCatalog", "Required field: Name, must not be empty");
+    return UpdateDataCatalogOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1491,6 +1787,11 @@ UpdateNamedQueryOutcome AthenaClient::UpdateNamedQuery(const UpdateNamedQueryReq
     return UpdateNamedQueryOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [NamedQueryId]", false));
   }
+  if (request.GetNamedQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNamedQuery", "Required field: NamedQueryId, must not be empty");
+    return UpdateNamedQueryOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [NamedQueryId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1509,6 +1810,11 @@ UpdateNotebookOutcome AthenaClient::UpdateNotebook(const UpdateNotebookRequest& 
     return UpdateNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [NotebookId]", false));
   }
+  if (request.GetNotebookId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNotebook", "Required field: NotebookId, must not be empty");
+    return UpdateNotebookOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [NotebookId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1525,6 +1831,11 @@ UpdateNotebookMetadataOutcome AthenaClient::UpdateNotebookMetadata(const UpdateN
     AWS_LOGSTREAM_ERROR("UpdateNotebookMetadata", "Required field: NotebookId, is not set");
     return UpdateNotebookMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [NotebookId]", false));
+  }
+  if (request.GetNotebookId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNotebookMetadata", "Required field: NotebookId, must not be empty");
+    return UpdateNotebookMetadataOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NotebookId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1545,10 +1856,20 @@ UpdatePreparedStatementOutcome AthenaClient::UpdatePreparedStatement(const Updat
     return UpdatePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [StatementName]", false));
   }
+  if (request.GetStatementName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePreparedStatement", "Required field: StatementName, must not be empty");
+    return UpdatePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatementName] must not be empty", false));
+  }
   if (!request.WorkGroupHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdatePreparedStatement", "Required field: WorkGroup, is not set");
     return UpdatePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [WorkGroup]", false));
+  }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePreparedStatement", "Required field: WorkGroup, must not be empty");
+    return UpdatePreparedStatementOutcome(Aws::Client::AWSError<AthenaErrors>(
+        AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkGroup] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1588,6 +1909,11 @@ UpdateWorkGroupOutcome AthenaClient::UpdateWorkGroup(const UpdateWorkGroupReques
     AWS_LOGSTREAM_ERROR("UpdateWorkGroup", "Required field: WorkGroup, is not set");
     return UpdateWorkGroupOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [WorkGroup]", false));
+  }
+  if (request.GetWorkGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkGroup", "Required field: WorkGroup, must not be empty");
+    return UpdateWorkGroupOutcome(Aws::Client::AWSError<AthenaErrors>(AthenaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [WorkGroup] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -212,6 +212,11 @@ CreateWebFunctionEndpointOutcome LambdaWebClient::CreateWebFunctionEndpoint(cons
     return CreateWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateWebFunctionEndpoint", "Required field: FunctionName, must not be empty");
+    return CreateWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -230,6 +235,11 @@ CreateWebFunctionRevisionOutcome LambdaWebClient::CreateWebFunctionRevision(cons
     AWS_LOGSTREAM_ERROR("CreateWebFunctionRevision", "Required field: FunctionName, is not set");
     return CreateWebFunctionRevisionOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateWebFunctionRevision", "Required field: FunctionName, must not be empty");
+    return CreateWebFunctionRevisionOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -250,6 +260,11 @@ DeleteResourcePolicyOutcome LambdaWebClient::DeleteResourcePolicy(const DeleteRe
     return DeleteResourcePolicyOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return DeleteResourcePolicyOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -267,6 +282,11 @@ DeleteWebFunctionOutcome LambdaWebClient::DeleteWebFunction(const DeleteWebFunct
     AWS_LOGSTREAM_ERROR("DeleteWebFunction", "Required field: FunctionName, is not set");
     return DeleteWebFunctionOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWebFunction", "Required field: FunctionName, must not be empty");
+    return DeleteWebFunctionOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -286,10 +306,20 @@ DeleteWebFunctionEndpointOutcome LambdaWebClient::DeleteWebFunctionEndpoint(cons
     return DeleteWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWebFunctionEndpoint", "Required field: FunctionName, must not be empty");
+    return DeleteWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
   if (!request.EndpointNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteWebFunctionEndpoint", "Required field: EndpointName, is not set");
     return DeleteWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [EndpointName]", false));
+  }
+  if (request.GetEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWebFunctionEndpoint", "Required field: EndpointName, must not be empty");
+    return DeleteWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EndpointName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -311,10 +341,20 @@ DeleteWebFunctionRevisionOutcome LambdaWebClient::DeleteWebFunctionRevision(cons
     return DeleteWebFunctionRevisionOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWebFunctionRevision", "Required field: FunctionName, must not be empty");
+    return DeleteWebFunctionRevisionOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
   if (!request.RevisionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteWebFunctionRevision", "Required field: RevisionId, is not set");
     return DeleteWebFunctionRevisionOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [RevisionId]", false));
+  }
+  if (request.GetRevisionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWebFunctionRevision", "Required field: RevisionId, must not be empty");
+    return DeleteWebFunctionRevisionOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RevisionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -335,6 +375,11 @@ GetResourcePolicyOutcome LambdaWebClient::GetResourcePolicy(const GetResourcePol
     AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: ResourceArn, is not set");
     return GetResourcePolicyOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return GetResourcePolicyOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -365,6 +410,11 @@ GetWebFunctionOutcome LambdaWebClient::GetWebFunction(const GetWebFunctionReques
     return GetWebFunctionOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWebFunction", "Required field: FunctionName, must not be empty");
+    return GetWebFunctionOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -382,10 +432,20 @@ GetWebFunctionEndpointOutcome LambdaWebClient::GetWebFunctionEndpoint(const GetW
     return GetWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWebFunctionEndpoint", "Required field: FunctionName, must not be empty");
+    return GetWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
   if (!request.EndpointNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWebFunctionEndpoint", "Required field: EndpointName, is not set");
     return GetWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [EndpointName]", false));
+  }
+  if (request.GetEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWebFunctionEndpoint", "Required field: EndpointName, must not be empty");
+    return GetWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EndpointName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -407,10 +467,20 @@ GetWebFunctionRevisionOutcome LambdaWebClient::GetWebFunctionRevision(const GetW
     return GetWebFunctionRevisionOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWebFunctionRevision", "Required field: FunctionName, must not be empty");
+    return GetWebFunctionRevisionOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
   if (!request.RevisionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWebFunctionRevision", "Required field: RevisionId, is not set");
     return GetWebFunctionRevisionOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RevisionId]", false));
+  }
+  if (request.GetRevisionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWebFunctionRevision", "Required field: RevisionId, must not be empty");
+    return GetWebFunctionRevisionOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RevisionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -432,6 +502,11 @@ ListTagsOutcome LambdaWebClient::ListTags(const ListTagsRequest& request) const 
     return ListTagsOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [Resource]", false));
   }
+  if (request.GetResource().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTags", "Required field: Resource, must not be empty");
+    return ListTagsOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Resource] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -448,6 +523,11 @@ ListWebFunctionEndpointsOutcome LambdaWebClient::ListWebFunctionEndpoints(const 
     AWS_LOGSTREAM_ERROR("ListWebFunctionEndpoints", "Required field: FunctionName, is not set");
     return ListWebFunctionEndpointsOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWebFunctionEndpoints", "Required field: FunctionName, must not be empty");
+    return ListWebFunctionEndpointsOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -467,6 +547,11 @@ ListWebFunctionRevisionsOutcome LambdaWebClient::ListWebFunctionRevisions(const 
     AWS_LOGSTREAM_ERROR("ListWebFunctionRevisions", "Required field: FunctionName, is not set");
     return ListWebFunctionRevisionsOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWebFunctionRevisions", "Required field: FunctionName, must not be empty");
+    return ListWebFunctionRevisionsOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -498,6 +583,11 @@ PutResourcePolicyOutcome LambdaWebClient::PutResourcePolicy(const PutResourcePol
     return PutResourcePolicyOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return PutResourcePolicyOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -516,6 +606,11 @@ TagResourceOutcome LambdaWebClient::TagResource(const TagResourceRequest& reques
     return TagResourceOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [Resource]", false));
   }
+  if (request.GetResource().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: Resource, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Resource] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -532,6 +627,11 @@ UntagResourceOutcome LambdaWebClient::UntagResource(const UntagResourceRequest& 
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Resource, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Resource]", false));
+  }
+  if (request.GetResource().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Resource, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Resource] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -555,10 +655,20 @@ UpdateWebFunctionEndpointOutcome LambdaWebClient::UpdateWebFunctionEndpoint(cons
     return UpdateWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWebFunctionEndpoint", "Required field: FunctionName, must not be empty");
+    return UpdateWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
   if (!request.EndpointNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWebFunctionEndpoint", "Required field: EndpointName, is not set");
     return UpdateWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(LambdaWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [EndpointName]", false));
+  }
+  if (request.GetEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWebFunctionEndpoint", "Required field: EndpointName, must not be empty");
+    return UpdateWebFunctionEndpointOutcome(Aws::Client::AWSError<LambdaWebErrors>(
+        LambdaWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EndpointName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

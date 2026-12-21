@@ -1026,6 +1026,13 @@ void S3CrtClient::CopyObjectAsync(const CopyObjectRequest& request, const CopyOb
                                                                         "Missing required field [Bucket]", false)),
                    handlerContext);
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("CopyObject", "Required field: Bucket, must not be empty");
+    return handler(this, request,
+                   CopyObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Bucket] must not be empty", false)),
+                   handlerContext);
+  }
   if (!request.CopySourceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CopyObject", "Required field: CopySource, is not set");
     return handler(this, request,
@@ -1038,6 +1045,13 @@ void S3CrtClient::CopyObjectAsync(const CopyObjectRequest& request, const CopyOb
     return handler(this, request,
                    CopyObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Key]", false)),
+                   handlerContext);
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("CopyObject", "Required field: Key, must not be empty");
+    return handler(this, request,
+                   CopyObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Key] must not be empty", false)),
                    handlerContext);
   }
   auto meter = m_telemetryProvider->getMeter(this->GetServiceClientName(), {});
@@ -1274,11 +1288,25 @@ void S3CrtClient::GetObjectAsync(const GetObjectRequest& request, const GetObjec
                                                                        "Missing required field [Bucket]", false)),
                    handlerContext);
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObject", "Required field: Bucket, must not be empty");
+    return handler(this, request,
+                   GetObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Bucket] must not be empty", false)),
+                   handlerContext);
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetObject", "Required field: Key, is not set");
     return handler(this, request,
                    GetObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Key]", false)),
+                   handlerContext);
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObject", "Required field: Key, must not be empty");
+    return handler(this, request,
+                   GetObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Key] must not be empty", false)),
                    handlerContext);
   }
   auto meter = m_telemetryProvider->getMeter(this->GetServiceClientName(), {});
@@ -1451,11 +1479,25 @@ void S3CrtClient::PutObjectAsync(const PutObjectRequest& request, const PutObjec
                                                                        "Missing required field [Bucket]", false)),
                    handlerContext);
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObject", "Required field: Bucket, must not be empty");
+    return handler(this, request,
+                   PutObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Bucket] must not be empty", false)),
+                   handlerContext);
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutObject", "Required field: Key, is not set");
     return handler(this, request,
                    PutObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Key]", false)),
+                   handlerContext);
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObject", "Required field: Key, must not be empty");
+    return handler(this, request,
+                   PutObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Key] must not be empty", false)),
                    handlerContext);
   }
   auto meter = m_telemetryProvider->getMeter(this->GetServiceClientName(), {});
@@ -1616,10 +1658,20 @@ AbortMultipartUploadOutcome S3CrtClient::AbortMultipartUpload(const AbortMultipa
     return AbortMultipartUploadOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("AbortMultipartUpload", "Required field: Bucket, must not be empty");
+    return AbortMultipartUploadOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AbortMultipartUpload", "Required field: Key, is not set");
     return AbortMultipartUploadOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("AbortMultipartUpload", "Required field: Key, must not be empty");
+    return AbortMultipartUploadOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [Key] must not be empty", false));
   }
   if (!request.UploadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AbortMultipartUpload", "Required field: UploadId, is not set");
@@ -1643,10 +1695,20 @@ CompleteMultipartUploadOutcome S3CrtClient::CompleteMultipartUpload(const Comple
     return CompleteMultipartUploadOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("CompleteMultipartUpload", "Required field: Bucket, must not be empty");
+    return CompleteMultipartUploadOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CompleteMultipartUpload", "Required field: Key, is not set");
     return CompleteMultipartUploadOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("CompleteMultipartUpload", "Required field: Key, must not be empty");
+    return CompleteMultipartUploadOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Key] must not be empty", false));
   }
   if (!request.UploadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CompleteMultipartUpload", "Required field: UploadId, is not set");
@@ -1670,6 +1732,11 @@ CreateBucketOutcome S3CrtClient::CreateBucket(const CreateBucketRequest& request
     return CreateBucketOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBucket", "Required field: Bucket, must not be empty");
+    return CreateBucketOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) { (void)endpointResolutionOutcome; };
 
@@ -1683,6 +1750,11 @@ CreateBucketMetadataConfigurationOutcome S3CrtClient::CreateBucketMetadataConfig
     AWS_LOGSTREAM_ERROR("CreateBucketMetadataConfiguration", "Required field: Bucket, is not set");
     return CreateBucketMetadataConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBucketMetadataConfiguration", "Required field: Bucket, must not be empty");
+    return CreateBucketMetadataConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1704,6 +1776,11 @@ CreateBucketMetadataTableConfigurationOutcome S3CrtClient::CreateBucketMetadataT
     return CreateBucketMetadataTableConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBucketMetadataTableConfiguration", "Required field: Bucket, must not be empty");
+    return CreateBucketMetadataTableConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1723,10 +1800,20 @@ CreateMultipartUploadOutcome S3CrtClient::CreateMultipartUpload(const CreateMult
     return CreateMultipartUploadOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMultipartUpload", "Required field: Bucket, must not be empty");
+    return CreateMultipartUploadOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateMultipartUpload", "Required field: Key, is not set");
     return CreateMultipartUploadOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMultipartUpload", "Required field: Key, must not be empty");
+    return CreateMultipartUploadOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1748,6 +1835,11 @@ CreateSessionOutcome S3CrtClient::CreateSession(const CreateSessionRequest& requ
     return CreateSessionOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSession", "Required field: Bucket, must not be empty");
+    return CreateSessionOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1766,6 +1858,11 @@ DeleteBucketOutcome S3CrtClient::DeleteBucket(const DeleteBucketRequest& request
     return DeleteBucketOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucket", "Required field: Bucket, must not be empty");
+    return DeleteBucketOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) { (void)endpointResolutionOutcome; };
 
@@ -1779,6 +1876,11 @@ DeleteBucketAnalyticsConfigurationOutcome S3CrtClient::DeleteBucketAnalyticsConf
     AWS_LOGSTREAM_ERROR("DeleteBucketAnalyticsConfiguration", "Required field: Bucket, is not set");
     return DeleteBucketAnalyticsConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketAnalyticsConfiguration", "Required field: Bucket, must not be empty");
+    return DeleteBucketAnalyticsConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBucketAnalyticsConfiguration", "Required field: Id, is not set");
@@ -1804,6 +1906,11 @@ DeleteBucketCorsOutcome S3CrtClient::DeleteBucketCors(const DeleteBucketCorsRequ
     return DeleteBucketCorsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketCors", "Required field: Bucket, must not be empty");
+    return DeleteBucketCorsOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1822,6 +1929,11 @@ DeleteBucketEncryptionOutcome S3CrtClient::DeleteBucketEncryption(const DeleteBu
     AWS_LOGSTREAM_ERROR("DeleteBucketEncryption", "Required field: Bucket, is not set");
     return DeleteBucketEncryptionOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketEncryption", "Required field: Bucket, must not be empty");
+    return DeleteBucketEncryptionOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1842,6 +1954,11 @@ DeleteBucketIntelligentTieringConfigurationOutcome S3CrtClient::DeleteBucketInte
     AWS_LOGSTREAM_ERROR("DeleteBucketIntelligentTieringConfiguration", "Required field: Bucket, is not set");
     return DeleteBucketIntelligentTieringConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketIntelligentTieringConfiguration", "Required field: Bucket, must not be empty");
+    return DeleteBucketIntelligentTieringConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBucketIntelligentTieringConfiguration", "Required field: Id, is not set");
@@ -1868,6 +1985,11 @@ DeleteBucketInventoryConfigurationOutcome S3CrtClient::DeleteBucketInventoryConf
     return DeleteBucketInventoryConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketInventoryConfiguration", "Required field: Bucket, must not be empty");
+    return DeleteBucketInventoryConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBucketInventoryConfiguration", "Required field: Id, is not set");
     return DeleteBucketInventoryConfigurationOutcome(
@@ -1892,6 +2014,11 @@ DeleteBucketLifecycleOutcome S3CrtClient::DeleteBucketLifecycle(const DeleteBuck
     return DeleteBucketLifecycleOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketLifecycle", "Required field: Bucket, must not be empty");
+    return DeleteBucketLifecycleOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1911,6 +2038,11 @@ DeleteBucketMetadataConfigurationOutcome S3CrtClient::DeleteBucketMetadataConfig
     AWS_LOGSTREAM_ERROR("DeleteBucketMetadataConfiguration", "Required field: Bucket, is not set");
     return DeleteBucketMetadataConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketMetadataConfiguration", "Required field: Bucket, must not be empty");
+    return DeleteBucketMetadataConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1932,6 +2064,11 @@ DeleteBucketMetadataTableConfigurationOutcome S3CrtClient::DeleteBucketMetadataT
     return DeleteBucketMetadataTableConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketMetadataTableConfiguration", "Required field: Bucket, must not be empty");
+    return DeleteBucketMetadataTableConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1951,6 +2088,11 @@ DeleteBucketMetricsConfigurationOutcome S3CrtClient::DeleteBucketMetricsConfigur
     AWS_LOGSTREAM_ERROR("DeleteBucketMetricsConfiguration", "Required field: Bucket, is not set");
     return DeleteBucketMetricsConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketMetricsConfiguration", "Required field: Bucket, must not be empty");
+    return DeleteBucketMetricsConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBucketMetricsConfiguration", "Required field: Id, is not set");
@@ -1976,6 +2118,11 @@ DeleteBucketOwnershipControlsOutcome S3CrtClient::DeleteBucketOwnershipControls(
     return DeleteBucketOwnershipControlsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketOwnershipControls", "Required field: Bucket, must not be empty");
+    return DeleteBucketOwnershipControlsOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1994,6 +2141,11 @@ DeleteBucketPolicyOutcome S3CrtClient::DeleteBucketPolicy(const DeleteBucketPoli
     AWS_LOGSTREAM_ERROR("DeleteBucketPolicy", "Required field: Bucket, is not set");
     return DeleteBucketPolicyOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketPolicy", "Required field: Bucket, must not be empty");
+    return DeleteBucketPolicyOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2014,6 +2166,11 @@ DeleteBucketReplicationOutcome S3CrtClient::DeleteBucketReplication(const Delete
     return DeleteBucketReplicationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketReplication", "Required field: Bucket, must not be empty");
+    return DeleteBucketReplicationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2032,6 +2189,11 @@ DeleteBucketTaggingOutcome S3CrtClient::DeleteBucketTagging(const DeleteBucketTa
     AWS_LOGSTREAM_ERROR("DeleteBucketTagging", "Required field: Bucket, is not set");
     return DeleteBucketTaggingOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketTagging", "Required field: Bucket, must not be empty");
+    return DeleteBucketTaggingOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2052,6 +2214,11 @@ DeleteBucketWebsiteOutcome S3CrtClient::DeleteBucketWebsite(const DeleteBucketWe
     return DeleteBucketWebsiteOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBucketWebsite", "Required field: Bucket, must not be empty");
+    return DeleteBucketWebsiteOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2071,10 +2238,20 @@ DeleteObjectOutcome S3CrtClient::DeleteObject(const DeleteObjectRequest& request
     return DeleteObjectOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteObject", "Required field: Bucket, must not be empty");
+    return DeleteObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteObject", "Required field: Key, is not set");
     return DeleteObjectOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteObject", "Required field: Key, must not be empty");
+    return DeleteObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2092,10 +2269,20 @@ DeleteObjectAnnotationOutcome S3CrtClient::DeleteObjectAnnotation(const DeleteOb
     return DeleteObjectAnnotationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteObjectAnnotation", "Required field: Bucket, must not be empty");
+    return DeleteObjectAnnotationOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteObjectAnnotation", "Required field: Key, is not set");
     return DeleteObjectAnnotationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteObjectAnnotation", "Required field: Key, must not be empty");
+    return DeleteObjectAnnotationOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [Key] must not be empty", false));
   }
   if (!request.AnnotationNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteObjectAnnotation", "Required field: AnnotationName, is not set");
@@ -2122,10 +2309,20 @@ DeleteObjectTaggingOutcome S3CrtClient::DeleteObjectTagging(const DeleteObjectTa
     return DeleteObjectTaggingOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteObjectTagging", "Required field: Bucket, must not be empty");
+    return DeleteObjectTaggingOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteObjectTagging", "Required field: Key, is not set");
     return DeleteObjectTaggingOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteObjectTagging", "Required field: Key, must not be empty");
+    return DeleteObjectTaggingOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2147,6 +2344,11 @@ DeleteObjectsOutcome S3CrtClient::DeleteObjects(const DeleteObjectsRequest& requ
     return DeleteObjectsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteObjects", "Required field: Bucket, must not be empty");
+    return DeleteObjectsOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2164,6 +2366,11 @@ DeletePublicAccessBlockOutcome S3CrtClient::DeletePublicAccessBlock(const Delete
     AWS_LOGSTREAM_ERROR("DeletePublicAccessBlock", "Required field: Bucket, is not set");
     return DeletePublicAccessBlockOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePublicAccessBlock", "Required field: Bucket, must not be empty");
+    return DeletePublicAccessBlockOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2184,6 +2391,11 @@ GetBucketAbacOutcome S3CrtClient::GetBucketAbac(const GetBucketAbacRequest& requ
     return GetBucketAbacOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketAbac", "Required field: Bucket, must not be empty");
+    return GetBucketAbacOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2202,6 +2414,11 @@ GetBucketAccelerateConfigurationOutcome S3CrtClient::GetBucketAccelerateConfigur
     AWS_LOGSTREAM_ERROR("GetBucketAccelerateConfiguration", "Required field: Bucket, is not set");
     return GetBucketAccelerateConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketAccelerateConfiguration", "Required field: Bucket, must not be empty");
+    return GetBucketAccelerateConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2222,6 +2439,11 @@ GetBucketAclOutcome S3CrtClient::GetBucketAcl(const GetBucketAclRequest& request
     return GetBucketAclOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketAcl", "Required field: Bucket, must not be empty");
+    return GetBucketAclOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2240,6 +2462,11 @@ GetBucketAnalyticsConfigurationOutcome S3CrtClient::GetBucketAnalyticsConfigurat
     AWS_LOGSTREAM_ERROR("GetBucketAnalyticsConfiguration", "Required field: Bucket, is not set");
     return GetBucketAnalyticsConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketAnalyticsConfiguration", "Required field: Bucket, must not be empty");
+    return GetBucketAnalyticsConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBucketAnalyticsConfiguration", "Required field: Id, is not set");
@@ -2265,6 +2492,11 @@ GetBucketCorsOutcome S3CrtClient::GetBucketCors(const GetBucketCorsRequest& requ
     return GetBucketCorsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketCors", "Required field: Bucket, must not be empty");
+    return GetBucketCorsOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2282,6 +2514,11 @@ GetBucketDefaultStorageClassOutcome S3CrtClient::GetBucketDefaultStorageClass(co
     AWS_LOGSTREAM_ERROR("GetBucketDefaultStorageClass", "Required field: Bucket, is not set");
     return GetBucketDefaultStorageClassOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketDefaultStorageClass", "Required field: Bucket, must not be empty");
+    return GetBucketDefaultStorageClassOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2302,6 +2539,11 @@ GetBucketEncryptionOutcome S3CrtClient::GetBucketEncryption(const GetBucketEncry
     return GetBucketEncryptionOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketEncryption", "Required field: Bucket, must not be empty");
+    return GetBucketEncryptionOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2321,6 +2563,11 @@ GetBucketIntelligentTieringConfigurationOutcome S3CrtClient::GetBucketIntelligen
     AWS_LOGSTREAM_ERROR("GetBucketIntelligentTieringConfiguration", "Required field: Bucket, is not set");
     return GetBucketIntelligentTieringConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketIntelligentTieringConfiguration", "Required field: Bucket, must not be empty");
+    return GetBucketIntelligentTieringConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBucketIntelligentTieringConfiguration", "Required field: Id, is not set");
@@ -2347,6 +2594,11 @@ GetBucketInventoryConfigurationOutcome S3CrtClient::GetBucketInventoryConfigurat
     return GetBucketInventoryConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketInventoryConfiguration", "Required field: Bucket, must not be empty");
+    return GetBucketInventoryConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBucketInventoryConfiguration", "Required field: Id, is not set");
     return GetBucketInventoryConfigurationOutcome(
@@ -2372,6 +2624,11 @@ GetBucketLifecycleConfigurationOutcome S3CrtClient::GetBucketLifecycleConfigurat
     return GetBucketLifecycleConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketLifecycleConfiguration", "Required field: Bucket, must not be empty");
+    return GetBucketLifecycleConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2391,6 +2648,11 @@ GetBucketLocationOutcome S3CrtClient::GetBucketLocation(const GetBucketLocationR
     return GetBucketLocationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketLocation", "Required field: Bucket, must not be empty");
+    return GetBucketLocationOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2409,6 +2671,11 @@ GetBucketLoggingOutcome S3CrtClient::GetBucketLogging(const GetBucketLoggingRequ
     AWS_LOGSTREAM_ERROR("GetBucketLogging", "Required field: Bucket, is not set");
     return GetBucketLoggingOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketLogging", "Required field: Bucket, must not be empty");
+    return GetBucketLoggingOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2430,6 +2697,11 @@ GetBucketMetadataConfigurationOutcome S3CrtClient::GetBucketMetadataConfiguratio
     return GetBucketMetadataConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketMetadataConfiguration", "Required field: Bucket, must not be empty");
+    return GetBucketMetadataConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2450,6 +2722,11 @@ GetBucketMetadataTableConfigurationOutcome S3CrtClient::GetBucketMetadataTableCo
     return GetBucketMetadataTableConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketMetadataTableConfiguration", "Required field: Bucket, must not be empty");
+    return GetBucketMetadataTableConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2468,6 +2745,11 @@ GetBucketMetricsConfigurationOutcome S3CrtClient::GetBucketMetricsConfiguration(
     AWS_LOGSTREAM_ERROR("GetBucketMetricsConfiguration", "Required field: Bucket, is not set");
     return GetBucketMetricsConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketMetricsConfiguration", "Required field: Bucket, must not be empty");
+    return GetBucketMetricsConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBucketMetricsConfiguration", "Required field: Id, is not set");
@@ -2494,6 +2776,11 @@ GetBucketNotificationConfigurationOutcome S3CrtClient::GetBucketNotificationConf
     return GetBucketNotificationConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketNotificationConfiguration", "Required field: Bucket, must not be empty");
+    return GetBucketNotificationConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2512,6 +2799,11 @@ GetBucketOwnershipControlsOutcome S3CrtClient::GetBucketOwnershipControls(const 
     AWS_LOGSTREAM_ERROR("GetBucketOwnershipControls", "Required field: Bucket, is not set");
     return GetBucketOwnershipControlsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketOwnershipControls", "Required field: Bucket, must not be empty");
+    return GetBucketOwnershipControlsOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2533,6 +2825,11 @@ GetBucketPolicyOutcome S3CrtClient::GetBucketPolicy(const GetBucketPolicyRequest
     AWS_LOGSTREAM_ERROR("GetBucketPolicy", "Required field: Bucket, is not set");
     return GetBucketPolicyOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketPolicy", "Required field: Bucket, must not be empty");
+    return GetBucketPolicyOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Bucket] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetBucketPolicy, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -2577,6 +2874,11 @@ GetBucketPolicyStatusOutcome S3CrtClient::GetBucketPolicyStatus(const GetBucketP
     return GetBucketPolicyStatusOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketPolicyStatus", "Required field: Bucket, must not be empty");
+    return GetBucketPolicyStatusOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2595,6 +2897,11 @@ GetBucketReplicationOutcome S3CrtClient::GetBucketReplication(const GetBucketRep
     AWS_LOGSTREAM_ERROR("GetBucketReplication", "Required field: Bucket, is not set");
     return GetBucketReplicationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketReplication", "Required field: Bucket, must not be empty");
+    return GetBucketReplicationOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2615,6 +2922,11 @@ GetBucketRequestPaymentOutcome S3CrtClient::GetBucketRequestPayment(const GetBuc
     return GetBucketRequestPaymentOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketRequestPayment", "Required field: Bucket, must not be empty");
+    return GetBucketRequestPaymentOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2633,6 +2945,11 @@ GetBucketTaggingOutcome S3CrtClient::GetBucketTagging(const GetBucketTaggingRequ
     AWS_LOGSTREAM_ERROR("GetBucketTagging", "Required field: Bucket, is not set");
     return GetBucketTaggingOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketTagging", "Required field: Bucket, must not be empty");
+    return GetBucketTaggingOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2653,6 +2970,11 @@ GetBucketVersioningOutcome S3CrtClient::GetBucketVersioning(const GetBucketVersi
     return GetBucketVersioningOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketVersioning", "Required field: Bucket, must not be empty");
+    return GetBucketVersioningOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2671,6 +2993,11 @@ GetBucketWebsiteOutcome S3CrtClient::GetBucketWebsite(const GetBucketWebsiteRequ
     AWS_LOGSTREAM_ERROR("GetBucketWebsite", "Required field: Bucket, is not set");
     return GetBucketWebsiteOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBucketWebsite", "Required field: Bucket, must not be empty");
+    return GetBucketWebsiteOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2691,10 +3018,20 @@ GetObjectAclOutcome S3CrtClient::GetObjectAcl(const GetObjectAclRequest& request
     return GetObjectAclOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectAcl", "Required field: Bucket, must not be empty");
+    return GetObjectAclOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetObjectAcl", "Required field: Key, is not set");
     return GetObjectAclOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectAcl", "Required field: Key, must not be empty");
+    return GetObjectAclOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2717,10 +3054,20 @@ GetObjectAnnotationOutcome S3CrtClient::GetObjectAnnotation(const GetObjectAnnot
     return GetObjectAnnotationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectAnnotation", "Required field: Bucket, must not be empty");
+    return GetObjectAnnotationOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetObjectAnnotation", "Required field: Key, is not set");
     return GetObjectAnnotationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectAnnotation", "Required field: Key, must not be empty");
+    return GetObjectAnnotationOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Key] must not be empty", false));
   }
   if (!request.AnnotationNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetObjectAnnotation", "Required field: AnnotationName, is not set");
@@ -2771,10 +3118,20 @@ GetObjectAttributesOutcome S3CrtClient::GetObjectAttributes(const GetObjectAttri
     return GetObjectAttributesOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectAttributes", "Required field: Bucket, must not be empty");
+    return GetObjectAttributesOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetObjectAttributes", "Required field: Key, is not set");
     return GetObjectAttributesOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectAttributes", "Required field: Key, must not be empty");
+    return GetObjectAttributesOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Key] must not be empty", false));
   }
   if (!request.ObjectAttributesHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetObjectAttributes", "Required field: ObjectAttributes, is not set");
@@ -2801,10 +3158,20 @@ GetObjectLegalHoldOutcome S3CrtClient::GetObjectLegalHold(const GetObjectLegalHo
     return GetObjectLegalHoldOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectLegalHold", "Required field: Bucket, must not be empty");
+    return GetObjectLegalHoldOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetObjectLegalHold", "Required field: Key, is not set");
     return GetObjectLegalHoldOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectLegalHold", "Required field: Key, must not be empty");
+    return GetObjectLegalHoldOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2826,6 +3193,11 @@ GetObjectLockConfigurationOutcome S3CrtClient::GetObjectLockConfiguration(const 
     return GetObjectLockConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectLockConfiguration", "Required field: Bucket, must not be empty");
+    return GetObjectLockConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2845,10 +3217,20 @@ GetObjectRetentionOutcome S3CrtClient::GetObjectRetention(const GetObjectRetenti
     return GetObjectRetentionOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectRetention", "Required field: Bucket, must not be empty");
+    return GetObjectRetentionOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetObjectRetention", "Required field: Key, is not set");
     return GetObjectRetentionOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectRetention", "Required field: Key, must not be empty");
+    return GetObjectRetentionOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2870,10 +3252,20 @@ GetObjectTaggingOutcome S3CrtClient::GetObjectTagging(const GetObjectTaggingRequ
     return GetObjectTaggingOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectTagging", "Required field: Bucket, must not be empty");
+    return GetObjectTaggingOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetObjectTagging", "Required field: Key, is not set");
     return GetObjectTaggingOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectTagging", "Required field: Key, must not be empty");
+    return GetObjectTaggingOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2897,10 +3289,20 @@ GetObjectTorrentOutcome S3CrtClient::GetObjectTorrent(const GetObjectTorrentRequ
     return GetObjectTorrentOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectTorrent", "Required field: Bucket, must not be empty");
+    return GetObjectTorrentOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetObjectTorrent", "Required field: Key, is not set");
     return GetObjectTorrentOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectTorrent", "Required field: Key, must not be empty");
+    return GetObjectTorrentOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Key] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetObjectTorrent, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -2948,10 +3350,20 @@ GetPartOutcome S3CrtClient::GetPart(const GetPartRequest& request) const {
     return GetPartOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPart", "Required field: Bucket, must not be empty");
+    return GetPartOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPart", "Required field: Key, is not set");
     return GetPartOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPart", "Required field: Key, must not be empty");
+    return GetPartOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [Key] must not be empty", false));
   }
   if (!request.UploadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPart", "Required field: UploadId, is not set");
@@ -3006,6 +3418,11 @@ GetPublicAccessBlockOutcome S3CrtClient::GetPublicAccessBlock(const GetPublicAcc
     return GetPublicAccessBlockOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPublicAccessBlock", "Required field: Bucket, must not be empty");
+    return GetPublicAccessBlockOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3025,6 +3442,11 @@ HeadBucketOutcome S3CrtClient::HeadBucket(const HeadBucketRequest& request) cons
     return HeadBucketOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("HeadBucket", "Required field: Bucket, must not be empty");
+    return HeadBucketOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) { (void)endpointResolutionOutcome; };
 
@@ -3038,10 +3460,20 @@ HeadObjectOutcome S3CrtClient::HeadObject(const HeadObjectRequest& request) cons
     return HeadObjectOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("HeadObject", "Required field: Bucket, must not be empty");
+    return HeadObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("HeadObject", "Required field: Key, is not set");
     return HeadObjectOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("HeadObject", "Required field: Key, must not be empty");
+    return HeadObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3059,6 +3491,11 @@ ListBucketAnalyticsConfigurationsOutcome S3CrtClient::ListBucketAnalyticsConfigu
     AWS_LOGSTREAM_ERROR("ListBucketAnalyticsConfigurations", "Required field: Bucket, is not set");
     return ListBucketAnalyticsConfigurationsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBucketAnalyticsConfigurations", "Required field: Bucket, must not be empty");
+    return ListBucketAnalyticsConfigurationsOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3080,6 +3517,11 @@ ListBucketIntelligentTieringConfigurationsOutcome S3CrtClient::ListBucketIntelli
     return ListBucketIntelligentTieringConfigurationsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBucketIntelligentTieringConfigurations", "Required field: Bucket, must not be empty");
+    return ListBucketIntelligentTieringConfigurationsOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3100,6 +3542,11 @@ ListBucketInventoryConfigurationsOutcome S3CrtClient::ListBucketInventoryConfigu
     return ListBucketInventoryConfigurationsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBucketInventoryConfigurations", "Required field: Bucket, must not be empty");
+    return ListBucketInventoryConfigurationsOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3119,6 +3566,11 @@ ListBucketMetricsConfigurationsOutcome S3CrtClient::ListBucketMetricsConfigurati
     AWS_LOGSTREAM_ERROR("ListBucketMetricsConfigurations", "Required field: Bucket, is not set");
     return ListBucketMetricsConfigurationsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBucketMetricsConfigurations", "Required field: Bucket, must not be empty");
+    return ListBucketMetricsConfigurationsOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3154,6 +3606,11 @@ ListMultipartUploadsOutcome S3CrtClient::ListMultipartUploads(const ListMultipar
     return ListMultipartUploadsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMultipartUploads", "Required field: Bucket, must not be empty");
+    return ListMultipartUploadsOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3173,10 +3630,20 @@ ListObjectAnnotationsOutcome S3CrtClient::ListObjectAnnotations(const ListObject
     return ListObjectAnnotationsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("ListObjectAnnotations", "Required field: Bucket, must not be empty");
+    return ListObjectAnnotationsOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListObjectAnnotations", "Required field: Key, is not set");
     return ListObjectAnnotationsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("ListObjectAnnotations", "Required field: Key, must not be empty");
+    return ListObjectAnnotationsOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3198,6 +3665,11 @@ ListObjectVersionsOutcome S3CrtClient::ListObjectVersions(const ListObjectVersio
     return ListObjectVersionsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("ListObjectVersions", "Required field: Bucket, must not be empty");
+    return ListObjectVersionsOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3217,6 +3689,11 @@ ListObjectsOutcome S3CrtClient::ListObjects(const ListObjectsRequest& request) c
     return ListObjectsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("ListObjects", "Required field: Bucket, must not be empty");
+    return ListObjectsOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) { (void)endpointResolutionOutcome; };
 
@@ -3229,6 +3706,11 @@ ListObjectsV2Outcome S3CrtClient::ListObjectsV2(const ListObjectsV2Request& requ
     AWS_LOGSTREAM_ERROR("ListObjectsV2", "Required field: Bucket, is not set");
     return ListObjectsV2Outcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("ListObjectsV2", "Required field: Bucket, must not be empty");
+    return ListObjectsV2Outcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3248,10 +3730,20 @@ ListPartsOutcome S3CrtClient::ListParts(const ListPartsRequest& request) const {
     return ListPartsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("ListParts", "Required field: Bucket, must not be empty");
+    return ListPartsOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListParts", "Required field: Key, is not set");
     return ListPartsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("ListParts", "Required field: Key, must not be empty");
+    return ListPartsOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [Key] must not be empty", false));
   }
   if (!request.UploadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListParts", "Required field: UploadId, is not set");
@@ -3274,6 +3766,11 @@ PutBucketAbacOutcome S3CrtClient::PutBucketAbac(const PutBucketAbacRequest& requ
     return PutBucketAbacOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketAbac", "Required field: Bucket, must not be empty");
+    return PutBucketAbacOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3292,6 +3789,11 @@ PutBucketAccelerateConfigurationOutcome S3CrtClient::PutBucketAccelerateConfigur
     AWS_LOGSTREAM_ERROR("PutBucketAccelerateConfiguration", "Required field: Bucket, is not set");
     return PutBucketAccelerateConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketAccelerateConfiguration", "Required field: Bucket, must not be empty");
+    return PutBucketAccelerateConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3312,6 +3814,11 @@ PutBucketAclOutcome S3CrtClient::PutBucketAcl(const PutBucketAclRequest& request
     return PutBucketAclOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketAcl", "Required field: Bucket, must not be empty");
+    return PutBucketAclOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3330,6 +3837,11 @@ PutBucketAnalyticsConfigurationOutcome S3CrtClient::PutBucketAnalyticsConfigurat
     AWS_LOGSTREAM_ERROR("PutBucketAnalyticsConfiguration", "Required field: Bucket, is not set");
     return PutBucketAnalyticsConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketAnalyticsConfiguration", "Required field: Bucket, must not be empty");
+    return PutBucketAnalyticsConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutBucketAnalyticsConfiguration", "Required field: Id, is not set");
@@ -3355,6 +3867,11 @@ PutBucketCorsOutcome S3CrtClient::PutBucketCors(const PutBucketCorsRequest& requ
     return PutBucketCorsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketCors", "Required field: Bucket, must not be empty");
+    return PutBucketCorsOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3372,6 +3889,11 @@ PutBucketDefaultStorageClassOutcome S3CrtClient::PutBucketDefaultStorageClass(co
     AWS_LOGSTREAM_ERROR("PutBucketDefaultStorageClass", "Required field: Bucket, is not set");
     return PutBucketDefaultStorageClassOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketDefaultStorageClass", "Required field: Bucket, must not be empty");
+    return PutBucketDefaultStorageClassOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3392,6 +3914,11 @@ PutBucketEncryptionOutcome S3CrtClient::PutBucketEncryption(const PutBucketEncry
     return PutBucketEncryptionOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketEncryption", "Required field: Bucket, must not be empty");
+    return PutBucketEncryptionOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3411,6 +3938,11 @@ PutBucketIntelligentTieringConfigurationOutcome S3CrtClient::PutBucketIntelligen
     AWS_LOGSTREAM_ERROR("PutBucketIntelligentTieringConfiguration", "Required field: Bucket, is not set");
     return PutBucketIntelligentTieringConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketIntelligentTieringConfiguration", "Required field: Bucket, must not be empty");
+    return PutBucketIntelligentTieringConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutBucketIntelligentTieringConfiguration", "Required field: Id, is not set");
@@ -3437,6 +3969,11 @@ PutBucketInventoryConfigurationOutcome S3CrtClient::PutBucketInventoryConfigurat
     return PutBucketInventoryConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketInventoryConfiguration", "Required field: Bucket, must not be empty");
+    return PutBucketInventoryConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutBucketInventoryConfiguration", "Required field: Id, is not set");
     return PutBucketInventoryConfigurationOutcome(
@@ -3462,6 +3999,11 @@ PutBucketLifecycleConfigurationOutcome S3CrtClient::PutBucketLifecycleConfigurat
     return PutBucketLifecycleConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketLifecycleConfiguration", "Required field: Bucket, must not be empty");
+    return PutBucketLifecycleConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3481,6 +4023,11 @@ PutBucketLoggingOutcome S3CrtClient::PutBucketLogging(const PutBucketLoggingRequ
     return PutBucketLoggingOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketLogging", "Required field: Bucket, must not be empty");
+    return PutBucketLoggingOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3499,6 +4046,11 @@ PutBucketMetricsConfigurationOutcome S3CrtClient::PutBucketMetricsConfiguration(
     AWS_LOGSTREAM_ERROR("PutBucketMetricsConfiguration", "Required field: Bucket, is not set");
     return PutBucketMetricsConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketMetricsConfiguration", "Required field: Bucket, must not be empty");
+    return PutBucketMetricsConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutBucketMetricsConfiguration", "Required field: Id, is not set");
@@ -3525,6 +4077,11 @@ PutBucketNotificationConfigurationOutcome S3CrtClient::PutBucketNotificationConf
     return PutBucketNotificationConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketNotificationConfiguration", "Required field: Bucket, must not be empty");
+    return PutBucketNotificationConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3543,6 +4100,11 @@ PutBucketOwnershipControlsOutcome S3CrtClient::PutBucketOwnershipControls(const 
     AWS_LOGSTREAM_ERROR("PutBucketOwnershipControls", "Required field: Bucket, is not set");
     return PutBucketOwnershipControlsOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketOwnershipControls", "Required field: Bucket, must not be empty");
+    return PutBucketOwnershipControlsOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3563,6 +4125,11 @@ PutBucketPolicyOutcome S3CrtClient::PutBucketPolicy(const PutBucketPolicyRequest
     return PutBucketPolicyOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketPolicy", "Required field: Bucket, must not be empty");
+    return PutBucketPolicyOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3581,6 +4148,11 @@ PutBucketReplicationOutcome S3CrtClient::PutBucketReplication(const PutBucketRep
     AWS_LOGSTREAM_ERROR("PutBucketReplication", "Required field: Bucket, is not set");
     return PutBucketReplicationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketReplication", "Required field: Bucket, must not be empty");
+    return PutBucketReplicationOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3601,6 +4173,11 @@ PutBucketRequestPaymentOutcome S3CrtClient::PutBucketRequestPayment(const PutBuc
     return PutBucketRequestPaymentOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketRequestPayment", "Required field: Bucket, must not be empty");
+    return PutBucketRequestPaymentOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3619,6 +4196,11 @@ PutBucketTaggingOutcome S3CrtClient::PutBucketTagging(const PutBucketTaggingRequ
     AWS_LOGSTREAM_ERROR("PutBucketTagging", "Required field: Bucket, is not set");
     return PutBucketTaggingOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketTagging", "Required field: Bucket, must not be empty");
+    return PutBucketTaggingOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3639,6 +4221,11 @@ PutBucketVersioningOutcome S3CrtClient::PutBucketVersioning(const PutBucketVersi
     return PutBucketVersioningOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketVersioning", "Required field: Bucket, must not be empty");
+    return PutBucketVersioningOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3657,6 +4244,11 @@ PutBucketWebsiteOutcome S3CrtClient::PutBucketWebsite(const PutBucketWebsiteRequ
     AWS_LOGSTREAM_ERROR("PutBucketWebsite", "Required field: Bucket, is not set");
     return PutBucketWebsiteOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBucketWebsite", "Required field: Bucket, must not be empty");
+    return PutBucketWebsiteOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3677,10 +4269,20 @@ PutObjectAclOutcome S3CrtClient::PutObjectAcl(const PutObjectAclRequest& request
     return PutObjectAclOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObjectAcl", "Required field: Bucket, must not be empty");
+    return PutObjectAclOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutObjectAcl", "Required field: Key, is not set");
     return PutObjectAclOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObjectAcl", "Required field: Key, must not be empty");
+    return PutObjectAclOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3701,10 +4303,20 @@ PutObjectAnnotationOutcome S3CrtClient::PutObjectAnnotation(const PutObjectAnnot
     return PutObjectAnnotationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObjectAnnotation", "Required field: Bucket, must not be empty");
+    return PutObjectAnnotationOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutObjectAnnotation", "Required field: Key, is not set");
     return PutObjectAnnotationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObjectAnnotation", "Required field: Key, must not be empty");
+    return PutObjectAnnotationOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Key] must not be empty", false));
   }
   if (!request.AnnotationNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutObjectAnnotation", "Required field: AnnotationName, is not set");
@@ -3731,10 +4343,20 @@ PutObjectLegalHoldOutcome S3CrtClient::PutObjectLegalHold(const PutObjectLegalHo
     return PutObjectLegalHoldOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObjectLegalHold", "Required field: Bucket, must not be empty");
+    return PutObjectLegalHoldOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutObjectLegalHold", "Required field: Key, is not set");
     return PutObjectLegalHoldOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObjectLegalHold", "Required field: Key, must not be empty");
+    return PutObjectLegalHoldOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3756,6 +4378,11 @@ PutObjectLockConfigurationOutcome S3CrtClient::PutObjectLockConfiguration(const 
     return PutObjectLockConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObjectLockConfiguration", "Required field: Bucket, must not be empty");
+    return PutObjectLockConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3775,10 +4402,20 @@ PutObjectRetentionOutcome S3CrtClient::PutObjectRetention(const PutObjectRetenti
     return PutObjectRetentionOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObjectRetention", "Required field: Bucket, must not be empty");
+    return PutObjectRetentionOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutObjectRetention", "Required field: Key, is not set");
     return PutObjectRetentionOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObjectRetention", "Required field: Key, must not be empty");
+    return PutObjectRetentionOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3800,10 +4437,20 @@ PutObjectTaggingOutcome S3CrtClient::PutObjectTagging(const PutObjectTaggingRequ
     return PutObjectTaggingOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObjectTagging", "Required field: Bucket, must not be empty");
+    return PutObjectTaggingOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutObjectTagging", "Required field: Key, is not set");
     return PutObjectTaggingOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObjectTagging", "Required field: Key, must not be empty");
+    return PutObjectTaggingOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3825,6 +4472,11 @@ PutPublicAccessBlockOutcome S3CrtClient::PutPublicAccessBlock(const PutPublicAcc
     return PutPublicAccessBlockOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("PutPublicAccessBlock", "Required field: Bucket, must not be empty");
+    return PutPublicAccessBlockOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3844,10 +4496,20 @@ RenameObjectOutcome S3CrtClient::RenameObject(const RenameObjectRequest& request
     return RenameObjectOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("RenameObject", "Required field: Bucket, must not be empty");
+    return RenameObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RenameObject", "Required field: Key, is not set");
     return RenameObjectOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("RenameObject", "Required field: Key, must not be empty");
+    return RenameObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Key] must not be empty", false));
   }
   if (!request.RenameSourceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RenameObject", "Required field: RenameSource, is not set");
@@ -3873,10 +4535,20 @@ RestoreObjectOutcome S3CrtClient::RestoreObject(const RestoreObjectRequest& requ
     return RestoreObjectOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("RestoreObject", "Required field: Bucket, must not be empty");
+    return RestoreObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RestoreObject", "Required field: Key, is not set");
     return RestoreObjectOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("RestoreObject", "Required field: Key, must not be empty");
+    return RestoreObjectOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3899,10 +4571,20 @@ SelectObjectContentOutcome S3CrtClient::SelectObjectContent(SelectObjectContentR
     return SelectObjectContentOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("SelectObjectContent", "Required field: Bucket, must not be empty");
+    return SelectObjectContentOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SelectObjectContent", "Required field: Key, is not set");
     return SelectObjectContentOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("SelectObjectContent", "Required field: Key, must not be empty");
+    return SelectObjectContentOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Key] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, SelectObjectContent, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -3953,6 +4635,11 @@ UpdateBucketMetadataAnnotationTableConfigurationOutcome S3CrtClient::UpdateBucke
     return UpdateBucketMetadataAnnotationTableConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBucketMetadataAnnotationTableConfiguration", "Required field: Bucket, must not be empty");
+    return UpdateBucketMetadataAnnotationTableConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3972,6 +4659,11 @@ UpdateBucketMetadataInventoryTableConfigurationOutcome S3CrtClient::UpdateBucket
     AWS_LOGSTREAM_ERROR("UpdateBucketMetadataInventoryTableConfiguration", "Required field: Bucket, is not set");
     return UpdateBucketMetadataInventoryTableConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
+  }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBucketMetadataInventoryTableConfiguration", "Required field: Bucket, must not be empty");
+    return UpdateBucketMetadataInventoryTableConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3993,6 +4685,11 @@ UpdateBucketMetadataJournalTableConfigurationOutcome S3CrtClient::UpdateBucketMe
     return UpdateBucketMetadataJournalTableConfigurationOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBucketMetadataJournalTableConfiguration", "Required field: Bucket, must not be empty");
+    return UpdateBucketMetadataJournalTableConfigurationOutcome(Aws::Client::AWSError<S3CrtErrors>(
+        S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Bucket] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -4012,10 +4709,20 @@ UpdateObjectEncryptionOutcome S3CrtClient::UpdateObjectEncryption(const UpdateOb
     return UpdateObjectEncryptionOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateObjectEncryption", "Required field: Bucket, must not be empty");
+    return UpdateObjectEncryptionOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateObjectEncryption", "Required field: Key, is not set");
     return UpdateObjectEncryptionOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateObjectEncryption", "Required field: Key, must not be empty");
+    return UpdateObjectEncryptionOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4037,10 +4744,20 @@ UploadPartOutcome S3CrtClient::UploadPart(const UploadPartRequest& request) cons
     return UploadPartOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("UploadPart", "Required field: Bucket, must not be empty");
+    return UploadPartOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [Bucket] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UploadPart", "Required field: Key, is not set");
     return UploadPartOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("UploadPart", "Required field: Key, must not be empty");
+    return UploadPartOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [Key] must not be empty", false));
   }
   if (!request.PartNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UploadPart", "Required field: PartNumber, is not set");
@@ -4068,6 +4785,11 @@ UploadPartCopyOutcome S3CrtClient::UploadPartCopy(const UploadPartCopyRequest& r
     return UploadPartCopyOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Bucket]", false));
   }
+  if (request.GetBucket().empty()) {
+    AWS_LOGSTREAM_ERROR("UploadPartCopy", "Required field: Bucket, must not be empty");
+    return UploadPartCopyOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Bucket] must not be empty", false));
+  }
   if (!request.CopySourceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UploadPartCopy", "Required field: CopySource, is not set");
     return UploadPartCopyOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -4077,6 +4799,11 @@ UploadPartCopyOutcome S3CrtClient::UploadPartCopy(const UploadPartCopyRequest& r
     AWS_LOGSTREAM_ERROR("UploadPartCopy", "Required field: Key, is not set");
     return UploadPartCopyOutcome(
         Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("UploadPartCopy", "Required field: Key, must not be empty");
+    return UploadPartCopyOutcome(Aws::Client::AWSError<S3CrtErrors>(S3CrtErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Key] must not be empty", false));
   }
   if (!request.PartNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UploadPartCopy", "Required field: PartNumber, is not set");

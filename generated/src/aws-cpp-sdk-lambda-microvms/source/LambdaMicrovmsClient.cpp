@@ -206,6 +206,12 @@ CreateMicrovmAuthTokenOutcome LambdaMicrovmsClient::CreateMicrovmAuthToken(const
     return CreateMicrovmAuthTokenOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MicrovmIdentifier]", false));
   }
+  if (request.GetMicrovmIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMicrovmAuthToken", "Required field: MicrovmIdentifier, must not be empty");
+    return CreateMicrovmAuthTokenOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [MicrovmIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -237,6 +243,12 @@ CreateMicrovmShellAuthTokenOutcome LambdaMicrovmsClient::CreateMicrovmShellAuthT
     return CreateMicrovmShellAuthTokenOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MicrovmIdentifier]", false));
   }
+  if (request.GetMicrovmIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMicrovmShellAuthToken", "Required field: MicrovmIdentifier, must not be empty");
+    return CreateMicrovmShellAuthTokenOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [MicrovmIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -256,6 +268,12 @@ DeleteMicrovmImageOutcome LambdaMicrovmsClient::DeleteMicrovmImage(const DeleteM
     return DeleteMicrovmImageOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageIdentifier]", false));
   }
+  if (request.GetImageIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMicrovmImage", "Required field: ImageIdentifier, must not be empty");
+    return DeleteMicrovmImageOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -274,10 +292,22 @@ DeleteMicrovmImageVersionOutcome LambdaMicrovmsClient::DeleteMicrovmImageVersion
     return DeleteMicrovmImageVersionOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageIdentifier]", false));
   }
+  if (request.GetImageIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMicrovmImageVersion", "Required field: ImageIdentifier, must not be empty");
+    return DeleteMicrovmImageVersionOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageIdentifier] must not be empty", false));
+  }
   if (!request.ImageVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMicrovmImageVersion", "Required field: ImageVersion, is not set");
     return DeleteMicrovmImageVersionOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageVersion]", false));
+  }
+  if (request.GetImageVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMicrovmImageVersion", "Required field: ImageVersion, must not be empty");
+    return DeleteMicrovmImageVersionOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -299,6 +329,12 @@ GetMicrovmOutcome LambdaMicrovmsClient::GetMicrovm(const GetMicrovmRequest& requ
     return GetMicrovmOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MicrovmIdentifier]", false));
   }
+  if (request.GetMicrovmIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMicrovm", "Required field: MicrovmIdentifier, must not be empty");
+    return GetMicrovmOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [MicrovmIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -315,6 +351,12 @@ GetMicrovmImageOutcome LambdaMicrovmsClient::GetMicrovmImage(const GetMicrovmIma
     AWS_LOGSTREAM_ERROR("GetMicrovmImage", "Required field: ImageIdentifier, is not set");
     return GetMicrovmImageOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ImageIdentifier]", false));
+  }
+  if (request.GetImageIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMicrovmImage", "Required field: ImageIdentifier, must not be empty");
+    return GetMicrovmImageOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ImageIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -334,15 +376,32 @@ GetMicrovmImageBuildOutcome LambdaMicrovmsClient::GetMicrovmImageBuild(const Get
     return GetMicrovmImageBuildOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageIdentifier]", false));
   }
+  if (request.GetImageIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMicrovmImageBuild", "Required field: ImageIdentifier, must not be empty");
+    return GetMicrovmImageBuildOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageIdentifier] must not be empty", false));
+  }
   if (!request.ImageVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMicrovmImageBuild", "Required field: ImageVersion, is not set");
     return GetMicrovmImageBuildOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageVersion]", false));
   }
+  if (request.GetImageVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMicrovmImageBuild", "Required field: ImageVersion, must not be empty");
+    return GetMicrovmImageBuildOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageVersion] must not be empty", false));
+  }
   if (!request.BuildIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMicrovmImageBuild", "Required field: BuildId, is not set");
     return GetMicrovmImageBuildOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BuildId]", false));
+  }
+  if (request.GetBuildId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMicrovmImageBuild", "Required field: BuildId, must not be empty");
+    return GetMicrovmImageBuildOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
+        LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BuildId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -366,10 +425,22 @@ GetMicrovmImageVersionOutcome LambdaMicrovmsClient::GetMicrovmImageVersion(const
     return GetMicrovmImageVersionOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageIdentifier]", false));
   }
+  if (request.GetImageIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMicrovmImageVersion", "Required field: ImageIdentifier, must not be empty");
+    return GetMicrovmImageVersionOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageIdentifier] must not be empty", false));
+  }
   if (!request.ImageVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMicrovmImageVersion", "Required field: ImageVersion, is not set");
     return GetMicrovmImageVersionOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageVersion]", false));
+  }
+  if (request.GetImageVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMicrovmImageVersion", "Required field: ImageVersion, must not be empty");
+    return GetMicrovmImageVersionOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -391,6 +462,12 @@ ListManagedMicrovmImageVersionsOutcome LambdaMicrovmsClient::ListManagedMicrovmI
     AWS_LOGSTREAM_ERROR("ListManagedMicrovmImageVersions", "Required field: ImageIdentifier, is not set");
     return ListManagedMicrovmImageVersionsOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageIdentifier]", false));
+  }
+  if (request.GetImageIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListManagedMicrovmImageVersions", "Required field: ImageIdentifier, must not be empty");
+    return ListManagedMicrovmImageVersionsOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -422,10 +499,22 @@ ListMicrovmImageBuildsOutcome LambdaMicrovmsClient::ListMicrovmImageBuilds(const
     return ListMicrovmImageBuildsOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageIdentifier]", false));
   }
+  if (request.GetImageIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMicrovmImageBuilds", "Required field: ImageIdentifier, must not be empty");
+    return ListMicrovmImageBuildsOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageIdentifier] must not be empty", false));
+  }
   if (!request.ImageVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListMicrovmImageBuilds", "Required field: ImageVersion, is not set");
     return ListMicrovmImageBuildsOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageVersion]", false));
+  }
+  if (request.GetImageVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMicrovmImageBuilds", "Required field: ImageVersion, must not be empty");
+    return ListMicrovmImageBuildsOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -447,6 +536,12 @@ ListMicrovmImageVersionsOutcome LambdaMicrovmsClient::ListMicrovmImageVersions(c
     AWS_LOGSTREAM_ERROR("ListMicrovmImageVersions", "Required field: ImageIdentifier, is not set");
     return ListMicrovmImageVersionsOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageIdentifier]", false));
+  }
+  if (request.GetImageIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMicrovmImageVersions", "Required field: ImageIdentifier, must not be empty");
+    return ListMicrovmImageVersionsOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -488,6 +583,11 @@ ListTagsOutcome LambdaMicrovmsClient::ListTags(const ListTagsRequest& request) c
     return ListTagsOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Resource]", false));
   }
+  if (request.GetResource().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTags", "Required field: Resource, must not be empty");
+    return ListTagsOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
+        LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Resource] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -504,6 +604,12 @@ ResumeMicrovmOutcome LambdaMicrovmsClient::ResumeMicrovm(const ResumeMicrovmRequ
     AWS_LOGSTREAM_ERROR("ResumeMicrovm", "Required field: MicrovmIdentifier, is not set");
     return ResumeMicrovmOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MicrovmIdentifier]", false));
+  }
+  if (request.GetMicrovmIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ResumeMicrovm", "Required field: MicrovmIdentifier, must not be empty");
+    return ResumeMicrovmOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [MicrovmIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -533,6 +639,12 @@ SuspendMicrovmOutcome LambdaMicrovmsClient::SuspendMicrovm(const SuspendMicrovmR
     return SuspendMicrovmOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [MicrovmIdentifier]", false));
   }
+  if (request.GetMicrovmIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("SuspendMicrovm", "Required field: MicrovmIdentifier, must not be empty");
+    return SuspendMicrovmOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [MicrovmIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -551,6 +663,11 @@ TagResourceOutcome LambdaMicrovmsClient::TagResource(const TagResourceRequest& r
     return TagResourceOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Resource]", false));
   }
+  if (request.GetResource().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: Resource, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
+        LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Resource] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -567,6 +684,12 @@ TerminateMicrovmOutcome LambdaMicrovmsClient::TerminateMicrovm(const TerminateMi
     AWS_LOGSTREAM_ERROR("TerminateMicrovm", "Required field: MicrovmIdentifier, is not set");
     return TerminateMicrovmOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MicrovmIdentifier]", false));
+  }
+  if (request.GetMicrovmIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("TerminateMicrovm", "Required field: MicrovmIdentifier, must not be empty");
+    return TerminateMicrovmOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [MicrovmIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -585,6 +708,11 @@ UntagResourceOutcome LambdaMicrovmsClient::UntagResource(const UntagResourceRequ
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Resource, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Resource]", false));
+  }
+  if (request.GetResource().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Resource, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
+        LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Resource] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -608,6 +736,12 @@ UpdateMicrovmImageOutcome LambdaMicrovmsClient::UpdateMicrovmImage(const UpdateM
     return UpdateMicrovmImageOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageIdentifier]", false));
   }
+  if (request.GetImageIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMicrovmImage", "Required field: ImageIdentifier, must not be empty");
+    return UpdateMicrovmImageOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -626,10 +760,22 @@ UpdateMicrovmImageVersionOutcome LambdaMicrovmsClient::UpdateMicrovmImageVersion
     return UpdateMicrovmImageVersionOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageIdentifier]", false));
   }
+  if (request.GetImageIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMicrovmImageVersion", "Required field: ImageIdentifier, must not be empty");
+    return UpdateMicrovmImageVersionOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageIdentifier] must not be empty", false));
+  }
   if (!request.ImageVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateMicrovmImageVersion", "Required field: ImageVersion, is not set");
     return UpdateMicrovmImageVersionOutcome(Aws::Client::AWSError<LambdaMicrovmsErrors>(
         LambdaMicrovmsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageVersion]", false));
+  }
+  if (request.GetImageVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMicrovmImageVersion", "Required field: ImageVersion, must not be empty");
+    return UpdateMicrovmImageVersionOutcome(
+        Aws::Client::AWSError<LambdaMicrovmsErrors>(LambdaMicrovmsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ImageVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

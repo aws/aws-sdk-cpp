@@ -224,6 +224,12 @@ BatchAssociateClientDeviceWithCoreDeviceOutcome GreengrassV2Client::BatchAssocia
     return BatchAssociateClientDeviceWithCoreDeviceOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
         GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreDeviceThingName]", false));
   }
+  if (request.GetCoreDeviceThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchAssociateClientDeviceWithCoreDevice", "Required field: CoreDeviceThingName, must not be empty");
+    return BatchAssociateClientDeviceWithCoreDeviceOutcome(
+        Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CoreDeviceThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -244,6 +250,12 @@ BatchDisassociateClientDeviceFromCoreDeviceOutcome GreengrassV2Client::BatchDisa
     return BatchDisassociateClientDeviceFromCoreDeviceOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
         GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreDeviceThingName]", false));
   }
+  if (request.GetCoreDeviceThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDisassociateClientDeviceFromCoreDevice", "Required field: CoreDeviceThingName, must not be empty");
+    return BatchDisassociateClientDeviceFromCoreDeviceOutcome(
+        Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CoreDeviceThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -262,6 +274,11 @@ CancelDeploymentOutcome GreengrassV2Client::CancelDeployment(const CancelDeploym
     AWS_LOGSTREAM_ERROR("CancelDeployment", "Required field: DeploymentId, is not set");
     return CancelDeploymentOutcome(Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DeploymentId]", false));
+  }
+  if (request.GetDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelDeployment", "Required field: DeploymentId, must not be empty");
+    return CancelDeploymentOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeploymentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -304,6 +321,11 @@ DeleteComponentOutcome GreengrassV2Client::DeleteComponent(const DeleteComponent
     return DeleteComponentOutcome(Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteComponent", "Required field: Arn, must not be empty");
+    return DeleteComponentOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -321,6 +343,12 @@ DeleteCoreDeviceOutcome GreengrassV2Client::DeleteCoreDevice(const DeleteCoreDev
     AWS_LOGSTREAM_ERROR("DeleteCoreDevice", "Required field: CoreDeviceThingName, is not set");
     return DeleteCoreDeviceOutcome(Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [CoreDeviceThingName]", false));
+  }
+  if (request.GetCoreDeviceThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCoreDevice", "Required field: CoreDeviceThingName, must not be empty");
+    return DeleteCoreDeviceOutcome(
+        Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CoreDeviceThingName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -340,6 +368,11 @@ DeleteDeploymentOutcome GreengrassV2Client::DeleteDeployment(const DeleteDeploym
     return DeleteDeploymentOutcome(Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DeploymentId]", false));
   }
+  if (request.GetDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDeployment", "Required field: DeploymentId, must not be empty");
+    return DeleteDeploymentOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeploymentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -357,6 +390,11 @@ DescribeComponentOutcome GreengrassV2Client::DescribeComponent(const DescribeCom
     AWS_LOGSTREAM_ERROR("DescribeComponent", "Required field: Arn, is not set");
     return DescribeComponentOutcome(Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeComponent", "Required field: Arn, must not be empty");
+    return DescribeComponentOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -389,6 +427,11 @@ GetComponentOutcome GreengrassV2Client::GetComponent(const GetComponentRequest& 
     return GetComponentOutcome(Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetComponent", "Required field: Arn, must not be empty");
+    return GetComponentOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -407,10 +450,20 @@ GetComponentVersionArtifactOutcome GreengrassV2Client::GetComponentVersionArtifa
     return GetComponentVersionArtifactOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
         GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetComponentVersionArtifact", "Required field: Arn, must not be empty");
+    return GetComponentVersionArtifactOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
   if (!request.ArtifactNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetComponentVersionArtifact", "Required field: ArtifactName, is not set");
     return GetComponentVersionArtifactOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
         GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ArtifactName]", false));
+  }
+  if (request.GetArtifactName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetComponentVersionArtifact", "Required field: ArtifactName, must not be empty");
+    return GetComponentVersionArtifactOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ArtifactName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -432,6 +485,11 @@ GetConnectivityInfoOutcome GreengrassV2Client::GetConnectivityInfo(const GetConn
     return GetConnectivityInfoOutcome(Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ThingName]", false));
   }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnectivityInfo", "Required field: ThingName, must not be empty");
+    return GetConnectivityInfoOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -451,6 +509,12 @@ GetCoreDeviceOutcome GreengrassV2Client::GetCoreDevice(const GetCoreDeviceReques
     return GetCoreDeviceOutcome(Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [CoreDeviceThingName]", false));
   }
+  if (request.GetCoreDeviceThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCoreDevice", "Required field: CoreDeviceThingName, must not be empty");
+    return GetCoreDeviceOutcome(Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [CoreDeviceThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -467,6 +531,11 @@ GetDeploymentOutcome GreengrassV2Client::GetDeployment(const GetDeploymentReques
     AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: DeploymentId, is not set");
     return GetDeploymentOutcome(Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DeploymentId]", false));
+  }
+  if (request.GetDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: DeploymentId, must not be empty");
+    return GetDeploymentOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeploymentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -497,6 +566,12 @@ ListClientDevicesAssociatedWithCoreDeviceOutcome GreengrassV2Client::ListClientD
     return ListClientDevicesAssociatedWithCoreDeviceOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
         GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreDeviceThingName]", false));
   }
+  if (request.GetCoreDeviceThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListClientDevicesAssociatedWithCoreDevice", "Required field: CoreDeviceThingName, must not be empty");
+    return ListClientDevicesAssociatedWithCoreDeviceOutcome(
+        Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CoreDeviceThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -515,6 +590,11 @@ ListComponentVersionsOutcome GreengrassV2Client::ListComponentVersions(const Lis
     AWS_LOGSTREAM_ERROR("ListComponentVersions", "Required field: Arn, is not set");
     return ListComponentVersionsOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
         GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListComponentVersions", "Required field: Arn, must not be empty");
+    return ListComponentVersionsOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -567,6 +647,12 @@ ListEffectiveDeploymentsOutcome GreengrassV2Client::ListEffectiveDeployments(con
     return ListEffectiveDeploymentsOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
         GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreDeviceThingName]", false));
   }
+  if (request.GetCoreDeviceThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEffectiveDeployments", "Required field: CoreDeviceThingName, must not be empty");
+    return ListEffectiveDeploymentsOutcome(
+        Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CoreDeviceThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -586,6 +672,12 @@ ListInstalledComponentsOutcome GreengrassV2Client::ListInstalledComponents(const
     return ListInstalledComponentsOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
         GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreDeviceThingName]", false));
   }
+  if (request.GetCoreDeviceThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListInstalledComponents", "Required field: CoreDeviceThingName, must not be empty");
+    return ListInstalledComponentsOutcome(
+        Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CoreDeviceThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -604,6 +696,11 @@ ListTagsForResourceOutcome GreengrassV2Client::ListTagsForResource(const ListTag
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -634,6 +731,11 @@ TagResourceOutcome GreengrassV2Client::TagResource(const TagResourceRequest& req
     return TagResourceOutcome(Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -650,6 +752,11 @@ UntagResourceOutcome GreengrassV2Client::UntagResource(const UntagResourceReques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<GreengrassV2Errors>(GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -672,6 +779,11 @@ UpdateConnectivityInfoOutcome GreengrassV2Client::UpdateConnectivityInfo(const U
     AWS_LOGSTREAM_ERROR("UpdateConnectivityInfo", "Required field: ThingName, is not set");
     return UpdateConnectivityInfoOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
         GreengrassV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ThingName]", false));
+  }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConnectivityInfo", "Required field: ThingName, must not be empty");
+    return UpdateConnectivityInfoOutcome(Aws::Client::AWSError<GreengrassV2Errors>(
+        GreengrassV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThingName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

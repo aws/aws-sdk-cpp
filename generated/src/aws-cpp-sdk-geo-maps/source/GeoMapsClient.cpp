@@ -188,10 +188,20 @@ GetGlyphsOutcome GeoMapsClient::GetGlyphs(const GetGlyphsRequest& request) const
     return GetGlyphsOutcome(Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [FontStack]", false));
   }
+  if (request.GetFontStack().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGlyphs", "Required field: FontStack, must not be empty");
+    return GetGlyphsOutcome(Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [FontStack] must not be empty", false));
+  }
   if (!request.FontUnicodeRangeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetGlyphs", "Required field: FontUnicodeRange, is not set");
     return GetGlyphsOutcome(Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [FontUnicodeRange]", false));
+  }
+  if (request.GetFontUnicodeRange().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGlyphs", "Required field: FontUnicodeRange, must not be empty");
+    return GetGlyphsOutcome(Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [FontUnicodeRange] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetGlyphs, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -230,6 +240,11 @@ GetSpritesOutcome GeoMapsClient::GetSprites(const GetSpritesRequest& request) co
     AWS_LOGSTREAM_ERROR("GetSprites", "Required field: FileName, is not set");
     return GetSpritesOutcome(Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FileName]", false));
+  }
+  if (request.GetFileName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSprites", "Required field: FileName, must not be empty");
+    return GetSpritesOutcome(Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FileName] must not be empty", false));
   }
   if (!request.StyleHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSprites", "Required field: Style, is not set");
@@ -291,6 +306,11 @@ GetStaticMapOutcome GeoMapsClient::GetStaticMap(const GetStaticMapRequest& reque
     AWS_LOGSTREAM_ERROR("GetStaticMap", "Required field: FileName, is not set");
     return GetStaticMapOutcome(Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FileName]", false));
+  }
+  if (request.GetFileName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStaticMap", "Required field: FileName, must not be empty");
+    return GetStaticMapOutcome(Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FileName] must not be empty", false));
   }
   if (!request.WidthHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetStaticMap", "Required field: Width, is not set");
@@ -374,20 +394,40 @@ GetTileOutcome GeoMapsClient::GetTile(const GetTileRequest& request) const {
     return GetTileOutcome(Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [Tileset]", false));
   }
+  if (request.GetTileset().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTile", "Required field: Tileset, must not be empty");
+    return GetTileOutcome(Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [Tileset] must not be empty", false));
+  }
   if (!request.ZHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTile", "Required field: Z, is not set");
     return GetTileOutcome(
         Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Z]", false));
+  }
+  if (request.GetZ().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTile", "Required field: Z, must not be empty");
+    return GetTileOutcome(Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [Z] must not be empty", false));
   }
   if (!request.XHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTile", "Required field: X, is not set");
     return GetTileOutcome(
         Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [X]", false));
   }
+  if (request.GetX().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTile", "Required field: X, must not be empty");
+    return GetTileOutcome(Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [X] must not be empty", false));
+  }
   if (!request.YHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTile", "Required field: Y, is not set");
     return GetTileOutcome(
         Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Y]", false));
+  }
+  if (request.GetY().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTile", "Required field: Y, must not be empty");
+    return GetTileOutcome(Aws::Client::AWSError<GeoMapsErrors>(GeoMapsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [Y] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetTile, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});

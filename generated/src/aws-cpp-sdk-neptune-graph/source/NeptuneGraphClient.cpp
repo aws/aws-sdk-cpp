@@ -216,6 +216,12 @@ CancelExportTaskOutcome NeptuneGraphClient::CancelExportTask(const CancelExportT
     return CancelExportTaskOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [TaskIdentifier]", false));
   }
+  if (request.GetTaskIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelExportTask", "Required field: TaskIdentifier, must not be empty");
+    return CancelExportTaskOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [TaskIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -233,6 +239,12 @@ CancelImportTaskOutcome NeptuneGraphClient::CancelImportTask(const CancelImportT
     AWS_LOGSTREAM_ERROR("CancelImportTask", "Required field: TaskIdentifier, is not set");
     return CancelImportTaskOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [TaskIdentifier]", false));
+  }
+  if (request.GetTaskIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelImportTask", "Required field: TaskIdentifier, must not be empty");
+    return CancelImportTaskOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [TaskIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -256,6 +268,11 @@ CancelQueryOutcome NeptuneGraphClient::CancelQuery(const CancelQueryRequest& req
     AWS_LOGSTREAM_ERROR("CancelQuery", "Required field: QueryId, is not set");
     return CancelQueryOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelQuery", "Required field: QueryId, must not be empty");
+    return CancelQueryOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(
+        NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -306,6 +323,12 @@ CreatePrivateGraphEndpointOutcome NeptuneGraphClient::CreatePrivateGraphEndpoint
     return CreatePrivateGraphEndpointOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(
         NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GraphIdentifier]", false));
   }
+  if (request.GetGraphIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePrivateGraphEndpoint", "Required field: GraphIdentifier, must not be empty");
+    return CreatePrivateGraphEndpointOutcome(
+        Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [GraphIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -324,6 +347,12 @@ DeleteGraphOutcome NeptuneGraphClient::DeleteGraph(const DeleteGraphRequest& req
     AWS_LOGSTREAM_ERROR("DeleteGraph", "Required field: GraphIdentifier, is not set");
     return DeleteGraphOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [GraphIdentifier]", false));
+  }
+  if (request.GetGraphIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGraph", "Required field: GraphIdentifier, must not be empty");
+    return DeleteGraphOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE,
+                                                                        "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [GraphIdentifier] must not be empty", false));
   }
   if (!request.SkipSnapshotHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteGraph", "Required field: SkipSnapshot, is not set");
@@ -347,6 +376,12 @@ DeleteGraphSnapshotOutcome NeptuneGraphClient::DeleteGraphSnapshot(const DeleteG
     return DeleteGraphSnapshotOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [SnapshotIdentifier]", false));
   }
+  if (request.GetSnapshotIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGraphSnapshot", "Required field: SnapshotIdentifier, must not be empty");
+    return DeleteGraphSnapshotOutcome(
+        Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [SnapshotIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -365,10 +400,21 @@ DeletePrivateGraphEndpointOutcome NeptuneGraphClient::DeletePrivateGraphEndpoint
     return DeletePrivateGraphEndpointOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(
         NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GraphIdentifier]", false));
   }
+  if (request.GetGraphIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePrivateGraphEndpoint", "Required field: GraphIdentifier, must not be empty");
+    return DeletePrivateGraphEndpointOutcome(
+        Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [GraphIdentifier] must not be empty", false));
+  }
   if (!request.VpcIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeletePrivateGraphEndpoint", "Required field: VpcId, is not set");
     return DeletePrivateGraphEndpointOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(
         NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VpcId]", false));
+  }
+  if (request.GetVpcId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePrivateGraphEndpoint", "Required field: VpcId, must not be empty");
+    return DeletePrivateGraphEndpointOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(
+        NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VpcId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -429,6 +475,12 @@ GetExportTaskOutcome NeptuneGraphClient::GetExportTask(const GetExportTaskReques
     return GetExportTaskOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [TaskIdentifier]", false));
   }
+  if (request.GetTaskIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExportTask", "Required field: TaskIdentifier, must not be empty");
+    return GetExportTaskOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [TaskIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -446,6 +498,11 @@ GetGraphOutcome NeptuneGraphClient::GetGraph(const GetGraphRequest& request) con
     return GetGraphOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [GraphIdentifier]", false));
   }
+  if (request.GetGraphIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGraph", "Required field: GraphIdentifier, must not be empty");
+    return GetGraphOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [GraphIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -462,6 +519,12 @@ GetGraphSnapshotOutcome NeptuneGraphClient::GetGraphSnapshot(const GetGraphSnaps
     AWS_LOGSTREAM_ERROR("GetGraphSnapshot", "Required field: SnapshotIdentifier, is not set");
     return GetGraphSnapshotOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [SnapshotIdentifier]", false));
+  }
+  if (request.GetSnapshotIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGraphSnapshot", "Required field: SnapshotIdentifier, must not be empty");
+    return GetGraphSnapshotOutcome(
+        Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [SnapshotIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -498,6 +561,12 @@ GetImportTaskOutcome NeptuneGraphClient::GetImportTask(const GetImportTaskReques
     return GetImportTaskOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [TaskIdentifier]", false));
   }
+  if (request.GetTaskIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetImportTask", "Required field: TaskIdentifier, must not be empty");
+    return GetImportTaskOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [TaskIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -515,10 +584,21 @@ GetPrivateGraphEndpointOutcome NeptuneGraphClient::GetPrivateGraphEndpoint(const
     return GetPrivateGraphEndpointOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(
         NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GraphIdentifier]", false));
   }
+  if (request.GetGraphIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPrivateGraphEndpoint", "Required field: GraphIdentifier, must not be empty");
+    return GetPrivateGraphEndpointOutcome(
+        Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [GraphIdentifier] must not be empty", false));
+  }
   if (!request.VpcIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPrivateGraphEndpoint", "Required field: VpcId, is not set");
     return GetPrivateGraphEndpointOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(
         NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VpcId]", false));
+  }
+  if (request.GetVpcId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPrivateGraphEndpoint", "Required field: VpcId, must not be empty");
+    return GetPrivateGraphEndpointOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(
+        NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VpcId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -544,6 +624,11 @@ GetQueryOutcome NeptuneGraphClient::GetQuery(const GetQueryRequest& request) con
     AWS_LOGSTREAM_ERROR("GetQuery", "Required field: QueryId, is not set");
     return GetQueryOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQuery", "Required field: QueryId, must not be empty");
+    return GetQueryOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -605,6 +690,12 @@ ListPrivateGraphEndpointsOutcome NeptuneGraphClient::ListPrivateGraphEndpoints(c
     return ListPrivateGraphEndpointsOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(
         NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GraphIdentifier]", false));
   }
+  if (request.GetGraphIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPrivateGraphEndpoints", "Required field: GraphIdentifier, must not be empty");
+    return ListPrivateGraphEndpointsOutcome(
+        Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [GraphIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -645,6 +736,11 @@ ListTagsForResourceOutcome NeptuneGraphClient::ListTagsForResource(const ListTag
     return ListTagsForResourceOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(
+        NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -663,6 +759,12 @@ ResetGraphOutcome NeptuneGraphClient::ResetGraph(const ResetGraphRequest& reques
     return ResetGraphOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [GraphIdentifier]", false));
   }
+  if (request.GetGraphIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ResetGraph", "Required field: GraphIdentifier, must not be empty");
+    return ResetGraphOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE,
+                                                                       "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [GraphIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -679,6 +781,12 @@ RestoreGraphFromSnapshotOutcome NeptuneGraphClient::RestoreGraphFromSnapshot(con
     AWS_LOGSTREAM_ERROR("RestoreGraphFromSnapshot", "Required field: SnapshotIdentifier, is not set");
     return RestoreGraphFromSnapshotOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(
         NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SnapshotIdentifier]", false));
+  }
+  if (request.GetSnapshotIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RestoreGraphFromSnapshot", "Required field: SnapshotIdentifier, must not be empty");
+    return RestoreGraphFromSnapshotOutcome(
+        Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [SnapshotIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -710,6 +818,12 @@ StartGraphOutcome NeptuneGraphClient::StartGraph(const StartGraphRequest& reques
     return StartGraphOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [GraphIdentifier]", false));
   }
+  if (request.GetGraphIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartGraph", "Required field: GraphIdentifier, must not be empty");
+    return StartGraphOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE,
+                                                                       "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [GraphIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -727,6 +841,12 @@ StartImportTaskOutcome NeptuneGraphClient::StartImportTask(const StartImportTask
     AWS_LOGSTREAM_ERROR("StartImportTask", "Required field: GraphIdentifier, is not set");
     return StartImportTaskOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [GraphIdentifier]", false));
+  }
+  if (request.GetGraphIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartImportTask", "Required field: GraphIdentifier, must not be empty");
+    return StartImportTaskOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [GraphIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -747,6 +867,12 @@ StopGraphOutcome NeptuneGraphClient::StopGraph(const StopGraphRequest& request) 
     return StopGraphOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [GraphIdentifier]", false));
   }
+  if (request.GetGraphIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StopGraph", "Required field: GraphIdentifier, must not be empty");
+    return StopGraphOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE,
+                                                                      "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [GraphIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -765,6 +891,11 @@ TagResourceOutcome NeptuneGraphClient::TagResource(const TagResourceRequest& req
     return TagResourceOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(
+        NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -781,6 +912,11 @@ UntagResourceOutcome NeptuneGraphClient::UntagResource(const UntagResourceReques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(
+        NeptuneGraphErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -803,6 +939,12 @@ UpdateGraphOutcome NeptuneGraphClient::UpdateGraph(const UpdateGraphRequest& req
     AWS_LOGSTREAM_ERROR("UpdateGraph", "Required field: GraphIdentifier, is not set");
     return UpdateGraphOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [GraphIdentifier]", false));
+  }
+  if (request.GetGraphIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGraph", "Required field: GraphIdentifier, must not be empty");
+    return UpdateGraphOutcome(Aws::Client::AWSError<NeptuneGraphErrors>(NeptuneGraphErrors::INVALID_PARAMETER_VALUE,
+                                                                        "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [GraphIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

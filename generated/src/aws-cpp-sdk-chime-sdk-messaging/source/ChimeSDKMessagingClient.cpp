@@ -237,6 +237,12 @@ AssociateChannelFlowOutcome ChimeSDKMessagingClient::AssociateChannelFlow(const 
     return AssociateChannelFlowOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateChannelFlow", "Required field: ChannelArn, must not be empty");
+    return AssociateChannelFlowOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateChannelFlow", "Required field: ChimeBearer, is not set");
     return AssociateChannelFlowOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
@@ -261,6 +267,12 @@ BatchCreateChannelMembershipOutcome ChimeSDKMessagingClient::BatchCreateChannelM
     AWS_LOGSTREAM_ERROR("BatchCreateChannelMembership", "Required field: ChannelArn, is not set");
     return BatchCreateChannelMembershipOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
+  }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchCreateChannelMembership", "Required field: ChannelArn, must not be empty");
+    return BatchCreateChannelMembershipOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchCreateChannelMembership", "Required field: ChimeBearer, is not set");
@@ -288,6 +300,12 @@ ChannelFlowCallbackOutcome ChimeSDKMessagingClient::ChannelFlowCallback(const Ch
     AWS_LOGSTREAM_ERROR("ChannelFlowCallback", "Required field: ChannelArn, is not set");
     return ChannelFlowCallbackOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
+  }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ChannelFlowCallback", "Required field: ChannelArn, must not be empty");
+    return ChannelFlowCallbackOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -326,6 +344,12 @@ CreateChannelBanOutcome ChimeSDKMessagingClient::CreateChannelBan(const CreateCh
     return CreateChannelBanOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateChannelBan", "Required field: ChannelArn, must not be empty");
+    return CreateChannelBanOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateChannelBan", "Required field: ChimeBearer, is not set");
     return CreateChannelBanOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
@@ -361,6 +385,12 @@ CreateChannelMembershipOutcome ChimeSDKMessagingClient::CreateChannelMembership(
     return CreateChannelMembershipOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateChannelMembership", "Required field: ChannelArn, must not be empty");
+    return CreateChannelMembershipOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateChannelMembership", "Required field: ChimeBearer, is not set");
     return CreateChannelMembershipOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
@@ -384,6 +414,12 @@ CreateChannelModeratorOutcome ChimeSDKMessagingClient::CreateChannelModerator(co
     AWS_LOGSTREAM_ERROR("CreateChannelModerator", "Required field: ChannelArn, is not set");
     return CreateChannelModeratorOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
+  }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateChannelModerator", "Required field: ChannelArn, must not be empty");
+    return CreateChannelModeratorOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateChannelModerator", "Required field: ChimeBearer, is not set");
@@ -409,6 +445,12 @@ DeleteChannelOutcome ChimeSDKMessagingClient::DeleteChannel(const DeleteChannelR
     return DeleteChannelOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannel", "Required field: ChannelArn, must not be empty");
+    return DeleteChannelOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannel", "Required field: ChimeBearer, is not set");
     return DeleteChannelOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
@@ -431,10 +473,22 @@ DeleteChannelBanOutcome ChimeSDKMessagingClient::DeleteChannelBan(const DeleteCh
     return DeleteChannelBanOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelBan", "Required field: ChannelArn, must not be empty");
+    return DeleteChannelBanOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.MemberArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannelBan", "Required field: MemberArn, is not set");
     return DeleteChannelBanOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MemberArn]", false));
+  }
+  if (request.GetMemberArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelBan", "Required field: MemberArn, must not be empty");
+    return DeleteChannelBanOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [MemberArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannelBan", "Required field: ChimeBearer, is not set");
@@ -461,6 +515,12 @@ DeleteChannelFlowOutcome ChimeSDKMessagingClient::DeleteChannelFlow(const Delete
     return DeleteChannelFlowOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelFlowArn]", false));
   }
+  if (request.GetChannelFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelFlow", "Required field: ChannelFlowArn, must not be empty");
+    return DeleteChannelFlowOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelFlowArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -479,10 +539,22 @@ DeleteChannelMembershipOutcome ChimeSDKMessagingClient::DeleteChannelMembership(
     return DeleteChannelMembershipOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelMembership", "Required field: ChannelArn, must not be empty");
+    return DeleteChannelMembershipOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.MemberArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannelMembership", "Required field: MemberArn, is not set");
     return DeleteChannelMembershipOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MemberArn]", false));
+  }
+  if (request.GetMemberArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelMembership", "Required field: MemberArn, must not be empty");
+    return DeleteChannelMembershipOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [MemberArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannelMembership", "Required field: ChimeBearer, is not set");
@@ -509,10 +581,22 @@ DeleteChannelMessageOutcome ChimeSDKMessagingClient::DeleteChannelMessage(const 
     return DeleteChannelMessageOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelMessage", "Required field: ChannelArn, must not be empty");
+    return DeleteChannelMessageOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.MessageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannelMessage", "Required field: MessageId, is not set");
     return DeleteChannelMessageOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MessageId]", false));
+  }
+  if (request.GetMessageId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelMessage", "Required field: MessageId, must not be empty");
+    return DeleteChannelMessageOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [MessageId] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannelMessage", "Required field: ChimeBearer, is not set");
@@ -539,10 +623,22 @@ DeleteChannelModeratorOutcome ChimeSDKMessagingClient::DeleteChannelModerator(co
     return DeleteChannelModeratorOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelModerator", "Required field: ChannelArn, must not be empty");
+    return DeleteChannelModeratorOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.ChannelModeratorArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannelModerator", "Required field: ChannelModeratorArn, is not set");
     return DeleteChannelModeratorOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelModeratorArn]", false));
+  }
+  if (request.GetChannelModeratorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelModerator", "Required field: ChannelModeratorArn, must not be empty");
+    return DeleteChannelModeratorOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelModeratorArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannelModerator", "Required field: ChimeBearer, is not set");
@@ -570,6 +666,12 @@ DeleteMessagingStreamingConfigurationsOutcome ChimeSDKMessagingClient::DeleteMes
     return DeleteMessagingStreamingConfigurationsOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppInstanceArn]", false));
   }
+  if (request.GetAppInstanceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMessagingStreamingConfigurations", "Required field: AppInstanceArn, must not be empty");
+    return DeleteMessagingStreamingConfigurationsOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [AppInstanceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -588,6 +690,12 @@ DescribeChannelOutcome ChimeSDKMessagingClient::DescribeChannel(const DescribeCh
     AWS_LOGSTREAM_ERROR("DescribeChannel", "Required field: ChannelArn, is not set");
     return DescribeChannelOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
+  }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannel", "Required field: ChannelArn, must not be empty");
+    return DescribeChannelOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [ChannelArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeChannel", "Required field: ChimeBearer, is not set");
@@ -612,10 +720,22 @@ DescribeChannelBanOutcome ChimeSDKMessagingClient::DescribeChannelBan(const Desc
     return DescribeChannelBanOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannelBan", "Required field: ChannelArn, must not be empty");
+    return DescribeChannelBanOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.MemberArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeChannelBan", "Required field: MemberArn, is not set");
     return DescribeChannelBanOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MemberArn]", false));
+  }
+  if (request.GetMemberArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannelBan", "Required field: MemberArn, must not be empty");
+    return DescribeChannelBanOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                                    "INVALID_PARAMETER_VALUE",
+                                                                                    "Required field [MemberArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeChannelBan", "Required field: ChimeBearer, is not set");
@@ -642,6 +762,12 @@ DescribeChannelFlowOutcome ChimeSDKMessagingClient::DescribeChannelFlow(const De
     return DescribeChannelFlowOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelFlowArn]", false));
   }
+  if (request.GetChannelFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannelFlow", "Required field: ChannelFlowArn, must not be empty");
+    return DescribeChannelFlowOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelFlowArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -660,10 +786,22 @@ DescribeChannelMembershipOutcome ChimeSDKMessagingClient::DescribeChannelMembers
     return DescribeChannelMembershipOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannelMembership", "Required field: ChannelArn, must not be empty");
+    return DescribeChannelMembershipOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.MemberArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeChannelMembership", "Required field: MemberArn, is not set");
     return DescribeChannelMembershipOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MemberArn]", false));
+  }
+  if (request.GetMemberArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannelMembership", "Required field: MemberArn, must not be empty");
+    return DescribeChannelMembershipOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [MemberArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeChannelMembership", "Required field: ChimeBearer, is not set");
@@ -690,6 +828,12 @@ DescribeChannelMembershipForAppInstanceUserOutcome ChimeSDKMessagingClient::Desc
     AWS_LOGSTREAM_ERROR("DescribeChannelMembershipForAppInstanceUser", "Required field: ChannelArn, is not set");
     return DescribeChannelMembershipForAppInstanceUserOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
+  }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannelMembershipForAppInstanceUser", "Required field: ChannelArn, must not be empty");
+    return DescribeChannelMembershipForAppInstanceUserOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
   }
   if (!request.AppInstanceUserArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeChannelMembershipForAppInstanceUser", "Required field: AppInstanceUserArn, is not set");
@@ -723,6 +867,12 @@ DescribeChannelModeratedByAppInstanceUserOutcome ChimeSDKMessagingClient::Descri
     return DescribeChannelModeratedByAppInstanceUserOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannelModeratedByAppInstanceUser", "Required field: ChannelArn, must not be empty");
+    return DescribeChannelModeratedByAppInstanceUserOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.AppInstanceUserArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeChannelModeratedByAppInstanceUser", "Required field: AppInstanceUserArn, is not set");
     return DescribeChannelModeratedByAppInstanceUserOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
@@ -754,10 +904,22 @@ DescribeChannelModeratorOutcome ChimeSDKMessagingClient::DescribeChannelModerato
     return DescribeChannelModeratorOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannelModerator", "Required field: ChannelArn, must not be empty");
+    return DescribeChannelModeratorOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.ChannelModeratorArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeChannelModerator", "Required field: ChannelModeratorArn, is not set");
     return DescribeChannelModeratorOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelModeratorArn]", false));
+  }
+  if (request.GetChannelModeratorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannelModerator", "Required field: ChannelModeratorArn, must not be empty");
+    return DescribeChannelModeratorOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelModeratorArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeChannelModerator", "Required field: ChimeBearer, is not set");
@@ -784,10 +946,22 @@ DisassociateChannelFlowOutcome ChimeSDKMessagingClient::DisassociateChannelFlow(
     return DisassociateChannelFlowOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateChannelFlow", "Required field: ChannelArn, must not be empty");
+    return DisassociateChannelFlowOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.ChannelFlowArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateChannelFlow", "Required field: ChannelFlowArn, is not set");
     return DisassociateChannelFlowOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelFlowArn]", false));
+  }
+  if (request.GetChannelFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateChannelFlow", "Required field: ChannelFlowArn, must not be empty");
+    return DisassociateChannelFlowOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelFlowArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateChannelFlow", "Required field: ChimeBearer, is not set");
@@ -815,10 +989,22 @@ GetChannelMembershipPreferencesOutcome ChimeSDKMessagingClient::GetChannelMember
     return GetChannelMembershipPreferencesOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannelMembershipPreferences", "Required field: ChannelArn, must not be empty");
+    return GetChannelMembershipPreferencesOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.MemberArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetChannelMembershipPreferences", "Required field: MemberArn, is not set");
     return GetChannelMembershipPreferencesOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MemberArn]", false));
+  }
+  if (request.GetMemberArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannelMembershipPreferences", "Required field: MemberArn, must not be empty");
+    return GetChannelMembershipPreferencesOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [MemberArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetChannelMembershipPreferences", "Required field: ChimeBearer, is not set");
@@ -846,10 +1032,22 @@ GetChannelMessageOutcome ChimeSDKMessagingClient::GetChannelMessage(const GetCha
     return GetChannelMessageOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannelMessage", "Required field: ChannelArn, must not be empty");
+    return GetChannelMessageOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.MessageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetChannelMessage", "Required field: MessageId, is not set");
     return GetChannelMessageOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MessageId]", false));
+  }
+  if (request.GetMessageId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannelMessage", "Required field: MessageId, must not be empty");
+    return GetChannelMessageOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [MessageId] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetChannelMessage", "Required field: ChimeBearer, is not set");
@@ -876,10 +1074,22 @@ GetChannelMessageStatusOutcome ChimeSDKMessagingClient::GetChannelMessageStatus(
     return GetChannelMessageStatusOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannelMessageStatus", "Required field: ChannelArn, must not be empty");
+    return GetChannelMessageStatusOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.MessageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetChannelMessageStatus", "Required field: MessageId, is not set");
     return GetChannelMessageStatusOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MessageId]", false));
+  }
+  if (request.GetMessageId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannelMessageStatus", "Required field: MessageId, must not be empty");
+    return GetChannelMessageStatusOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [MessageId] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetChannelMessageStatus", "Required field: ChimeBearer, is not set");
@@ -922,6 +1132,12 @@ GetMessagingStreamingConfigurationsOutcome ChimeSDKMessagingClient::GetMessaging
     return GetMessagingStreamingConfigurationsOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppInstanceArn]", false));
   }
+  if (request.GetAppInstanceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMessagingStreamingConfigurations", "Required field: AppInstanceArn, must not be empty");
+    return GetMessagingStreamingConfigurationsOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [AppInstanceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -940,6 +1156,12 @@ ListChannelBansOutcome ChimeSDKMessagingClient::ListChannelBans(const ListChanne
     AWS_LOGSTREAM_ERROR("ListChannelBans", "Required field: ChannelArn, is not set");
     return ListChannelBansOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
+  }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChannelBans", "Required field: ChannelArn, must not be empty");
+    return ListChannelBansOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [ChannelArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListChannelBans", "Required field: ChimeBearer, is not set");
@@ -981,6 +1203,12 @@ ListChannelMembershipsOutcome ChimeSDKMessagingClient::ListChannelMemberships(co
     AWS_LOGSTREAM_ERROR("ListChannelMemberships", "Required field: ChannelArn, is not set");
     return ListChannelMembershipsOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
+  }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChannelMemberships", "Required field: ChannelArn, must not be empty");
+    return ListChannelMembershipsOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListChannelMemberships", "Required field: ChimeBearer, is not set");
@@ -1027,6 +1255,12 @@ ListChannelMessagesOutcome ChimeSDKMessagingClient::ListChannelMessages(const Li
     return ListChannelMessagesOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChannelMessages", "Required field: ChannelArn, must not be empty");
+    return ListChannelMessagesOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListChannelMessages", "Required field: ChimeBearer, is not set");
     return ListChannelMessagesOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
@@ -1050,6 +1284,12 @@ ListChannelModeratorsOutcome ChimeSDKMessagingClient::ListChannelModerators(cons
     AWS_LOGSTREAM_ERROR("ListChannelModerators", "Required field: ChannelArn, is not set");
     return ListChannelModeratorsOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
+  }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChannelModerators", "Required field: ChannelArn, must not be empty");
+    return ListChannelModeratorsOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListChannelModerators", "Required field: ChimeBearer, is not set");
@@ -1138,6 +1378,12 @@ ListSubChannelsOutcome ChimeSDKMessagingClient::ListSubChannels(const ListSubCha
     return ListSubChannelsOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSubChannels", "Required field: ChannelArn, must not be empty");
+    return ListSubChannelsOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSubChannels", "Required field: ChimeBearer, is not set");
     return ListSubChannelsOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
@@ -1180,6 +1426,12 @@ PutChannelExpirationSettingsOutcome ChimeSDKMessagingClient::PutChannelExpiratio
     return PutChannelExpirationSettingsOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutChannelExpirationSettings", "Required field: ChannelArn, must not be empty");
+    return PutChannelExpirationSettingsOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1200,10 +1452,22 @@ PutChannelMembershipPreferencesOutcome ChimeSDKMessagingClient::PutChannelMember
     return PutChannelMembershipPreferencesOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutChannelMembershipPreferences", "Required field: ChannelArn, must not be empty");
+    return PutChannelMembershipPreferencesOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.MemberArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutChannelMembershipPreferences", "Required field: MemberArn, is not set");
     return PutChannelMembershipPreferencesOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MemberArn]", false));
+  }
+  if (request.GetMemberArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutChannelMembershipPreferences", "Required field: MemberArn, must not be empty");
+    return PutChannelMembershipPreferencesOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [MemberArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutChannelMembershipPreferences", "Required field: ChimeBearer, is not set");
@@ -1232,6 +1496,12 @@ PutMessagingStreamingConfigurationsOutcome ChimeSDKMessagingClient::PutMessaging
     return PutMessagingStreamingConfigurationsOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppInstanceArn]", false));
   }
+  if (request.GetAppInstanceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMessagingStreamingConfigurations", "Required field: AppInstanceArn, must not be empty");
+    return PutMessagingStreamingConfigurationsOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [AppInstanceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1251,10 +1521,22 @@ RedactChannelMessageOutcome ChimeSDKMessagingClient::RedactChannelMessage(const 
     return RedactChannelMessageOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RedactChannelMessage", "Required field: ChannelArn, must not be empty");
+    return RedactChannelMessageOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.MessageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RedactChannelMessage", "Required field: MessageId, is not set");
     return RedactChannelMessageOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MessageId]", false));
+  }
+  if (request.GetMessageId().empty()) {
+    AWS_LOGSTREAM_ERROR("RedactChannelMessage", "Required field: MessageId, must not be empty");
+    return RedactChannelMessageOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [MessageId] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RedactChannelMessage", "Required field: ChimeBearer, is not set");
@@ -1296,6 +1578,12 @@ SendChannelMessageOutcome ChimeSDKMessagingClient::SendChannelMessage(const Send
     AWS_LOGSTREAM_ERROR("SendChannelMessage", "Required field: ChannelArn, is not set");
     return SendChannelMessageOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
+  }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("SendChannelMessage", "Required field: ChannelArn, must not be empty");
+    return SendChannelMessageOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SendChannelMessage", "Required field: ChimeBearer, is not set");
@@ -1347,6 +1635,12 @@ UpdateChannelOutcome ChimeSDKMessagingClient::UpdateChannel(const UpdateChannelR
     return UpdateChannelOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannel", "Required field: ChannelArn, must not be empty");
+    return UpdateChannelOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateChannel", "Required field: ChimeBearer, is not set");
     return UpdateChannelOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
@@ -1369,6 +1663,12 @@ UpdateChannelFlowOutcome ChimeSDKMessagingClient::UpdateChannelFlow(const Update
     return UpdateChannelFlowOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelFlowArn]", false));
   }
+  if (request.GetChannelFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannelFlow", "Required field: ChannelFlowArn, must not be empty");
+    return UpdateChannelFlowOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelFlowArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1387,10 +1687,22 @@ UpdateChannelMessageOutcome ChimeSDKMessagingClient::UpdateChannelMessage(const 
     return UpdateChannelMessageOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannelMessage", "Required field: ChannelArn, must not be empty");
+    return UpdateChannelMessageOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.MessageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateChannelMessage", "Required field: MessageId, is not set");
     return UpdateChannelMessageOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MessageId]", false));
+  }
+  if (request.GetMessageId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannelMessage", "Required field: MessageId, must not be empty");
+    return UpdateChannelMessageOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [MessageId] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateChannelMessage", "Required field: ChimeBearer, is not set");
@@ -1416,6 +1728,12 @@ UpdateChannelReadMarkerOutcome ChimeSDKMessagingClient::UpdateChannelReadMarker(
     AWS_LOGSTREAM_ERROR("UpdateChannelReadMarker", "Required field: ChannelArn, is not set");
     return UpdateChannelReadMarkerOutcome(Aws::Client::AWSError<ChimeSDKMessagingErrors>(
         ChimeSDKMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
+  }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannelReadMarker", "Required field: ChannelArn, must not be empty");
+    return UpdateChannelReadMarkerOutcome(
+        Aws::Client::AWSError<ChimeSDKMessagingErrors>(ChimeSDKMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ChannelArn] must not be empty", false));
   }
   if (!request.ChimeBearerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateChannelReadMarker", "Required field: ChimeBearer, is not set");

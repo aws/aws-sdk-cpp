@@ -207,6 +207,11 @@ BatchGetMemberAccountDetailsOutcome SecurityIRClient::BatchGetMemberAccountDetai
     return BatchGetMemberAccountDetailsOutcome(Aws::Client::AWSError<SecurityIRErrors>(
         SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipId]", false));
   }
+  if (request.GetMembershipId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetMemberAccountDetails", "Required field: MembershipId, must not be empty");
+    return BatchGetMemberAccountDetailsOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MembershipId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -226,6 +231,11 @@ CancelMembershipOutcome SecurityIRClient::CancelMembership(const CancelMembershi
     return CancelMembershipOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MembershipId]", false));
   }
+  if (request.GetMembershipId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelMembership", "Required field: MembershipId, must not be empty");
+    return CancelMembershipOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MembershipId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -243,6 +253,11 @@ CloseCaseOutcome SecurityIRClient::CloseCase(const CloseCaseRequest& request) co
     AWS_LOGSTREAM_ERROR("CloseCase", "Required field: CaseId, is not set");
     return CloseCaseOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [CaseId]", false));
+  }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CloseCase", "Required field: CaseId, must not be empty");
+    return CloseCaseOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [CaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -271,6 +286,11 @@ CreateCaseCommentOutcome SecurityIRClient::CreateCaseComment(const CreateCaseCom
     AWS_LOGSTREAM_ERROR("CreateCaseComment", "Required field: CaseId, is not set");
     return CreateCaseCommentOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [CaseId]", false));
+  }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCaseComment", "Required field: CaseId, must not be empty");
+    return CreateCaseCommentOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -302,6 +322,11 @@ GetCaseOutcome SecurityIRClient::GetCase(const GetCaseRequest& request) const {
     return GetCaseOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [CaseId]", false));
   }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCase", "Required field: CaseId, must not be empty");
+    return GetCaseOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [CaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -321,10 +346,20 @@ GetCaseAttachmentDownloadUrlOutcome SecurityIRClient::GetCaseAttachmentDownloadU
     return GetCaseAttachmentDownloadUrlOutcome(Aws::Client::AWSError<SecurityIRErrors>(
         SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CaseId]", false));
   }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCaseAttachmentDownloadUrl", "Required field: CaseId, must not be empty");
+    return GetCaseAttachmentDownloadUrlOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
+  }
   if (!request.AttachmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCaseAttachmentDownloadUrl", "Required field: AttachmentId, is not set");
     return GetCaseAttachmentDownloadUrlOutcome(Aws::Client::AWSError<SecurityIRErrors>(
         SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttachmentId]", false));
+  }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCaseAttachmentDownloadUrl", "Required field: AttachmentId, must not be empty");
+    return GetCaseAttachmentDownloadUrlOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AttachmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -346,6 +381,11 @@ GetCaseAttachmentUploadUrlOutcome SecurityIRClient::GetCaseAttachmentUploadUrl(c
     return GetCaseAttachmentUploadUrlOutcome(Aws::Client::AWSError<SecurityIRErrors>(
         SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CaseId]", false));
   }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCaseAttachmentUploadUrl", "Required field: CaseId, must not be empty");
+    return GetCaseAttachmentUploadUrlOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -364,6 +404,11 @@ GetFindingMetricsOutcome SecurityIRClient::GetFindingMetrics(const GetFindingMet
     AWS_LOGSTREAM_ERROR("GetFindingMetrics", "Required field: MembershipId, is not set");
     return GetFindingMetricsOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MembershipId]", false));
+  }
+  if (request.GetMembershipId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFindingMetrics", "Required field: MembershipId, must not be empty");
+    return GetFindingMetricsOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MembershipId] must not be empty", false));
   }
   if (!request.StartDateHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetFindingMetrics", "Required field: StartDate, is not set");
@@ -394,6 +439,11 @@ GetMembershipOutcome SecurityIRClient::GetMembership(const GetMembershipRequest&
     return GetMembershipOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [MembershipId]", false));
   }
+  if (request.GetMembershipId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMembership", "Required field: MembershipId, must not be empty");
+    return GetMembershipOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MembershipId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -410,6 +460,11 @@ ListCaseEditsOutcome SecurityIRClient::ListCaseEdits(const ListCaseEditsRequest&
     AWS_LOGSTREAM_ERROR("ListCaseEdits", "Required field: CaseId, is not set");
     return ListCaseEditsOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [CaseId]", false));
+  }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCaseEdits", "Required field: CaseId, must not be empty");
+    return ListCaseEditsOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -439,6 +494,11 @@ ListCommentsOutcome SecurityIRClient::ListComments(const ListCommentsRequest& re
     return ListCommentsOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [CaseId]", false));
   }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListComments", "Required field: CaseId, must not be empty");
+    return ListCommentsOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [CaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -456,6 +516,11 @@ ListInvestigationsOutcome SecurityIRClient::ListInvestigations(const ListInvesti
     AWS_LOGSTREAM_ERROR("ListInvestigations", "Required field: CaseId, is not set");
     return ListInvestigationsOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [CaseId]", false));
+  }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListInvestigations", "Required field: CaseId, must not be empty");
+    return ListInvestigationsOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -487,6 +552,11 @@ ListTagsForResourceOutcome SecurityIRClient::ListTagsForResource(const ListTagsF
     return ListTagsForResourceOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -505,10 +575,20 @@ SendFeedbackOutcome SecurityIRClient::SendFeedback(const SendFeedbackRequest& re
     return SendFeedbackOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [CaseId]", false));
   }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendFeedback", "Required field: CaseId, must not be empty");
+    return SendFeedbackOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [CaseId] must not be empty", false));
+  }
   if (!request.ResultIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SendFeedback", "Required field: ResultId, is not set");
     return SendFeedbackOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResultId]", false));
+  }
+  if (request.GetResultId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendFeedback", "Required field: ResultId, must not be empty");
+    return SendFeedbackOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResultId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -530,6 +610,11 @@ TagResourceOutcome SecurityIRClient::TagResource(const TagResourceRequest& reque
     return TagResourceOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -546,6 +631,11 @@ UntagResourceOutcome SecurityIRClient::UntagResource(const UntagResourceRequest&
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -569,6 +659,11 @@ UpdateCaseOutcome SecurityIRClient::UpdateCase(const UpdateCaseRequest& request)
     return UpdateCaseOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [CaseId]", false));
   }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCase", "Required field: CaseId, must not be empty");
+    return UpdateCaseOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [CaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -587,10 +682,20 @@ UpdateCaseCommentOutcome SecurityIRClient::UpdateCaseComment(const UpdateCaseCom
     return UpdateCaseCommentOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [CaseId]", false));
   }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCaseComment", "Required field: CaseId, must not be empty");
+    return UpdateCaseCommentOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
+  }
   if (!request.CommentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateCaseComment", "Required field: CommentId, is not set");
     return UpdateCaseCommentOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [CommentId]", false));
+  }
+  if (request.GetCommentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCaseComment", "Required field: CommentId, must not be empty");
+    return UpdateCaseCommentOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CommentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -612,6 +717,11 @@ UpdateCaseStatusOutcome SecurityIRClient::UpdateCaseStatus(const UpdateCaseStatu
     return UpdateCaseStatusOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [CaseId]", false));
   }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCaseStatus", "Required field: CaseId, must not be empty");
+    return UpdateCaseStatusOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -631,6 +741,11 @@ UpdateMembershipOutcome SecurityIRClient::UpdateMembership(const UpdateMembershi
     return UpdateMembershipOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MembershipId]", false));
   }
+  if (request.GetMembershipId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMembership", "Required field: MembershipId, must not be empty");
+    return UpdateMembershipOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MembershipId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -649,6 +764,11 @@ UpdateResolverTypeOutcome SecurityIRClient::UpdateResolverType(const UpdateResol
     AWS_LOGSTREAM_ERROR("UpdateResolverType", "Required field: CaseId, is not set");
     return UpdateResolverTypeOutcome(Aws::Client::AWSError<SecurityIRErrors>(SecurityIRErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [CaseId]", false));
+  }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateResolverType", "Required field: CaseId, must not be empty");
+    return UpdateResolverTypeOutcome(Aws::Client::AWSError<SecurityIRErrors>(
+        SecurityIRErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

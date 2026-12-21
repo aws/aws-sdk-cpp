@@ -289,15 +289,30 @@ BatchCreateCustomVocabularyItemOutcome LexModelsV2Client::BatchCreateCustomVocab
     return BatchCreateCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchCreateCustomVocabularyItem", "Required field: BotId, must not be empty");
+    return BatchCreateCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchCreateCustomVocabularyItem", "Required field: BotVersion, is not set");
     return BatchCreateCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchCreateCustomVocabularyItem", "Required field: BotVersion, must not be empty");
+    return BatchCreateCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchCreateCustomVocabularyItem", "Required field: LocaleId, is not set");
     return BatchCreateCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchCreateCustomVocabularyItem", "Required field: LocaleId, must not be empty");
+    return BatchCreateCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -323,15 +338,30 @@ BatchDeleteCustomVocabularyItemOutcome LexModelsV2Client::BatchDeleteCustomVocab
     return BatchDeleteCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteCustomVocabularyItem", "Required field: BotId, must not be empty");
+    return BatchDeleteCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchDeleteCustomVocabularyItem", "Required field: BotVersion, is not set");
     return BatchDeleteCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteCustomVocabularyItem", "Required field: BotVersion, must not be empty");
+    return BatchDeleteCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchDeleteCustomVocabularyItem", "Required field: LocaleId, is not set");
     return BatchDeleteCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteCustomVocabularyItem", "Required field: LocaleId, must not be empty");
+    return BatchDeleteCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -357,15 +387,30 @@ BatchUpdateCustomVocabularyItemOutcome LexModelsV2Client::BatchUpdateCustomVocab
     return BatchUpdateCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchUpdateCustomVocabularyItem", "Required field: BotId, must not be empty");
+    return BatchUpdateCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchUpdateCustomVocabularyItem", "Required field: BotVersion, is not set");
     return BatchUpdateCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchUpdateCustomVocabularyItem", "Required field: BotVersion, must not be empty");
+    return BatchUpdateCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchUpdateCustomVocabularyItem", "Required field: LocaleId, is not set");
     return BatchUpdateCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchUpdateCustomVocabularyItem", "Required field: LocaleId, must not be empty");
+    return BatchUpdateCustomVocabularyItemOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -390,15 +435,30 @@ BuildBotLocaleOutcome LexModelsV2Client::BuildBotLocale(const BuildBotLocaleRequ
     return BuildBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("BuildBotLocale", "Required field: BotId, must not be empty");
+    return BuildBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BuildBotLocale", "Required field: BotVersion, is not set");
     return BuildBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("BuildBotLocale", "Required field: BotVersion, must not be empty");
+    return BuildBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BuildBotLocale", "Required field: LocaleId, is not set");
     return BuildBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("BuildBotLocale", "Required field: LocaleId, must not be empty");
+    return BuildBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -431,6 +491,11 @@ CreateBotAliasOutcome LexModelsV2Client::CreateBotAlias(const CreateBotAliasRequ
     return CreateBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBotAlias", "Required field: BotId, must not be empty");
+    return CreateBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -449,10 +514,20 @@ CreateBotLocaleOutcome LexModelsV2Client::CreateBotLocale(const CreateBotLocaleR
     return CreateBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBotLocale", "Required field: BotId, must not be empty");
+    return CreateBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateBotLocale", "Required field: BotVersion, is not set");
     return CreateBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BotVersion]", false));
+  }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBotLocale", "Required field: BotVersion, must not be empty");
+    return CreateBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -475,6 +550,11 @@ CreateBotReplicaOutcome LexModelsV2Client::CreateBotReplica(const CreateBotRepli
     return CreateBotReplicaOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBotReplica", "Required field: BotId, must not be empty");
+    return CreateBotReplicaOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -493,6 +573,11 @@ CreateBotVersionOutcome LexModelsV2Client::CreateBotVersion(const CreateBotVersi
     AWS_LOGSTREAM_ERROR("CreateBotVersion", "Required field: BotId, is not set");
     return CreateBotVersionOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBotVersion", "Required field: BotId, must not be empty");
+    return CreateBotVersionOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -523,15 +608,30 @@ CreateIntentOutcome LexModelsV2Client::CreateIntent(const CreateIntentRequest& r
     return CreateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIntent", "Required field: BotId, must not be empty");
+    return CreateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateIntent", "Required field: BotVersion, is not set");
     return CreateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIntent", "Required field: BotVersion, must not be empty");
+    return CreateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateIntent", "Required field: LocaleId, is not set");
     return CreateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIntent", "Required field: LocaleId, must not be empty");
+    return CreateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -555,6 +655,11 @@ CreateResourcePolicyOutcome LexModelsV2Client::CreateResourcePolicy(const Create
     return CreateResourcePolicyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return CreateResourcePolicyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -573,6 +678,11 @@ CreateResourcePolicyStatementOutcome LexModelsV2Client::CreateResourcePolicyStat
     AWS_LOGSTREAM_ERROR("CreateResourcePolicyStatement", "Required field: ResourceArn, is not set");
     return CreateResourcePolicyStatementOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateResourcePolicyStatement", "Required field: ResourceArn, must not be empty");
+    return CreateResourcePolicyStatementOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -593,20 +703,40 @@ CreateSlotOutcome LexModelsV2Client::CreateSlot(const CreateSlotRequest& request
     return CreateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSlot", "Required field: BotId, must not be empty");
+    return CreateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSlot", "Required field: BotVersion, is not set");
     return CreateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [BotVersion]", false));
+  }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSlot", "Required field: BotVersion, must not be empty");
+    return CreateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [BotVersion] must not be empty", false));
   }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSlot", "Required field: LocaleId, is not set");
     return CreateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [LocaleId]", false));
   }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSlot", "Required field: LocaleId, must not be empty");
+    return CreateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [LocaleId] must not be empty", false));
+  }
   if (!request.IntentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSlot", "Required field: IntentId, is not set");
     return CreateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [IntentId]", false));
+  }
+  if (request.GetIntentId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSlot", "Required field: IntentId, must not be empty");
+    return CreateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [IntentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -632,15 +762,30 @@ CreateSlotTypeOutcome LexModelsV2Client::CreateSlotType(const CreateSlotTypeRequ
     return CreateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSlotType", "Required field: BotId, must not be empty");
+    return CreateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSlotType", "Required field: BotVersion, is not set");
     return CreateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSlotType", "Required field: BotVersion, must not be empty");
+    return CreateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSlotType", "Required field: LocaleId, is not set");
     return CreateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSlotType", "Required field: LocaleId, must not be empty");
+    return CreateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -664,6 +809,11 @@ CreateTestSetDiscrepancyReportOutcome LexModelsV2Client::CreateTestSetDiscrepanc
     AWS_LOGSTREAM_ERROR("CreateTestSetDiscrepancyReport", "Required field: TestSetId, is not set");
     return CreateTestSetDiscrepancyReportOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestSetId]", false));
+  }
+  if (request.GetTestSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTestSetDiscrepancyReport", "Required field: TestSetId, must not be empty");
+    return CreateTestSetDiscrepancyReportOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -695,6 +845,11 @@ DeleteBotOutcome LexModelsV2Client::DeleteBot(const DeleteBotRequest& request) c
     return DeleteBotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBot", "Required field: BotId, must not be empty");
+    return DeleteBotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [BotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -712,10 +867,20 @@ DeleteBotAliasOutcome LexModelsV2Client::DeleteBotAlias(const DeleteBotAliasRequ
     return DeleteBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotAliasId]", false));
   }
+  if (request.GetBotAliasId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBotAlias", "Required field: BotAliasId, must not be empty");
+    return DeleteBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotAliasId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBotAlias", "Required field: BotId, is not set");
     return DeleteBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBotAlias", "Required field: BotId, must not be empty");
+    return DeleteBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -737,10 +902,21 @@ DeleteBotAnalyzerRecommendationOutcome LexModelsV2Client::DeleteBotAnalyzerRecom
     return DeleteBotAnalyzerRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBotAnalyzerRecommendation", "Required field: BotId, must not be empty");
+    return DeleteBotAnalyzerRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotAnalyzerRequestIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBotAnalyzerRecommendation", "Required field: BotAnalyzerRequestId, is not set");
     return DeleteBotAnalyzerRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotAnalyzerRequestId]", false));
+  }
+  if (request.GetBotAnalyzerRequestId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBotAnalyzerRecommendation", "Required field: BotAnalyzerRequestId, must not be empty");
+    return DeleteBotAnalyzerRecommendationOutcome(
+        Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [BotAnalyzerRequestId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -762,15 +938,30 @@ DeleteBotLocaleOutcome LexModelsV2Client::DeleteBotLocale(const DeleteBotLocaleR
     return DeleteBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBotLocale", "Required field: BotId, must not be empty");
+    return DeleteBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBotLocale", "Required field: BotVersion, is not set");
     return DeleteBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBotLocale", "Required field: BotVersion, must not be empty");
+    return DeleteBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBotLocale", "Required field: LocaleId, is not set");
     return DeleteBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBotLocale", "Required field: LocaleId, must not be empty");
+    return DeleteBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -794,10 +985,20 @@ DeleteBotReplicaOutcome LexModelsV2Client::DeleteBotReplica(const DeleteBotRepli
     return DeleteBotReplicaOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBotReplica", "Required field: BotId, must not be empty");
+    return DeleteBotReplicaOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.ReplicaRegionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBotReplica", "Required field: ReplicaRegion, is not set");
     return DeleteBotReplicaOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ReplicaRegion]", false));
+  }
+  if (request.GetReplicaRegion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBotReplica", "Required field: ReplicaRegion, must not be empty");
+    return DeleteBotReplicaOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReplicaRegion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -819,10 +1020,20 @@ DeleteBotVersionOutcome LexModelsV2Client::DeleteBotVersion(const DeleteBotVersi
     return DeleteBotVersionOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBotVersion", "Required field: BotId, must not be empty");
+    return DeleteBotVersionOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBotVersion", "Required field: BotVersion, is not set");
     return DeleteBotVersionOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotVersion]", false));
+  }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBotVersion", "Required field: BotVersion, must not be empty");
+    return DeleteBotVersionOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -844,15 +1055,30 @@ DeleteCustomVocabularyOutcome LexModelsV2Client::DeleteCustomVocabulary(const De
     return DeleteCustomVocabularyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCustomVocabulary", "Required field: BotId, must not be empty");
+    return DeleteCustomVocabularyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteCustomVocabulary", "Required field: BotVersion, is not set");
     return DeleteCustomVocabularyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCustomVocabulary", "Required field: BotVersion, must not be empty");
+    return DeleteCustomVocabularyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteCustomVocabulary", "Required field: LocaleId, is not set");
     return DeleteCustomVocabularyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCustomVocabulary", "Required field: LocaleId, must not be empty");
+    return DeleteCustomVocabularyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -877,6 +1103,11 @@ DeleteExportOutcome LexModelsV2Client::DeleteExport(const DeleteExportRequest& r
     return DeleteExportOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ExportId]", false));
   }
+  if (request.GetExportId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteExport", "Required field: ExportId, must not be empty");
+    return DeleteExportOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExportId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -893,6 +1124,11 @@ DeleteImportOutcome LexModelsV2Client::DeleteImport(const DeleteImportRequest& r
     AWS_LOGSTREAM_ERROR("DeleteImport", "Required field: ImportId, is not set");
     return DeleteImportOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ImportId]", false));
+  }
+  if (request.GetImportId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteImport", "Required field: ImportId, must not be empty");
+    return DeleteImportOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ImportId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -911,20 +1147,40 @@ DeleteIntentOutcome LexModelsV2Client::DeleteIntent(const DeleteIntentRequest& r
     return DeleteIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [IntentId]", false));
   }
+  if (request.GetIntentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntent", "Required field: IntentId, must not be empty");
+    return DeleteIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntentId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntent", "Required field: BotId, is not set");
     return DeleteIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntent", "Required field: BotId, must not be empty");
+    return DeleteIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntent", "Required field: BotVersion, is not set");
     return DeleteIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntent", "Required field: BotVersion, must not be empty");
+    return DeleteIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntent", "Required field: LocaleId, is not set");
     return DeleteIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntent", "Required field: LocaleId, must not be empty");
+    return DeleteIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -949,6 +1205,11 @@ DeleteResourcePolicyOutcome LexModelsV2Client::DeleteResourcePolicy(const Delete
     return DeleteResourcePolicyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return DeleteResourcePolicyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -968,10 +1229,20 @@ DeleteResourcePolicyStatementOutcome LexModelsV2Client::DeleteResourcePolicyStat
     return DeleteResourcePolicyStatementOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourcePolicyStatement", "Required field: ResourceArn, must not be empty");
+    return DeleteResourcePolicyStatementOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
   if (!request.StatementIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteResourcePolicyStatement", "Required field: StatementId, is not set");
     return DeleteResourcePolicyStatementOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StatementId]", false));
+  }
+  if (request.GetStatementId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourcePolicyStatement", "Required field: StatementId, must not be empty");
+    return DeleteResourcePolicyStatementOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatementId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -993,25 +1264,50 @@ DeleteSlotOutcome LexModelsV2Client::DeleteSlot(const DeleteSlotRequest& request
     return DeleteSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [SlotId]", false));
   }
+  if (request.GetSlotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSlot", "Required field: SlotId, must not be empty");
+    return DeleteSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [SlotId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSlot", "Required field: BotId, is not set");
     return DeleteSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSlot", "Required field: BotId, must not be empty");
+    return DeleteSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [BotId] must not be empty", false));
   }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSlot", "Required field: BotVersion, is not set");
     return DeleteSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSlot", "Required field: BotVersion, must not be empty");
+    return DeleteSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSlot", "Required field: LocaleId, is not set");
     return DeleteSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [LocaleId]", false));
   }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSlot", "Required field: LocaleId, must not be empty");
+    return DeleteSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [LocaleId] must not be empty", false));
+  }
   if (!request.IntentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSlot", "Required field: IntentId, is not set");
     return DeleteSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [IntentId]", false));
+  }
+  if (request.GetIntentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSlot", "Required field: IntentId, must not be empty");
+    return DeleteSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [IntentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1038,20 +1334,40 @@ DeleteSlotTypeOutcome LexModelsV2Client::DeleteSlotType(const DeleteSlotTypeRequ
     return DeleteSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SlotTypeId]", false));
   }
+  if (request.GetSlotTypeId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSlotType", "Required field: SlotTypeId, must not be empty");
+    return DeleteSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SlotTypeId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSlotType", "Required field: BotId, is not set");
     return DeleteSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSlotType", "Required field: BotId, must not be empty");
+    return DeleteSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSlotType", "Required field: BotVersion, is not set");
     return DeleteSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSlotType", "Required field: BotVersion, must not be empty");
+    return DeleteSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSlotType", "Required field: LocaleId, is not set");
     return DeleteSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSlotType", "Required field: LocaleId, must not be empty");
+    return DeleteSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1076,6 +1392,11 @@ DeleteTestSetOutcome LexModelsV2Client::DeleteTestSet(const DeleteTestSetRequest
     return DeleteTestSetOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [TestSetId]", false));
   }
+  if (request.GetTestSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTestSet", "Required field: TestSetId, must not be empty");
+    return DeleteTestSetOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestSetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1092,6 +1413,11 @@ DeleteUtterancesOutcome LexModelsV2Client::DeleteUtterances(const DeleteUtteranc
     AWS_LOGSTREAM_ERROR("DeleteUtterances", "Required field: BotId, is not set");
     return DeleteUtterancesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUtterances", "Required field: BotId, must not be empty");
+    return DeleteUtterancesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1112,6 +1438,11 @@ DescribeBotOutcome LexModelsV2Client::DescribeBot(const DescribeBotRequest& requ
     return DescribeBotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBot", "Required field: BotId, must not be empty");
+    return DescribeBotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1129,10 +1460,20 @@ DescribeBotAliasOutcome LexModelsV2Client::DescribeBotAlias(const DescribeBotAli
     return DescribeBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotAliasId]", false));
   }
+  if (request.GetBotAliasId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotAlias", "Required field: BotAliasId, must not be empty");
+    return DescribeBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotAliasId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeBotAlias", "Required field: BotId, is not set");
     return DescribeBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotAlias", "Required field: BotId, must not be empty");
+    return DescribeBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1155,10 +1496,21 @@ DescribeBotAnalyzerRecommendationOutcome LexModelsV2Client::DescribeBotAnalyzerR
     return DescribeBotAnalyzerRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotAnalyzerRecommendation", "Required field: BotId, must not be empty");
+    return DescribeBotAnalyzerRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotAnalyzerRequestIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeBotAnalyzerRecommendation", "Required field: BotAnalyzerRequestId, is not set");
     return DescribeBotAnalyzerRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotAnalyzerRequestId]", false));
+  }
+  if (request.GetBotAnalyzerRequestId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotAnalyzerRecommendation", "Required field: BotAnalyzerRequestId, must not be empty");
+    return DescribeBotAnalyzerRecommendationOutcome(
+        Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [BotAnalyzerRequestId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1180,15 +1532,30 @@ DescribeBotLocaleOutcome LexModelsV2Client::DescribeBotLocale(const DescribeBotL
     return DescribeBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotLocale", "Required field: BotId, must not be empty");
+    return DescribeBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeBotLocale", "Required field: BotVersion, is not set");
     return DescribeBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotLocale", "Required field: BotVersion, must not be empty");
+    return DescribeBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeBotLocale", "Required field: LocaleId, is not set");
     return DescribeBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotLocale", "Required field: LocaleId, must not be empty");
+    return DescribeBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1212,20 +1579,41 @@ DescribeBotRecommendationOutcome LexModelsV2Client::DescribeBotRecommendation(co
     return DescribeBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotRecommendation", "Required field: BotId, must not be empty");
+    return DescribeBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeBotRecommendation", "Required field: BotVersion, is not set");
     return DescribeBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotVersion]", false));
+  }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotRecommendation", "Required field: BotVersion, must not be empty");
+    return DescribeBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
   }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeBotRecommendation", "Required field: LocaleId, is not set");
     return DescribeBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LocaleId]", false));
   }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotRecommendation", "Required field: LocaleId, must not be empty");
+    return DescribeBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
+  }
   if (!request.BotRecommendationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeBotRecommendation", "Required field: BotRecommendationId, is not set");
     return DescribeBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotRecommendationId]", false));
+  }
+  if (request.GetBotRecommendationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotRecommendation", "Required field: BotRecommendationId, must not be empty");
+    return DescribeBotRecommendationOutcome(
+        Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [BotRecommendationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1251,10 +1639,20 @@ DescribeBotReplicaOutcome LexModelsV2Client::DescribeBotReplica(const DescribeBo
     return DescribeBotReplicaOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotReplica", "Required field: BotId, must not be empty");
+    return DescribeBotReplicaOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.ReplicaRegionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeBotReplica", "Required field: ReplicaRegion, is not set");
     return DescribeBotReplicaOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ReplicaRegion]", false));
+  }
+  if (request.GetReplicaRegion().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotReplica", "Required field: ReplicaRegion, must not be empty");
+    return DescribeBotReplicaOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReplicaRegion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1277,20 +1675,40 @@ DescribeBotResourceGenerationOutcome LexModelsV2Client::DescribeBotResourceGener
     return DescribeBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotResourceGeneration", "Required field: BotId, must not be empty");
+    return DescribeBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeBotResourceGeneration", "Required field: BotVersion, is not set");
     return DescribeBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotVersion]", false));
+  }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotResourceGeneration", "Required field: BotVersion, must not be empty");
+    return DescribeBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
   }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeBotResourceGeneration", "Required field: LocaleId, is not set");
     return DescribeBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LocaleId]", false));
   }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotResourceGeneration", "Required field: LocaleId, must not be empty");
+    return DescribeBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
+  }
   if (!request.GenerationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeBotResourceGeneration", "Required field: GenerationId, is not set");
     return DescribeBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GenerationId]", false));
+  }
+  if (request.GetGenerationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotResourceGeneration", "Required field: GenerationId, must not be empty");
+    return DescribeBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GenerationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1316,10 +1734,20 @@ DescribeBotVersionOutcome LexModelsV2Client::DescribeBotVersion(const DescribeBo
     return DescribeBotVersionOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotVersion", "Required field: BotId, must not be empty");
+    return DescribeBotVersionOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeBotVersion", "Required field: BotVersion, is not set");
     return DescribeBotVersionOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [BotVersion]", false));
+  }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBotVersion", "Required field: BotVersion, must not be empty");
+    return DescribeBotVersionOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1342,15 +1770,30 @@ DescribeCustomVocabularyMetadataOutcome LexModelsV2Client::DescribeCustomVocabul
     return DescribeCustomVocabularyMetadataOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCustomVocabularyMetadata", "Required field: BotId, must not be empty");
+    return DescribeCustomVocabularyMetadataOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeCustomVocabularyMetadata", "Required field: BotVersion, is not set");
     return DescribeCustomVocabularyMetadataOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCustomVocabularyMetadata", "Required field: BotVersion, must not be empty");
+    return DescribeCustomVocabularyMetadataOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeCustomVocabularyMetadata", "Required field: LocaleId, is not set");
     return DescribeCustomVocabularyMetadataOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCustomVocabularyMetadata", "Required field: LocaleId, must not be empty");
+    return DescribeCustomVocabularyMetadataOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1375,6 +1818,11 @@ DescribeExportOutcome LexModelsV2Client::DescribeExport(const DescribeExportRequ
     return DescribeExportOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ExportId]", false));
   }
+  if (request.GetExportId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeExport", "Required field: ExportId, must not be empty");
+    return DescribeExportOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExportId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1391,6 +1839,11 @@ DescribeImportOutcome LexModelsV2Client::DescribeImport(const DescribeImportRequ
     AWS_LOGSTREAM_ERROR("DescribeImport", "Required field: ImportId, is not set");
     return DescribeImportOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ImportId]", false));
+  }
+  if (request.GetImportId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeImport", "Required field: ImportId, must not be empty");
+    return DescribeImportOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ImportId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1409,20 +1862,40 @@ DescribeIntentOutcome LexModelsV2Client::DescribeIntent(const DescribeIntentRequ
     return DescribeIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [IntentId]", false));
   }
+  if (request.GetIntentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeIntent", "Required field: IntentId, must not be empty");
+    return DescribeIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntentId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeIntent", "Required field: BotId, is not set");
     return DescribeIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeIntent", "Required field: BotId, must not be empty");
+    return DescribeIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeIntent", "Required field: BotVersion, is not set");
     return DescribeIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeIntent", "Required field: BotVersion, must not be empty");
+    return DescribeIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeIntent", "Required field: LocaleId, is not set");
     return DescribeIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeIntent", "Required field: LocaleId, must not be empty");
+    return DescribeIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1447,6 +1920,11 @@ DescribeResourcePolicyOutcome LexModelsV2Client::DescribeResourcePolicy(const De
     return DescribeResourcePolicyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return DescribeResourcePolicyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1465,25 +1943,50 @@ DescribeSlotOutcome LexModelsV2Client::DescribeSlot(const DescribeSlotRequest& r
     return DescribeSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [SlotId]", false));
   }
+  if (request.GetSlotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSlot", "Required field: SlotId, must not be empty");
+    return DescribeSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SlotId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeSlot", "Required field: BotId, is not set");
     return DescribeSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSlot", "Required field: BotId, must not be empty");
+    return DescribeSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeSlot", "Required field: BotVersion, is not set");
     return DescribeSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSlot", "Required field: BotVersion, must not be empty");
+    return DescribeSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeSlot", "Required field: LocaleId, is not set");
     return DescribeSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [LocaleId]", false));
   }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSlot", "Required field: LocaleId, must not be empty");
+    return DescribeSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
+  }
   if (!request.IntentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeSlot", "Required field: IntentId, is not set");
     return DescribeSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [IntentId]", false));
+  }
+  if (request.GetIntentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSlot", "Required field: IntentId, must not be empty");
+    return DescribeSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1510,20 +2013,40 @@ DescribeSlotTypeOutcome LexModelsV2Client::DescribeSlotType(const DescribeSlotTy
     return DescribeSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [SlotTypeId]", false));
   }
+  if (request.GetSlotTypeId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSlotType", "Required field: SlotTypeId, must not be empty");
+    return DescribeSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SlotTypeId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeSlotType", "Required field: BotId, is not set");
     return DescribeSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSlotType", "Required field: BotId, must not be empty");
+    return DescribeSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeSlotType", "Required field: BotVersion, is not set");
     return DescribeSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSlotType", "Required field: BotVersion, must not be empty");
+    return DescribeSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeSlotType", "Required field: LocaleId, is not set");
     return DescribeSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSlotType", "Required field: LocaleId, must not be empty");
+    return DescribeSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1549,6 +2072,12 @@ DescribeTestExecutionOutcome LexModelsV2Client::DescribeTestExecution(const Desc
     return DescribeTestExecutionOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [TestExecutionId]", false));
   }
+  if (request.GetTestExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTestExecution", "Required field: TestExecutionId, must not be empty");
+    return DescribeTestExecutionOutcome(
+        Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [TestExecutionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1566,6 +2095,11 @@ DescribeTestSetOutcome LexModelsV2Client::DescribeTestSet(const DescribeTestSetR
     AWS_LOGSTREAM_ERROR("DescribeTestSet", "Required field: TestSetId, is not set");
     return DescribeTestSetOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [TestSetId]", false));
+  }
+  if (request.GetTestSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTestSet", "Required field: TestSetId, must not be empty");
+    return DescribeTestSetOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1586,6 +2120,12 @@ DescribeTestSetDiscrepancyReportOutcome LexModelsV2Client::DescribeTestSetDiscre
     return DescribeTestSetDiscrepancyReportOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestSetDiscrepancyReportId]", false));
   }
+  if (request.GetTestSetDiscrepancyReportId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTestSetDiscrepancyReport", "Required field: TestSetDiscrepancyReportId, must not be empty");
+    return DescribeTestSetDiscrepancyReportOutcome(
+        Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [TestSetDiscrepancyReportId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1603,6 +2143,12 @@ DescribeTestSetGenerationOutcome LexModelsV2Client::DescribeTestSetGeneration(co
     AWS_LOGSTREAM_ERROR("DescribeTestSetGeneration", "Required field: TestSetGenerationId, is not set");
     return DescribeTestSetGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestSetGenerationId]", false));
+  }
+  if (request.GetTestSetGenerationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTestSetGeneration", "Required field: TestSetGenerationId, must not be empty");
+    return DescribeTestSetGenerationOutcome(
+        Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [TestSetGenerationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1622,15 +2168,30 @@ GenerateBotElementOutcome LexModelsV2Client::GenerateBotElement(const GenerateBo
     return GenerateBotElementOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("GenerateBotElement", "Required field: BotId, must not be empty");
+    return GenerateBotElementOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GenerateBotElement", "Required field: BotVersion, is not set");
     return GenerateBotElementOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("GenerateBotElement", "Required field: BotVersion, must not be empty");
+    return GenerateBotElementOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GenerateBotElement", "Required field: LocaleId, is not set");
     return GenerateBotElementOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("GenerateBotElement", "Required field: LocaleId, must not be empty");
+    return GenerateBotElementOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1656,6 +2217,12 @@ GetTestExecutionArtifactsUrlOutcome LexModelsV2Client::GetTestExecutionArtifacts
     return GetTestExecutionArtifactsUrlOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestExecutionId]", false));
   }
+  if (request.GetTestExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTestExecutionArtifactsUrl", "Required field: TestExecutionId, must not be empty");
+    return GetTestExecutionArtifactsUrlOutcome(
+        Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [TestExecutionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1674,6 +2241,11 @@ ListAggregatedUtterancesOutcome LexModelsV2Client::ListAggregatedUtterances(cons
     AWS_LOGSTREAM_ERROR("ListAggregatedUtterances", "Required field: BotId, is not set");
     return ListAggregatedUtterancesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAggregatedUtterances", "Required field: BotId, must not be empty");
+    return ListAggregatedUtterancesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1694,10 +2266,20 @@ ListBotAliasReplicasOutcome LexModelsV2Client::ListBotAliasReplicas(const ListBo
     return ListBotAliasReplicasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotAliasReplicas", "Required field: BotId, must not be empty");
+    return ListBotAliasReplicasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.ReplicaRegionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListBotAliasReplicas", "Required field: ReplicaRegion, is not set");
     return ListBotAliasReplicasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ReplicaRegion]", false));
+  }
+  if (request.GetReplicaRegion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotAliasReplicas", "Required field: ReplicaRegion, must not be empty");
+    return ListBotAliasReplicasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReplicaRegion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1720,6 +2302,11 @@ ListBotAliasesOutcome LexModelsV2Client::ListBotAliases(const ListBotAliasesRequ
     return ListBotAliasesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotAliases", "Required field: BotId, must not be empty");
+    return ListBotAliasesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1737,6 +2324,11 @@ ListBotAnalyzerHistoryOutcome LexModelsV2Client::ListBotAnalyzerHistory(const Li
     AWS_LOGSTREAM_ERROR("ListBotAnalyzerHistory", "Required field: BotId, is not set");
     return ListBotAnalyzerHistoryOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotAnalyzerHistory", "Required field: BotId, must not be empty");
+    return ListBotAnalyzerHistoryOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1757,10 +2349,20 @@ ListBotLocalesOutcome LexModelsV2Client::ListBotLocales(const ListBotLocalesRequ
     return ListBotLocalesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotLocales", "Required field: BotId, must not be empty");
+    return ListBotLocalesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListBotLocales", "Required field: BotVersion, is not set");
     return ListBotLocalesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotVersion]", false));
+  }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotLocales", "Required field: BotVersion, must not be empty");
+    return ListBotLocalesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1782,15 +2384,30 @@ ListBotRecommendationsOutcome LexModelsV2Client::ListBotRecommendations(const Li
     return ListBotRecommendationsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotRecommendations", "Required field: BotId, must not be empty");
+    return ListBotRecommendationsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListBotRecommendations", "Required field: BotVersion, is not set");
     return ListBotRecommendationsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotRecommendations", "Required field: BotVersion, must not be empty");
+    return ListBotRecommendationsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListBotRecommendations", "Required field: LocaleId, is not set");
     return ListBotRecommendationsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotRecommendations", "Required field: LocaleId, must not be empty");
+    return ListBotRecommendationsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1815,6 +2432,11 @@ ListBotReplicasOutcome LexModelsV2Client::ListBotReplicas(const ListBotReplicasR
     return ListBotReplicasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotReplicas", "Required field: BotId, must not be empty");
+    return ListBotReplicasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1834,15 +2456,30 @@ ListBotResourceGenerationsOutcome LexModelsV2Client::ListBotResourceGenerations(
     return ListBotResourceGenerationsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotResourceGenerations", "Required field: BotId, must not be empty");
+    return ListBotResourceGenerationsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListBotResourceGenerations", "Required field: BotVersion, is not set");
     return ListBotResourceGenerationsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotResourceGenerations", "Required field: BotVersion, must not be empty");
+    return ListBotResourceGenerationsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListBotResourceGenerations", "Required field: LocaleId, is not set");
     return ListBotResourceGenerationsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotResourceGenerations", "Required field: LocaleId, must not be empty");
+    return ListBotResourceGenerationsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1867,10 +2504,20 @@ ListBotVersionReplicasOutcome LexModelsV2Client::ListBotVersionReplicas(const Li
     return ListBotVersionReplicasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotVersionReplicas", "Required field: BotId, must not be empty");
+    return ListBotVersionReplicasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.ReplicaRegionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListBotVersionReplicas", "Required field: ReplicaRegion, is not set");
     return ListBotVersionReplicasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [ReplicaRegion]", false));
+  }
+  if (request.GetReplicaRegion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotVersionReplicas", "Required field: ReplicaRegion, must not be empty");
+    return ListBotVersionReplicasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReplicaRegion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1892,6 +2539,11 @@ ListBotVersionsOutcome LexModelsV2Client::ListBotVersions(const ListBotVersionsR
     AWS_LOGSTREAM_ERROR("ListBotVersions", "Required field: BotId, is not set");
     return ListBotVersionsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBotVersions", "Required field: BotId, must not be empty");
+    return ListBotVersionsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1922,6 +2574,11 @@ ListBuiltInIntentsOutcome LexModelsV2Client::ListBuiltInIntents(const ListBuiltI
     return ListBuiltInIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [LocaleId]", false));
   }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBuiltInIntents", "Required field: LocaleId, must not be empty");
+    return ListBuiltInIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1940,6 +2597,11 @@ ListBuiltInSlotTypesOutcome LexModelsV2Client::ListBuiltInSlotTypes(const ListBu
     AWS_LOGSTREAM_ERROR("ListBuiltInSlotTypes", "Required field: LocaleId, is not set");
     return ListBuiltInSlotTypesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBuiltInSlotTypes", "Required field: LocaleId, must not be empty");
+    return ListBuiltInSlotTypesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1960,15 +2622,30 @@ ListCustomVocabularyItemsOutcome LexModelsV2Client::ListCustomVocabularyItems(co
     return ListCustomVocabularyItemsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCustomVocabularyItems", "Required field: BotId, must not be empty");
+    return ListCustomVocabularyItemsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListCustomVocabularyItems", "Required field: BotVersion, is not set");
     return ListCustomVocabularyItemsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCustomVocabularyItems", "Required field: BotVersion, must not be empty");
+    return ListCustomVocabularyItemsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListCustomVocabularyItems", "Required field: LocaleId, is not set");
     return ListCustomVocabularyItemsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCustomVocabularyItems", "Required field: LocaleId, must not be empty");
+    return ListCustomVocabularyItemsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2013,6 +2690,11 @@ ListIntentMetricsOutcome LexModelsV2Client::ListIntentMetrics(const ListIntentMe
     return ListIntentMetricsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIntentMetrics", "Required field: BotId, must not be empty");
+    return ListIntentMetricsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2031,6 +2713,11 @@ ListIntentPathsOutcome LexModelsV2Client::ListIntentPaths(const ListIntentPathsR
     AWS_LOGSTREAM_ERROR("ListIntentPaths", "Required field: BotId, is not set");
     return ListIntentPathsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIntentPaths", "Required field: BotId, must not be empty");
+    return ListIntentPathsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2051,6 +2738,11 @@ ListIntentStageMetricsOutcome LexModelsV2Client::ListIntentStageMetrics(const Li
     return ListIntentStageMetricsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIntentStageMetrics", "Required field: BotId, must not be empty");
+    return ListIntentStageMetricsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2070,15 +2762,30 @@ ListIntentsOutcome LexModelsV2Client::ListIntents(const ListIntentsRequest& requ
     return ListIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIntents", "Required field: BotId, must not be empty");
+    return ListIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListIntents", "Required field: BotVersion, is not set");
     return ListIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIntents", "Required field: BotVersion, must not be empty");
+    return ListIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListIntents", "Required field: LocaleId, is not set");
     return ListIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIntents", "Required field: LocaleId, must not be empty");
+    return ListIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2102,20 +2809,41 @@ ListRecommendedIntentsOutcome LexModelsV2Client::ListRecommendedIntents(const Li
     return ListRecommendedIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecommendedIntents", "Required field: BotId, must not be empty");
+    return ListRecommendedIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRecommendedIntents", "Required field: BotVersion, is not set");
     return ListRecommendedIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BotVersion]", false));
+  }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecommendedIntents", "Required field: BotVersion, must not be empty");
+    return ListRecommendedIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
   }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRecommendedIntents", "Required field: LocaleId, is not set");
     return ListRecommendedIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [LocaleId]", false));
   }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecommendedIntents", "Required field: LocaleId, must not be empty");
+    return ListRecommendedIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
+  }
   if (!request.BotRecommendationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRecommendedIntents", "Required field: BotRecommendationId, is not set");
     return ListRecommendedIntentsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BotRecommendationId]", false));
+  }
+  if (request.GetBotRecommendationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecommendedIntents", "Required field: BotRecommendationId, must not be empty");
+    return ListRecommendedIntentsOutcome(
+        Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [BotRecommendationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2142,6 +2870,11 @@ ListSessionAnalyticsDataOutcome LexModelsV2Client::ListSessionAnalyticsData(cons
     return ListSessionAnalyticsDataOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessionAnalyticsData", "Required field: BotId, must not be empty");
+    return ListSessionAnalyticsDataOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2160,6 +2893,11 @@ ListSessionMetricsOutcome LexModelsV2Client::ListSessionMetrics(const ListSessio
     AWS_LOGSTREAM_ERROR("ListSessionMetrics", "Required field: BotId, is not set");
     return ListSessionMetricsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessionMetrics", "Required field: BotId, must not be empty");
+    return ListSessionMetricsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2180,15 +2918,30 @@ ListSlotTypesOutcome LexModelsV2Client::ListSlotTypes(const ListSlotTypesRequest
     return ListSlotTypesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSlotTypes", "Required field: BotId, must not be empty");
+    return ListSlotTypesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSlotTypes", "Required field: BotVersion, is not set");
     return ListSlotTypesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSlotTypes", "Required field: BotVersion, must not be empty");
+    return ListSlotTypesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSlotTypes", "Required field: LocaleId, is not set");
     return ListSlotTypesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSlotTypes", "Required field: LocaleId, must not be empty");
+    return ListSlotTypesOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2212,20 +2965,40 @@ ListSlotsOutcome LexModelsV2Client::ListSlots(const ListSlotsRequest& request) c
     return ListSlotsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSlots", "Required field: BotId, must not be empty");
+    return ListSlotsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSlots", "Required field: BotVersion, is not set");
     return ListSlotsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [BotVersion]", false));
+  }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSlots", "Required field: BotVersion, must not be empty");
+    return ListSlotsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [BotVersion] must not be empty", false));
   }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSlots", "Required field: LocaleId, is not set");
     return ListSlotsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [LocaleId]", false));
   }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSlots", "Required field: LocaleId, must not be empty");
+    return ListSlotsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [LocaleId] must not be empty", false));
+  }
   if (!request.IntentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSlots", "Required field: IntentId, is not set");
     return ListSlotsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [IntentId]", false));
+  }
+  if (request.GetIntentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSlots", "Required field: IntentId, must not be empty");
+    return ListSlotsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [IntentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2251,6 +3024,11 @@ ListTagsForResourceOutcome LexModelsV2Client::ListTagsForResource(const ListTags
     return ListTagsForResourceOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ResourceARN]", false));
   }
+  if (request.GetResourceARN().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceARN, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2269,6 +3047,12 @@ ListTestExecutionResultItemsOutcome LexModelsV2Client::ListTestExecutionResultIt
     AWS_LOGSTREAM_ERROR("ListTestExecutionResultItems", "Required field: TestExecutionId, is not set");
     return ListTestExecutionResultItemsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestExecutionId]", false));
+  }
+  if (request.GetTestExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTestExecutionResultItems", "Required field: TestExecutionId, must not be empty");
+    return ListTestExecutionResultItemsOutcome(
+        Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [TestExecutionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2300,6 +3084,11 @@ ListTestSetRecordsOutcome LexModelsV2Client::ListTestSetRecords(const ListTestSe
     return ListTestSetRecordsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [TestSetId]", false));
   }
+  if (request.GetTestSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTestSetRecords", "Required field: TestSetId, must not be empty");
+    return ListTestSetRecordsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestSetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2329,6 +3118,11 @@ ListUtteranceAnalyticsDataOutcome LexModelsV2Client::ListUtteranceAnalyticsData(
     return ListUtteranceAnalyticsDataOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUtteranceAnalyticsData", "Required field: BotId, must not be empty");
+    return ListUtteranceAnalyticsDataOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2347,6 +3141,11 @@ ListUtteranceMetricsOutcome LexModelsV2Client::ListUtteranceMetrics(const ListUt
     AWS_LOGSTREAM_ERROR("ListUtteranceMetrics", "Required field: BotId, is not set");
     return ListUtteranceMetricsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUtteranceMetrics", "Required field: BotId, must not be empty");
+    return ListUtteranceMetricsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2367,20 +3166,41 @@ SearchAssociatedTranscriptsOutcome LexModelsV2Client::SearchAssociatedTranscript
     return SearchAssociatedTranscriptsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchAssociatedTranscripts", "Required field: BotId, must not be empty");
+    return SearchAssociatedTranscriptsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SearchAssociatedTranscripts", "Required field: BotVersion, is not set");
     return SearchAssociatedTranscriptsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotVersion]", false));
+  }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchAssociatedTranscripts", "Required field: BotVersion, must not be empty");
+    return SearchAssociatedTranscriptsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
   }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SearchAssociatedTranscripts", "Required field: LocaleId, is not set");
     return SearchAssociatedTranscriptsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LocaleId]", false));
   }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchAssociatedTranscripts", "Required field: LocaleId, must not be empty");
+    return SearchAssociatedTranscriptsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
+  }
   if (!request.BotRecommendationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SearchAssociatedTranscripts", "Required field: BotRecommendationId, is not set");
     return SearchAssociatedTranscriptsOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotRecommendationId]", false));
+  }
+  if (request.GetBotRecommendationId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchAssociatedTranscripts", "Required field: BotRecommendationId, must not be empty");
+    return SearchAssociatedTranscriptsOutcome(
+        Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [BotRecommendationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2407,6 +3227,11 @@ StartBotAnalyzerOutcome LexModelsV2Client::StartBotAnalyzer(const StartBotAnalyz
     return StartBotAnalyzerOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartBotAnalyzer", "Required field: BotId, must not be empty");
+    return StartBotAnalyzerOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2426,15 +3251,30 @@ StartBotRecommendationOutcome LexModelsV2Client::StartBotRecommendation(const St
     return StartBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartBotRecommendation", "Required field: BotId, must not be empty");
+    return StartBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartBotRecommendation", "Required field: BotVersion, is not set");
     return StartBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("StartBotRecommendation", "Required field: BotVersion, must not be empty");
+    return StartBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartBotRecommendation", "Required field: LocaleId, is not set");
     return StartBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartBotRecommendation", "Required field: LocaleId, must not be empty");
+    return StartBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2459,15 +3299,30 @@ StartBotResourceGenerationOutcome LexModelsV2Client::StartBotResourceGeneration(
     return StartBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartBotResourceGeneration", "Required field: BotId, must not be empty");
+    return StartBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartBotResourceGeneration", "Required field: BotVersion, is not set");
     return StartBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("StartBotResourceGeneration", "Required field: BotVersion, must not be empty");
+    return StartBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartBotResourceGeneration", "Required field: LocaleId, is not set");
     return StartBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartBotResourceGeneration", "Required field: LocaleId, must not be empty");
+    return StartBotResourceGenerationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2502,6 +3357,11 @@ StartTestExecutionOutcome LexModelsV2Client::StartTestExecution(const StartTestE
     return StartTestExecutionOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [TestSetId]", false));
   }
+  if (request.GetTestSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartTestExecution", "Required field: TestSetId, must not be empty");
+    return StartTestExecutionOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestSetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2532,10 +3392,21 @@ StopBotAnalyzerOutcome LexModelsV2Client::StopBotAnalyzer(const StopBotAnalyzerR
     return StopBotAnalyzerOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopBotAnalyzer", "Required field: BotId, must not be empty");
+    return StopBotAnalyzerOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotAnalyzerRequestIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopBotAnalyzer", "Required field: BotAnalyzerRequestId, is not set");
     return StopBotAnalyzerOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BotAnalyzerRequestId]", false));
+  }
+  if (request.GetBotAnalyzerRequestId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopBotAnalyzer", "Required field: BotAnalyzerRequestId, must not be empty");
+    return StopBotAnalyzerOutcome(
+        Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [BotAnalyzerRequestId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2558,20 +3429,41 @@ StopBotRecommendationOutcome LexModelsV2Client::StopBotRecommendation(const Stop
     return StopBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopBotRecommendation", "Required field: BotId, must not be empty");
+    return StopBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopBotRecommendation", "Required field: BotVersion, is not set");
     return StopBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [BotVersion]", false));
+  }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("StopBotRecommendation", "Required field: BotVersion, must not be empty");
+    return StopBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
   }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopBotRecommendation", "Required field: LocaleId, is not set");
     return StopBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [LocaleId]", false));
   }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopBotRecommendation", "Required field: LocaleId, must not be empty");
+    return StopBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
+  }
   if (!request.BotRecommendationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopBotRecommendation", "Required field: BotRecommendationId, is not set");
     return StopBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [BotRecommendationId]", false));
+  }
+  if (request.GetBotRecommendationId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopBotRecommendation", "Required field: BotRecommendationId, must not be empty");
+    return StopBotRecommendationOutcome(
+        Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [BotRecommendationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2598,6 +3490,11 @@ TagResourceOutcome LexModelsV2Client::TagResource(const TagResourceRequest& requ
     return TagResourceOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceARN]", false));
   }
+  if (request.GetResourceARN().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceARN, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2614,6 +3511,11 @@ UntagResourceOutcome LexModelsV2Client::UntagResource(const UntagResourceRequest
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceARN, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceARN]", false));
+  }
+  if (request.GetResourceARN().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceARN, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceARN] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -2637,6 +3539,11 @@ UpdateBotOutcome LexModelsV2Client::UpdateBot(const UpdateBotRequest& request) c
     return UpdateBotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBot", "Required field: BotId, must not be empty");
+    return UpdateBotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [BotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2654,10 +3561,20 @@ UpdateBotAliasOutcome LexModelsV2Client::UpdateBotAlias(const UpdateBotAliasRequ
     return UpdateBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotAliasId]", false));
   }
+  if (request.GetBotAliasId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBotAlias", "Required field: BotAliasId, must not be empty");
+    return UpdateBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotAliasId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBotAlias", "Required field: BotId, is not set");
     return UpdateBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBotAlias", "Required field: BotId, must not be empty");
+    return UpdateBotAliasOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2678,15 +3595,30 @@ UpdateBotLocaleOutcome LexModelsV2Client::UpdateBotLocale(const UpdateBotLocaleR
     return UpdateBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBotLocale", "Required field: BotId, must not be empty");
+    return UpdateBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBotLocale", "Required field: BotVersion, is not set");
     return UpdateBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBotLocale", "Required field: BotVersion, must not be empty");
+    return UpdateBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBotLocale", "Required field: LocaleId, is not set");
     return UpdateBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBotLocale", "Required field: LocaleId, must not be empty");
+    return UpdateBotLocaleOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2710,20 +3642,41 @@ UpdateBotRecommendationOutcome LexModelsV2Client::UpdateBotRecommendation(const 
     return UpdateBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
   }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBotRecommendation", "Required field: BotId, must not be empty");
+    return UpdateBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
+  }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBotRecommendation", "Required field: BotVersion, is not set");
     return UpdateBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotVersion]", false));
+  }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBotRecommendation", "Required field: BotVersion, must not be empty");
+    return UpdateBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
   }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBotRecommendation", "Required field: LocaleId, is not set");
     return UpdateBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LocaleId]", false));
   }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBotRecommendation", "Required field: LocaleId, must not be empty");
+    return UpdateBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
+  }
   if (!request.BotRecommendationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBotRecommendation", "Required field: BotRecommendationId, is not set");
     return UpdateBotRecommendationOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
         LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotRecommendationId]", false));
+  }
+  if (request.GetBotRecommendationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBotRecommendation", "Required field: BotRecommendationId, must not be empty");
+    return UpdateBotRecommendationOutcome(
+        Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [BotRecommendationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2749,6 +3702,11 @@ UpdateExportOutcome LexModelsV2Client::UpdateExport(const UpdateExportRequest& r
     return UpdateExportOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ExportId]", false));
   }
+  if (request.GetExportId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateExport", "Required field: ExportId, must not be empty");
+    return UpdateExportOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExportId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2766,20 +3724,40 @@ UpdateIntentOutcome LexModelsV2Client::UpdateIntent(const UpdateIntentRequest& r
     return UpdateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [IntentId]", false));
   }
+  if (request.GetIntentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntent", "Required field: IntentId, must not be empty");
+    return UpdateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntentId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntent", "Required field: BotId, is not set");
     return UpdateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntent", "Required field: BotId, must not be empty");
+    return UpdateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntent", "Required field: BotVersion, is not set");
     return UpdateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntent", "Required field: BotVersion, must not be empty");
+    return UpdateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntent", "Required field: LocaleId, is not set");
     return UpdateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntent", "Required field: LocaleId, must not be empty");
+    return UpdateIntentOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2804,6 +3782,11 @@ UpdateResourcePolicyOutcome LexModelsV2Client::UpdateResourcePolicy(const Update
     return UpdateResourcePolicyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return UpdateResourcePolicyOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2822,25 +3805,50 @@ UpdateSlotOutcome LexModelsV2Client::UpdateSlot(const UpdateSlotRequest& request
     return UpdateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [SlotId]", false));
   }
+  if (request.GetSlotId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSlot", "Required field: SlotId, must not be empty");
+    return UpdateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [SlotId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSlot", "Required field: BotId, is not set");
     return UpdateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSlot", "Required field: BotId, must not be empty");
+    return UpdateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [BotId] must not be empty", false));
   }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSlot", "Required field: BotVersion, is not set");
     return UpdateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSlot", "Required field: BotVersion, must not be empty");
+    return UpdateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSlot", "Required field: LocaleId, is not set");
     return UpdateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [LocaleId]", false));
   }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSlot", "Required field: LocaleId, must not be empty");
+    return UpdateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [LocaleId] must not be empty", false));
+  }
   if (!request.IntentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSlot", "Required field: IntentId, is not set");
     return UpdateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [IntentId]", false));
+  }
+  if (request.GetIntentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSlot", "Required field: IntentId, must not be empty");
+    return UpdateSlotOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [IntentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2867,20 +3875,40 @@ UpdateSlotTypeOutcome LexModelsV2Client::UpdateSlotType(const UpdateSlotTypeRequ
     return UpdateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SlotTypeId]", false));
   }
+  if (request.GetSlotTypeId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSlotType", "Required field: SlotTypeId, must not be empty");
+    return UpdateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SlotTypeId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSlotType", "Required field: BotId, is not set");
     return UpdateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSlotType", "Required field: BotId, must not be empty");
+    return UpdateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
   if (!request.BotVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSlotType", "Required field: BotVersion, is not set");
     return UpdateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotVersion]", false));
   }
+  if (request.GetBotVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSlotType", "Required field: BotVersion, must not be empty");
+    return UpdateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotVersion] must not be empty", false));
+  }
   if (!request.LocaleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSlotType", "Required field: LocaleId, is not set");
     return UpdateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [LocaleId]", false));
+  }
+  if (request.GetLocaleId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSlotType", "Required field: LocaleId, must not be empty");
+    return UpdateSlotTypeOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LocaleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2904,6 +3932,11 @@ UpdateTestSetOutcome LexModelsV2Client::UpdateTestSet(const UpdateTestSetRequest
     AWS_LOGSTREAM_ERROR("UpdateTestSet", "Required field: TestSetId, is not set");
     return UpdateTestSetOutcome(Aws::Client::AWSError<LexModelsV2Errors>(LexModelsV2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [TestSetId]", false));
+  }
+  if (request.GetTestSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTestSet", "Required field: TestSetId, must not be empty");
+    return UpdateTestSetOutcome(Aws::Client::AWSError<LexModelsV2Errors>(
+        LexModelsV2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

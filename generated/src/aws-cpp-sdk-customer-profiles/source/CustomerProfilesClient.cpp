@@ -310,6 +310,12 @@ AddProfileKeyOutcome CustomerProfilesClient::AddProfileKey(const AddProfileKeyRe
     return AddProfileKeyOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("AddProfileKey", "Required field: DomainName, must not be empty");
+    return AddProfileKeyOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -328,6 +334,12 @@ AssociateStreamForSegmentsOutcome CustomerProfilesClient::AssociateStreamForSegm
     AWS_LOGSTREAM_ERROR("AssociateStreamForSegments", "Required field: DomainName, is not set");
     return AssociateStreamForSegmentsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateStreamForSegments", "Required field: DomainName, must not be empty");
+    return AssociateStreamForSegmentsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -349,10 +361,22 @@ BatchGetCalculatedAttributeForProfileOutcome CustomerProfilesClient::BatchGetCal
     return BatchGetCalculatedAttributeForProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculatedAttributeName]", false));
   }
+  if (request.GetCalculatedAttributeName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetCalculatedAttributeForProfile", "Required field: CalculatedAttributeName, must not be empty");
+    return BatchGetCalculatedAttributeForProfileOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [CalculatedAttributeName] must not be empty", false));
+  }
   if (!request.DomainNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchGetCalculatedAttributeForProfile", "Required field: DomainName, is not set");
     return BatchGetCalculatedAttributeForProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetCalculatedAttributeForProfile", "Required field: DomainName, must not be empty");
+    return BatchGetCalculatedAttributeForProfileOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -374,6 +398,12 @@ BatchGetIntentForProfileOutcome CustomerProfilesClient::BatchGetIntentForProfile
     AWS_LOGSTREAM_ERROR("BatchGetIntentForProfile", "Required field: DomainName, is not set");
     return BatchGetIntentForProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetIntentForProfile", "Required field: DomainName, must not be empty");
+    return BatchGetIntentForProfileOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
   if (!request.IntentDomainHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchGetIntentForProfile", "Required field: IntentDomain, is not set");
@@ -401,6 +431,12 @@ BatchGetProfileOutcome CustomerProfilesClient::BatchGetProfile(const BatchGetPro
     return BatchGetProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetProfile", "Required field: DomainName, must not be empty");
+    return BatchGetProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -419,6 +455,12 @@ BatchPutProfileObjectOutcome CustomerProfilesClient::BatchPutProfileObject(const
     AWS_LOGSTREAM_ERROR("BatchPutProfileObject", "Required field: DomainName, is not set");
     return BatchPutProfileObjectOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchPutProfileObject", "Required field: DomainName, must not be empty");
+    return BatchPutProfileObjectOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -440,10 +482,22 @@ CreateCalculatedAttributeDefinitionOutcome CustomerProfilesClient::CreateCalcula
     return CreateCalculatedAttributeDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCalculatedAttributeDefinition", "Required field: DomainName, must not be empty");
+    return CreateCalculatedAttributeDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.CalculatedAttributeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateCalculatedAttributeDefinition", "Required field: CalculatedAttributeName, is not set");
     return CreateCalculatedAttributeDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculatedAttributeName]", false));
+  }
+  if (request.GetCalculatedAttributeName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCalculatedAttributeDefinition", "Required field: CalculatedAttributeName, must not be empty");
+    return CreateCalculatedAttributeDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [CalculatedAttributeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -465,6 +519,12 @@ CreateDomainOutcome CustomerProfilesClient::CreateDomain(const CreateDomainReque
     return CreateDomainOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDomain", "Required field: DomainName, must not be empty");
+    return CreateDomainOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -482,10 +542,22 @@ CreateDomainLayoutOutcome CustomerProfilesClient::CreateDomainLayout(const Creat
     return CreateDomainLayoutOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDomainLayout", "Required field: DomainName, must not be empty");
+    return CreateDomainLayoutOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DomainName] must not be empty", false));
+  }
   if (!request.LayoutDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateDomainLayout", "Required field: LayoutDefinitionName, is not set");
     return CreateDomainLayoutOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LayoutDefinitionName]", false));
+  }
+  if (request.GetLayoutDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDomainLayout", "Required field: LayoutDefinitionName, must not be empty");
+    return CreateDomainLayoutOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [LayoutDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -508,6 +580,12 @@ CreateDomainReplicaDefinitionOutcome CustomerProfilesClient::CreateDomainReplica
     return CreateDomainReplicaDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDomainReplicaDefinition", "Required field: DomainName, must not be empty");
+    return CreateDomainReplicaDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -527,10 +605,22 @@ CreateEventStreamOutcome CustomerProfilesClient::CreateEventStream(const CreateE
     return CreateEventStreamOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateEventStream", "Required field: DomainName, must not be empty");
+    return CreateEventStreamOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [DomainName] must not be empty", false));
+  }
   if (!request.EventStreamNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateEventStream", "Required field: EventStreamName, is not set");
     return CreateEventStreamOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EventStreamName]", false));
+  }
+  if (request.GetEventStreamName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateEventStream", "Required field: EventStreamName, must not be empty");
+    return CreateEventStreamOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EventStreamName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -552,10 +642,22 @@ CreateEventTriggerOutcome CustomerProfilesClient::CreateEventTrigger(const Creat
     return CreateEventTriggerOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateEventTrigger", "Required field: DomainName, must not be empty");
+    return CreateEventTriggerOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DomainName] must not be empty", false));
+  }
   if (!request.EventTriggerNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateEventTrigger", "Required field: EventTriggerName, is not set");
     return CreateEventTriggerOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EventTriggerName]", false));
+  }
+  if (request.GetEventTriggerName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateEventTrigger", "Required field: EventTriggerName, must not be empty");
+    return CreateEventTriggerOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EventTriggerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -577,6 +679,12 @@ CreateIntegrationWorkflowOutcome CustomerProfilesClient::CreateIntegrationWorkfl
     return CreateIntegrationWorkflowOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIntegrationWorkflow", "Required field: DomainName, must not be empty");
+    return CreateIntegrationWorkflowOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -596,6 +704,12 @@ CreateProfileOutcome CustomerProfilesClient::CreateProfile(const CreateProfileRe
     return CreateProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProfile", "Required field: DomainName, must not be empty");
+    return CreateProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -614,10 +728,22 @@ CreateRecommenderOutcome CustomerProfilesClient::CreateRecommender(const CreateR
     return CreateRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRecommender", "Required field: DomainName, must not be empty");
+    return CreateRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RecommenderNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateRecommender", "Required field: RecommenderName, is not set");
     return CreateRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommenderName]", false));
+  }
+  if (request.GetRecommenderName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRecommender", "Required field: RecommenderName, must not be empty");
+    return CreateRecommenderOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [RecommenderName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -639,10 +765,22 @@ CreateRecommenderFilterOutcome CustomerProfilesClient::CreateRecommenderFilter(c
     return CreateRecommenderFilterOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRecommenderFilter", "Required field: DomainName, must not be empty");
+    return CreateRecommenderFilterOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RecommenderFilterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateRecommenderFilter", "Required field: RecommenderFilterName, is not set");
     return CreateRecommenderFilterOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommenderFilterName]", false));
+  }
+  if (request.GetRecommenderFilterName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRecommenderFilter", "Required field: RecommenderFilterName, must not be empty");
+    return CreateRecommenderFilterOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [RecommenderFilterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -664,10 +802,22 @@ CreateRecommenderSchemaOutcome CustomerProfilesClient::CreateRecommenderSchema(c
     return CreateRecommenderSchemaOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRecommenderSchema", "Required field: DomainName, must not be empty");
+    return CreateRecommenderSchemaOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RecommenderSchemaNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateRecommenderSchema", "Required field: RecommenderSchemaName, is not set");
     return CreateRecommenderSchemaOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommenderSchemaName]", false));
+  }
+  if (request.GetRecommenderSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRecommenderSchema", "Required field: RecommenderSchemaName, must not be empty");
+    return CreateRecommenderSchemaOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [RecommenderSchemaName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -689,10 +839,22 @@ CreateSegmentDefinitionOutcome CustomerProfilesClient::CreateSegmentDefinition(c
     return CreateSegmentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSegmentDefinition", "Required field: DomainName, must not be empty");
+    return CreateSegmentDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.SegmentDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSegmentDefinition", "Required field: SegmentDefinitionName, is not set");
     return CreateSegmentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SegmentDefinitionName]", false));
+  }
+  if (request.GetSegmentDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSegmentDefinition", "Required field: SegmentDefinitionName, must not be empty");
+    return CreateSegmentDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [SegmentDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -714,6 +876,12 @@ CreateSegmentEstimateOutcome CustomerProfilesClient::CreateSegmentEstimate(const
     return CreateSegmentEstimateOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSegmentEstimate", "Required field: DomainName, must not be empty");
+    return CreateSegmentEstimateOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -733,10 +901,22 @@ CreateSegmentSnapshotOutcome CustomerProfilesClient::CreateSegmentSnapshot(const
     return CreateSegmentSnapshotOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSegmentSnapshot", "Required field: DomainName, must not be empty");
+    return CreateSegmentSnapshotOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.SegmentDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSegmentSnapshot", "Required field: SegmentDefinitionName, is not set");
     return CreateSegmentSnapshotOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SegmentDefinitionName]", false));
+  }
+  if (request.GetSegmentDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSegmentSnapshot", "Required field: SegmentDefinitionName, must not be empty");
+    return CreateSegmentSnapshotOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [SegmentDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -759,6 +939,12 @@ CreateUploadJobOutcome CustomerProfilesClient::CreateUploadJob(const CreateUploa
     return CreateUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateUploadJob", "Required field: DomainName, must not be empty");
+    return CreateUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -779,10 +965,22 @@ DeleteCalculatedAttributeDefinitionOutcome CustomerProfilesClient::DeleteCalcula
     return DeleteCalculatedAttributeDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCalculatedAttributeDefinition", "Required field: DomainName, must not be empty");
+    return DeleteCalculatedAttributeDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.CalculatedAttributeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteCalculatedAttributeDefinition", "Required field: CalculatedAttributeName, is not set");
     return DeleteCalculatedAttributeDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculatedAttributeName]", false));
+  }
+  if (request.GetCalculatedAttributeName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCalculatedAttributeDefinition", "Required field: CalculatedAttributeName, must not be empty");
+    return DeleteCalculatedAttributeDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [CalculatedAttributeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -804,6 +1002,12 @@ DeleteDomainOutcome CustomerProfilesClient::DeleteDomain(const DeleteDomainReque
     return DeleteDomainOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomain", "Required field: DomainName, must not be empty");
+    return DeleteDomainOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -821,10 +1025,22 @@ DeleteDomainLayoutOutcome CustomerProfilesClient::DeleteDomainLayout(const Delet
     return DeleteDomainLayoutOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomainLayout", "Required field: DomainName, must not be empty");
+    return DeleteDomainLayoutOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DomainName] must not be empty", false));
+  }
   if (!request.LayoutDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDomainLayout", "Required field: LayoutDefinitionName, is not set");
     return DeleteDomainLayoutOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LayoutDefinitionName]", false));
+  }
+  if (request.GetLayoutDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomainLayout", "Required field: LayoutDefinitionName, must not be empty");
+    return DeleteDomainLayoutOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [LayoutDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -846,10 +1062,22 @@ DeleteDomainObjectTypeOutcome CustomerProfilesClient::DeleteDomainObjectType(con
     return DeleteDomainObjectTypeOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomainObjectType", "Required field: DomainName, must not be empty");
+    return DeleteDomainObjectTypeOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.ObjectTypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDomainObjectType", "Required field: ObjectTypeName, is not set");
     return DeleteDomainObjectTypeOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ObjectTypeName]", false));
+  }
+  if (request.GetObjectTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomainObjectType", "Required field: ObjectTypeName, must not be empty");
+    return DeleteDomainObjectTypeOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ObjectTypeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -871,10 +1099,22 @@ DeleteEventStreamOutcome CustomerProfilesClient::DeleteEventStream(const DeleteE
     return DeleteEventStreamOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEventStream", "Required field: DomainName, must not be empty");
+    return DeleteEventStreamOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [DomainName] must not be empty", false));
+  }
   if (!request.EventStreamNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteEventStream", "Required field: EventStreamName, is not set");
     return DeleteEventStreamOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EventStreamName]", false));
+  }
+  if (request.GetEventStreamName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEventStream", "Required field: EventStreamName, must not be empty");
+    return DeleteEventStreamOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EventStreamName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -896,10 +1136,22 @@ DeleteEventTriggerOutcome CustomerProfilesClient::DeleteEventTrigger(const Delet
     return DeleteEventTriggerOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEventTrigger", "Required field: DomainName, must not be empty");
+    return DeleteEventTriggerOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DomainName] must not be empty", false));
+  }
   if (!request.EventTriggerNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteEventTrigger", "Required field: EventTriggerName, is not set");
     return DeleteEventTriggerOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EventTriggerName]", false));
+  }
+  if (request.GetEventTriggerName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEventTrigger", "Required field: EventTriggerName, must not be empty");
+    return DeleteEventTriggerOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EventTriggerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -921,6 +1173,12 @@ DeleteIntegrationOutcome CustomerProfilesClient::DeleteIntegration(const DeleteI
     return DeleteIntegrationOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegration", "Required field: DomainName, must not be empty");
+    return DeleteIntegrationOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -939,6 +1197,12 @@ DeleteIntentDefinitionOutcome CustomerProfilesClient::DeleteIntentDefinition(con
     AWS_LOGSTREAM_ERROR("DeleteIntentDefinition", "Required field: DomainName, is not set");
     return DeleteIntentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntentDefinition", "Required field: DomainName, must not be empty");
+    return DeleteIntentDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
   if (!request.IntentDomainHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntentDefinition", "Required field: IntentDomain, is not set");
@@ -965,6 +1229,12 @@ DeleteProfileOutcome CustomerProfilesClient::DeleteProfile(const DeleteProfileRe
     return DeleteProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfile", "Required field: DomainName, must not be empty");
+    return DeleteProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -982,6 +1252,12 @@ DeleteProfileKeyOutcome CustomerProfilesClient::DeleteProfileKey(const DeletePro
     AWS_LOGSTREAM_ERROR("DeleteProfileKey", "Required field: DomainName, is not set");
     return DeleteProfileKeyOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfileKey", "Required field: DomainName, must not be empty");
+    return DeleteProfileKeyOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1002,6 +1278,12 @@ DeleteProfileObjectOutcome CustomerProfilesClient::DeleteProfileObject(const Del
     return DeleteProfileObjectOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfileObject", "Required field: DomainName, must not be empty");
+    return DeleteProfileObjectOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1021,10 +1303,22 @@ DeleteProfileObjectTypeOutcome CustomerProfilesClient::DeleteProfileObjectType(c
     return DeleteProfileObjectTypeOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfileObjectType", "Required field: DomainName, must not be empty");
+    return DeleteProfileObjectTypeOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.ObjectTypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProfileObjectType", "Required field: ObjectTypeName, is not set");
     return DeleteProfileObjectTypeOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ObjectTypeName]", false));
+  }
+  if (request.GetObjectTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfileObjectType", "Required field: ObjectTypeName, must not be empty");
+    return DeleteProfileObjectTypeOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ObjectTypeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1046,10 +1340,22 @@ DeleteRecommenderOutcome CustomerProfilesClient::DeleteRecommender(const DeleteR
     return DeleteRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRecommender", "Required field: DomainName, must not be empty");
+    return DeleteRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RecommenderNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRecommender", "Required field: RecommenderName, is not set");
     return DeleteRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommenderName]", false));
+  }
+  if (request.GetRecommenderName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRecommender", "Required field: RecommenderName, must not be empty");
+    return DeleteRecommenderOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [RecommenderName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1071,10 +1377,22 @@ DeleteRecommenderFilterOutcome CustomerProfilesClient::DeleteRecommenderFilter(c
     return DeleteRecommenderFilterOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRecommenderFilter", "Required field: DomainName, must not be empty");
+    return DeleteRecommenderFilterOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RecommenderFilterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRecommenderFilter", "Required field: RecommenderFilterName, is not set");
     return DeleteRecommenderFilterOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommenderFilterName]", false));
+  }
+  if (request.GetRecommenderFilterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRecommenderFilter", "Required field: RecommenderFilterName, must not be empty");
+    return DeleteRecommenderFilterOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [RecommenderFilterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1096,10 +1414,22 @@ DeleteRecommenderSchemaOutcome CustomerProfilesClient::DeleteRecommenderSchema(c
     return DeleteRecommenderSchemaOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRecommenderSchema", "Required field: DomainName, must not be empty");
+    return DeleteRecommenderSchemaOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RecommenderSchemaNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRecommenderSchema", "Required field: RecommenderSchemaName, is not set");
     return DeleteRecommenderSchemaOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommenderSchemaName]", false));
+  }
+  if (request.GetRecommenderSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRecommenderSchema", "Required field: RecommenderSchemaName, must not be empty");
+    return DeleteRecommenderSchemaOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [RecommenderSchemaName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1121,10 +1451,22 @@ DeleteSegmentDefinitionOutcome CustomerProfilesClient::DeleteSegmentDefinition(c
     return DeleteSegmentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSegmentDefinition", "Required field: DomainName, must not be empty");
+    return DeleteSegmentDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.SegmentDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSegmentDefinition", "Required field: SegmentDefinitionName, is not set");
     return DeleteSegmentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SegmentDefinitionName]", false));
+  }
+  if (request.GetSegmentDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSegmentDefinition", "Required field: SegmentDefinitionName, must not be empty");
+    return DeleteSegmentDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [SegmentDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1146,10 +1488,22 @@ DeleteSegmentSubscriptionOutcome CustomerProfilesClient::DeleteSegmentSubscripti
     return DeleteSegmentSubscriptionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSegmentSubscription", "Required field: DomainName, must not be empty");
+    return DeleteSegmentSubscriptionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.SegmentDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSegmentSubscription", "Required field: SegmentDefinitionName, is not set");
     return DeleteSegmentSubscriptionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SegmentDefinitionName]", false));
+  }
+  if (request.GetSegmentDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSegmentSubscription", "Required field: SegmentDefinitionName, must not be empty");
+    return DeleteSegmentSubscriptionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [SegmentDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1172,10 +1526,22 @@ DeleteWorkflowOutcome CustomerProfilesClient::DeleteWorkflow(const DeleteWorkflo
     return DeleteWorkflowOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkflow", "Required field: DomainName, must not be empty");
+    return DeleteWorkflowOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [DomainName] must not be empty", false));
+  }
   if (!request.WorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteWorkflow", "Required field: WorkflowId, is not set");
     return DeleteWorkflowOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowId]", false));
+  }
+  if (request.GetWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkflow", "Required field: WorkflowId, must not be empty");
+    return DeleteWorkflowOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [WorkflowId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1195,6 +1561,12 @@ DetectProfileObjectTypeOutcome CustomerProfilesClient::DetectProfileObjectType(c
     AWS_LOGSTREAM_ERROR("DetectProfileObjectType", "Required field: DomainName, is not set");
     return DetectProfileObjectTypeOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DetectProfileObjectType", "Required field: DomainName, must not be empty");
+    return DetectProfileObjectTypeOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1216,6 +1588,12 @@ DisassociateStreamForSegmentsOutcome CustomerProfilesClient::DisassociateStreamF
     return DisassociateStreamForSegmentsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateStreamForSegments", "Required field: DomainName, must not be empty");
+    return DisassociateStreamForSegmentsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1234,6 +1612,12 @@ GetAutoMergingPreviewOutcome CustomerProfilesClient::GetAutoMergingPreview(const
     AWS_LOGSTREAM_ERROR("GetAutoMergingPreview", "Required field: DomainName, is not set");
     return GetAutoMergingPreviewOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutoMergingPreview", "Required field: DomainName, must not be empty");
+    return GetAutoMergingPreviewOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1255,10 +1639,22 @@ GetCalculatedAttributeDefinitionOutcome CustomerProfilesClient::GetCalculatedAtt
     return GetCalculatedAttributeDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCalculatedAttributeDefinition", "Required field: DomainName, must not be empty");
+    return GetCalculatedAttributeDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.CalculatedAttributeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCalculatedAttributeDefinition", "Required field: CalculatedAttributeName, is not set");
     return GetCalculatedAttributeDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculatedAttributeName]", false));
+  }
+  if (request.GetCalculatedAttributeName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCalculatedAttributeDefinition", "Required field: CalculatedAttributeName, must not be empty");
+    return GetCalculatedAttributeDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [CalculatedAttributeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1281,15 +1677,32 @@ GetCalculatedAttributeForProfileOutcome CustomerProfilesClient::GetCalculatedAtt
     return GetCalculatedAttributeForProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCalculatedAttributeForProfile", "Required field: DomainName, must not be empty");
+    return GetCalculatedAttributeForProfileOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.ProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCalculatedAttributeForProfile", "Required field: ProfileId, is not set");
     return GetCalculatedAttributeForProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCalculatedAttributeForProfile", "Required field: ProfileId, must not be empty");
+    return GetCalculatedAttributeForProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
   if (!request.CalculatedAttributeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCalculatedAttributeForProfile", "Required field: CalculatedAttributeName, is not set");
     return GetCalculatedAttributeForProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculatedAttributeName]", false));
+  }
+  if (request.GetCalculatedAttributeName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCalculatedAttributeForProfile", "Required field: CalculatedAttributeName, must not be empty");
+    return GetCalculatedAttributeForProfileOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [CalculatedAttributeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1313,6 +1726,12 @@ GetDomainOutcome CustomerProfilesClient::GetDomain(const GetDomainRequest& reque
     return GetDomainOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomain", "Required field: DomainName, must not be empty");
+    return GetDomainOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1330,10 +1749,22 @@ GetDomainLayoutOutcome CustomerProfilesClient::GetDomainLayout(const GetDomainLa
     return GetDomainLayoutOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainLayout", "Required field: DomainName, must not be empty");
+    return GetDomainLayoutOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [DomainName] must not be empty", false));
+  }
   if (!request.LayoutDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDomainLayout", "Required field: LayoutDefinitionName, is not set");
     return GetDomainLayoutOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LayoutDefinitionName]", false));
+  }
+  if (request.GetLayoutDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainLayout", "Required field: LayoutDefinitionName, must not be empty");
+    return GetDomainLayoutOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [LayoutDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1355,10 +1786,22 @@ GetDomainObjectTypeOutcome CustomerProfilesClient::GetDomainObjectType(const Get
     return GetDomainObjectTypeOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainObjectType", "Required field: DomainName, must not be empty");
+    return GetDomainObjectTypeOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.ObjectTypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDomainObjectType", "Required field: ObjectTypeName, is not set");
     return GetDomainObjectTypeOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ObjectTypeName]", false));
+  }
+  if (request.GetObjectTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainObjectType", "Required field: ObjectTypeName, must not be empty");
+    return GetDomainObjectTypeOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ObjectTypeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1381,10 +1824,21 @@ GetDomainReplicaDefinitionOutcome CustomerProfilesClient::GetDomainReplicaDefini
     return GetDomainReplicaDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainReplicaDefinition", "Required field: DomainName, must not be empty");
+    return GetDomainReplicaDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RegionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDomainReplicaDefinition", "Required field: Region, is not set");
     return GetDomainReplicaDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Region]", false));
+  }
+  if (request.GetRegion().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainReplicaDefinition", "Required field: Region, must not be empty");
+    return GetDomainReplicaDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Region] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1406,10 +1860,22 @@ GetEventStreamOutcome CustomerProfilesClient::GetEventStream(const GetEventStrea
     return GetEventStreamOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEventStream", "Required field: DomainName, must not be empty");
+    return GetEventStreamOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [DomainName] must not be empty", false));
+  }
   if (!request.EventStreamNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEventStream", "Required field: EventStreamName, is not set");
     return GetEventStreamOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EventStreamName]", false));
+  }
+  if (request.GetEventStreamName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEventStream", "Required field: EventStreamName, must not be empty");
+    return GetEventStreamOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EventStreamName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1430,10 +1896,22 @@ GetEventTriggerOutcome CustomerProfilesClient::GetEventTrigger(const GetEventTri
     return GetEventTriggerOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEventTrigger", "Required field: DomainName, must not be empty");
+    return GetEventTriggerOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [DomainName] must not be empty", false));
+  }
   if (!request.EventTriggerNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEventTrigger", "Required field: EventTriggerName, is not set");
     return GetEventTriggerOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EventTriggerName]", false));
+  }
+  if (request.GetEventTriggerName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEventTrigger", "Required field: EventTriggerName, must not be empty");
+    return GetEventTriggerOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EventTriggerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1455,10 +1933,21 @@ GetIdentityResolutionJobOutcome CustomerProfilesClient::GetIdentityResolutionJob
     return GetIdentityResolutionJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIdentityResolutionJob", "Required field: DomainName, must not be empty");
+    return GetIdentityResolutionJobOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIdentityResolutionJob", "Required field: JobId, is not set");
     return GetIdentityResolutionJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIdentityResolutionJob", "Required field: JobId, must not be empty");
+    return GetIdentityResolutionJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1480,6 +1969,12 @@ GetIntegrationOutcome CustomerProfilesClient::GetIntegration(const GetIntegratio
     return GetIntegrationOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegration", "Required field: DomainName, must not be empty");
+    return GetIntegrationOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1497,6 +1992,12 @@ GetIntentDefinitionOutcome CustomerProfilesClient::GetIntentDefinition(const Get
     AWS_LOGSTREAM_ERROR("GetIntentDefinition", "Required field: DomainName, is not set");
     return GetIntentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntentDefinition", "Required field: DomainName, must not be empty");
+    return GetIntentDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
   if (!request.IntentDomainHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntentDefinition", "Required field: IntentDomain, is not set");
@@ -1523,6 +2024,12 @@ GetMatchesOutcome CustomerProfilesClient::GetMatches(const GetMatchesRequest& re
     return GetMatchesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMatches", "Required field: DomainName, must not be empty");
+    return GetMatchesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1542,15 +2049,33 @@ GetObjectTypeAttributeStatisticsOutcome CustomerProfilesClient::GetObjectTypeAtt
     return GetObjectTypeAttributeStatisticsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectTypeAttributeStatistics", "Required field: DomainName, must not be empty");
+    return GetObjectTypeAttributeStatisticsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.ObjectTypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetObjectTypeAttributeStatistics", "Required field: ObjectTypeName, is not set");
     return GetObjectTypeAttributeStatisticsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ObjectTypeName]", false));
   }
+  if (request.GetObjectTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectTypeAttributeStatistics", "Required field: ObjectTypeName, must not be empty");
+    return GetObjectTypeAttributeStatisticsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ObjectTypeName] must not be empty", false));
+  }
   if (!request.AttributeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetObjectTypeAttributeStatistics", "Required field: AttributeName, is not set");
     return GetObjectTypeAttributeStatisticsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttributeName]", false));
+  }
+  if (request.GetAttributeName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObjectTypeAttributeStatistics", "Required field: AttributeName, must not be empty");
+    return GetObjectTypeAttributeStatisticsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [AttributeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1575,15 +2100,31 @@ GetProfileHistoryRecordOutcome CustomerProfilesClient::GetProfileHistoryRecord(c
     return GetProfileHistoryRecordOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfileHistoryRecord", "Required field: DomainName, must not be empty");
+    return GetProfileHistoryRecordOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.ProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProfileHistoryRecord", "Required field: ProfileId, is not set");
     return GetProfileHistoryRecordOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfileHistoryRecord", "Required field: ProfileId, must not be empty");
+    return GetProfileHistoryRecordOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProfileHistoryRecord", "Required field: Id, is not set");
     return GetProfileHistoryRecordOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfileHistoryRecord", "Required field: Id, must not be empty");
+    return GetProfileHistoryRecordOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1607,10 +2148,22 @@ GetProfileObjectTypeOutcome CustomerProfilesClient::GetProfileObjectType(const G
     return GetProfileObjectTypeOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfileObjectType", "Required field: DomainName, must not be empty");
+    return GetProfileObjectTypeOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.ObjectTypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProfileObjectType", "Required field: ObjectTypeName, is not set");
     return GetProfileObjectTypeOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ObjectTypeName]", false));
+  }
+  if (request.GetObjectTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfileObjectType", "Required field: ObjectTypeName, must not be empty");
+    return GetProfileObjectTypeOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ObjectTypeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1633,6 +2186,12 @@ GetProfileObjectTypeTemplateOutcome CustomerProfilesClient::GetProfileObjectType
     return GetProfileObjectTypeTemplateOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateId]", false));
   }
+  if (request.GetTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfileObjectTypeTemplate", "Required field: TemplateId, must not be empty");
+    return GetProfileObjectTypeTemplateOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [TemplateId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1651,10 +2210,21 @@ GetProfileRecommendationsOutcome CustomerProfilesClient::GetProfileRecommendatio
     return GetProfileRecommendationsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfileRecommendations", "Required field: DomainName, must not be empty");
+    return GetProfileRecommendationsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.ProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProfileRecommendations", "Required field: ProfileId, is not set");
     return GetProfileRecommendationsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileId]", false));
+  }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfileRecommendations", "Required field: ProfileId, must not be empty");
+    return GetProfileRecommendationsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1677,10 +2247,22 @@ GetRecommenderOutcome CustomerProfilesClient::GetRecommender(const GetRecommende
     return GetRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecommender", "Required field: DomainName, must not be empty");
+    return GetRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RecommenderNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRecommender", "Required field: RecommenderName, is not set");
     return GetRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommenderName]", false));
+  }
+  if (request.GetRecommenderName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecommender", "Required field: RecommenderName, must not be empty");
+    return GetRecommenderOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [RecommenderName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1701,10 +2283,22 @@ GetRecommenderFilterOutcome CustomerProfilesClient::GetRecommenderFilter(const G
     return GetRecommenderFilterOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecommenderFilter", "Required field: DomainName, must not be empty");
+    return GetRecommenderFilterOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RecommenderFilterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRecommenderFilter", "Required field: RecommenderFilterName, is not set");
     return GetRecommenderFilterOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommenderFilterName]", false));
+  }
+  if (request.GetRecommenderFilterName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecommenderFilter", "Required field: RecommenderFilterName, must not be empty");
+    return GetRecommenderFilterOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [RecommenderFilterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1726,10 +2320,22 @@ GetRecommenderSchemaOutcome CustomerProfilesClient::GetRecommenderSchema(const G
     return GetRecommenderSchemaOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecommenderSchema", "Required field: DomainName, must not be empty");
+    return GetRecommenderSchemaOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RecommenderSchemaNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRecommenderSchema", "Required field: RecommenderSchemaName, is not set");
     return GetRecommenderSchemaOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommenderSchemaName]", false));
+  }
+  if (request.GetRecommenderSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecommenderSchema", "Required field: RecommenderSchemaName, must not be empty");
+    return GetRecommenderSchemaOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [RecommenderSchemaName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1751,10 +2357,22 @@ GetSegmentDefinitionOutcome CustomerProfilesClient::GetSegmentDefinition(const G
     return GetSegmentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSegmentDefinition", "Required field: DomainName, must not be empty");
+    return GetSegmentDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.SegmentDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSegmentDefinition", "Required field: SegmentDefinitionName, is not set");
     return GetSegmentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SegmentDefinitionName]", false));
+  }
+  if (request.GetSegmentDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSegmentDefinition", "Required field: SegmentDefinitionName, must not be empty");
+    return GetSegmentDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [SegmentDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1776,10 +2394,22 @@ GetSegmentEstimateOutcome CustomerProfilesClient::GetSegmentEstimate(const GetSe
     return GetSegmentEstimateOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSegmentEstimate", "Required field: DomainName, must not be empty");
+    return GetSegmentEstimateOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DomainName] must not be empty", false));
+  }
   if (!request.EstimateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSegmentEstimate", "Required field: EstimateId, is not set");
     return GetSegmentEstimateOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EstimateId]", false));
+  }
+  if (request.GetEstimateId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSegmentEstimate", "Required field: EstimateId, must not be empty");
+    return GetSegmentEstimateOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [EstimateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1801,10 +2431,22 @@ GetSegmentMembershipOutcome CustomerProfilesClient::GetSegmentMembership(const G
     return GetSegmentMembershipOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSegmentMembership", "Required field: DomainName, must not be empty");
+    return GetSegmentMembershipOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.SegmentDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSegmentMembership", "Required field: SegmentDefinitionName, is not set");
     return GetSegmentMembershipOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SegmentDefinitionName]", false));
+  }
+  if (request.GetSegmentDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSegmentMembership", "Required field: SegmentDefinitionName, must not be empty");
+    return GetSegmentMembershipOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [SegmentDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1827,15 +2469,33 @@ GetSegmentSnapshotOutcome CustomerProfilesClient::GetSegmentSnapshot(const GetSe
     return GetSegmentSnapshotOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSegmentSnapshot", "Required field: DomainName, must not be empty");
+    return GetSegmentSnapshotOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DomainName] must not be empty", false));
+  }
   if (!request.SegmentDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSegmentSnapshot", "Required field: SegmentDefinitionName, is not set");
     return GetSegmentSnapshotOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SegmentDefinitionName]", false));
   }
+  if (request.GetSegmentDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSegmentSnapshot", "Required field: SegmentDefinitionName, must not be empty");
+    return GetSegmentSnapshotOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [SegmentDefinitionName] must not be empty", false));
+  }
   if (!request.SnapshotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSegmentSnapshot", "Required field: SnapshotId, is not set");
     return GetSegmentSnapshotOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SnapshotId]", false));
+  }
+  if (request.GetSnapshotId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSegmentSnapshot", "Required field: SnapshotId, must not be empty");
+    return GetSegmentSnapshotOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [SnapshotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1859,10 +2519,22 @@ GetSegmentSubscriptionOutcome CustomerProfilesClient::GetSegmentSubscription(con
     return GetSegmentSubscriptionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSegmentSubscription", "Required field: DomainName, must not be empty");
+    return GetSegmentSubscriptionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.SegmentDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSegmentSubscription", "Required field: SegmentDefinitionName, is not set");
     return GetSegmentSubscriptionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SegmentDefinitionName]", false));
+  }
+  if (request.GetSegmentDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSegmentSubscription", "Required field: SegmentDefinitionName, must not be empty");
+    return GetSegmentSubscriptionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [SegmentDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1885,6 +2557,12 @@ GetSimilarProfilesOutcome CustomerProfilesClient::GetSimilarProfiles(const GetSi
     return GetSimilarProfilesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSimilarProfiles", "Required field: DomainName, must not be empty");
+    return GetSimilarProfilesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1903,6 +2581,12 @@ GetStreamForSegmentsOutcome CustomerProfilesClient::GetStreamForSegments(const G
     AWS_LOGSTREAM_ERROR("GetStreamForSegments", "Required field: DomainName, is not set");
     return GetStreamForSegmentsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStreamForSegments", "Required field: DomainName, must not be empty");
+    return GetStreamForSegmentsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1923,10 +2607,21 @@ GetUploadJobOutcome CustomerProfilesClient::GetUploadJob(const GetUploadJobReque
     return GetUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUploadJob", "Required field: DomainName, must not be empty");
+    return GetUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [DomainName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetUploadJob", "Required field: JobId, is not set");
     return GetUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUploadJob", "Required field: JobId, must not be empty");
+    return GetUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1947,10 +2642,21 @@ GetUploadJobPathOutcome CustomerProfilesClient::GetUploadJobPath(const GetUpload
     return GetUploadJobPathOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUploadJobPath", "Required field: DomainName, must not be empty");
+    return GetUploadJobPathOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [DomainName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetUploadJobPath", "Required field: JobId, is not set");
     return GetUploadJobPathOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUploadJobPath", "Required field: JobId, must not be empty");
+    return GetUploadJobPathOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1973,10 +2679,22 @@ GetWorkflowOutcome CustomerProfilesClient::GetWorkflow(const GetWorkflowRequest&
     return GetWorkflowOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflow", "Required field: DomainName, must not be empty");
+    return GetWorkflowOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [DomainName] must not be empty", false));
+  }
   if (!request.WorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWorkflow", "Required field: WorkflowId, is not set");
     return GetWorkflowOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [WorkflowId]", false));
+  }
+  if (request.GetWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflow", "Required field: WorkflowId, must not be empty");
+    return GetWorkflowOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [WorkflowId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1997,10 +2715,22 @@ GetWorkflowStepsOutcome CustomerProfilesClient::GetWorkflowSteps(const GetWorkfl
     return GetWorkflowStepsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflowSteps", "Required field: DomainName, must not be empty");
+    return GetWorkflowStepsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [DomainName] must not be empty", false));
+  }
   if (!request.WorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWorkflowSteps", "Required field: WorkflowId, is not set");
     return GetWorkflowStepsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowId]", false));
+  }
+  if (request.GetWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflowSteps", "Required field: WorkflowId, must not be empty");
+    return GetWorkflowStepsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [WorkflowId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2035,6 +2765,12 @@ ListCalculatedAttributeDefinitionsOutcome CustomerProfilesClient::ListCalculated
     return ListCalculatedAttributeDefinitionsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCalculatedAttributeDefinitions", "Required field: DomainName, must not be empty");
+    return ListCalculatedAttributeDefinitionsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2055,10 +2791,21 @@ ListCalculatedAttributesForProfileOutcome CustomerProfilesClient::ListCalculated
     return ListCalculatedAttributesForProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCalculatedAttributesForProfile", "Required field: DomainName, must not be empty");
+    return ListCalculatedAttributesForProfileOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.ProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListCalculatedAttributesForProfile", "Required field: ProfileId, is not set");
     return ListCalculatedAttributesForProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileId]", false));
+  }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCalculatedAttributesForProfile", "Required field: ProfileId, must not be empty");
+    return ListCalculatedAttributesForProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2081,6 +2828,12 @@ ListDomainLayoutsOutcome CustomerProfilesClient::ListDomainLayouts(const ListDom
     return ListDomainLayoutsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDomainLayouts", "Required field: DomainName, must not be empty");
+    return ListDomainLayoutsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2099,6 +2852,12 @@ ListDomainObjectTypesOutcome CustomerProfilesClient::ListDomainObjectTypes(const
     AWS_LOGSTREAM_ERROR("ListDomainObjectTypes", "Required field: DomainName, is not set");
     return ListDomainObjectTypesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDomainObjectTypes", "Required field: DomainName, must not be empty");
+    return ListDomainObjectTypesOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2119,6 +2878,12 @@ ListDomainReplicaDefinitionsOutcome CustomerProfilesClient::ListDomainReplicaDef
     AWS_LOGSTREAM_ERROR("ListDomainReplicaDefinitions", "Required field: DomainName, is not set");
     return ListDomainReplicaDefinitionsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDomainReplicaDefinitions", "Required field: DomainName, must not be empty");
+    return ListDomainReplicaDefinitionsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2149,6 +2914,12 @@ ListEventStreamsOutcome CustomerProfilesClient::ListEventStreams(const ListEvent
     return ListEventStreamsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEventStreams", "Required field: DomainName, must not be empty");
+    return ListEventStreamsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2167,6 +2938,12 @@ ListEventTriggersOutcome CustomerProfilesClient::ListEventTriggers(const ListEve
     AWS_LOGSTREAM_ERROR("ListEventTriggers", "Required field: DomainName, is not set");
     return ListEventTriggersOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEventTriggers", "Required field: DomainName, must not be empty");
+    return ListEventTriggersOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2188,6 +2965,12 @@ ListIdentityResolutionJobsOutcome CustomerProfilesClient::ListIdentityResolution
     return ListIdentityResolutionJobsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIdentityResolutionJobs", "Required field: DomainName, must not be empty");
+    return ListIdentityResolutionJobsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2206,6 +2989,12 @@ ListIntegrationsOutcome CustomerProfilesClient::ListIntegrations(const ListInteg
     AWS_LOGSTREAM_ERROR("ListIntegrations", "Required field: DomainName, is not set");
     return ListIntegrationsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIntegrations", "Required field: DomainName, must not be empty");
+    return ListIntegrationsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2238,15 +3027,33 @@ ListObjectTypeAttributeValuesOutcome CustomerProfilesClient::ListObjectTypeAttri
     return ListObjectTypeAttributeValuesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListObjectTypeAttributeValues", "Required field: DomainName, must not be empty");
+    return ListObjectTypeAttributeValuesOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.ObjectTypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListObjectTypeAttributeValues", "Required field: ObjectTypeName, is not set");
     return ListObjectTypeAttributeValuesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ObjectTypeName]", false));
   }
+  if (request.GetObjectTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListObjectTypeAttributeValues", "Required field: ObjectTypeName, must not be empty");
+    return ListObjectTypeAttributeValuesOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ObjectTypeName] must not be empty", false));
+  }
   if (!request.AttributeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListObjectTypeAttributeValues", "Required field: AttributeName, is not set");
     return ListObjectTypeAttributeValuesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttributeName]", false));
+  }
+  if (request.GetAttributeName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListObjectTypeAttributeValues", "Required field: AttributeName, must not be empty");
+    return ListObjectTypeAttributeValuesOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [AttributeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2271,10 +3078,22 @@ ListObjectTypeAttributesOutcome CustomerProfilesClient::ListObjectTypeAttributes
     return ListObjectTypeAttributesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListObjectTypeAttributes", "Required field: DomainName, must not be empty");
+    return ListObjectTypeAttributesOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.ObjectTypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListObjectTypeAttributes", "Required field: ObjectTypeName, is not set");
     return ListObjectTypeAttributesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ObjectTypeName]", false));
+  }
+  if (request.GetObjectTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListObjectTypeAttributes", "Required field: ObjectTypeName, must not be empty");
+    return ListObjectTypeAttributesOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ObjectTypeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2298,10 +3117,22 @@ ListProfileAttributeValuesOutcome CustomerProfilesClient::ListProfileAttributeVa
     return ListProfileAttributeValuesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProfileAttributeValues", "Required field: DomainName, must not be empty");
+    return ListProfileAttributeValuesOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.AttributeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListProfileAttributeValues", "Required field: AttributeName, is not set");
     return ListProfileAttributeValuesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttributeName]", false));
+  }
+  if (request.GetAttributeName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProfileAttributeValues", "Required field: AttributeName, must not be empty");
+    return ListProfileAttributeValuesOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [AttributeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2323,6 +3154,12 @@ ListProfileHistoryRecordsOutcome CustomerProfilesClient::ListProfileHistoryRecor
     AWS_LOGSTREAM_ERROR("ListProfileHistoryRecords", "Required field: DomainName, is not set");
     return ListProfileHistoryRecordsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProfileHistoryRecords", "Required field: DomainName, must not be empty");
+    return ListProfileHistoryRecordsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2355,6 +3192,12 @@ ListProfileObjectTypesOutcome CustomerProfilesClient::ListProfileObjectTypes(con
     return ListProfileObjectTypesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProfileObjectTypes", "Required field: DomainName, must not be empty");
+    return ListProfileObjectTypesOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2374,6 +3217,12 @@ ListProfileObjectsOutcome CustomerProfilesClient::ListProfileObjects(const ListP
     return ListProfileObjectsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProfileObjects", "Required field: DomainName, must not be empty");
+    return ListProfileObjectsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2392,6 +3241,12 @@ ListRecommenderFiltersOutcome CustomerProfilesClient::ListRecommenderFilters(con
     AWS_LOGSTREAM_ERROR("ListRecommenderFilters", "Required field: DomainName, is not set");
     return ListRecommenderFiltersOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecommenderFilters", "Required field: DomainName, must not be empty");
+    return ListRecommenderFiltersOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2423,6 +3278,12 @@ ListRecommenderSchemasOutcome CustomerProfilesClient::ListRecommenderSchemas(con
     return ListRecommenderSchemasOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecommenderSchemas", "Required field: DomainName, must not be empty");
+    return ListRecommenderSchemasOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2441,6 +3302,12 @@ ListRecommendersOutcome CustomerProfilesClient::ListRecommenders(const ListRecom
     AWS_LOGSTREAM_ERROR("ListRecommenders", "Required field: DomainName, is not set");
     return ListRecommendersOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecommenders", "Required field: DomainName, must not be empty");
+    return ListRecommendersOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2461,6 +3328,12 @@ ListRuleBasedMatchesOutcome CustomerProfilesClient::ListRuleBasedMatches(const L
     return ListRuleBasedMatchesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRuleBasedMatches", "Required field: DomainName, must not be empty");
+    return ListRuleBasedMatchesOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2479,6 +3352,12 @@ ListSegmentDefinitionsOutcome CustomerProfilesClient::ListSegmentDefinitions(con
     AWS_LOGSTREAM_ERROR("ListSegmentDefinitions", "Required field: DomainName, is not set");
     return ListSegmentDefinitionsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSegmentDefinitions", "Required field: DomainName, must not be empty");
+    return ListSegmentDefinitionsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2500,10 +3379,22 @@ ListSegmentSubscriptionEventsOutcome CustomerProfilesClient::ListSegmentSubscrip
     return ListSegmentSubscriptionEventsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSegmentSubscriptionEvents", "Required field: DomainName, must not be empty");
+    return ListSegmentSubscriptionEventsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.SegmentDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSegmentSubscriptionEvents", "Required field: SegmentDefinitionName, is not set");
     return ListSegmentSubscriptionEventsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SegmentDefinitionName]", false));
+  }
+  if (request.GetSegmentDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSegmentSubscriptionEvents", "Required field: SegmentDefinitionName, must not be empty");
+    return ListSegmentSubscriptionEventsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [SegmentDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2526,6 +3417,12 @@ ListTagsForResourceOutcome CustomerProfilesClient::ListTagsForResource(const Lis
     return ListTagsForResourceOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2543,6 +3440,12 @@ ListUploadJobsOutcome CustomerProfilesClient::ListUploadJobs(const ListUploadJob
     AWS_LOGSTREAM_ERROR("ListUploadJobs", "Required field: DomainName, is not set");
     return ListUploadJobsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUploadJobs", "Required field: DomainName, must not be empty");
+    return ListUploadJobsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2562,6 +3465,12 @@ ListWorkflowsOutcome CustomerProfilesClient::ListWorkflows(const ListWorkflowsRe
     return ListWorkflowsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkflows", "Required field: DomainName, must not be empty");
+    return ListWorkflowsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2579,6 +3488,12 @@ MergeProfilesOutcome CustomerProfilesClient::MergeProfiles(const MergeProfilesRe
     AWS_LOGSTREAM_ERROR("MergeProfiles", "Required field: DomainName, is not set");
     return MergeProfilesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("MergeProfiles", "Required field: DomainName, must not be empty");
+    return MergeProfilesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2598,10 +3513,22 @@ PutDomainObjectTypeOutcome CustomerProfilesClient::PutDomainObjectType(const Put
     return PutDomainObjectTypeOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutDomainObjectType", "Required field: DomainName, must not be empty");
+    return PutDomainObjectTypeOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.ObjectTypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutDomainObjectType", "Required field: ObjectTypeName, is not set");
     return PutDomainObjectTypeOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ObjectTypeName]", false));
+  }
+  if (request.GetObjectTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutDomainObjectType", "Required field: ObjectTypeName, must not be empty");
+    return PutDomainObjectTypeOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ObjectTypeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2623,6 +3550,12 @@ PutIntegrationOutcome CustomerProfilesClient::PutIntegration(const PutIntegratio
     return PutIntegrationOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutIntegration", "Required field: DomainName, must not be empty");
+    return PutIntegrationOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2640,6 +3573,12 @@ PutIntentDefinitionOutcome CustomerProfilesClient::PutIntentDefinition(const Put
     AWS_LOGSTREAM_ERROR("PutIntentDefinition", "Required field: DomainName, is not set");
     return PutIntentDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutIntentDefinition", "Required field: DomainName, must not be empty");
+    return PutIntentDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
   if (!request.IntentDomainHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutIntentDefinition", "Required field: IntentDomain, is not set");
@@ -2666,6 +3605,12 @@ PutProfileObjectOutcome CustomerProfilesClient::PutProfileObject(const PutProfil
     return PutProfileObjectOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutProfileObject", "Required field: DomainName, must not be empty");
+    return PutProfileObjectOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2685,10 +3630,22 @@ PutProfileObjectTypeOutcome CustomerProfilesClient::PutProfileObjectType(const P
     return PutProfileObjectTypeOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutProfileObjectType", "Required field: DomainName, must not be empty");
+    return PutProfileObjectTypeOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.ObjectTypeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutProfileObjectType", "Required field: ObjectTypeName, is not set");
     return PutProfileObjectTypeOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ObjectTypeName]", false));
+  }
+  if (request.GetObjectTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutProfileObjectType", "Required field: ObjectTypeName, must not be empty");
+    return PutProfileObjectTypeOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ObjectTypeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2710,10 +3667,22 @@ PutSegmentSubscriptionOutcome CustomerProfilesClient::PutSegmentSubscription(con
     return PutSegmentSubscriptionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutSegmentSubscription", "Required field: DomainName, must not be empty");
+    return PutSegmentSubscriptionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.SegmentDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutSegmentSubscription", "Required field: SegmentDefinitionName, is not set");
     return PutSegmentSubscriptionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SegmentDefinitionName]", false));
+  }
+  if (request.GetSegmentDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutSegmentSubscription", "Required field: SegmentDefinitionName, must not be empty");
+    return PutSegmentSubscriptionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [SegmentDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2736,6 +3705,12 @@ SearchProfilesOutcome CustomerProfilesClient::SearchProfiles(const SearchProfile
     return SearchProfilesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchProfiles", "Required field: DomainName, must not be empty");
+    return SearchProfilesOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2753,6 +3728,12 @@ SearchRecommendationsOutcome CustomerProfilesClient::SearchRecommendations(const
     AWS_LOGSTREAM_ERROR("SearchRecommendations", "Required field: DomainName, is not set");
     return SearchRecommendationsOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchRecommendations", "Required field: DomainName, must not be empty");
+    return SearchRecommendationsOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2773,10 +3754,22 @@ StartRecommenderOutcome CustomerProfilesClient::StartRecommender(const StartReco
     return StartRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartRecommender", "Required field: DomainName, must not be empty");
+    return StartRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RecommenderNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartRecommender", "Required field: RecommenderName, is not set");
     return StartRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommenderName]", false));
+  }
+  if (request.GetRecommenderName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartRecommender", "Required field: RecommenderName, must not be empty");
+    return StartRecommenderOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [RecommenderName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2799,10 +3792,21 @@ StartUploadJobOutcome CustomerProfilesClient::StartUploadJob(const StartUploadJo
     return StartUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartUploadJob", "Required field: DomainName, must not be empty");
+    return StartUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [DomainName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartUploadJob", "Required field: JobId, is not set");
     return StartUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartUploadJob", "Required field: JobId, must not be empty");
+    return StartUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2823,10 +3827,22 @@ StopRecommenderOutcome CustomerProfilesClient::StopRecommender(const StopRecomme
     return StopRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopRecommender", "Required field: DomainName, must not be empty");
+    return StopRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RecommenderNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopRecommender", "Required field: RecommenderName, is not set");
     return StopRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommenderName]", false));
+  }
+  if (request.GetRecommenderName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopRecommender", "Required field: RecommenderName, must not be empty");
+    return StopRecommenderOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [RecommenderName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2849,10 +3865,21 @@ StopUploadJobOutcome CustomerProfilesClient::StopUploadJob(const StopUploadJobRe
     return StopUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopUploadJob", "Required field: DomainName, must not be empty");
+    return StopUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [DomainName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopUploadJob", "Required field: JobId, is not set");
     return StopUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopUploadJob", "Required field: JobId, must not be empty");
+    return StopUploadJobOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2874,6 +3901,12 @@ TagResourceOutcome CustomerProfilesClient::TagResource(const TagResourceRequest&
     return TagResourceOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2890,6 +3923,12 @@ UntagResourceOutcome CustomerProfilesClient::UntagResource(const UntagResourceRe
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -2914,10 +3953,22 @@ UpdateCalculatedAttributeDefinitionOutcome CustomerProfilesClient::UpdateCalcula
     return UpdateCalculatedAttributeDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCalculatedAttributeDefinition", "Required field: DomainName, must not be empty");
+    return UpdateCalculatedAttributeDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.CalculatedAttributeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateCalculatedAttributeDefinition", "Required field: CalculatedAttributeName, is not set");
     return UpdateCalculatedAttributeDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculatedAttributeName]", false));
+  }
+  if (request.GetCalculatedAttributeName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCalculatedAttributeDefinition", "Required field: CalculatedAttributeName, must not be empty");
+    return UpdateCalculatedAttributeDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [CalculatedAttributeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2939,6 +3990,12 @@ UpdateDomainOutcome CustomerProfilesClient::UpdateDomain(const UpdateDomainReque
     return UpdateDomainOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomain", "Required field: DomainName, must not be empty");
+    return UpdateDomainOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2956,10 +4013,22 @@ UpdateDomainLayoutOutcome CustomerProfilesClient::UpdateDomainLayout(const Updat
     return UpdateDomainLayoutOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainLayout", "Required field: DomainName, must not be empty");
+    return UpdateDomainLayoutOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DomainName] must not be empty", false));
+  }
   if (!request.LayoutDefinitionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDomainLayout", "Required field: LayoutDefinitionName, is not set");
     return UpdateDomainLayoutOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LayoutDefinitionName]", false));
+  }
+  if (request.GetLayoutDefinitionName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainLayout", "Required field: LayoutDefinitionName, must not be empty");
+    return UpdateDomainLayoutOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [LayoutDefinitionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2982,10 +4051,21 @@ UpdateDomainReplicaDefinitionOutcome CustomerProfilesClient::UpdateDomainReplica
     return UpdateDomainReplicaDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainReplicaDefinition", "Required field: DomainName, must not be empty");
+    return UpdateDomainReplicaDefinitionOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RegionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDomainReplicaDefinition", "Required field: Region, is not set");
     return UpdateDomainReplicaDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Region]", false));
+  }
+  if (request.GetRegion().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainReplicaDefinition", "Required field: Region, must not be empty");
+    return UpdateDomainReplicaDefinitionOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
+        CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Region] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3007,10 +4087,22 @@ UpdateEventTriggerOutcome CustomerProfilesClient::UpdateEventTrigger(const Updat
     return UpdateEventTriggerOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEventTrigger", "Required field: DomainName, must not be empty");
+    return UpdateEventTriggerOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DomainName] must not be empty", false));
+  }
   if (!request.EventTriggerNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateEventTrigger", "Required field: EventTriggerName, is not set");
     return UpdateEventTriggerOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EventTriggerName]", false));
+  }
+  if (request.GetEventTriggerName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEventTrigger", "Required field: EventTriggerName, must not be empty");
+    return UpdateEventTriggerOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EventTriggerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3032,6 +4124,12 @@ UpdateProfileOutcome CustomerProfilesClient::UpdateProfile(const UpdateProfileRe
     return UpdateProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProfile", "Required field: DomainName, must not be empty");
+    return UpdateProfileOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3050,10 +4148,22 @@ UpdateRecommenderOutcome CustomerProfilesClient::UpdateRecommender(const UpdateR
     return UpdateRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecommender", "Required field: DomainName, must not be empty");
+    return UpdateRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [DomainName] must not be empty", false));
+  }
   if (!request.RecommenderNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRecommender", "Required field: RecommenderName, is not set");
     return UpdateRecommenderOutcome(Aws::Client::AWSError<CustomerProfilesErrors>(
         CustomerProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommenderName]", false));
+  }
+  if (request.GetRecommenderName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecommender", "Required field: RecommenderName, must not be empty");
+    return UpdateRecommenderOutcome(
+        Aws::Client::AWSError<CustomerProfilesErrors>(CustomerProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [RecommenderName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

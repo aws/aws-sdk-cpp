@@ -182,10 +182,20 @@ CreateDevEnvironmentOutcome CodeCatalystClient::CreateDevEnvironment(const Creat
     return CreateDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDevEnvironment", "Required field: SpaceName, must not be empty");
+    return CreateDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateDevEnvironment", "Required field: ProjectName, is not set");
     return CreateDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ProjectName]", false));
+  }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDevEnvironment", "Required field: ProjectName, must not be empty");
+    return CreateDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -208,6 +218,11 @@ CreateProjectOutcome CodeCatalystClient::CreateProject(const CreateProjectReques
     return CreateProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProject", "Required field: SpaceName, must not be empty");
+    return CreateProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -226,15 +241,30 @@ CreateSourceRepositoryOutcome CodeCatalystClient::CreateSourceRepository(const C
     return CreateSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSourceRepository", "Required field: SpaceName, must not be empty");
+    return CreateSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSourceRepository", "Required field: ProjectName, is not set");
     return CreateSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectName]", false));
   }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSourceRepository", "Required field: ProjectName, must not be empty");
+    return CreateSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSourceRepository", "Required field: Name, is not set");
     return CreateSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSourceRepository", "Required field: Name, must not be empty");
+    return CreateSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -259,20 +289,41 @@ CreateSourceRepositoryBranchOutcome CodeCatalystClient::CreateSourceRepositoryBr
     return CreateSourceRepositoryBranchOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSourceRepositoryBranch", "Required field: SpaceName, must not be empty");
+    return CreateSourceRepositoryBranchOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSourceRepositoryBranch", "Required field: ProjectName, is not set");
     return CreateSourceRepositoryBranchOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectName]", false));
+  }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSourceRepositoryBranch", "Required field: ProjectName, must not be empty");
+    return CreateSourceRepositoryBranchOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
   }
   if (!request.SourceRepositoryNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSourceRepositoryBranch", "Required field: SourceRepositoryName, is not set");
     return CreateSourceRepositoryBranchOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SourceRepositoryName]", false));
   }
+  if (request.GetSourceRepositoryName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSourceRepositoryBranch", "Required field: SourceRepositoryName, must not be empty");
+    return CreateSourceRepositoryBranchOutcome(
+        Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [SourceRepositoryName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSourceRepositoryBranch", "Required field: Name, is not set");
     return CreateSourceRepositoryBranchOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSourceRepositoryBranch", "Required field: Name, must not be empty");
+    return CreateSourceRepositoryBranchOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -298,6 +349,11 @@ DeleteAccessTokenOutcome CodeCatalystClient::DeleteAccessToken(const DeleteAcces
     return DeleteAccessTokenOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessToken", "Required field: Id, must not be empty");
+    return DeleteAccessTokenOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -316,15 +372,30 @@ DeleteDevEnvironmentOutcome CodeCatalystClient::DeleteDevEnvironment(const Delet
     return DeleteDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDevEnvironment", "Required field: SpaceName, must not be empty");
+    return DeleteDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDevEnvironment", "Required field: ProjectName, is not set");
     return DeleteDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ProjectName]", false));
   }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDevEnvironment", "Required field: ProjectName, must not be empty");
+    return DeleteDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDevEnvironment", "Required field: Id, is not set");
     return DeleteDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDevEnvironment", "Required field: Id, must not be empty");
+    return DeleteDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -348,10 +419,20 @@ DeleteProjectOutcome CodeCatalystClient::DeleteProject(const DeleteProjectReques
     return DeleteProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProject", "Required field: SpaceName, must not be empty");
+    return DeleteProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProject", "Required field: Name, is not set");
     return DeleteProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProject", "Required field: Name, must not be empty");
+    return DeleteProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -372,15 +453,30 @@ DeleteSourceRepositoryOutcome CodeCatalystClient::DeleteSourceRepository(const D
     return DeleteSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSourceRepository", "Required field: SpaceName, must not be empty");
+    return DeleteSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSourceRepository", "Required field: ProjectName, is not set");
     return DeleteSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectName]", false));
   }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSourceRepository", "Required field: ProjectName, must not be empty");
+    return DeleteSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSourceRepository", "Required field: Name, is not set");
     return DeleteSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSourceRepository", "Required field: Name, must not be empty");
+    return DeleteSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -404,6 +500,11 @@ DeleteSpaceOutcome CodeCatalystClient::DeleteSpace(const DeleteSpaceRequest& req
     return DeleteSpaceOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSpace", "Required field: Name, must not be empty");
+    return DeleteSpaceOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -421,15 +522,30 @@ GetDevEnvironmentOutcome CodeCatalystClient::GetDevEnvironment(const GetDevEnvir
     return GetDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDevEnvironment", "Required field: SpaceName, must not be empty");
+    return GetDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDevEnvironment", "Required field: ProjectName, is not set");
     return GetDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ProjectName]", false));
   }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDevEnvironment", "Required field: ProjectName, must not be empty");
+    return GetDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDevEnvironment", "Required field: Id, is not set");
     return GetDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDevEnvironment", "Required field: Id, must not be empty");
+    return GetDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -453,10 +569,20 @@ GetProjectOutcome CodeCatalystClient::GetProject(const GetProjectRequest& reques
     return GetProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProject", "Required field: SpaceName, must not be empty");
+    return GetProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProject", "Required field: Name, is not set");
     return GetProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProject", "Required field: Name, must not be empty");
+    return GetProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -477,15 +603,30 @@ GetSourceRepositoryOutcome CodeCatalystClient::GetSourceRepository(const GetSour
     return GetSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSourceRepository", "Required field: SpaceName, must not be empty");
+    return GetSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSourceRepository", "Required field: ProjectName, is not set");
     return GetSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ProjectName]", false));
   }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSourceRepository", "Required field: ProjectName, must not be empty");
+    return GetSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSourceRepository", "Required field: Name, is not set");
     return GetSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSourceRepository", "Required field: Name, must not be empty");
+    return GetSourceRepositoryOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -510,15 +651,31 @@ GetSourceRepositoryCloneUrlsOutcome CodeCatalystClient::GetSourceRepositoryClone
     return GetSourceRepositoryCloneUrlsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSourceRepositoryCloneUrls", "Required field: SpaceName, must not be empty");
+    return GetSourceRepositoryCloneUrlsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSourceRepositoryCloneUrls", "Required field: ProjectName, is not set");
     return GetSourceRepositoryCloneUrlsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectName]", false));
   }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSourceRepositoryCloneUrls", "Required field: ProjectName, must not be empty");
+    return GetSourceRepositoryCloneUrlsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
+  }
   if (!request.SourceRepositoryNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSourceRepositoryCloneUrls", "Required field: SourceRepositoryName, is not set");
     return GetSourceRepositoryCloneUrlsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SourceRepositoryName]", false));
+  }
+  if (request.GetSourceRepositoryName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSourceRepositoryCloneUrls", "Required field: SourceRepositoryName, must not be empty");
+    return GetSourceRepositoryCloneUrlsOutcome(
+        Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [SourceRepositoryName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -543,6 +700,11 @@ GetSpaceOutcome CodeCatalystClient::GetSpace(const GetSpaceRequest& request) con
     return GetSpaceOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSpace", "Required field: Name, must not be empty");
+    return GetSpaceOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -559,6 +721,11 @@ GetSubscriptionOutcome CodeCatalystClient::GetSubscription(const GetSubscription
     AWS_LOGSTREAM_ERROR("GetSubscription", "Required field: SpaceName, is not set");
     return GetSubscriptionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [SpaceName]", false));
+  }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscription", "Required field: SpaceName, must not be empty");
+    return GetSubscriptionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -589,15 +756,30 @@ GetWorkflowOutcome CodeCatalystClient::GetWorkflow(const GetWorkflowRequest& req
     return GetWorkflowOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflow", "Required field: SpaceName, must not be empty");
+    return GetWorkflowOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWorkflow", "Required field: Id, is not set");
     return GetWorkflowOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflow", "Required field: Id, must not be empty");
+    return GetWorkflowOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWorkflow", "Required field: ProjectName, is not set");
     return GetWorkflowOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ProjectName]", false));
+  }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflow", "Required field: ProjectName, must not be empty");
+    return GetWorkflowOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -620,15 +802,30 @@ GetWorkflowRunOutcome CodeCatalystClient::GetWorkflowRun(const GetWorkflowRunReq
     return GetWorkflowRunOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflowRun", "Required field: SpaceName, must not be empty");
+    return GetWorkflowRunOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWorkflowRun", "Required field: Id, is not set");
     return GetWorkflowRunOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflowRun", "Required field: Id, must not be empty");
+    return GetWorkflowRunOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWorkflowRun", "Required field: ProjectName, is not set");
     return GetWorkflowRunOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProjectName]", false));
+  }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflowRun", "Required field: ProjectName, must not be empty");
+    return GetWorkflowRunOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -662,15 +859,31 @@ ListDevEnvironmentSessionsOutcome CodeCatalystClient::ListDevEnvironmentSessions
     return ListDevEnvironmentSessionsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDevEnvironmentSessions", "Required field: SpaceName, must not be empty");
+    return ListDevEnvironmentSessionsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDevEnvironmentSessions", "Required field: ProjectName, is not set");
     return ListDevEnvironmentSessionsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectName]", false));
   }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDevEnvironmentSessions", "Required field: ProjectName, must not be empty");
+    return ListDevEnvironmentSessionsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
+  }
   if (!request.DevEnvironmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDevEnvironmentSessions", "Required field: DevEnvironmentId, is not set");
     return ListDevEnvironmentSessionsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DevEnvironmentId]", false));
+  }
+  if (request.GetDevEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDevEnvironmentSessions", "Required field: DevEnvironmentId, must not be empty");
+    return ListDevEnvironmentSessionsOutcome(
+        Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [DevEnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -695,6 +908,11 @@ ListDevEnvironmentsOutcome CodeCatalystClient::ListDevEnvironments(const ListDev
     return ListDevEnvironmentsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDevEnvironments", "Required field: SpaceName, must not be empty");
+    return ListDevEnvironmentsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -714,6 +932,11 @@ ListEventLogsOutcome CodeCatalystClient::ListEventLogs(const ListEventLogsReques
     return ListEventLogsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEventLogs", "Required field: SpaceName, must not be empty");
+    return ListEventLogsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -731,6 +954,11 @@ ListProjectsOutcome CodeCatalystClient::ListProjects(const ListProjectsRequest& 
     AWS_LOGSTREAM_ERROR("ListProjects", "Required field: SpaceName, is not set");
     return ListProjectsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SpaceName]", false));
+  }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProjects", "Required field: SpaceName, must not be empty");
+    return ListProjectsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -750,10 +978,20 @@ ListSourceRepositoriesOutcome CodeCatalystClient::ListSourceRepositories(const L
     return ListSourceRepositoriesOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSourceRepositories", "Required field: SpaceName, must not be empty");
+    return ListSourceRepositoriesOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSourceRepositories", "Required field: ProjectName, is not set");
     return ListSourceRepositoriesOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectName]", false));
+  }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSourceRepositories", "Required field: ProjectName, must not be empty");
+    return ListSourceRepositoriesOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -777,15 +1015,31 @@ ListSourceRepositoryBranchesOutcome CodeCatalystClient::ListSourceRepositoryBran
     return ListSourceRepositoryBranchesOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSourceRepositoryBranches", "Required field: SpaceName, must not be empty");
+    return ListSourceRepositoryBranchesOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSourceRepositoryBranches", "Required field: ProjectName, is not set");
     return ListSourceRepositoryBranchesOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectName]", false));
   }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSourceRepositoryBranches", "Required field: ProjectName, must not be empty");
+    return ListSourceRepositoryBranchesOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
+  }
   if (!request.SourceRepositoryNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSourceRepositoryBranches", "Required field: SourceRepositoryName, is not set");
     return ListSourceRepositoryBranchesOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SourceRepositoryName]", false));
+  }
+  if (request.GetSourceRepositoryName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSourceRepositoryBranches", "Required field: SourceRepositoryName, must not be empty");
+    return ListSourceRepositoryBranchesOutcome(
+        Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [SourceRepositoryName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -820,10 +1074,20 @@ ListWorkflowRunsOutcome CodeCatalystClient::ListWorkflowRuns(const ListWorkflowR
     return ListWorkflowRunsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkflowRuns", "Required field: SpaceName, must not be empty");
+    return ListWorkflowRunsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListWorkflowRuns", "Required field: ProjectName, is not set");
     return ListWorkflowRunsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ProjectName]", false));
+  }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkflowRuns", "Required field: ProjectName, must not be empty");
+    return ListWorkflowRunsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -846,10 +1110,20 @@ ListWorkflowsOutcome CodeCatalystClient::ListWorkflows(const ListWorkflowsReques
     return ListWorkflowsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkflows", "Required field: SpaceName, must not be empty");
+    return ListWorkflowsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListWorkflows", "Required field: ProjectName, is not set");
     return ListWorkflowsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ProjectName]", false));
+  }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkflows", "Required field: ProjectName, must not be empty");
+    return ListWorkflowsOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -871,15 +1145,30 @@ StartDevEnvironmentOutcome CodeCatalystClient::StartDevEnvironment(const StartDe
     return StartDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDevEnvironment", "Required field: SpaceName, must not be empty");
+    return StartDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartDevEnvironment", "Required field: ProjectName, is not set");
     return StartDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ProjectName]", false));
   }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDevEnvironment", "Required field: ProjectName, must not be empty");
+    return StartDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartDevEnvironment", "Required field: Id, is not set");
     return StartDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDevEnvironment", "Required field: Id, must not be empty");
+    return StartDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -904,15 +1193,30 @@ StartDevEnvironmentSessionOutcome CodeCatalystClient::StartDevEnvironmentSession
     return StartDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDevEnvironmentSession", "Required field: SpaceName, must not be empty");
+    return StartDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartDevEnvironmentSession", "Required field: ProjectName, is not set");
     return StartDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectName]", false));
   }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDevEnvironmentSession", "Required field: ProjectName, must not be empty");
+    return StartDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartDevEnvironmentSession", "Required field: Id, is not set");
     return StartDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDevEnvironmentSession", "Required field: Id, must not be empty");
+    return StartDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -937,10 +1241,20 @@ StartWorkflowRunOutcome CodeCatalystClient::StartWorkflowRun(const StartWorkflow
     return StartWorkflowRunOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartWorkflowRun", "Required field: SpaceName, must not be empty");
+    return StartWorkflowRunOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartWorkflowRun", "Required field: ProjectName, is not set");
     return StartWorkflowRunOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ProjectName]", false));
+  }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartWorkflowRun", "Required field: ProjectName, must not be empty");
+    return StartWorkflowRunOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
   }
   if (!request.WorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartWorkflowRun", "Required field: WorkflowId, is not set");
@@ -968,15 +1282,30 @@ StopDevEnvironmentOutcome CodeCatalystClient::StopDevEnvironment(const StopDevEn
     return StopDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDevEnvironment", "Required field: SpaceName, must not be empty");
+    return StopDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopDevEnvironment", "Required field: ProjectName, is not set");
     return StopDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ProjectName]", false));
   }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDevEnvironment", "Required field: ProjectName, must not be empty");
+    return StopDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopDevEnvironment", "Required field: Id, is not set");
     return StopDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDevEnvironment", "Required field: Id, must not be empty");
+    return StopDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1001,20 +1330,40 @@ StopDevEnvironmentSessionOutcome CodeCatalystClient::StopDevEnvironmentSession(c
     return StopDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDevEnvironmentSession", "Required field: SpaceName, must not be empty");
+    return StopDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopDevEnvironmentSession", "Required field: ProjectName, is not set");
     return StopDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectName]", false));
+  }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDevEnvironmentSession", "Required field: ProjectName, must not be empty");
+    return StopDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
   }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopDevEnvironmentSession", "Required field: Id, is not set");
     return StopDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDevEnvironmentSession", "Required field: Id, must not be empty");
+    return StopDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopDevEnvironmentSession", "Required field: SessionId, is not set");
     return StopDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
         CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDevEnvironmentSession", "Required field: SessionId, must not be empty");
+    return StopDevEnvironmentSessionOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1040,15 +1389,30 @@ UpdateDevEnvironmentOutcome CodeCatalystClient::UpdateDevEnvironment(const Updat
     return UpdateDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDevEnvironment", "Required field: SpaceName, must not be empty");
+    return UpdateDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.ProjectNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDevEnvironment", "Required field: ProjectName, is not set");
     return UpdateDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ProjectName]", false));
   }
+  if (request.GetProjectName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDevEnvironment", "Required field: ProjectName, must not be empty");
+    return UpdateDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDevEnvironment", "Required field: Id, is not set");
     return UpdateDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDevEnvironment", "Required field: Id, must not be empty");
+    return UpdateDevEnvironmentOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1072,10 +1436,20 @@ UpdateProjectOutcome CodeCatalystClient::UpdateProject(const UpdateProjectReques
     return UpdateProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SpaceName]", false));
   }
+  if (request.GetSpaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProject", "Required field: SpaceName, must not be empty");
+    return UpdateProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateProject", "Required field: Name, is not set");
     return UpdateProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProject", "Required field: Name, must not be empty");
+    return UpdateProjectOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1095,6 +1469,11 @@ UpdateSpaceOutcome CodeCatalystClient::UpdateSpace(const UpdateSpaceRequest& req
     AWS_LOGSTREAM_ERROR("UpdateSpace", "Required field: Name, is not set");
     return UpdateSpaceOutcome(Aws::Client::AWSError<CodeCatalystErrors>(CodeCatalystErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSpace", "Required field: Name, must not be empty");
+    return UpdateSpaceOutcome(Aws::Client::AWSError<CodeCatalystErrors>(
+        CodeCatalystErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

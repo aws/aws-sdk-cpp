@@ -251,6 +251,11 @@ CreateConfigurationProfileOutcome AppConfigClient::CreateConfigurationProfile(co
     return CreateConfigurationProfileOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateConfigurationProfile", "Required field: ApplicationId, must not be empty");
+    return CreateConfigurationProfileOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -281,6 +286,11 @@ CreateEnvironmentOutcome AppConfigClient::CreateEnvironment(const CreateEnvironm
     return CreateEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateEnvironment", "Required field: ApplicationId, must not be empty");
+    return CreateEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -299,6 +309,12 @@ CreateExperimentDefinitionOutcome AppConfigClient::CreateExperimentDefinition(co
     AWS_LOGSTREAM_ERROR("CreateExperimentDefinition", "Required field: ApplicationIdentifier, is not set");
     return CreateExperimentDefinitionOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
+  }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateExperimentDefinition", "Required field: ApplicationIdentifier, must not be empty");
+    return CreateExperimentDefinitionOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ApplicationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -344,10 +360,21 @@ CreateHostedConfigurationVersionOutcome AppConfigClient::CreateHostedConfigurati
     return CreateHostedConfigurationVersionOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateHostedConfigurationVersion", "Required field: ApplicationId, must not be empty");
+    return CreateHostedConfigurationVersionOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ConfigurationProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateHostedConfigurationVersion", "Required field: ConfigurationProfileId, is not set");
     return CreateHostedConfigurationVersionOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfigurationProfileId]", false));
+  }
+  if (request.GetConfigurationProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateHostedConfigurationVersion", "Required field: ConfigurationProfileId, must not be empty");
+    return CreateHostedConfigurationVersionOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ConfigurationProfileId] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, CreateHostedConfigurationVersion, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -388,6 +415,11 @@ DeleteApplicationOutcome AppConfigClient::DeleteApplication(const DeleteApplicat
     return DeleteApplicationOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: ApplicationId, must not be empty");
+    return DeleteApplicationOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -406,10 +438,21 @@ DeleteConfigurationProfileOutcome AppConfigClient::DeleteConfigurationProfile(co
     return DeleteConfigurationProfileOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfigurationProfile", "Required field: ApplicationId, must not be empty");
+    return DeleteConfigurationProfileOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ConfigurationProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteConfigurationProfile", "Required field: ConfigurationProfileId, is not set");
     return DeleteConfigurationProfileOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfigurationProfileId]", false));
+  }
+  if (request.GetConfigurationProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfigurationProfile", "Required field: ConfigurationProfileId, must not be empty");
+    return DeleteConfigurationProfileOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ConfigurationProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -431,6 +474,12 @@ DeleteDeploymentStrategyOutcome AppConfigClient::DeleteDeploymentStrategy(const 
     return DeleteDeploymentStrategyOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DeploymentStrategyId]", false));
   }
+  if (request.GetDeploymentStrategyId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDeploymentStrategy", "Required field: DeploymentStrategyId, must not be empty");
+    return DeleteDeploymentStrategyOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [DeploymentStrategyId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -449,10 +498,20 @@ DeleteEnvironmentOutcome AppConfigClient::DeleteEnvironment(const DeleteEnvironm
     return DeleteEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [EnvironmentId]", false));
   }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironment", "Required field: EnvironmentId, must not be empty");
+    return DeleteEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentId] must not be empty", false));
+  }
   if (!request.ApplicationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteEnvironment", "Required field: ApplicationId, is not set");
     return DeleteEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironment", "Required field: ApplicationId, must not be empty");
+    return DeleteEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -474,10 +533,22 @@ DeleteExperimentDefinitionOutcome AppConfigClient::DeleteExperimentDefinition(co
     return DeleteExperimentDefinitionOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteExperimentDefinition", "Required field: ApplicationIdentifier, must not be empty");
+    return DeleteExperimentDefinitionOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.ExperimentDefinitionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteExperimentDefinition", "Required field: ExperimentDefinitionIdentifier, is not set");
     return DeleteExperimentDefinitionOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentDefinitionIdentifier]", false));
+  }
+  if (request.GetExperimentDefinitionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteExperimentDefinition", "Required field: ExperimentDefinitionIdentifier, must not be empty");
+    return DeleteExperimentDefinitionOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ExperimentDefinitionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -499,6 +570,12 @@ DeleteExtensionOutcome AppConfigClient::DeleteExtension(const DeleteExtensionReq
     return DeleteExtensionOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ExtensionIdentifier]", false));
   }
+  if (request.GetExtensionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteExtension", "Required field: ExtensionIdentifier, must not be empty");
+    return DeleteExtensionOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ExtensionIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -516,6 +593,12 @@ DeleteExtensionAssociationOutcome AppConfigClient::DeleteExtensionAssociation(co
     AWS_LOGSTREAM_ERROR("DeleteExtensionAssociation", "Required field: ExtensionAssociationId, is not set");
     return DeleteExtensionAssociationOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExtensionAssociationId]", false));
+  }
+  if (request.GetExtensionAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteExtensionAssociation", "Required field: ExtensionAssociationId, must not be empty");
+    return DeleteExtensionAssociationOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ExtensionAssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -536,10 +619,21 @@ DeleteHostedConfigurationVersionOutcome AppConfigClient::DeleteHostedConfigurati
     return DeleteHostedConfigurationVersionOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteHostedConfigurationVersion", "Required field: ApplicationId, must not be empty");
+    return DeleteHostedConfigurationVersionOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ConfigurationProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteHostedConfigurationVersion", "Required field: ConfigurationProfileId, is not set");
     return DeleteHostedConfigurationVersionOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfigurationProfileId]", false));
+  }
+  if (request.GetConfigurationProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteHostedConfigurationVersion", "Required field: ConfigurationProfileId, must not be empty");
+    return DeleteHostedConfigurationVersionOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ConfigurationProfileId] must not be empty", false));
   }
   if (!request.VersionNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteHostedConfigurationVersion", "Required field: VersionNumber, is not set");
@@ -579,6 +673,11 @@ GetApplicationOutcome AppConfigClient::GetApplication(const GetApplicationReques
     return GetApplicationOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplication", "Required field: ApplicationId, must not be empty");
+    return GetApplicationOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -596,10 +695,21 @@ GetConfigurationProfileOutcome AppConfigClient::GetConfigurationProfile(const Ge
     return GetConfigurationProfileOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfigurationProfile", "Required field: ApplicationId, must not be empty");
+    return GetConfigurationProfileOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ConfigurationProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetConfigurationProfile", "Required field: ConfigurationProfileId, is not set");
     return GetConfigurationProfileOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ConfigurationProfileId]", false));
+  }
+  if (request.GetConfigurationProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfigurationProfile", "Required field: ConfigurationProfileId, must not be empty");
+    return GetConfigurationProfileOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ConfigurationProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -621,10 +731,20 @@ GetDeploymentOutcome AppConfigClient::GetDeployment(const GetDeploymentRequest& 
     return GetDeploymentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: ApplicationId, must not be empty");
+    return GetDeploymentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.EnvironmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: EnvironmentId, is not set");
     return GetDeploymentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: EnvironmentId, must not be empty");
+    return GetDeploymentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [EnvironmentId] must not be empty", false));
   }
   if (!request.DeploymentNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: DeploymentNumber, is not set");
@@ -652,6 +772,12 @@ GetDeploymentStrategyOutcome AppConfigClient::GetDeploymentStrategy(const GetDep
     return GetDeploymentStrategyOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DeploymentStrategyId]", false));
   }
+  if (request.GetDeploymentStrategyId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeploymentStrategy", "Required field: DeploymentStrategyId, must not be empty");
+    return GetDeploymentStrategyOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [DeploymentStrategyId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -670,10 +796,20 @@ GetEnvironmentOutcome AppConfigClient::GetEnvironment(const GetEnvironmentReques
     return GetEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironment", "Required field: ApplicationId, must not be empty");
+    return GetEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.EnvironmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEnvironment", "Required field: EnvironmentId, is not set");
     return GetEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironment", "Required field: EnvironmentId, must not be empty");
+    return GetEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -694,10 +830,22 @@ GetExperimentDefinitionOutcome AppConfigClient::GetExperimentDefinition(const Ge
     return GetExperimentDefinitionOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExperimentDefinition", "Required field: ApplicationIdentifier, must not be empty");
+    return GetExperimentDefinitionOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.ExperimentDefinitionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetExperimentDefinition", "Required field: ExperimentDefinitionIdentifier, is not set");
     return GetExperimentDefinitionOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentDefinitionIdentifier]", false));
+  }
+  if (request.GetExperimentDefinitionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExperimentDefinition", "Required field: ExperimentDefinitionIdentifier, must not be empty");
+    return GetExperimentDefinitionOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ExperimentDefinitionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -719,10 +867,22 @@ GetExperimentRunOutcome AppConfigClient::GetExperimentRun(const GetExperimentRun
     return GetExperimentRunOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExperimentRun", "Required field: ApplicationIdentifier, must not be empty");
+    return GetExperimentRunOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.ExperimentDefinitionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetExperimentRun", "Required field: ExperimentDefinitionIdentifier, is not set");
     return GetExperimentRunOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentDefinitionIdentifier]", false));
+  }
+  if (request.GetExperimentDefinitionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExperimentRun", "Required field: ExperimentDefinitionIdentifier, must not be empty");
+    return GetExperimentRunOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ExperimentDefinitionIdentifier] must not be empty", false));
   }
   if (!request.RunHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetExperimentRun", "Required field: Run, is not set");
@@ -751,6 +911,11 @@ GetExtensionOutcome AppConfigClient::GetExtension(const GetExtensionRequest& req
     return GetExtensionOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ExtensionIdentifier]", false));
   }
+  if (request.GetExtensionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExtension", "Required field: ExtensionIdentifier, must not be empty");
+    return GetExtensionOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ExtensionIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -767,6 +932,12 @@ GetExtensionAssociationOutcome AppConfigClient::GetExtensionAssociation(const Ge
     AWS_LOGSTREAM_ERROR("GetExtensionAssociation", "Required field: ExtensionAssociationId, is not set");
     return GetExtensionAssociationOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ExtensionAssociationId]", false));
+  }
+  if (request.GetExtensionAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExtensionAssociation", "Required field: ExtensionAssociationId, must not be empty");
+    return GetExtensionAssociationOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ExtensionAssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -789,10 +960,21 @@ GetHostedConfigurationVersionOutcome AppConfigClient::GetHostedConfigurationVers
     return GetHostedConfigurationVersionOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHostedConfigurationVersion", "Required field: ApplicationId, must not be empty");
+    return GetHostedConfigurationVersionOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ConfigurationProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetHostedConfigurationVersion", "Required field: ConfigurationProfileId, is not set");
     return GetHostedConfigurationVersionOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfigurationProfileId]", false));
+  }
+  if (request.GetConfigurationProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHostedConfigurationVersion", "Required field: ConfigurationProfileId, must not be empty");
+    return GetHostedConfigurationVersionOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ConfigurationProfileId] must not be empty", false));
   }
   if (!request.VersionNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetHostedConfigurationVersion", "Required field: VersionNumber, is not set");
@@ -850,6 +1032,11 @@ ListConfigurationProfilesOutcome AppConfigClient::ListConfigurationProfiles(cons
     return ListConfigurationProfilesOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListConfigurationProfiles", "Required field: ApplicationId, must not be empty");
+    return ListConfigurationProfilesOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -880,10 +1067,20 @@ ListDeploymentsOutcome AppConfigClient::ListDeployments(const ListDeploymentsReq
     return ListDeploymentsOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDeployments", "Required field: ApplicationId, must not be empty");
+    return ListDeploymentsOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.EnvironmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDeployments", "Required field: EnvironmentId, is not set");
     return ListDeploymentsOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDeployments", "Required field: EnvironmentId, must not be empty");
+    return ListDeploymentsOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -905,6 +1102,11 @@ ListEnvironmentsOutcome AppConfigClient::ListEnvironments(const ListEnvironments
     AWS_LOGSTREAM_ERROR("ListEnvironments", "Required field: ApplicationId, is not set");
     return ListEnvironmentsOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEnvironments", "Required field: ApplicationId, must not be empty");
+    return ListEnvironmentsOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -936,10 +1138,22 @@ ListExperimentRunEventsOutcome AppConfigClient::ListExperimentRunEvents(const Li
     return ListExperimentRunEventsOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListExperimentRunEvents", "Required field: ApplicationIdentifier, must not be empty");
+    return ListExperimentRunEventsOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.ExperimentDefinitionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListExperimentRunEvents", "Required field: ExperimentDefinitionIdentifier, is not set");
     return ListExperimentRunEventsOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentDefinitionIdentifier]", false));
+  }
+  if (request.GetExperimentDefinitionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListExperimentRunEvents", "Required field: ExperimentDefinitionIdentifier, must not be empty");
+    return ListExperimentRunEventsOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ExperimentDefinitionIdentifier] must not be empty", false));
   }
   if (!request.RunHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListExperimentRunEvents", "Required field: Run, is not set");
@@ -969,10 +1183,22 @@ ListExperimentRunsOutcome AppConfigClient::ListExperimentRuns(const ListExperime
     return ListExperimentRunsOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListExperimentRuns", "Required field: ApplicationIdentifier, must not be empty");
+    return ListExperimentRunsOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.ExperimentDefinitionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListExperimentRuns", "Required field: ExperimentDefinitionIdentifier, is not set");
     return ListExperimentRunsOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentDefinitionIdentifier]", false));
+  }
+  if (request.GetExperimentDefinitionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListExperimentRuns", "Required field: ExperimentDefinitionIdentifier, must not be empty");
+    return ListExperimentRunsOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ExperimentDefinitionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1017,10 +1243,21 @@ ListHostedConfigurationVersionsOutcome AppConfigClient::ListHostedConfigurationV
     return ListHostedConfigurationVersionsOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListHostedConfigurationVersions", "Required field: ApplicationId, must not be empty");
+    return ListHostedConfigurationVersionsOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ConfigurationProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListHostedConfigurationVersions", "Required field: ConfigurationProfileId, is not set");
     return ListHostedConfigurationVersionsOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfigurationProfileId]", false));
+  }
+  if (request.GetConfigurationProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListHostedConfigurationVersions", "Required field: ConfigurationProfileId, must not be empty");
+    return ListHostedConfigurationVersionsOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ConfigurationProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1043,6 +1280,11 @@ ListTagsForResourceOutcome AppConfigClient::ListTagsForResource(const ListTagsFo
     return ListTagsForResourceOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1061,10 +1303,20 @@ StartDeploymentOutcome AppConfigClient::StartDeployment(const StartDeploymentReq
     return StartDeploymentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDeployment", "Required field: ApplicationId, must not be empty");
+    return StartDeploymentOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.EnvironmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartDeployment", "Required field: EnvironmentId, is not set");
     return StartDeploymentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDeployment", "Required field: EnvironmentId, must not be empty");
+    return StartDeploymentOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1087,10 +1339,22 @@ StartExperimentRunOutcome AppConfigClient::StartExperimentRun(const StartExperim
     return StartExperimentRunOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartExperimentRun", "Required field: ApplicationIdentifier, must not be empty");
+    return StartExperimentRunOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.ExperimentDefinitionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartExperimentRun", "Required field: ExperimentDefinitionIdentifier, is not set");
     return StartExperimentRunOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentDefinitionIdentifier]", false));
+  }
+  if (request.GetExperimentDefinitionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartExperimentRun", "Required field: ExperimentDefinitionIdentifier, must not be empty");
+    return StartExperimentRunOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ExperimentDefinitionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1113,10 +1377,20 @@ StopDeploymentOutcome AppConfigClient::StopDeployment(const StopDeploymentReques
     return StopDeploymentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDeployment", "Required field: ApplicationId, must not be empty");
+    return StopDeploymentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.EnvironmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopDeployment", "Required field: EnvironmentId, is not set");
     return StopDeploymentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDeployment", "Required field: EnvironmentId, must not be empty");
+    return StopDeploymentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [EnvironmentId] must not be empty", false));
   }
   if (!request.DeploymentNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopDeployment", "Required field: DeploymentNumber, is not set");
@@ -1144,10 +1418,22 @@ StopExperimentRunOutcome AppConfigClient::StopExperimentRun(const StopExperiment
     return StopExperimentRunOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StopExperimentRun", "Required field: ApplicationIdentifier, must not be empty");
+    return StopExperimentRunOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.ExperimentDefinitionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopExperimentRun", "Required field: ExperimentDefinitionIdentifier, is not set");
     return StopExperimentRunOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentDefinitionIdentifier]", false));
+  }
+  if (request.GetExperimentDefinitionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StopExperimentRun", "Required field: ExperimentDefinitionIdentifier, must not be empty");
+    return StopExperimentRunOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ExperimentDefinitionIdentifier] must not be empty", false));
   }
   if (!request.RunHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopExperimentRun", "Required field: Run, is not set");
@@ -1177,6 +1463,11 @@ TagResourceOutcome AppConfigClient::TagResource(const TagResourceRequest& reques
     return TagResourceOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1193,6 +1484,11 @@ UntagResourceOutcome AppConfigClient::UntagResource(const UntagResourceRequest& 
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1227,6 +1523,11 @@ UpdateApplicationOutcome AppConfigClient::UpdateApplication(const UpdateApplicat
     return UpdateApplicationOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApplication", "Required field: ApplicationId, must not be empty");
+    return UpdateApplicationOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1245,10 +1546,21 @@ UpdateConfigurationProfileOutcome AppConfigClient::UpdateConfigurationProfile(co
     return UpdateConfigurationProfileOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfigurationProfile", "Required field: ApplicationId, must not be empty");
+    return UpdateConfigurationProfileOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ConfigurationProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateConfigurationProfile", "Required field: ConfigurationProfileId, is not set");
     return UpdateConfigurationProfileOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfigurationProfileId]", false));
+  }
+  if (request.GetConfigurationProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfigurationProfile", "Required field: ConfigurationProfileId, must not be empty");
+    return UpdateConfigurationProfileOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ConfigurationProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1270,6 +1582,12 @@ UpdateDeploymentStrategyOutcome AppConfigClient::UpdateDeploymentStrategy(const 
     return UpdateDeploymentStrategyOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DeploymentStrategyId]", false));
   }
+  if (request.GetDeploymentStrategyId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDeploymentStrategy", "Required field: DeploymentStrategyId, must not be empty");
+    return UpdateDeploymentStrategyOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [DeploymentStrategyId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1288,10 +1606,20 @@ UpdateEnvironmentOutcome AppConfigClient::UpdateEnvironment(const UpdateEnvironm
     return UpdateEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironment", "Required field: ApplicationId, must not be empty");
+    return UpdateEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.EnvironmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateEnvironment", "Required field: EnvironmentId, is not set");
     return UpdateEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironment", "Required field: EnvironmentId, must not be empty");
+    return UpdateEnvironmentOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1313,10 +1641,22 @@ UpdateExperimentDefinitionOutcome AppConfigClient::UpdateExperimentDefinition(co
     return UpdateExperimentDefinitionOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateExperimentDefinition", "Required field: ApplicationIdentifier, must not be empty");
+    return UpdateExperimentDefinitionOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.ExperimentDefinitionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateExperimentDefinition", "Required field: ExperimentDefinitionIdentifier, is not set");
     return UpdateExperimentDefinitionOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentDefinitionIdentifier]", false));
+  }
+  if (request.GetExperimentDefinitionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateExperimentDefinition", "Required field: ExperimentDefinitionIdentifier, must not be empty");
+    return UpdateExperimentDefinitionOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ExperimentDefinitionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1338,10 +1678,22 @@ UpdateExperimentRunOutcome AppConfigClient::UpdateExperimentRun(const UpdateExpe
     return UpdateExperimentRunOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateExperimentRun", "Required field: ApplicationIdentifier, must not be empty");
+    return UpdateExperimentRunOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.ExperimentDefinitionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateExperimentRun", "Required field: ExperimentDefinitionIdentifier, is not set");
     return UpdateExperimentRunOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentDefinitionIdentifier]", false));
+  }
+  if (request.GetExperimentDefinitionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateExperimentRun", "Required field: ExperimentDefinitionIdentifier, must not be empty");
+    return UpdateExperimentRunOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ExperimentDefinitionIdentifier] must not be empty", false));
   }
   if (!request.RunHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateExperimentRun", "Required field: Run, is not set");
@@ -1371,6 +1723,12 @@ UpdateExtensionOutcome AppConfigClient::UpdateExtension(const UpdateExtensionReq
     return UpdateExtensionOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ExtensionIdentifier]", false));
   }
+  if (request.GetExtensionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateExtension", "Required field: ExtensionIdentifier, must not be empty");
+    return UpdateExtensionOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ExtensionIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1388,6 +1746,12 @@ UpdateExtensionAssociationOutcome AppConfigClient::UpdateExtensionAssociation(co
     AWS_LOGSTREAM_ERROR("UpdateExtensionAssociation", "Required field: ExtensionAssociationId, is not set");
     return UpdateExtensionAssociationOutcome(Aws::Client::AWSError<AppConfigErrors>(
         AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExtensionAssociationId]", false));
+  }
+  if (request.GetExtensionAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateExtensionAssociation", "Required field: ExtensionAssociationId, must not be empty");
+    return UpdateExtensionAssociationOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ExtensionAssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1407,10 +1771,21 @@ ValidateConfigurationOutcome AppConfigClient::ValidateConfiguration(const Valida
     return ValidateConfigurationOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ValidateConfiguration", "Required field: ApplicationId, must not be empty");
+    return ValidateConfigurationOutcome(Aws::Client::AWSError<AppConfigErrors>(
+        AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ConfigurationProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ValidateConfiguration", "Required field: ConfigurationProfileId, is not set");
     return ValidateConfigurationOutcome(Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ConfigurationProfileId]", false));
+  }
+  if (request.GetConfigurationProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("ValidateConfiguration", "Required field: ConfigurationProfileId, must not be empty");
+    return ValidateConfigurationOutcome(
+        Aws::Client::AWSError<AppConfigErrors>(AppConfigErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ConfigurationProfileId] must not be empty", false));
   }
   if (!request.ConfigurationVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ValidateConfiguration", "Required field: ConfigurationVersion, is not set");

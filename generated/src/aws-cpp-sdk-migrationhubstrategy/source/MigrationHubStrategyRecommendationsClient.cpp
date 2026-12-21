@@ -217,6 +217,12 @@ GetApplicationComponentDetailsOutcome MigrationHubStrategyRecommendationsClient:
         MigrationHubStrategyRecommendationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
         "Missing required field [ApplicationComponentId]", false));
   }
+  if (request.GetApplicationComponentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplicationComponentDetails", "Required field: ApplicationComponentId, must not be empty");
+    return GetApplicationComponentDetailsOutcome(Aws::Client::AWSError<MigrationHubStrategyRecommendationsErrors>(
+        MigrationHubStrategyRecommendationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationComponentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -237,6 +243,12 @@ GetApplicationComponentStrategiesOutcome MigrationHubStrategyRecommendationsClie
         MigrationHubStrategyRecommendationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
         "Missing required field [ApplicationComponentId]", false));
   }
+  if (request.GetApplicationComponentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplicationComponentStrategies", "Required field: ApplicationComponentId, must not be empty");
+    return GetApplicationComponentStrategiesOutcome(Aws::Client::AWSError<MigrationHubStrategyRecommendationsErrors>(
+        MigrationHubStrategyRecommendationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationComponentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -255,6 +267,12 @@ GetAssessmentOutcome MigrationHubStrategyRecommendationsClient::GetAssessment(co
     return GetAssessmentOutcome(Aws::Client::AWSError<MigrationHubStrategyRecommendationsErrors>(
         MigrationHubStrategyRecommendationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssessment", "Required field: Id, must not be empty");
+    return GetAssessmentOutcome(Aws::Client::AWSError<MigrationHubStrategyRecommendationsErrors>(
+        MigrationHubStrategyRecommendationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -271,6 +289,12 @@ GetImportFileTaskOutcome MigrationHubStrategyRecommendationsClient::GetImportFil
     AWS_LOGSTREAM_ERROR("GetImportFileTask", "Required field: Id, is not set");
     return GetImportFileTaskOutcome(Aws::Client::AWSError<MigrationHubStrategyRecommendationsErrors>(
         MigrationHubStrategyRecommendationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetImportFileTask", "Required field: Id, must not be empty");
+    return GetImportFileTaskOutcome(Aws::Client::AWSError<MigrationHubStrategyRecommendationsErrors>(
+        MigrationHubStrategyRecommendationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -326,6 +350,12 @@ GetRecommendationReportDetailsOutcome MigrationHubStrategyRecommendationsClient:
     return GetRecommendationReportDetailsOutcome(Aws::Client::AWSError<MigrationHubStrategyRecommendationsErrors>(
         MigrationHubStrategyRecommendationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecommendationReportDetails", "Required field: Id, must not be empty");
+    return GetRecommendationReportDetailsOutcome(Aws::Client::AWSError<MigrationHubStrategyRecommendationsErrors>(
+        MigrationHubStrategyRecommendationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -344,6 +374,12 @@ GetServerDetailsOutcome MigrationHubStrategyRecommendationsClient::GetServerDeta
     return GetServerDetailsOutcome(Aws::Client::AWSError<MigrationHubStrategyRecommendationsErrors>(
         MigrationHubStrategyRecommendationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ServerId]", false));
   }
+  if (request.GetServerId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetServerDetails", "Required field: ServerId, must not be empty");
+    return GetServerDetailsOutcome(Aws::Client::AWSError<MigrationHubStrategyRecommendationsErrors>(
+        MigrationHubStrategyRecommendationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ServerId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -361,6 +397,12 @@ GetServerStrategiesOutcome MigrationHubStrategyRecommendationsClient::GetServerS
     AWS_LOGSTREAM_ERROR("GetServerStrategies", "Required field: ServerId, is not set");
     return GetServerStrategiesOutcome(Aws::Client::AWSError<MigrationHubStrategyRecommendationsErrors>(
         MigrationHubStrategyRecommendationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ServerId]", false));
+  }
+  if (request.GetServerId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetServerStrategies", "Required field: ServerId, must not be empty");
+    return GetServerStrategiesOutcome(Aws::Client::AWSError<MigrationHubStrategyRecommendationsErrors>(
+        MigrationHubStrategyRecommendationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ServerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

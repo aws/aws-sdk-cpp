@@ -273,6 +273,11 @@ AssociateRoleToGroupOutcome GreengrassClient::AssociateRoleToGroup(const Associa
     return AssociateRoleToGroupOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [GroupId]", false));
   }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateRoleToGroup", "Required field: GroupId, must not be empty");
+    return AssociateRoleToGroupOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -316,6 +321,12 @@ CreateConnectorDefinitionVersionOutcome GreengrassClient::CreateConnectorDefinit
     return CreateConnectorDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectorDefinitionId]", false));
   }
+  if (request.GetConnectorDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateConnectorDefinitionVersion", "Required field: ConnectorDefinitionId, must not be empty");
+    return CreateConnectorDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConnectorDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -346,6 +357,12 @@ CreateCoreDefinitionVersionOutcome GreengrassClient::CreateCoreDefinitionVersion
     return CreateCoreDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreDefinitionId]", false));
   }
+  if (request.GetCoreDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCoreDefinitionVersion", "Required field: CoreDefinitionId, must not be empty");
+    return CreateCoreDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CoreDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -364,6 +381,11 @@ CreateDeploymentOutcome GreengrassClient::CreateDeployment(const CreateDeploymen
     AWS_LOGSTREAM_ERROR("CreateDeployment", "Required field: GroupId, is not set");
     return CreateDeploymentOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [GroupId]", false));
+  }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDeployment", "Required field: GroupId, must not be empty");
+    return CreateDeploymentOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -396,6 +418,12 @@ CreateDeviceDefinitionVersionOutcome GreengrassClient::CreateDeviceDefinitionVer
     return CreateDeviceDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeviceDefinitionId]", false));
   }
+  if (request.GetDeviceDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDeviceDefinitionVersion", "Required field: DeviceDefinitionId, must not be empty");
+    return CreateDeviceDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DeviceDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -427,6 +455,12 @@ CreateFunctionDefinitionVersionOutcome GreengrassClient::CreateFunctionDefinitio
     return CreateFunctionDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FunctionDefinitionId]", false));
   }
+  if (request.GetFunctionDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFunctionDefinitionVersion", "Required field: FunctionDefinitionId, must not be empty");
+    return CreateFunctionDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [FunctionDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -457,6 +491,11 @@ CreateGroupCertificateAuthorityOutcome GreengrassClient::CreateGroupCertificateA
     return CreateGroupCertificateAuthorityOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroupId]", false));
   }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGroupCertificateAuthority", "Required field: GroupId, must not be empty");
+    return CreateGroupCertificateAuthorityOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -475,6 +514,11 @@ CreateGroupVersionOutcome GreengrassClient::CreateGroupVersion(const CreateGroup
     AWS_LOGSTREAM_ERROR("CreateGroupVersion", "Required field: GroupId, is not set");
     return CreateGroupVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [GroupId]", false));
+  }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGroupVersion", "Required field: GroupId, must not be empty");
+    return CreateGroupVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -507,6 +551,12 @@ CreateLoggerDefinitionVersionOutcome GreengrassClient::CreateLoggerDefinitionVer
     return CreateLoggerDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LoggerDefinitionId]", false));
   }
+  if (request.GetLoggerDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLoggerDefinitionVersion", "Required field: LoggerDefinitionId, must not be empty");
+    return CreateLoggerDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [LoggerDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -537,6 +587,12 @@ CreateResourceDefinitionVersionOutcome GreengrassClient::CreateResourceDefinitio
     AWS_LOGSTREAM_ERROR("CreateResourceDefinitionVersion", "Required field: ResourceDefinitionId, is not set");
     return CreateResourceDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceDefinitionId]", false));
+  }
+  if (request.GetResourceDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateResourceDefinitionVersion", "Required field: ResourceDefinitionId, must not be empty");
+    return CreateResourceDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceDefinitionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -581,6 +637,12 @@ CreateSubscriptionDefinitionVersionOutcome GreengrassClient::CreateSubscriptionD
     return CreateSubscriptionDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriptionDefinitionId]", false));
   }
+  if (request.GetSubscriptionDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSubscriptionDefinitionVersion", "Required field: SubscriptionDefinitionId, must not be empty");
+    return CreateSubscriptionDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [SubscriptionDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -600,6 +662,12 @@ DeleteConnectorDefinitionOutcome GreengrassClient::DeleteConnectorDefinition(con
     return DeleteConnectorDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectorDefinitionId]", false));
   }
+  if (request.GetConnectorDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConnectorDefinition", "Required field: ConnectorDefinitionId, must not be empty");
+    return DeleteConnectorDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConnectorDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -617,6 +685,12 @@ DeleteCoreDefinitionOutcome GreengrassClient::DeleteCoreDefinition(const DeleteC
     AWS_LOGSTREAM_ERROR("DeleteCoreDefinition", "Required field: CoreDefinitionId, is not set");
     return DeleteCoreDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [CoreDefinitionId]", false));
+  }
+  if (request.GetCoreDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCoreDefinition", "Required field: CoreDefinitionId, must not be empty");
+    return DeleteCoreDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CoreDefinitionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -636,6 +710,12 @@ DeleteDeviceDefinitionOutcome GreengrassClient::DeleteDeviceDefinition(const Del
     return DeleteDeviceDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DeviceDefinitionId]", false));
   }
+  if (request.GetDeviceDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDeviceDefinition", "Required field: DeviceDefinitionId, must not be empty");
+    return DeleteDeviceDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DeviceDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -653,6 +733,12 @@ DeleteFunctionDefinitionOutcome GreengrassClient::DeleteFunctionDefinition(const
     AWS_LOGSTREAM_ERROR("DeleteFunctionDefinition", "Required field: FunctionDefinitionId, is not set");
     return DeleteFunctionDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FunctionDefinitionId]", false));
+  }
+  if (request.GetFunctionDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFunctionDefinition", "Required field: FunctionDefinitionId, must not be empty");
+    return DeleteFunctionDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [FunctionDefinitionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -672,6 +758,11 @@ DeleteGroupOutcome GreengrassClient::DeleteGroup(const DeleteGroupRequest& reque
     return DeleteGroupOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [GroupId]", false));
   }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGroup", "Required field: GroupId, must not be empty");
+    return DeleteGroupOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [GroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -688,6 +779,12 @@ DeleteLoggerDefinitionOutcome GreengrassClient::DeleteLoggerDefinition(const Del
     AWS_LOGSTREAM_ERROR("DeleteLoggerDefinition", "Required field: LoggerDefinitionId, is not set");
     return DeleteLoggerDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [LoggerDefinitionId]", false));
+  }
+  if (request.GetLoggerDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLoggerDefinition", "Required field: LoggerDefinitionId, must not be empty");
+    return DeleteLoggerDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [LoggerDefinitionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -706,6 +803,12 @@ DeleteResourceDefinitionOutcome GreengrassClient::DeleteResourceDefinition(const
     AWS_LOGSTREAM_ERROR("DeleteResourceDefinition", "Required field: ResourceDefinitionId, is not set");
     return DeleteResourceDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [ResourceDefinitionId]", false));
+  }
+  if (request.GetResourceDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourceDefinition", "Required field: ResourceDefinitionId, must not be empty");
+    return DeleteResourceDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceDefinitionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -726,6 +829,12 @@ DeleteSubscriptionDefinitionOutcome GreengrassClient::DeleteSubscriptionDefiniti
     return DeleteSubscriptionDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriptionDefinitionId]", false));
   }
+  if (request.GetSubscriptionDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSubscriptionDefinition", "Required field: SubscriptionDefinitionId, must not be empty");
+    return DeleteSubscriptionDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [SubscriptionDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -743,6 +852,11 @@ DisassociateRoleFromGroupOutcome GreengrassClient::DisassociateRoleFromGroup(con
     AWS_LOGSTREAM_ERROR("DisassociateRoleFromGroup", "Required field: GroupId, is not set");
     return DisassociateRoleFromGroupOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroupId]", false));
+  }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateRoleFromGroup", "Required field: GroupId, must not be empty");
+    return DisassociateRoleFromGroupOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -775,6 +889,11 @@ GetAssociatedRoleOutcome GreengrassClient::GetAssociatedRole(const GetAssociated
     return GetAssociatedRoleOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [GroupId]", false));
   }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssociatedRole", "Required field: GroupId, must not be empty");
+    return GetAssociatedRoleOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -793,6 +912,12 @@ GetBulkDeploymentStatusOutcome GreengrassClient::GetBulkDeploymentStatus(const G
     AWS_LOGSTREAM_ERROR("GetBulkDeploymentStatus", "Required field: BulkDeploymentId, is not set");
     return GetBulkDeploymentStatusOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BulkDeploymentId]", false));
+  }
+  if (request.GetBulkDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBulkDeploymentStatus", "Required field: BulkDeploymentId, must not be empty");
+    return GetBulkDeploymentStatusOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [BulkDeploymentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -813,6 +938,11 @@ GetConnectivityInfoOutcome GreengrassClient::GetConnectivityInfo(const GetConnec
     return GetConnectivityInfoOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ThingName]", false));
   }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnectivityInfo", "Required field: ThingName, must not be empty");
+    return GetConnectivityInfoOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -831,6 +961,12 @@ GetConnectorDefinitionOutcome GreengrassClient::GetConnectorDefinition(const Get
     AWS_LOGSTREAM_ERROR("GetConnectorDefinition", "Required field: ConnectorDefinitionId, is not set");
     return GetConnectorDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ConnectorDefinitionId]", false));
+  }
+  if (request.GetConnectorDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnectorDefinition", "Required field: ConnectorDefinitionId, must not be empty");
+    return GetConnectorDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConnectorDefinitionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -851,10 +987,22 @@ GetConnectorDefinitionVersionOutcome GreengrassClient::GetConnectorDefinitionVer
     return GetConnectorDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectorDefinitionId]", false));
   }
+  if (request.GetConnectorDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnectorDefinitionVersion", "Required field: ConnectorDefinitionId, must not be empty");
+    return GetConnectorDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConnectorDefinitionId] must not be empty", false));
+  }
   if (!request.ConnectorDefinitionVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetConnectorDefinitionVersion", "Required field: ConnectorDefinitionVersionId, is not set");
     return GetConnectorDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectorDefinitionVersionId]", false));
+  }
+  if (request.GetConnectorDefinitionVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnectorDefinitionVersion", "Required field: ConnectorDefinitionVersionId, must not be empty");
+    return GetConnectorDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConnectorDefinitionVersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -876,6 +1024,12 @@ GetCoreDefinitionOutcome GreengrassClient::GetCoreDefinition(const GetCoreDefini
     return GetCoreDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [CoreDefinitionId]", false));
   }
+  if (request.GetCoreDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCoreDefinition", "Required field: CoreDefinitionId, must not be empty");
+    return GetCoreDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [CoreDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -894,10 +1048,22 @@ GetCoreDefinitionVersionOutcome GreengrassClient::GetCoreDefinitionVersion(const
     return GetCoreDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [CoreDefinitionId]", false));
   }
+  if (request.GetCoreDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCoreDefinitionVersion", "Required field: CoreDefinitionId, must not be empty");
+    return GetCoreDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CoreDefinitionId] must not be empty", false));
+  }
   if (!request.CoreDefinitionVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCoreDefinitionVersion", "Required field: CoreDefinitionVersionId, is not set");
     return GetCoreDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreDefinitionVersionId]", false));
+  }
+  if (request.GetCoreDefinitionVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCoreDefinitionVersion", "Required field: CoreDefinitionVersionId, must not be empty");
+    return GetCoreDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CoreDefinitionVersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -919,10 +1085,20 @@ GetDeploymentStatusOutcome GreengrassClient::GetDeploymentStatus(const GetDeploy
     return GetDeploymentStatusOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DeploymentId]", false));
   }
+  if (request.GetDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeploymentStatus", "Required field: DeploymentId, must not be empty");
+    return GetDeploymentStatusOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeploymentId] must not be empty", false));
+  }
   if (!request.GroupIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDeploymentStatus", "Required field: GroupId, is not set");
     return GetDeploymentStatusOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [GroupId]", false));
+  }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeploymentStatus", "Required field: GroupId, must not be empty");
+    return GetDeploymentStatusOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -945,6 +1121,12 @@ GetDeviceDefinitionOutcome GreengrassClient::GetDeviceDefinition(const GetDevice
     return GetDeviceDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DeviceDefinitionId]", false));
   }
+  if (request.GetDeviceDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeviceDefinition", "Required field: DeviceDefinitionId, must not be empty");
+    return GetDeviceDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DeviceDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -963,10 +1145,22 @@ GetDeviceDefinitionVersionOutcome GreengrassClient::GetDeviceDefinitionVersion(c
     return GetDeviceDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeviceDefinitionId]", false));
   }
+  if (request.GetDeviceDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeviceDefinitionVersion", "Required field: DeviceDefinitionId, must not be empty");
+    return GetDeviceDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DeviceDefinitionId] must not be empty", false));
+  }
   if (!request.DeviceDefinitionVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDeviceDefinitionVersion", "Required field: DeviceDefinitionVersionId, is not set");
     return GetDeviceDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeviceDefinitionVersionId]", false));
+  }
+  if (request.GetDeviceDefinitionVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeviceDefinitionVersion", "Required field: DeviceDefinitionVersionId, must not be empty");
+    return GetDeviceDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DeviceDefinitionVersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -988,6 +1182,12 @@ GetFunctionDefinitionOutcome GreengrassClient::GetFunctionDefinition(const GetFu
     return GetFunctionDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [FunctionDefinitionId]", false));
   }
+  if (request.GetFunctionDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunctionDefinition", "Required field: FunctionDefinitionId, must not be empty");
+    return GetFunctionDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [FunctionDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1007,10 +1207,22 @@ GetFunctionDefinitionVersionOutcome GreengrassClient::GetFunctionDefinitionVersi
     return GetFunctionDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FunctionDefinitionId]", false));
   }
+  if (request.GetFunctionDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunctionDefinitionVersion", "Required field: FunctionDefinitionId, must not be empty");
+    return GetFunctionDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [FunctionDefinitionId] must not be empty", false));
+  }
   if (!request.FunctionDefinitionVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetFunctionDefinitionVersion", "Required field: FunctionDefinitionVersionId, is not set");
     return GetFunctionDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FunctionDefinitionVersionId]", false));
+  }
+  if (request.GetFunctionDefinitionVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunctionDefinitionVersion", "Required field: FunctionDefinitionVersionId, must not be empty");
+    return GetFunctionDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [FunctionDefinitionVersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1032,6 +1244,11 @@ GetGroupOutcome GreengrassClient::GetGroup(const GetGroupRequest& request) const
     return GetGroupOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [GroupId]", false));
   }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGroup", "Required field: GroupId, must not be empty");
+    return GetGroupOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [GroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1050,10 +1267,21 @@ GetGroupCertificateAuthorityOutcome GreengrassClient::GetGroupCertificateAuthori
     return GetGroupCertificateAuthorityOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CertificateAuthorityId]", false));
   }
+  if (request.GetCertificateAuthorityId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGroupCertificateAuthority", "Required field: CertificateAuthorityId, must not be empty");
+    return GetGroupCertificateAuthorityOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CertificateAuthorityId] must not be empty", false));
+  }
   if (!request.GroupIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetGroupCertificateAuthority", "Required field: GroupId, is not set");
     return GetGroupCertificateAuthorityOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroupId]", false));
+  }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGroupCertificateAuthority", "Required field: GroupId, must not be empty");
+    return GetGroupCertificateAuthorityOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1076,6 +1304,11 @@ GetGroupCertificateConfigurationOutcome GreengrassClient::GetGroupCertificateCon
     return GetGroupCertificateConfigurationOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroupId]", false));
   }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGroupCertificateConfiguration", "Required field: GroupId, must not be empty");
+    return GetGroupCertificateConfigurationOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1095,10 +1328,20 @@ GetGroupVersionOutcome GreengrassClient::GetGroupVersion(const GetGroupVersionRe
     return GetGroupVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [GroupId]", false));
   }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGroupVersion", "Required field: GroupId, must not be empty");
+    return GetGroupVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
+  }
   if (!request.GroupVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetGroupVersion", "Required field: GroupVersionId, is not set");
     return GetGroupVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [GroupVersionId]", false));
+  }
+  if (request.GetGroupVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGroupVersion", "Required field: GroupVersionId, must not be empty");
+    return GetGroupVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupVersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1120,6 +1363,12 @@ GetLoggerDefinitionOutcome GreengrassClient::GetLoggerDefinition(const GetLogger
     return GetLoggerDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [LoggerDefinitionId]", false));
   }
+  if (request.GetLoggerDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLoggerDefinition", "Required field: LoggerDefinitionId, must not be empty");
+    return GetLoggerDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [LoggerDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1138,10 +1387,22 @@ GetLoggerDefinitionVersionOutcome GreengrassClient::GetLoggerDefinitionVersion(c
     return GetLoggerDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LoggerDefinitionId]", false));
   }
+  if (request.GetLoggerDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLoggerDefinitionVersion", "Required field: LoggerDefinitionId, must not be empty");
+    return GetLoggerDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [LoggerDefinitionId] must not be empty", false));
+  }
   if (!request.LoggerDefinitionVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetLoggerDefinitionVersion", "Required field: LoggerDefinitionVersionId, is not set");
     return GetLoggerDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LoggerDefinitionVersionId]", false));
+  }
+  if (request.GetLoggerDefinitionVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLoggerDefinitionVersion", "Required field: LoggerDefinitionVersionId, must not be empty");
+    return GetLoggerDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [LoggerDefinitionVersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1163,6 +1424,12 @@ GetResourceDefinitionOutcome GreengrassClient::GetResourceDefinition(const GetRe
     return GetResourceDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceDefinitionId]", false));
   }
+  if (request.GetResourceDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourceDefinition", "Required field: ResourceDefinitionId, must not be empty");
+    return GetResourceDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1182,10 +1449,22 @@ GetResourceDefinitionVersionOutcome GreengrassClient::GetResourceDefinitionVersi
     return GetResourceDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceDefinitionId]", false));
   }
+  if (request.GetResourceDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourceDefinitionVersion", "Required field: ResourceDefinitionId, must not be empty");
+    return GetResourceDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceDefinitionId] must not be empty", false));
+  }
   if (!request.ResourceDefinitionVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetResourceDefinitionVersion", "Required field: ResourceDefinitionVersionId, is not set");
     return GetResourceDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceDefinitionVersionId]", false));
+  }
+  if (request.GetResourceDefinitionVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourceDefinitionVersion", "Required field: ResourceDefinitionVersionId, must not be empty");
+    return GetResourceDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceDefinitionVersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1218,6 +1497,12 @@ GetSubscriptionDefinitionOutcome GreengrassClient::GetSubscriptionDefinition(con
     return GetSubscriptionDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriptionDefinitionId]", false));
   }
+  if (request.GetSubscriptionDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscriptionDefinition", "Required field: SubscriptionDefinitionId, must not be empty");
+    return GetSubscriptionDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [SubscriptionDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1237,10 +1522,22 @@ GetSubscriptionDefinitionVersionOutcome GreengrassClient::GetSubscriptionDefinit
     return GetSubscriptionDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriptionDefinitionId]", false));
   }
+  if (request.GetSubscriptionDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscriptionDefinitionVersion", "Required field: SubscriptionDefinitionId, must not be empty");
+    return GetSubscriptionDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [SubscriptionDefinitionId] must not be empty", false));
+  }
   if (!request.SubscriptionDefinitionVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSubscriptionDefinitionVersion", "Required field: SubscriptionDefinitionVersionId, is not set");
     return GetSubscriptionDefinitionVersionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriptionDefinitionVersionId]", false));
+  }
+  if (request.GetSubscriptionDefinitionVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscriptionDefinitionVersion", "Required field: SubscriptionDefinitionVersionId, must not be empty");
+    return GetSubscriptionDefinitionVersionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [SubscriptionDefinitionVersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1263,6 +1560,11 @@ GetThingRuntimeConfigurationOutcome GreengrassClient::GetThingRuntimeConfigurati
     return GetThingRuntimeConfigurationOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ThingName]", false));
   }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetThingRuntimeConfiguration", "Required field: ThingName, must not be empty");
+    return GetThingRuntimeConfigurationOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1282,6 +1584,12 @@ ListBulkDeploymentDetailedReportsOutcome GreengrassClient::ListBulkDeploymentDet
     AWS_LOGSTREAM_ERROR("ListBulkDeploymentDetailedReports", "Required field: BulkDeploymentId, is not set");
     return ListBulkDeploymentDetailedReportsOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BulkDeploymentId]", false));
+  }
+  if (request.GetBulkDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBulkDeploymentDetailedReports", "Required field: BulkDeploymentId, must not be empty");
+    return ListBulkDeploymentDetailedReportsOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [BulkDeploymentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1314,6 +1622,12 @@ ListConnectorDefinitionVersionsOutcome GreengrassClient::ListConnectorDefinition
     return ListConnectorDefinitionVersionsOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectorDefinitionId]", false));
   }
+  if (request.GetConnectorDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListConnectorDefinitionVersions", "Required field: ConnectorDefinitionId, must not be empty");
+    return ListConnectorDefinitionVersionsOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConnectorDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1343,6 +1657,12 @@ ListCoreDefinitionVersionsOutcome GreengrassClient::ListCoreDefinitionVersions(c
     AWS_LOGSTREAM_ERROR("ListCoreDefinitionVersions", "Required field: CoreDefinitionId, is not set");
     return ListCoreDefinitionVersionsOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CoreDefinitionId]", false));
+  }
+  if (request.GetCoreDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCoreDefinitionVersions", "Required field: CoreDefinitionId, must not be empty");
+    return ListCoreDefinitionVersionsOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CoreDefinitionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1374,6 +1694,11 @@ ListDeploymentsOutcome GreengrassClient::ListDeployments(const ListDeploymentsRe
     return ListDeploymentsOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [GroupId]", false));
   }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDeployments", "Required field: GroupId, must not be empty");
+    return ListDeploymentsOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1393,6 +1718,12 @@ ListDeviceDefinitionVersionsOutcome GreengrassClient::ListDeviceDefinitionVersio
     AWS_LOGSTREAM_ERROR("ListDeviceDefinitionVersions", "Required field: DeviceDefinitionId, is not set");
     return ListDeviceDefinitionVersionsOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeviceDefinitionId]", false));
+  }
+  if (request.GetDeviceDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDeviceDefinitionVersions", "Required field: DeviceDefinitionId, must not be empty");
+    return ListDeviceDefinitionVersionsOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DeviceDefinitionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1425,6 +1756,12 @@ ListFunctionDefinitionVersionsOutcome GreengrassClient::ListFunctionDefinitionVe
     return ListFunctionDefinitionVersionsOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FunctionDefinitionId]", false));
   }
+  if (request.GetFunctionDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFunctionDefinitionVersions", "Required field: FunctionDefinitionId, must not be empty");
+    return ListFunctionDefinitionVersionsOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [FunctionDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1456,6 +1793,11 @@ ListGroupCertificateAuthoritiesOutcome GreengrassClient::ListGroupCertificateAut
     return ListGroupCertificateAuthoritiesOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroupId]", false));
   }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListGroupCertificateAuthorities", "Required field: GroupId, must not be empty");
+    return ListGroupCertificateAuthoritiesOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1474,6 +1816,11 @@ ListGroupVersionsOutcome GreengrassClient::ListGroupVersions(const ListGroupVers
     AWS_LOGSTREAM_ERROR("ListGroupVersions", "Required field: GroupId, is not set");
     return ListGroupVersionsOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [GroupId]", false));
+  }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListGroupVersions", "Required field: GroupId, must not be empty");
+    return ListGroupVersionsOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1504,6 +1851,12 @@ ListLoggerDefinitionVersionsOutcome GreengrassClient::ListLoggerDefinitionVersio
     AWS_LOGSTREAM_ERROR("ListLoggerDefinitionVersions", "Required field: LoggerDefinitionId, is not set");
     return ListLoggerDefinitionVersionsOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LoggerDefinitionId]", false));
+  }
+  if (request.GetLoggerDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLoggerDefinitionVersions", "Required field: LoggerDefinitionId, must not be empty");
+    return ListLoggerDefinitionVersionsOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [LoggerDefinitionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1536,6 +1889,12 @@ ListResourceDefinitionVersionsOutcome GreengrassClient::ListResourceDefinitionVe
     return ListResourceDefinitionVersionsOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceDefinitionId]", false));
   }
+  if (request.GetResourceDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListResourceDefinitionVersions", "Required field: ResourceDefinitionId, must not be empty");
+    return ListResourceDefinitionVersionsOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1567,6 +1926,12 @@ ListSubscriptionDefinitionVersionsOutcome GreengrassClient::ListSubscriptionDefi
     return ListSubscriptionDefinitionVersionsOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriptionDefinitionId]", false));
   }
+  if (request.GetSubscriptionDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSubscriptionDefinitionVersions", "Required field: SubscriptionDefinitionId, must not be empty");
+    return ListSubscriptionDefinitionVersionsOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [SubscriptionDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1597,6 +1962,11 @@ ListTagsForResourceOutcome GreengrassClient::ListTagsForResource(const ListTagsF
     return ListTagsForResourceOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1614,6 +1984,11 @@ ResetDeploymentsOutcome GreengrassClient::ResetDeployments(const ResetDeployment
     AWS_LOGSTREAM_ERROR("ResetDeployments", "Required field: GroupId, is not set");
     return ResetDeploymentsOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [GroupId]", false));
+  }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("ResetDeployments", "Required field: GroupId, must not be empty");
+    return ResetDeploymentsOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1645,6 +2020,12 @@ StopBulkDeploymentOutcome GreengrassClient::StopBulkDeployment(const StopBulkDep
     return StopBulkDeploymentOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [BulkDeploymentId]", false));
   }
+  if (request.GetBulkDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopBulkDeployment", "Required field: BulkDeploymentId, must not be empty");
+    return StopBulkDeploymentOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [BulkDeploymentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1664,6 +2045,11 @@ TagResourceOutcome GreengrassClient::TagResource(const TagResourceRequest& reque
     return TagResourceOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1680,6 +2066,11 @@ UntagResourceOutcome GreengrassClient::UntagResource(const UntagResourceRequest&
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1703,6 +2094,11 @@ UpdateConnectivityInfoOutcome GreengrassClient::UpdateConnectivityInfo(const Upd
     return UpdateConnectivityInfoOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ThingName]", false));
   }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConnectivityInfo", "Required field: ThingName, must not be empty");
+    return UpdateConnectivityInfoOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1722,6 +2118,12 @@ UpdateConnectorDefinitionOutcome GreengrassClient::UpdateConnectorDefinition(con
     return UpdateConnectorDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectorDefinitionId]", false));
   }
+  if (request.GetConnectorDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConnectorDefinition", "Required field: ConnectorDefinitionId, must not be empty");
+    return UpdateConnectorDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConnectorDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1739,6 +2141,12 @@ UpdateCoreDefinitionOutcome GreengrassClient::UpdateCoreDefinition(const UpdateC
     AWS_LOGSTREAM_ERROR("UpdateCoreDefinition", "Required field: CoreDefinitionId, is not set");
     return UpdateCoreDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [CoreDefinitionId]", false));
+  }
+  if (request.GetCoreDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCoreDefinition", "Required field: CoreDefinitionId, must not be empty");
+    return UpdateCoreDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CoreDefinitionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1758,6 +2166,12 @@ UpdateDeviceDefinitionOutcome GreengrassClient::UpdateDeviceDefinition(const Upd
     return UpdateDeviceDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DeviceDefinitionId]", false));
   }
+  if (request.GetDeviceDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDeviceDefinition", "Required field: DeviceDefinitionId, must not be empty");
+    return UpdateDeviceDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DeviceDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1775,6 +2189,12 @@ UpdateFunctionDefinitionOutcome GreengrassClient::UpdateFunctionDefinition(const
     AWS_LOGSTREAM_ERROR("UpdateFunctionDefinition", "Required field: FunctionDefinitionId, is not set");
     return UpdateFunctionDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FunctionDefinitionId]", false));
+  }
+  if (request.GetFunctionDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFunctionDefinition", "Required field: FunctionDefinitionId, must not be empty");
+    return UpdateFunctionDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [FunctionDefinitionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1794,6 +2214,11 @@ UpdateGroupOutcome GreengrassClient::UpdateGroup(const UpdateGroupRequest& reque
     return UpdateGroupOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [GroupId]", false));
   }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGroup", "Required field: GroupId, must not be empty");
+    return UpdateGroupOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [GroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1811,6 +2236,11 @@ UpdateGroupCertificateConfigurationOutcome GreengrassClient::UpdateGroupCertific
     AWS_LOGSTREAM_ERROR("UpdateGroupCertificateConfiguration", "Required field: GroupId, is not set");
     return UpdateGroupCertificateConfigurationOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroupId]", false));
+  }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGroupCertificateConfiguration", "Required field: GroupId, must not be empty");
+    return UpdateGroupCertificateConfigurationOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1831,6 +2261,12 @@ UpdateLoggerDefinitionOutcome GreengrassClient::UpdateLoggerDefinition(const Upd
     return UpdateLoggerDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [LoggerDefinitionId]", false));
   }
+  if (request.GetLoggerDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLoggerDefinition", "Required field: LoggerDefinitionId, must not be empty");
+    return UpdateLoggerDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [LoggerDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1848,6 +2284,12 @@ UpdateResourceDefinitionOutcome GreengrassClient::UpdateResourceDefinition(const
     AWS_LOGSTREAM_ERROR("UpdateResourceDefinition", "Required field: ResourceDefinitionId, is not set");
     return UpdateResourceDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [ResourceDefinitionId]", false));
+  }
+  if (request.GetResourceDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateResourceDefinition", "Required field: ResourceDefinitionId, must not be empty");
+    return UpdateResourceDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceDefinitionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1868,6 +2310,12 @@ UpdateSubscriptionDefinitionOutcome GreengrassClient::UpdateSubscriptionDefiniti
     return UpdateSubscriptionDefinitionOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriptionDefinitionId]", false));
   }
+  if (request.GetSubscriptionDefinitionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSubscriptionDefinition", "Required field: SubscriptionDefinitionId, must not be empty");
+    return UpdateSubscriptionDefinitionOutcome(
+        Aws::Client::AWSError<GreengrassErrors>(GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [SubscriptionDefinitionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1886,6 +2334,11 @@ UpdateThingRuntimeConfigurationOutcome GreengrassClient::UpdateThingRuntimeConfi
     AWS_LOGSTREAM_ERROR("UpdateThingRuntimeConfiguration", "Required field: ThingName, is not set");
     return UpdateThingRuntimeConfigurationOutcome(Aws::Client::AWSError<GreengrassErrors>(
         GreengrassErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ThingName]", false));
+  }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateThingRuntimeConfiguration", "Required field: ThingName, must not be empty");
+    return UpdateThingRuntimeConfigurationOutcome(Aws::Client::AWSError<GreengrassErrors>(
+        GreengrassErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThingName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

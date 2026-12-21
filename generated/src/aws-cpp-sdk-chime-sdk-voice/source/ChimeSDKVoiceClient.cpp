@@ -269,6 +269,12 @@ AssociatePhoneNumbersWithVoiceConnectorOutcome ChimeSDKVoiceClient::AssociatePho
     return AssociatePhoneNumbersWithVoiceConnectorOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociatePhoneNumbersWithVoiceConnector", "Required field: VoiceConnectorId, must not be empty");
+    return AssociatePhoneNumbersWithVoiceConnectorOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -290,6 +296,12 @@ AssociatePhoneNumbersWithVoiceConnectorGroupOutcome ChimeSDKVoiceClient::Associa
     AWS_LOGSTREAM_ERROR("AssociatePhoneNumbersWithVoiceConnectorGroup", "Required field: VoiceConnectorGroupId, is not set");
     return AssociatePhoneNumbersWithVoiceConnectorGroupOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorGroupId]", false));
+  }
+  if (request.GetVoiceConnectorGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociatePhoneNumbersWithVoiceConnectorGroup", "Required field: VoiceConnectorGroupId, must not be empty");
+    return AssociatePhoneNumbersWithVoiceConnectorGroupOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorGroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -362,6 +374,12 @@ CreateSipMediaApplicationCallOutcome ChimeSDKVoiceClient::CreateSipMediaApplicat
     AWS_LOGSTREAM_ERROR("CreateSipMediaApplicationCall", "Required field: SipMediaApplicationId, is not set");
     return CreateSipMediaApplicationCallOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SipMediaApplicationId]", false));
+  }
+  if (request.GetSipMediaApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSipMediaApplicationCall", "Required field: SipMediaApplicationId, must not be empty");
+    return CreateSipMediaApplicationCallOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SipMediaApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -436,6 +454,12 @@ DeletePhoneNumberOutcome ChimeSDKVoiceClient::DeletePhoneNumber(const DeletePhon
     return DeletePhoneNumberOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [PhoneNumberId]", false));
   }
+  if (request.GetPhoneNumberId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePhoneNumber", "Required field: PhoneNumberId, must not be empty");
+    return DeletePhoneNumberOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [PhoneNumberId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -453,6 +477,12 @@ DeleteSipMediaApplicationOutcome ChimeSDKVoiceClient::DeleteSipMediaApplication(
     AWS_LOGSTREAM_ERROR("DeleteSipMediaApplication", "Required field: SipMediaApplicationId, is not set");
     return DeleteSipMediaApplicationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SipMediaApplicationId]", false));
+  }
+  if (request.GetSipMediaApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSipMediaApplication", "Required field: SipMediaApplicationId, must not be empty");
+    return DeleteSipMediaApplicationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SipMediaApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -472,6 +502,11 @@ DeleteSipRuleOutcome ChimeSDKVoiceClient::DeleteSipRule(const DeleteSipRuleReque
     return DeleteSipRuleOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SipRuleId]", false));
   }
+  if (request.GetSipRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSipRule", "Required field: SipRuleId, must not be empty");
+    return DeleteSipRuleOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
+        ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SipRuleId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -488,6 +523,12 @@ DeleteVoiceConnectorOutcome ChimeSDKVoiceClient::DeleteVoiceConnector(const Dele
     AWS_LOGSTREAM_ERROR("DeleteVoiceConnector", "Required field: VoiceConnectorId, is not set");
     return DeleteVoiceConnectorOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVoiceConnector", "Required field: VoiceConnectorId, must not be empty");
+    return DeleteVoiceConnectorOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -507,6 +548,12 @@ DeleteVoiceConnectorEmergencyCallingConfigurationOutcome ChimeSDKVoiceClient::De
     AWS_LOGSTREAM_ERROR("DeleteVoiceConnectorEmergencyCallingConfiguration", "Required field: VoiceConnectorId, is not set");
     return DeleteVoiceConnectorEmergencyCallingConfigurationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVoiceConnectorEmergencyCallingConfiguration", "Required field: VoiceConnectorId, must not be empty");
+    return DeleteVoiceConnectorEmergencyCallingConfigurationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -528,6 +575,12 @@ DeleteVoiceConnectorExternalSystemsConfigurationOutcome ChimeSDKVoiceClient::Del
     return DeleteVoiceConnectorExternalSystemsConfigurationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVoiceConnectorExternalSystemsConfiguration", "Required field: VoiceConnectorId, must not be empty");
+    return DeleteVoiceConnectorExternalSystemsConfigurationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -547,6 +600,12 @@ DeleteVoiceConnectorGroupOutcome ChimeSDKVoiceClient::DeleteVoiceConnectorGroup(
     return DeleteVoiceConnectorGroupOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorGroupId]", false));
   }
+  if (request.GetVoiceConnectorGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVoiceConnectorGroup", "Required field: VoiceConnectorGroupId, must not be empty");
+    return DeleteVoiceConnectorGroupOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorGroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -565,6 +624,12 @@ DeleteVoiceConnectorOriginationOutcome ChimeSDKVoiceClient::DeleteVoiceConnector
     AWS_LOGSTREAM_ERROR("DeleteVoiceConnectorOrigination", "Required field: VoiceConnectorId, is not set");
     return DeleteVoiceConnectorOriginationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVoiceConnectorOrigination", "Required field: VoiceConnectorId, must not be empty");
+    return DeleteVoiceConnectorOriginationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -586,6 +651,12 @@ DeleteVoiceConnectorStreamingConfigurationOutcome ChimeSDKVoiceClient::DeleteVoi
     return DeleteVoiceConnectorStreamingConfigurationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVoiceConnectorStreamingConfiguration", "Required field: VoiceConnectorId, must not be empty");
+    return DeleteVoiceConnectorStreamingConfigurationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -606,6 +677,12 @@ DeleteVoiceConnectorTerminationOutcome ChimeSDKVoiceClient::DeleteVoiceConnector
     return DeleteVoiceConnectorTerminationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVoiceConnectorTermination", "Required field: VoiceConnectorId, must not be empty");
+    return DeleteVoiceConnectorTerminationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -625,6 +702,12 @@ DeleteVoiceConnectorTerminationCredentialsOutcome ChimeSDKVoiceClient::DeleteVoi
     AWS_LOGSTREAM_ERROR("DeleteVoiceConnectorTerminationCredentials", "Required field: VoiceConnectorId, is not set");
     return DeleteVoiceConnectorTerminationCredentialsOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVoiceConnectorTerminationCredentials", "Required field: VoiceConnectorId, must not be empty");
+    return DeleteVoiceConnectorTerminationCredentialsOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -648,6 +731,12 @@ DeleteVoiceProfileOutcome ChimeSDKVoiceClient::DeleteVoiceProfile(const DeleteVo
     return DeleteVoiceProfileOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [VoiceProfileId]", false));
   }
+  if (request.GetVoiceProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVoiceProfile", "Required field: VoiceProfileId, must not be empty");
+    return DeleteVoiceProfileOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -665,6 +754,12 @@ DeleteVoiceProfileDomainOutcome ChimeSDKVoiceClient::DeleteVoiceProfileDomain(co
     AWS_LOGSTREAM_ERROR("DeleteVoiceProfileDomain", "Required field: VoiceProfileDomainId, is not set");
     return DeleteVoiceProfileDomainOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceProfileDomainId]", false));
+  }
+  if (request.GetVoiceProfileDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVoiceProfileDomain", "Required field: VoiceProfileDomainId, must not be empty");
+    return DeleteVoiceProfileDomainOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceProfileDomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -684,6 +779,12 @@ DisassociatePhoneNumbersFromVoiceConnectorOutcome ChimeSDKVoiceClient::Disassoci
     AWS_LOGSTREAM_ERROR("DisassociatePhoneNumbersFromVoiceConnector", "Required field: VoiceConnectorId, is not set");
     return DisassociatePhoneNumbersFromVoiceConnectorOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociatePhoneNumbersFromVoiceConnector", "Required field: VoiceConnectorId, must not be empty");
+    return DisassociatePhoneNumbersFromVoiceConnectorOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -706,6 +807,12 @@ DisassociatePhoneNumbersFromVoiceConnectorGroupOutcome ChimeSDKVoiceClient::Disa
     AWS_LOGSTREAM_ERROR("DisassociatePhoneNumbersFromVoiceConnectorGroup", "Required field: VoiceConnectorGroupId, is not set");
     return DisassociatePhoneNumbersFromVoiceConnectorGroupOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorGroupId]", false));
+  }
+  if (request.GetVoiceConnectorGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociatePhoneNumbersFromVoiceConnectorGroup", "Required field: VoiceConnectorGroupId, must not be empty");
+    return DisassociatePhoneNumbersFromVoiceConnectorGroupOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorGroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -739,6 +846,12 @@ GetPhoneNumberOutcome ChimeSDKVoiceClient::GetPhoneNumber(const GetPhoneNumberRe
     return GetPhoneNumberOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [PhoneNumberId]", false));
   }
+  if (request.GetPhoneNumberId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPhoneNumber", "Required field: PhoneNumberId, must not be empty");
+    return GetPhoneNumberOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [PhoneNumberId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -755,6 +868,12 @@ GetPhoneNumberOrderOutcome ChimeSDKVoiceClient::GetPhoneNumberOrder(const GetPho
     AWS_LOGSTREAM_ERROR("GetPhoneNumberOrder", "Required field: PhoneNumberOrderId, is not set");
     return GetPhoneNumberOrderOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PhoneNumberOrderId]", false));
+  }
+  if (request.GetPhoneNumberOrderId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPhoneNumberOrder", "Required field: PhoneNumberOrderId, must not be empty");
+    return GetPhoneNumberOrderOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [PhoneNumberOrderId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -785,6 +904,12 @@ GetSipMediaApplicationOutcome ChimeSDKVoiceClient::GetSipMediaApplication(const 
     return GetSipMediaApplicationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SipMediaApplicationId]", false));
   }
+  if (request.GetSipMediaApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSipMediaApplication", "Required field: SipMediaApplicationId, must not be empty");
+    return GetSipMediaApplicationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SipMediaApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -803,6 +928,12 @@ GetSipMediaApplicationLoggingConfigurationOutcome ChimeSDKVoiceClient::GetSipMed
     AWS_LOGSTREAM_ERROR("GetSipMediaApplicationLoggingConfiguration", "Required field: SipMediaApplicationId, is not set");
     return GetSipMediaApplicationLoggingConfigurationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SipMediaApplicationId]", false));
+  }
+  if (request.GetSipMediaApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSipMediaApplicationLoggingConfiguration", "Required field: SipMediaApplicationId, must not be empty");
+    return GetSipMediaApplicationLoggingConfigurationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SipMediaApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -823,6 +954,11 @@ GetSipRuleOutcome ChimeSDKVoiceClient::GetSipRule(const GetSipRuleRequest& reque
     return GetSipRuleOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [SipRuleId]", false));
   }
+  if (request.GetSipRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSipRule", "Required field: SipRuleId, must not be empty");
+    return GetSipRuleOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
+        ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SipRuleId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -840,10 +976,22 @@ GetSpeakerSearchTaskOutcome ChimeSDKVoiceClient::GetSpeakerSearchTask(const GetS
     return GetSpeakerSearchTaskOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSpeakerSearchTask", "Required field: VoiceConnectorId, must not be empty");
+    return GetSpeakerSearchTaskOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
   if (!request.SpeakerSearchTaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSpeakerSearchTask", "Required field: SpeakerSearchTaskId, is not set");
     return GetSpeakerSearchTaskOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SpeakerSearchTaskId]", false));
+  }
+  if (request.GetSpeakerSearchTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSpeakerSearchTask", "Required field: SpeakerSearchTaskId, must not be empty");
+    return GetSpeakerSearchTaskOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SpeakerSearchTaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -865,6 +1013,12 @@ GetVoiceConnectorOutcome ChimeSDKVoiceClient::GetVoiceConnector(const GetVoiceCo
     return GetVoiceConnectorOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoiceConnector", "Required field: VoiceConnectorId, must not be empty");
+    return GetVoiceConnectorOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -883,6 +1037,12 @@ GetVoiceConnectorEmergencyCallingConfigurationOutcome ChimeSDKVoiceClient::GetVo
     AWS_LOGSTREAM_ERROR("GetVoiceConnectorEmergencyCallingConfiguration", "Required field: VoiceConnectorId, is not set");
     return GetVoiceConnectorEmergencyCallingConfigurationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoiceConnectorEmergencyCallingConfiguration", "Required field: VoiceConnectorId, must not be empty");
+    return GetVoiceConnectorEmergencyCallingConfigurationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -904,6 +1064,12 @@ GetVoiceConnectorExternalSystemsConfigurationOutcome ChimeSDKVoiceClient::GetVoi
     return GetVoiceConnectorExternalSystemsConfigurationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoiceConnectorExternalSystemsConfiguration", "Required field: VoiceConnectorId, must not be empty");
+    return GetVoiceConnectorExternalSystemsConfigurationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -923,6 +1089,12 @@ GetVoiceConnectorGroupOutcome ChimeSDKVoiceClient::GetVoiceConnectorGroup(const 
     return GetVoiceConnectorGroupOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorGroupId]", false));
   }
+  if (request.GetVoiceConnectorGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoiceConnectorGroup", "Required field: VoiceConnectorGroupId, must not be empty");
+    return GetVoiceConnectorGroupOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorGroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -941,6 +1113,12 @@ GetVoiceConnectorLoggingConfigurationOutcome ChimeSDKVoiceClient::GetVoiceConnec
     AWS_LOGSTREAM_ERROR("GetVoiceConnectorLoggingConfiguration", "Required field: VoiceConnectorId, is not set");
     return GetVoiceConnectorLoggingConfigurationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoiceConnectorLoggingConfiguration", "Required field: VoiceConnectorId, must not be empty");
+    return GetVoiceConnectorLoggingConfigurationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -962,6 +1140,12 @@ GetVoiceConnectorOriginationOutcome ChimeSDKVoiceClient::GetVoiceConnectorOrigin
     return GetVoiceConnectorOriginationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoiceConnectorOrigination", "Required field: VoiceConnectorId, must not be empty");
+    return GetVoiceConnectorOriginationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -981,6 +1165,12 @@ GetVoiceConnectorStreamingConfigurationOutcome ChimeSDKVoiceClient::GetVoiceConn
     AWS_LOGSTREAM_ERROR("GetVoiceConnectorStreamingConfiguration", "Required field: VoiceConnectorId, is not set");
     return GetVoiceConnectorStreamingConfigurationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoiceConnectorStreamingConfiguration", "Required field: VoiceConnectorId, must not be empty");
+    return GetVoiceConnectorStreamingConfigurationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1002,6 +1192,12 @@ GetVoiceConnectorTerminationOutcome ChimeSDKVoiceClient::GetVoiceConnectorTermin
     return GetVoiceConnectorTerminationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoiceConnectorTermination", "Required field: VoiceConnectorId, must not be empty");
+    return GetVoiceConnectorTerminationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1022,6 +1218,12 @@ GetVoiceConnectorTerminationHealthOutcome ChimeSDKVoiceClient::GetVoiceConnector
     return GetVoiceConnectorTerminationHealthOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoiceConnectorTerminationHealth", "Required field: VoiceConnectorId, must not be empty");
+    return GetVoiceConnectorTerminationHealthOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1041,6 +1243,12 @@ GetVoiceProfileOutcome ChimeSDKVoiceClient::GetVoiceProfile(const GetVoiceProfil
     return GetVoiceProfileOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [VoiceProfileId]", false));
   }
+  if (request.GetVoiceProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoiceProfile", "Required field: VoiceProfileId, must not be empty");
+    return GetVoiceProfileOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [VoiceProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1058,6 +1266,12 @@ GetVoiceProfileDomainOutcome ChimeSDKVoiceClient::GetVoiceProfileDomain(const Ge
     AWS_LOGSTREAM_ERROR("GetVoiceProfileDomain", "Required field: VoiceProfileDomainId, is not set");
     return GetVoiceProfileDomainOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceProfileDomainId]", false));
+  }
+  if (request.GetVoiceProfileDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoiceProfileDomain", "Required field: VoiceProfileDomainId, must not be empty");
+    return GetVoiceProfileDomainOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceProfileDomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1077,10 +1291,22 @@ GetVoiceToneAnalysisTaskOutcome ChimeSDKVoiceClient::GetVoiceToneAnalysisTask(co
     return GetVoiceToneAnalysisTaskOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoiceToneAnalysisTask", "Required field: VoiceConnectorId, must not be empty");
+    return GetVoiceToneAnalysisTaskOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
   if (!request.VoiceToneAnalysisTaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetVoiceToneAnalysisTask", "Required field: VoiceToneAnalysisTaskId, is not set");
     return GetVoiceToneAnalysisTaskOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceToneAnalysisTaskId]", false));
+  }
+  if (request.GetVoiceToneAnalysisTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoiceToneAnalysisTask", "Required field: VoiceToneAnalysisTaskId, must not be empty");
+    return GetVoiceToneAnalysisTaskOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceToneAnalysisTaskId] must not be empty", false));
   }
   if (!request.IsCallerHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetVoiceToneAnalysisTask", "Required field: IsCaller, is not set");
@@ -1209,6 +1435,12 @@ ListVoiceConnectorTerminationCredentialsOutcome ChimeSDKVoiceClient::ListVoiceCo
     return ListVoiceConnectorTerminationCredentialsOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVoiceConnectorTerminationCredentials", "Required field: VoiceConnectorId, must not be empty");
+    return ListVoiceConnectorTerminationCredentialsOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1268,6 +1500,12 @@ PutSipMediaApplicationLoggingConfigurationOutcome ChimeSDKVoiceClient::PutSipMed
     return PutSipMediaApplicationLoggingConfigurationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SipMediaApplicationId]", false));
   }
+  if (request.GetSipMediaApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutSipMediaApplicationLoggingConfiguration", "Required field: SipMediaApplicationId, must not be empty");
+    return PutSipMediaApplicationLoggingConfigurationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SipMediaApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1287,6 +1525,12 @@ PutVoiceConnectorEmergencyCallingConfigurationOutcome ChimeSDKVoiceClient::PutVo
     AWS_LOGSTREAM_ERROR("PutVoiceConnectorEmergencyCallingConfiguration", "Required field: VoiceConnectorId, is not set");
     return PutVoiceConnectorEmergencyCallingConfigurationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutVoiceConnectorEmergencyCallingConfiguration", "Required field: VoiceConnectorId, must not be empty");
+    return PutVoiceConnectorEmergencyCallingConfigurationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1308,6 +1552,12 @@ PutVoiceConnectorExternalSystemsConfigurationOutcome ChimeSDKVoiceClient::PutVoi
     return PutVoiceConnectorExternalSystemsConfigurationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutVoiceConnectorExternalSystemsConfiguration", "Required field: VoiceConnectorId, must not be empty");
+    return PutVoiceConnectorExternalSystemsConfigurationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1327,6 +1577,12 @@ PutVoiceConnectorLoggingConfigurationOutcome ChimeSDKVoiceClient::PutVoiceConnec
     AWS_LOGSTREAM_ERROR("PutVoiceConnectorLoggingConfiguration", "Required field: VoiceConnectorId, is not set");
     return PutVoiceConnectorLoggingConfigurationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutVoiceConnectorLoggingConfiguration", "Required field: VoiceConnectorId, must not be empty");
+    return PutVoiceConnectorLoggingConfigurationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1348,6 +1604,12 @@ PutVoiceConnectorOriginationOutcome ChimeSDKVoiceClient::PutVoiceConnectorOrigin
     return PutVoiceConnectorOriginationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutVoiceConnectorOrigination", "Required field: VoiceConnectorId, must not be empty");
+    return PutVoiceConnectorOriginationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1367,6 +1629,12 @@ PutVoiceConnectorStreamingConfigurationOutcome ChimeSDKVoiceClient::PutVoiceConn
     AWS_LOGSTREAM_ERROR("PutVoiceConnectorStreamingConfiguration", "Required field: VoiceConnectorId, is not set");
     return PutVoiceConnectorStreamingConfigurationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutVoiceConnectorStreamingConfiguration", "Required field: VoiceConnectorId, must not be empty");
+    return PutVoiceConnectorStreamingConfigurationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1388,6 +1656,12 @@ PutVoiceConnectorTerminationOutcome ChimeSDKVoiceClient::PutVoiceConnectorTermin
     return PutVoiceConnectorTerminationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutVoiceConnectorTermination", "Required field: VoiceConnectorId, must not be empty");
+    return PutVoiceConnectorTerminationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1407,6 +1681,12 @@ PutVoiceConnectorTerminationCredentialsOutcome ChimeSDKVoiceClient::PutVoiceConn
     AWS_LOGSTREAM_ERROR("PutVoiceConnectorTerminationCredentials", "Required field: VoiceConnectorId, is not set");
     return PutVoiceConnectorTerminationCredentialsOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutVoiceConnectorTerminationCredentials", "Required field: VoiceConnectorId, must not be empty");
+    return PutVoiceConnectorTerminationCredentialsOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1429,6 +1709,12 @@ RestorePhoneNumberOutcome ChimeSDKVoiceClient::RestorePhoneNumber(const RestoreP
     AWS_LOGSTREAM_ERROR("RestorePhoneNumber", "Required field: PhoneNumberId, is not set");
     return RestorePhoneNumberOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [PhoneNumberId]", false));
+  }
+  if (request.GetPhoneNumberId().empty()) {
+    AWS_LOGSTREAM_ERROR("RestorePhoneNumber", "Required field: PhoneNumberId, must not be empty");
+    return RestorePhoneNumberOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [PhoneNumberId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1466,6 +1752,12 @@ StartSpeakerSearchTaskOutcome ChimeSDKVoiceClient::StartSpeakerSearchTask(const 
     return StartSpeakerSearchTaskOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartSpeakerSearchTask", "Required field: VoiceConnectorId, must not be empty");
+    return StartSpeakerSearchTaskOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1484,6 +1776,12 @@ StartVoiceToneAnalysisTaskOutcome ChimeSDKVoiceClient::StartVoiceToneAnalysisTas
     AWS_LOGSTREAM_ERROR("StartVoiceToneAnalysisTask", "Required field: VoiceConnectorId, is not set");
     return StartVoiceToneAnalysisTaskOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartVoiceToneAnalysisTask", "Required field: VoiceConnectorId, must not be empty");
+    return StartVoiceToneAnalysisTaskOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1504,10 +1802,22 @@ StopSpeakerSearchTaskOutcome ChimeSDKVoiceClient::StopSpeakerSearchTask(const St
     return StopSpeakerSearchTaskOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopSpeakerSearchTask", "Required field: VoiceConnectorId, must not be empty");
+    return StopSpeakerSearchTaskOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
   if (!request.SpeakerSearchTaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopSpeakerSearchTask", "Required field: SpeakerSearchTaskId, is not set");
     return StopSpeakerSearchTaskOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SpeakerSearchTaskId]", false));
+  }
+  if (request.GetSpeakerSearchTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopSpeakerSearchTask", "Required field: SpeakerSearchTaskId, must not be empty");
+    return StopSpeakerSearchTaskOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SpeakerSearchTaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1532,10 +1842,22 @@ StopVoiceToneAnalysisTaskOutcome ChimeSDKVoiceClient::StopVoiceToneAnalysisTask(
     return StopVoiceToneAnalysisTaskOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
   }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopVoiceToneAnalysisTask", "Required field: VoiceConnectorId, must not be empty");
+    return StopVoiceToneAnalysisTaskOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
+  }
   if (!request.VoiceToneAnalysisTaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopVoiceToneAnalysisTask", "Required field: VoiceToneAnalysisTaskId, is not set");
     return StopVoiceToneAnalysisTaskOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceToneAnalysisTaskId]", false));
+  }
+  if (request.GetVoiceToneAnalysisTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopVoiceToneAnalysisTask", "Required field: VoiceToneAnalysisTaskId, must not be empty");
+    return StopVoiceToneAnalysisTaskOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceToneAnalysisTaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1597,6 +1919,12 @@ UpdatePhoneNumberOutcome ChimeSDKVoiceClient::UpdatePhoneNumber(const UpdatePhon
     return UpdatePhoneNumberOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [PhoneNumberId]", false));
   }
+  if (request.GetPhoneNumberId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePhoneNumber", "Required field: PhoneNumberId, must not be empty");
+    return UpdatePhoneNumberOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [PhoneNumberId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1626,6 +1954,12 @@ UpdateSipMediaApplicationOutcome ChimeSDKVoiceClient::UpdateSipMediaApplication(
     return UpdateSipMediaApplicationOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SipMediaApplicationId]", false));
   }
+  if (request.GetSipMediaApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSipMediaApplication", "Required field: SipMediaApplicationId, must not be empty");
+    return UpdateSipMediaApplicationOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SipMediaApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1645,10 +1979,22 @@ UpdateSipMediaApplicationCallOutcome ChimeSDKVoiceClient::UpdateSipMediaApplicat
     return UpdateSipMediaApplicationCallOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SipMediaApplicationId]", false));
   }
+  if (request.GetSipMediaApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSipMediaApplicationCall", "Required field: SipMediaApplicationId, must not be empty");
+    return UpdateSipMediaApplicationCallOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SipMediaApplicationId] must not be empty", false));
+  }
   if (!request.TransactionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSipMediaApplicationCall", "Required field: TransactionId, is not set");
     return UpdateSipMediaApplicationCallOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TransactionId]", false));
+  }
+  if (request.GetTransactionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSipMediaApplicationCall", "Required field: TransactionId, must not be empty");
+    return UpdateSipMediaApplicationCallOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [TransactionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1670,6 +2016,11 @@ UpdateSipRuleOutcome ChimeSDKVoiceClient::UpdateSipRule(const UpdateSipRuleReque
     return UpdateSipRuleOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SipRuleId]", false));
   }
+  if (request.GetSipRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSipRule", "Required field: SipRuleId, must not be empty");
+    return UpdateSipRuleOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
+        ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SipRuleId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1686,6 +2037,12 @@ UpdateVoiceConnectorOutcome ChimeSDKVoiceClient::UpdateVoiceConnector(const Upda
     AWS_LOGSTREAM_ERROR("UpdateVoiceConnector", "Required field: VoiceConnectorId, is not set");
     return UpdateVoiceConnectorOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorId]", false));
+  }
+  if (request.GetVoiceConnectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVoiceConnector", "Required field: VoiceConnectorId, must not be empty");
+    return UpdateVoiceConnectorOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1705,6 +2062,12 @@ UpdateVoiceConnectorGroupOutcome ChimeSDKVoiceClient::UpdateVoiceConnectorGroup(
     return UpdateVoiceConnectorGroupOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceConnectorGroupId]", false));
   }
+  if (request.GetVoiceConnectorGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVoiceConnectorGroup", "Required field: VoiceConnectorGroupId, must not be empty");
+    return UpdateVoiceConnectorGroupOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceConnectorGroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1723,6 +2086,12 @@ UpdateVoiceProfileOutcome ChimeSDKVoiceClient::UpdateVoiceProfile(const UpdateVo
     return UpdateVoiceProfileOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [VoiceProfileId]", false));
   }
+  if (request.GetVoiceProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVoiceProfile", "Required field: VoiceProfileId, must not be empty");
+    return UpdateVoiceProfileOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1740,6 +2109,12 @@ UpdateVoiceProfileDomainOutcome ChimeSDKVoiceClient::UpdateVoiceProfileDomain(co
     AWS_LOGSTREAM_ERROR("UpdateVoiceProfileDomain", "Required field: VoiceProfileDomainId, is not set");
     return UpdateVoiceProfileDomainOutcome(Aws::Client::AWSError<ChimeSDKVoiceErrors>(
         ChimeSDKVoiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceProfileDomainId]", false));
+  }
+  if (request.GetVoiceProfileDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVoiceProfileDomain", "Required field: VoiceProfileDomainId, must not be empty");
+    return UpdateVoiceProfileDomainOutcome(
+        Aws::Client::AWSError<ChimeSDKVoiceErrors>(ChimeSDKVoiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VoiceProfileDomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

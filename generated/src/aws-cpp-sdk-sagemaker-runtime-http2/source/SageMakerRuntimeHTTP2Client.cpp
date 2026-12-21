@@ -213,6 +213,15 @@ void SageMakerRuntimeHTTP2Client::InvokeEndpointWithBidirectionalStreamAsync(
             handlerContext);
     return;
   }
+  if (request.GetEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeEndpointWithBidirectionalStream", "Required field: EndpointName, must not be empty");
+    handler(this, request,
+            InvokeEndpointWithBidirectionalStreamOutcome(Aws::Client::AWSError<SageMakerRuntimeHTTP2Errors>(
+                SageMakerRuntimeHTTP2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                "Required field [EndpointName] must not be empty", false)),
+            handlerContext);
+    return;
+  }
   auto meter = m_telemetryProvider->getMeter(this->GetServiceClientName(), {});
   auto endpointResolutionOutcome = TracingUtils::MakeCallWithTiming<ResolveEndpointOutcome>(
       [&]() -> ResolveEndpointOutcome { return m_endpointProvider->ResolveEndpoint(request.GetEndpointContextParams()); },

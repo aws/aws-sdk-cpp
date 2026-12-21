@@ -199,10 +199,20 @@ ActivateEmailContactOutcome NotificationsContactsClient::ActivateEmailContact(co
     return ActivateEmailContactOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
         NotificationsContactsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ActivateEmailContact", "Required field: Arn, must not be empty");
+    return ActivateEmailContactOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
+        NotificationsContactsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
   if (!request.CodeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ActivateEmailContact", "Required field: Code, is not set");
     return ActivateEmailContactOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
         NotificationsContactsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Code]", false));
+  }
+  if (request.GetCode().empty()) {
+    AWS_LOGSTREAM_ERROR("ActivateEmailContact", "Required field: Code, must not be empty");
+    return ActivateEmailContactOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
+        NotificationsContactsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Code] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -235,6 +245,11 @@ DeleteEmailContactOutcome NotificationsContactsClient::DeleteEmailContact(const 
     return DeleteEmailContactOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
         NotificationsContactsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEmailContact", "Required field: Arn, must not be empty");
+    return DeleteEmailContactOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
+        NotificationsContactsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -252,6 +267,11 @@ GetEmailContactOutcome NotificationsContactsClient::GetEmailContact(const GetEma
     AWS_LOGSTREAM_ERROR("GetEmailContact", "Required field: Arn, is not set");
     return GetEmailContactOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
         NotificationsContactsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEmailContact", "Required field: Arn, must not be empty");
+    return GetEmailContactOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
+        NotificationsContactsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -282,6 +302,11 @@ ListTagsForResourceOutcome NotificationsContactsClient::ListTagsForResource(cons
     return ListTagsForResourceOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
         NotificationsContactsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: Arn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
+        NotificationsContactsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -299,6 +324,11 @@ SendActivationCodeOutcome NotificationsContactsClient::SendActivationCode(const 
     AWS_LOGSTREAM_ERROR("SendActivationCode", "Required field: Arn, is not set");
     return SendActivationCodeOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
         NotificationsContactsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("SendActivationCode", "Required field: Arn, must not be empty");
+    return SendActivationCodeOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
+        NotificationsContactsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -319,6 +349,11 @@ TagResourceOutcome NotificationsContactsClient::TagResource(const TagResourceReq
     return TagResourceOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
         NotificationsContactsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: Arn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
+        NotificationsContactsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -335,6 +370,11 @@ UntagResourceOutcome NotificationsContactsClient::UntagResource(const UntagResou
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Arn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
         NotificationsContactsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Arn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<NotificationsContactsErrors>(
+        NotificationsContactsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");

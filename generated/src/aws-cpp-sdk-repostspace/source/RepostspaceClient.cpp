@@ -201,10 +201,20 @@ BatchAddChannelRoleToAccessorsOutcome RepostspaceClient::BatchAddChannelRoleToAc
     return BatchAddChannelRoleToAccessorsOutcome(Aws::Client::AWSError<RepostspaceErrors>(
         RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SpaceId]", false));
   }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchAddChannelRoleToAccessors", "Required field: SpaceId, must not be empty");
+    return BatchAddChannelRoleToAccessorsOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceId] must not be empty", false));
+  }
   if (!request.ChannelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchAddChannelRoleToAccessors", "Required field: ChannelId, is not set");
     return BatchAddChannelRoleToAccessorsOutcome(Aws::Client::AWSError<RepostspaceErrors>(
         RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelId]", false));
+  }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchAddChannelRoleToAccessors", "Required field: ChannelId, must not be empty");
+    return BatchAddChannelRoleToAccessorsOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -227,6 +237,11 @@ BatchAddRoleOutcome RepostspaceClient::BatchAddRole(const BatchAddRoleRequest& r
     return BatchAddRoleOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [SpaceId]", false));
   }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchAddRole", "Required field: SpaceId, must not be empty");
+    return BatchAddRoleOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -246,10 +261,20 @@ BatchRemoveChannelRoleFromAccessorsOutcome RepostspaceClient::BatchRemoveChannel
     return BatchRemoveChannelRoleFromAccessorsOutcome(Aws::Client::AWSError<RepostspaceErrors>(
         RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SpaceId]", false));
   }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchRemoveChannelRoleFromAccessors", "Required field: SpaceId, must not be empty");
+    return BatchRemoveChannelRoleFromAccessorsOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceId] must not be empty", false));
+  }
   if (!request.ChannelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchRemoveChannelRoleFromAccessors", "Required field: ChannelId, is not set");
     return BatchRemoveChannelRoleFromAccessorsOutcome(Aws::Client::AWSError<RepostspaceErrors>(
         RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelId]", false));
+  }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchRemoveChannelRoleFromAccessors", "Required field: ChannelId, must not be empty");
+    return BatchRemoveChannelRoleFromAccessorsOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -272,6 +297,11 @@ BatchRemoveRoleOutcome RepostspaceClient::BatchRemoveRole(const BatchRemoveRoleR
     return BatchRemoveRoleOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SpaceId]", false));
   }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchRemoveRole", "Required field: SpaceId, must not be empty");
+    return BatchRemoveRoleOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -290,6 +320,11 @@ CreateChannelOutcome RepostspaceClient::CreateChannel(const CreateChannelRequest
     AWS_LOGSTREAM_ERROR("CreateChannel", "Required field: SpaceId, is not set");
     return CreateChannelOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SpaceId]", false));
+  }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateChannel", "Required field: SpaceId, must not be empty");
+    return CreateChannelOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -319,6 +354,11 @@ DeleteSpaceOutcome RepostspaceClient::DeleteSpace(const DeleteSpaceRequest& requ
     return DeleteSpaceOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [SpaceId]", false));
   }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSpace", "Required field: SpaceId, must not be empty");
+    return DeleteSpaceOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -336,10 +376,20 @@ DeregisterAdminOutcome RepostspaceClient::DeregisterAdmin(const DeregisterAdminR
     return DeregisterAdminOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SpaceId]", false));
   }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterAdmin", "Required field: SpaceId, must not be empty");
+    return DeregisterAdminOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceId] must not be empty", false));
+  }
   if (!request.AdminIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeregisterAdmin", "Required field: AdminId, is not set");
     return DeregisterAdminOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AdminId]", false));
+  }
+  if (request.GetAdminId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterAdmin", "Required field: AdminId, must not be empty");
+    return DeregisterAdminOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AdminId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -361,10 +411,20 @@ GetChannelOutcome RepostspaceClient::GetChannel(const GetChannelRequest& request
     return GetChannelOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [SpaceId]", false));
   }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannel", "Required field: SpaceId, must not be empty");
+    return GetChannelOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [SpaceId] must not be empty", false));
+  }
   if (!request.ChannelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetChannel", "Required field: ChannelId, is not set");
     return GetChannelOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ChannelId]", false));
+  }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannel", "Required field: ChannelId, must not be empty");
+    return GetChannelOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ChannelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -385,6 +445,11 @@ GetSpaceOutcome RepostspaceClient::GetSpace(const GetSpaceRequest& request) cons
     return GetSpaceOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [SpaceId]", false));
   }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSpace", "Required field: SpaceId, must not be empty");
+    return GetSpaceOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [SpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -401,6 +466,11 @@ ListChannelsOutcome RepostspaceClient::ListChannels(const ListChannelsRequest& r
     AWS_LOGSTREAM_ERROR("ListChannels", "Required field: SpaceId, is not set");
     return ListChannelsOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [SpaceId]", false));
+  }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChannels", "Required field: SpaceId, must not be empty");
+    return ListChannelsOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -430,6 +500,11 @@ ListTagsForResourceOutcome RepostspaceClient::ListTagsForResource(const ListTags
     return ListTagsForResourceOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -448,10 +523,20 @@ RegisterAdminOutcome RepostspaceClient::RegisterAdmin(const RegisterAdminRequest
     return RegisterAdminOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SpaceId]", false));
   }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterAdmin", "Required field: SpaceId, must not be empty");
+    return RegisterAdminOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceId] must not be empty", false));
+  }
   if (!request.AdminIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RegisterAdmin", "Required field: AdminId, is not set");
     return RegisterAdminOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AdminId]", false));
+  }
+  if (request.GetAdminId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterAdmin", "Required field: AdminId, must not be empty");
+    return RegisterAdminOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AdminId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -472,6 +557,11 @@ SendInvitesOutcome RepostspaceClient::SendInvites(const SendInvitesRequest& requ
     return SendInvitesOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [SpaceId]", false));
   }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendInvites", "Required field: SpaceId, must not be empty");
+    return SendInvitesOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -490,6 +580,11 @@ TagResourceOutcome RepostspaceClient::TagResource(const TagResourceRequest& requ
     return TagResourceOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -506,6 +601,11 @@ UntagResourceOutcome RepostspaceClient::UntagResource(const UntagResourceRequest
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -529,10 +629,20 @@ UpdateChannelOutcome RepostspaceClient::UpdateChannel(const UpdateChannelRequest
     return UpdateChannelOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SpaceId]", false));
   }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannel", "Required field: SpaceId, must not be empty");
+    return UpdateChannelOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceId] must not be empty", false));
+  }
   if (!request.ChannelIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateChannel", "Required field: ChannelId, is not set");
     return UpdateChannelOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ChannelId]", false));
+  }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannel", "Required field: ChannelId, must not be empty");
+    return UpdateChannelOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -552,6 +662,11 @@ UpdateSpaceOutcome RepostspaceClient::UpdateSpace(const UpdateSpaceRequest& requ
     AWS_LOGSTREAM_ERROR("UpdateSpace", "Required field: SpaceId, is not set");
     return UpdateSpaceOutcome(Aws::Client::AWSError<RepostspaceErrors>(RepostspaceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [SpaceId]", false));
+  }
+  if (request.GetSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSpace", "Required field: SpaceId, must not be empty");
+    return UpdateSpaceOutcome(Aws::Client::AWSError<RepostspaceErrors>(
+        RepostspaceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

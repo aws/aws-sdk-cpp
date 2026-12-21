@@ -266,6 +266,11 @@ CreateNamespaceOutcome S3TablesClient::CreateNamespace(const CreateNamespaceRequ
     return CreateNamespaceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateNamespace", "Required field: TableBucketARN, must not be empty");
+    return CreateNamespaceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [TableBucketARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -284,10 +289,20 @@ CreateTableOutcome S3TablesClient::CreateTable(const CreateTableRequest& request
     return CreateTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTable", "Required field: TableBucketARN, must not be empty");
+    return CreateTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateTable", "Required field: Namespace, is not set");
     return CreateTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTable", "Required field: Namespace, must not be empty");
+    return CreateTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -318,10 +333,20 @@ DeleteNamespaceOutcome S3TablesClient::DeleteNamespace(const DeleteNamespaceRequ
     return DeleteNamespaceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNamespace", "Required field: TableBucketARN, must not be empty");
+    return DeleteNamespaceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteNamespace", "Required field: Namespace, is not set");
     return DeleteNamespaceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNamespace", "Required field: Namespace, must not be empty");
+    return DeleteNamespaceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -343,6 +368,11 @@ DeleteStorageLensConfigurationOutcome S3TablesClient::DeleteStorageLensConfigura
     return DeleteStorageLensConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
         S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StorageLensId]", false));
   }
+  if (request.GetStorageLensId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteStorageLensConfiguration", "Required field: StorageLensId, must not be empty");
+    return DeleteStorageLensConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StorageLensId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -361,15 +391,30 @@ DeleteTableOutcome S3TablesClient::DeleteTable(const DeleteTableRequest& request
     return DeleteTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTable", "Required field: TableBucketARN, must not be empty");
+    return DeleteTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTable", "Required field: Namespace, is not set");
     return DeleteTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTable", "Required field: Namespace, must not be empty");
+    return DeleteTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTable", "Required field: Name, is not set");
     return DeleteTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTable", "Required field: Name, must not be empty");
+    return DeleteTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -390,6 +435,11 @@ DeleteTableBucketOutcome S3TablesClient::DeleteTableBucket(const DeleteTableBuck
     return DeleteTableBucketOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTableBucket", "Required field: TableBucketARN, must not be empty");
+    return DeleteTableBucketOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -407,6 +457,11 @@ DeleteTableBucketEncryptionOutcome S3TablesClient::DeleteTableBucketEncryption(c
     AWS_LOGSTREAM_ERROR("DeleteTableBucketEncryption", "Required field: TableBucketARN, is not set");
     return DeleteTableBucketEncryptionOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [TableBucketARN]", false));
+  }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTableBucketEncryption", "Required field: TableBucketARN, must not be empty");
+    return DeleteTableBucketEncryptionOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -428,6 +483,11 @@ DeleteTableBucketMetricsConfigurationOutcome S3TablesClient::DeleteTableBucketMe
     return DeleteTableBucketMetricsConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
         S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTableBucketMetricsConfiguration", "Required field: TableBucketARN, must not be empty");
+    return DeleteTableBucketMetricsConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -446,6 +506,11 @@ DeleteTableBucketPolicyOutcome S3TablesClient::DeleteTableBucketPolicy(const Del
     AWS_LOGSTREAM_ERROR("DeleteTableBucketPolicy", "Required field: TableBucketARN, is not set");
     return DeleteTableBucketPolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [TableBucketARN]", false));
+  }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTableBucketPolicy", "Required field: TableBucketARN, must not be empty");
+    return DeleteTableBucketPolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -483,15 +548,30 @@ DeleteTablePolicyOutcome S3TablesClient::DeleteTablePolicy(const DeleteTablePoli
     return DeleteTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTablePolicy", "Required field: TableBucketARN, must not be empty");
+    return DeleteTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTablePolicy", "Required field: Namespace, is not set");
     return DeleteTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTablePolicy", "Required field: Namespace, must not be empty");
+    return DeleteTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTablePolicy", "Required field: Name, is not set");
     return DeleteTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTablePolicy", "Required field: Name, must not be empty");
+    return DeleteTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -569,10 +649,20 @@ GetNamespaceOutcome S3TablesClient::GetNamespace(const GetNamespaceRequest& requ
     return GetNamespaceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNamespace", "Required field: TableBucketARN, must not be empty");
+    return GetNamespaceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetNamespace", "Required field: Namespace, is not set");
     return GetNamespaceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNamespace", "Required field: Namespace, must not be empty");
+    return GetNamespaceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -591,6 +681,11 @@ GetStorageLensConfigurationOutcome S3TablesClient::GetStorageLensConfiguration(c
     AWS_LOGSTREAM_ERROR("GetStorageLensConfiguration", "Required field: StorageLensId, is not set");
     return GetStorageLensConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [StorageLensId]", false));
+  }
+  if (request.GetStorageLensId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStorageLensConfiguration", "Required field: StorageLensId, must not be empty");
+    return GetStorageLensConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StorageLensId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -620,6 +715,11 @@ GetTableBucketOutcome S3TablesClient::GetTableBucket(const GetTableBucketRequest
     return GetTableBucketOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableBucket", "Required field: TableBucketARN, must not be empty");
+    return GetTableBucketOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [TableBucketARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -636,6 +736,11 @@ GetTableBucketEncryptionOutcome S3TablesClient::GetTableBucketEncryption(const G
     AWS_LOGSTREAM_ERROR("GetTableBucketEncryption", "Required field: TableBucketARN, is not set");
     return GetTableBucketEncryptionOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [TableBucketARN]", false));
+  }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableBucketEncryption", "Required field: TableBucketARN, must not be empty");
+    return GetTableBucketEncryptionOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -655,6 +760,11 @@ GetTableBucketLoggingOutcome S3TablesClient::GetTableBucketLogging(const GetTabl
     AWS_LOGSTREAM_ERROR("GetTableBucketLogging", "Required field: TableBucketARN, is not set");
     return GetTableBucketLoggingOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [TableBucketARN]", false));
+  }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableBucketLogging", "Required field: TableBucketARN, must not be empty");
+    return GetTableBucketLoggingOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -676,6 +786,11 @@ GetTableBucketMaintenanceConfigurationOutcome S3TablesClient::GetTableBucketMain
     return GetTableBucketMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
         S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableBucketMaintenanceConfiguration", "Required field: TableBucketARN, must not be empty");
+    return GetTableBucketMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -696,6 +811,11 @@ GetTableBucketMetricsConfigurationOutcome S3TablesClient::GetTableBucketMetricsC
     return GetTableBucketMetricsConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
         S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableBucketMetricsConfiguration", "Required field: TableBucketARN, must not be empty");
+    return GetTableBucketMetricsConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -714,6 +834,11 @@ GetTableBucketPolicyOutcome S3TablesClient::GetTableBucketPolicy(const GetTableB
     AWS_LOGSTREAM_ERROR("GetTableBucketPolicy", "Required field: TableBucketARN, is not set");
     return GetTableBucketPolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [TableBucketARN]", false));
+  }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableBucketPolicy", "Required field: TableBucketARN, must not be empty");
+    return GetTableBucketPolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -751,6 +876,11 @@ GetTableBucketStorageClassOutcome S3TablesClient::GetTableBucketStorageClass(con
     return GetTableBucketStorageClassOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableBucketStorageClass", "Required field: TableBucketARN, must not be empty");
+    return GetTableBucketStorageClassOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -770,15 +900,30 @@ GetTableEncryptionOutcome S3TablesClient::GetTableEncryption(const GetTableEncry
     return GetTableEncryptionOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableEncryption", "Required field: TableBucketARN, must not be empty");
+    return GetTableEncryptionOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTableEncryption", "Required field: Namespace, is not set");
     return GetTableEncryptionOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableEncryption", "Required field: Namespace, must not be empty");
+    return GetTableEncryptionOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTableEncryption", "Required field: Name, is not set");
     return GetTableEncryptionOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableEncryption", "Required field: Name, must not be empty");
+    return GetTableEncryptionOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -802,15 +947,30 @@ GetTableMaintenanceConfigurationOutcome S3TablesClient::GetTableMaintenanceConfi
     return GetTableMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
         S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableMaintenanceConfiguration", "Required field: TableBucketARN, must not be empty");
+    return GetTableMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTableMaintenanceConfiguration", "Required field: Namespace, is not set");
     return GetTableMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
         S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableMaintenanceConfiguration", "Required field: Namespace, must not be empty");
+    return GetTableMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTableMaintenanceConfiguration", "Required field: Name, is not set");
     return GetTableMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
         S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableMaintenanceConfiguration", "Required field: Name, must not be empty");
+    return GetTableMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -833,15 +993,30 @@ GetTableMaintenanceJobStatusOutcome S3TablesClient::GetTableMaintenanceJobStatus
     return GetTableMaintenanceJobStatusOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableMaintenanceJobStatus", "Required field: TableBucketARN, must not be empty");
+    return GetTableMaintenanceJobStatusOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTableMaintenanceJobStatus", "Required field: Namespace, is not set");
     return GetTableMaintenanceJobStatusOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableMaintenanceJobStatus", "Required field: Namespace, must not be empty");
+    return GetTableMaintenanceJobStatusOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTableMaintenanceJobStatus", "Required field: Name, is not set");
     return GetTableMaintenanceJobStatusOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableMaintenanceJobStatus", "Required field: Name, must not be empty");
+    return GetTableMaintenanceJobStatusOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -864,15 +1039,30 @@ GetTableMetadataLocationOutcome S3TablesClient::GetTableMetadataLocation(const G
     return GetTableMetadataLocationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableMetadataLocation", "Required field: TableBucketARN, must not be empty");
+    return GetTableMetadataLocationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTableMetadataLocation", "Required field: Namespace, is not set");
     return GetTableMetadataLocationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableMetadataLocation", "Required field: Namespace, must not be empty");
+    return GetTableMetadataLocationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTableMetadataLocation", "Required field: Name, is not set");
     return GetTableMetadataLocationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableMetadataLocation", "Required field: Name, must not be empty");
+    return GetTableMetadataLocationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -906,15 +1096,30 @@ GetTablePolicyOutcome S3TablesClient::GetTablePolicy(const GetTablePolicyRequest
     return GetTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTablePolicy", "Required field: TableBucketARN, must not be empty");
+    return GetTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTablePolicy", "Required field: Namespace, is not set");
     return GetTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTablePolicy", "Required field: Namespace, must not be empty");
+    return GetTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTablePolicy", "Required field: Name, is not set");
     return GetTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTablePolicy", "Required field: Name, must not be empty");
+    return GetTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1006,15 +1211,30 @@ GetTableStorageClassOutcome S3TablesClient::GetTableStorageClass(const GetTableS
     return GetTableStorageClassOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableStorageClass", "Required field: TableBucketARN, must not be empty");
+    return GetTableStorageClassOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTableStorageClass", "Required field: Namespace, is not set");
     return GetTableStorageClassOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableStorageClass", "Required field: Namespace, must not be empty");
+    return GetTableStorageClassOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTableStorageClass", "Required field: Name, is not set");
     return GetTableStorageClassOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTableStorageClass", "Required field: Name, must not be empty");
+    return GetTableStorageClassOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1036,6 +1256,11 @@ ListNamespacesOutcome S3TablesClient::ListNamespaces(const ListNamespacesRequest
     AWS_LOGSTREAM_ERROR("ListNamespaces", "Required field: TableBucketARN, is not set");
     return ListNamespacesOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [TableBucketARN]", false));
+  }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNamespaces", "Required field: TableBucketARN, must not be empty");
+    return ListNamespacesOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [TableBucketARN] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1088,6 +1313,11 @@ ListTablesOutcome S3TablesClient::ListTables(const ListTablesRequest& request) c
     return ListTablesOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTables", "Required field: TableBucketARN, must not be empty");
+    return ListTablesOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [TableBucketARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1104,6 +1334,11 @@ ListTagsForResourceOutcome S3TablesClient::ListTagsForResource(const ListTagsFor
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1144,6 +1379,11 @@ PutStorageLensConfigurationOutcome S3TablesClient::PutStorageLensConfiguration(c
     return PutStorageLensConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [StorageLensId]", false));
   }
+  if (request.GetStorageLensId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutStorageLensConfiguration", "Required field: StorageLensId, must not be empty");
+    return PutStorageLensConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StorageLensId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1161,6 +1401,11 @@ PutTableBucketEncryptionOutcome S3TablesClient::PutTableBucketEncryption(const P
     AWS_LOGSTREAM_ERROR("PutTableBucketEncryption", "Required field: TableBucketARN, is not set");
     return PutTableBucketEncryptionOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [TableBucketARN]", false));
+  }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTableBucketEncryption", "Required field: TableBucketARN, must not be empty");
+    return PutTableBucketEncryptionOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1181,6 +1426,11 @@ PutTableBucketLoggingOutcome S3TablesClient::PutTableBucketLogging(const PutTabl
     return PutTableBucketLoggingOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTableBucketLogging", "Required field: TableBucketARN, must not be empty");
+    return PutTableBucketLoggingOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1200,6 +1450,11 @@ PutTableBucketMaintenanceConfigurationOutcome S3TablesClient::PutTableBucketMain
     AWS_LOGSTREAM_ERROR("PutTableBucketMaintenanceConfiguration", "Required field: TableBucketARN, is not set");
     return PutTableBucketMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
         S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TableBucketARN]", false));
+  }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTableBucketMaintenanceConfiguration", "Required field: TableBucketARN, must not be empty");
+    return PutTableBucketMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
   }
   if (!request.TypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutTableBucketMaintenanceConfiguration", "Required field: Type, is not set");
@@ -1228,6 +1483,11 @@ PutTableBucketMetricsConfigurationOutcome S3TablesClient::PutTableBucketMetricsC
     return PutTableBucketMetricsConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
         S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTableBucketMetricsConfiguration", "Required field: TableBucketARN, must not be empty");
+    return PutTableBucketMetricsConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1246,6 +1506,11 @@ PutTableBucketPolicyOutcome S3TablesClient::PutTableBucketPolicy(const PutTableB
     AWS_LOGSTREAM_ERROR("PutTableBucketPolicy", "Required field: TableBucketARN, is not set");
     return PutTableBucketPolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [TableBucketARN]", false));
+  }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTableBucketPolicy", "Required field: TableBucketARN, must not be empty");
+    return PutTableBucketPolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1283,6 +1548,11 @@ PutTableBucketStorageClassOutcome S3TablesClient::PutTableBucketStorageClass(con
     return PutTableBucketStorageClassOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTableBucketStorageClass", "Required field: TableBucketARN, must not be empty");
+    return PutTableBucketStorageClassOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1303,15 +1573,30 @@ PutTableMaintenanceConfigurationOutcome S3TablesClient::PutTableMaintenanceConfi
     return PutTableMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
         S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTableMaintenanceConfiguration", "Required field: TableBucketARN, must not be empty");
+    return PutTableMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutTableMaintenanceConfiguration", "Required field: Namespace, is not set");
     return PutTableMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
         S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTableMaintenanceConfiguration", "Required field: Namespace, must not be empty");
+    return PutTableMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutTableMaintenanceConfiguration", "Required field: Name, is not set");
     return PutTableMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
         S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTableMaintenanceConfiguration", "Required field: Name, must not be empty");
+    return PutTableMaintenanceConfigurationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
   if (!request.TypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutTableMaintenanceConfiguration", "Required field: Type, is not set");
@@ -1340,15 +1625,30 @@ PutTablePolicyOutcome S3TablesClient::PutTablePolicy(const PutTablePolicyRequest
     return PutTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTablePolicy", "Required field: TableBucketARN, must not be empty");
+    return PutTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutTablePolicy", "Required field: Namespace, is not set");
     return PutTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTablePolicy", "Required field: Namespace, must not be empty");
+    return PutTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutTablePolicy", "Required field: Name, is not set");
     return PutTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTablePolicy", "Required field: Name, must not be empty");
+    return PutTablePolicyOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1405,15 +1705,30 @@ RenameTableOutcome S3TablesClient::RenameTable(const RenameTableRequest& request
     return RenameTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("RenameTable", "Required field: TableBucketARN, must not be empty");
+    return RenameTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RenameTable", "Required field: Namespace, is not set");
     return RenameTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("RenameTable", "Required field: Namespace, must not be empty");
+    return RenameTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RenameTable", "Required field: Name, is not set");
     return RenameTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("RenameTable", "Required field: Name, must not be empty");
+    return RenameTableOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1457,6 +1772,11 @@ TagResourceOutcome S3TablesClient::TagResource(const TagResourceRequest& request
     return TagResourceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1473,6 +1793,11 @@ UntagResourceOutcome S3TablesClient::UntagResource(const UntagResourceRequest& r
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1496,15 +1821,30 @@ UpdateTableMetadataLocationOutcome S3TablesClient::UpdateTableMetadataLocation(c
     return UpdateTableMetadataLocationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [TableBucketARN]", false));
   }
+  if (request.GetTableBucketARN().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTableMetadataLocation", "Required field: TableBucketARN, must not be empty");
+    return UpdateTableMetadataLocationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TableBucketARN] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTableMetadataLocation", "Required field: Namespace, is not set");
     return UpdateTableMetadataLocationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTableMetadataLocation", "Required field: Namespace, must not be empty");
+    return UpdateTableMetadataLocationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTableMetadataLocation", "Required field: Name, is not set");
     return UpdateTableMetadataLocationOutcome(Aws::Client::AWSError<S3TablesErrors>(S3TablesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTableMetadataLocation", "Required field: Name, must not be empty");
+    return UpdateTableMetadataLocationOutcome(Aws::Client::AWSError<S3TablesErrors>(
+        S3TablesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

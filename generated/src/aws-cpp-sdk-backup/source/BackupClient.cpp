@@ -298,6 +298,11 @@ AssociateBackupVaultMpaApprovalTeamOutcome BackupClient::AssociateBackupVaultMpa
     return AssociateBackupVaultMpaApprovalTeamOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateBackupVaultMpaApprovalTeam", "Required field: BackupVaultName, must not be empty");
+    return AssociateBackupVaultMpaApprovalTeamOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -316,6 +321,11 @@ CancelLegalHoldOutcome BackupClient::CancelLegalHold(const CancelLegalHoldReques
     AWS_LOGSTREAM_ERROR("CancelLegalHold", "Required field: LegalHoldId, is not set");
     return CancelLegalHoldOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [LegalHoldId]", false));
+  }
+  if (request.GetLegalHoldId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelLegalHold", "Required field: LegalHoldId, must not be empty");
+    return CancelLegalHoldOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [LegalHoldId] must not be empty", false));
   }
   if (!request.CancelDescriptionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelLegalHold", "Required field: CancelDescription, is not set");
@@ -362,6 +372,11 @@ CreateBackupSelectionOutcome BackupClient::CreateBackupSelection(const CreateBac
     return CreateBackupSelectionOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BackupPlanId]", false));
   }
+  if (request.GetBackupPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBackupSelection", "Required field: BackupPlanId, must not be empty");
+    return CreateBackupSelectionOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupPlanId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -380,6 +395,11 @@ CreateBackupVaultOutcome BackupClient::CreateBackupVault(const CreateBackupVault
     AWS_LOGSTREAM_ERROR("CreateBackupVault", "Required field: BackupVaultName, is not set");
     return CreateBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [BackupVaultName]", false));
+  }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBackupVault", "Required field: BackupVaultName, must not be empty");
+    return CreateBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [BackupVaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -421,6 +441,11 @@ CreateLocalBackupVaultOutcome BackupClient::CreateLocalBackupVault(const CreateL
     return CreateLocalBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLocalBackupVault", "Required field: BackupVaultName, must not be empty");
+    return CreateLocalBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -439,6 +464,11 @@ CreateLogicallyAirGappedBackupVaultOutcome BackupClient::CreateLogicallyAirGappe
     AWS_LOGSTREAM_ERROR("CreateLogicallyAirGappedBackupVault", "Required field: BackupVaultName, is not set");
     return CreateLogicallyAirGappedBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackupVaultName]", false));
+  }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLogicallyAirGappedBackupVault", "Required field: BackupVaultName, must not be empty");
+    return CreateLogicallyAirGappedBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -493,6 +523,12 @@ CreateRestoreTestingSelectionOutcome BackupClient::CreateRestoreTestingSelection
     return CreateRestoreTestingSelectionOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestoreTestingPlanName]", false));
   }
+  if (request.GetRestoreTestingPlanName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRestoreTestingSelection", "Required field: RestoreTestingPlanName, must not be empty");
+    return CreateRestoreTestingSelectionOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [RestoreTestingPlanName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -523,6 +559,11 @@ DeleteBackupAccessPointOutcome BackupClient::DeleteBackupAccessPoint(const Delet
     return DeleteBackupAccessPointOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AccessPointArn]", false));
   }
+  if (request.GetAccessPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackupAccessPoint", "Required field: AccessPointArn, must not be empty");
+    return DeleteBackupAccessPointOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccessPointArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -540,6 +581,11 @@ DeleteBackupPlanOutcome BackupClient::DeleteBackupPlan(const DeleteBackupPlanReq
     AWS_LOGSTREAM_ERROR("DeleteBackupPlan", "Required field: BackupPlanId, is not set");
     return DeleteBackupPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [BackupPlanId]", false));
+  }
+  if (request.GetBackupPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackupPlan", "Required field: BackupPlanId, must not be empty");
+    return DeleteBackupPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [BackupPlanId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -559,10 +605,20 @@ DeleteBackupSelectionOutcome BackupClient::DeleteBackupSelection(const DeleteBac
     return DeleteBackupSelectionOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BackupPlanId]", false));
   }
+  if (request.GetBackupPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackupSelection", "Required field: BackupPlanId, must not be empty");
+    return DeleteBackupSelectionOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupPlanId] must not be empty", false));
+  }
   if (!request.SelectionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBackupSelection", "Required field: SelectionId, is not set");
     return DeleteBackupSelectionOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [SelectionId]", false));
+  }
+  if (request.GetSelectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackupSelection", "Required field: SelectionId, must not be empty");
+    return DeleteBackupSelectionOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SelectionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -584,6 +640,11 @@ DeleteBackupVaultOutcome BackupClient::DeleteBackupVault(const DeleteBackupVault
     return DeleteBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackupVault", "Required field: BackupVaultName, must not be empty");
+    return DeleteBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [BackupVaultName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -602,6 +663,11 @@ DeleteBackupVaultAccessPolicyOutcome BackupClient::DeleteBackupVaultAccessPolicy
     AWS_LOGSTREAM_ERROR("DeleteBackupVaultAccessPolicy", "Required field: BackupVaultName, is not set");
     return DeleteBackupVaultAccessPolicyOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [BackupVaultName]", false));
+  }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackupVaultAccessPolicy", "Required field: BackupVaultName, must not be empty");
+    return DeleteBackupVaultAccessPolicyOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -623,6 +689,11 @@ DeleteBackupVaultLockConfigurationOutcome BackupClient::DeleteBackupVaultLockCon
     return DeleteBackupVaultLockConfigurationOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackupVaultLockConfiguration", "Required field: BackupVaultName, must not be empty");
+    return DeleteBackupVaultLockConfigurationOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -643,6 +714,11 @@ DeleteBackupVaultNotificationsOutcome BackupClient::DeleteBackupVaultNotificatio
     return DeleteBackupVaultNotificationsOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackupVaultNotifications", "Required field: BackupVaultName, must not be empty");
+    return DeleteBackupVaultNotificationsOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -662,6 +738,11 @@ DeleteFrameworkOutcome BackupClient::DeleteFramework(const DeleteFrameworkReques
     return DeleteFrameworkOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [FrameworkName]", false));
   }
+  if (request.GetFrameworkName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFramework", "Required field: FrameworkName, must not be empty");
+    return DeleteFrameworkOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [FrameworkName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -680,10 +761,20 @@ DeleteRecoveryPointOutcome BackupClient::DeleteRecoveryPoint(const DeleteRecover
     return DeleteRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRecoveryPoint", "Required field: BackupVaultName, must not be empty");
+    return DeleteRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [BackupVaultName] must not be empty", false));
+  }
   if (!request.RecoveryPointArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRecoveryPoint", "Required field: RecoveryPointArn, is not set");
     return DeleteRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [RecoveryPointArn]", false));
+  }
+  if (request.GetRecoveryPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRecoveryPoint", "Required field: RecoveryPointArn, must not be empty");
+    return DeleteRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [RecoveryPointArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -705,6 +796,11 @@ DeleteReportPlanOutcome BackupClient::DeleteReportPlan(const DeleteReportPlanReq
     return DeleteReportPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ReportPlanName]", false));
   }
+  if (request.GetReportPlanName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteReportPlan", "Required field: ReportPlanName, must not be empty");
+    return DeleteReportPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ReportPlanName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -722,6 +818,12 @@ DeleteRestoreTestingPlanOutcome BackupClient::DeleteRestoreTestingPlan(const Del
     AWS_LOGSTREAM_ERROR("DeleteRestoreTestingPlan", "Required field: RestoreTestingPlanName, is not set");
     return DeleteRestoreTestingPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RestoreTestingPlanName]", false));
+  }
+  if (request.GetRestoreTestingPlanName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRestoreTestingPlan", "Required field: RestoreTestingPlanName, must not be empty");
+    return DeleteRestoreTestingPlanOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [RestoreTestingPlanName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -742,10 +844,22 @@ DeleteRestoreTestingSelectionOutcome BackupClient::DeleteRestoreTestingSelection
     return DeleteRestoreTestingSelectionOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestoreTestingPlanName]", false));
   }
+  if (request.GetRestoreTestingPlanName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRestoreTestingSelection", "Required field: RestoreTestingPlanName, must not be empty");
+    return DeleteRestoreTestingSelectionOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [RestoreTestingPlanName] must not be empty", false));
+  }
   if (!request.RestoreTestingSelectionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRestoreTestingSelection", "Required field: RestoreTestingSelectionName, is not set");
     return DeleteRestoreTestingSelectionOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestoreTestingSelectionName]", false));
+  }
+  if (request.GetRestoreTestingSelectionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRestoreTestingSelection", "Required field: RestoreTestingSelectionName, must not be empty");
+    return DeleteRestoreTestingSelectionOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [RestoreTestingSelectionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -767,6 +881,12 @@ DeleteTieringConfigurationOutcome BackupClient::DeleteTieringConfiguration(const
     return DeleteTieringConfigurationOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TieringConfigurationName]", false));
   }
+  if (request.GetTieringConfigurationName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTieringConfiguration", "Required field: TieringConfigurationName, must not be empty");
+    return DeleteTieringConfigurationOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [TieringConfigurationName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -784,6 +904,11 @@ DescribeBackupAccessPointOutcome BackupClient::DescribeBackupAccessPoint(const D
     AWS_LOGSTREAM_ERROR("DescribeBackupAccessPoint", "Required field: AccessPointArn, is not set");
     return DescribeBackupAccessPointOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AccessPointArn]", false));
+  }
+  if (request.GetAccessPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBackupAccessPoint", "Required field: AccessPointArn, must not be empty");
+    return DescribeBackupAccessPointOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccessPointArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -803,6 +928,11 @@ DescribeBackupJobOutcome BackupClient::DescribeBackupJob(const DescribeBackupJob
     return DescribeBackupJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [BackupJobId]", false));
   }
+  if (request.GetBackupJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBackupJob", "Required field: BackupJobId, must not be empty");
+    return DescribeBackupJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [BackupJobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -820,6 +950,11 @@ DescribeBackupVaultOutcome BackupClient::DescribeBackupVault(const DescribeBacku
     AWS_LOGSTREAM_ERROR("DescribeBackupVault", "Required field: BackupVaultName, is not set");
     return DescribeBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BackupVaultName]", false));
+  }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBackupVault", "Required field: BackupVaultName, must not be empty");
+    return DescribeBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [BackupVaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -839,6 +974,11 @@ DescribeCopyJobOutcome BackupClient::DescribeCopyJob(const DescribeCopyJobReques
     return DescribeCopyJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [CopyJobId]", false));
   }
+  if (request.GetCopyJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCopyJob", "Required field: CopyJobId, must not be empty");
+    return DescribeCopyJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [CopyJobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -856,6 +996,11 @@ DescribeFrameworkOutcome BackupClient::DescribeFramework(const DescribeFramework
     AWS_LOGSTREAM_ERROR("DescribeFramework", "Required field: FrameworkName, is not set");
     return DescribeFrameworkOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [FrameworkName]", false));
+  }
+  if (request.GetFrameworkName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeFramework", "Required field: FrameworkName, must not be empty");
+    return DescribeFrameworkOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [FrameworkName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -886,6 +1031,11 @@ DescribeProtectedResourceOutcome BackupClient::DescribeProtectedResource(const D
     return DescribeProtectedResourceOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeProtectedResource", "Required field: ResourceArn, must not be empty");
+    return DescribeProtectedResourceOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -904,10 +1054,20 @@ DescribeRecoveryPointOutcome BackupClient::DescribeRecoveryPoint(const DescribeR
     return DescribeRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeRecoveryPoint", "Required field: BackupVaultName, must not be empty");
+    return DescribeRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
   if (!request.RecoveryPointArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeRecoveryPoint", "Required field: RecoveryPointArn, is not set");
     return DescribeRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [RecoveryPointArn]", false));
+  }
+  if (request.GetRecoveryPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeRecoveryPoint", "Required field: RecoveryPointArn, must not be empty");
+    return DescribeRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RecoveryPointArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -940,6 +1100,11 @@ DescribeReportJobOutcome BackupClient::DescribeReportJob(const DescribeReportJob
     return DescribeReportJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ReportJobId]", false));
   }
+  if (request.GetReportJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeReportJob", "Required field: ReportJobId, must not be empty");
+    return DescribeReportJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ReportJobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -957,6 +1122,11 @@ DescribeReportPlanOutcome BackupClient::DescribeReportPlan(const DescribeReportP
     AWS_LOGSTREAM_ERROR("DescribeReportPlan", "Required field: ReportPlanName, is not set");
     return DescribeReportPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ReportPlanName]", false));
+  }
+  if (request.GetReportPlanName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeReportPlan", "Required field: ReportPlanName, must not be empty");
+    return DescribeReportPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ReportPlanName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -976,6 +1146,11 @@ DescribeRestoreJobOutcome BackupClient::DescribeRestoreJob(const DescribeRestore
     return DescribeRestoreJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [RestoreJobId]", false));
   }
+  if (request.GetRestoreJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeRestoreJob", "Required field: RestoreJobId, must not be empty");
+    return DescribeRestoreJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [RestoreJobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -993,6 +1168,11 @@ DescribeScanJobOutcome BackupClient::DescribeScanJob(const DescribeScanJobReques
     AWS_LOGSTREAM_ERROR("DescribeScanJob", "Required field: ScanJobId, is not set");
     return DescribeScanJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ScanJobId]", false));
+  }
+  if (request.GetScanJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeScanJob", "Required field: ScanJobId, must not be empty");
+    return DescribeScanJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ScanJobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1012,6 +1192,11 @@ DisassociateBackupVaultMpaApprovalTeamOutcome BackupClient::DisassociateBackupVa
     AWS_LOGSTREAM_ERROR("DisassociateBackupVaultMpaApprovalTeam", "Required field: BackupVaultName, is not set");
     return DisassociateBackupVaultMpaApprovalTeamOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackupVaultName]", false));
+  }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateBackupVaultMpaApprovalTeam", "Required field: BackupVaultName, must not be empty");
+    return DisassociateBackupVaultMpaApprovalTeamOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1035,10 +1220,20 @@ DisassociateRecoveryPointOutcome BackupClient::DisassociateRecoveryPoint(const D
     return DisassociateRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateRecoveryPoint", "Required field: BackupVaultName, must not be empty");
+    return DisassociateRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
   if (!request.RecoveryPointArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateRecoveryPoint", "Required field: RecoveryPointArn, is not set");
     return DisassociateRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RecoveryPointArn]", false));
+  }
+  if (request.GetRecoveryPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateRecoveryPoint", "Required field: RecoveryPointArn, must not be empty");
+    return DisassociateRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RecoveryPointArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1062,10 +1257,20 @@ DisassociateRecoveryPointFromParentOutcome BackupClient::DisassociateRecoveryPoi
     return DisassociateRecoveryPointFromParentOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateRecoveryPointFromParent", "Required field: BackupVaultName, must not be empty");
+    return DisassociateRecoveryPointFromParentOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
   if (!request.RecoveryPointArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateRecoveryPointFromParent", "Required field: RecoveryPointArn, is not set");
     return DisassociateRecoveryPointFromParentOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecoveryPointArn]", false));
+  }
+  if (request.GetRecoveryPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateRecoveryPointFromParent", "Required field: RecoveryPointArn, must not be empty");
+    return DisassociateRecoveryPointFromParentOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RecoveryPointArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1088,6 +1293,11 @@ ExportBackupPlanTemplateOutcome BackupClient::ExportBackupPlanTemplate(const Exp
     return ExportBackupPlanTemplateOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [BackupPlanId]", false));
   }
+  if (request.GetBackupPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportBackupPlanTemplate", "Required field: BackupPlanId, must not be empty");
+    return ExportBackupPlanTemplateOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupPlanId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1106,6 +1316,11 @@ GetBackupPlanOutcome BackupClient::GetBackupPlan(const GetBackupPlanRequest& req
     AWS_LOGSTREAM_ERROR("GetBackupPlan", "Required field: BackupPlanId, is not set");
     return GetBackupPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [BackupPlanId]", false));
+  }
+  if (request.GetBackupPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackupPlan", "Required field: BackupPlanId, must not be empty");
+    return GetBackupPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [BackupPlanId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1135,6 +1350,12 @@ GetBackupPlanFromTemplateOutcome BackupClient::GetBackupPlanFromTemplate(const G
     return GetBackupPlanFromTemplateOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [BackupPlanTemplateId]", false));
   }
+  if (request.GetBackupPlanTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackupPlanFromTemplate", "Required field: BackupPlanTemplateId, must not be empty");
+    return GetBackupPlanFromTemplateOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [BackupPlanTemplateId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1154,10 +1375,20 @@ GetBackupSelectionOutcome BackupClient::GetBackupSelection(const GetBackupSelect
     return GetBackupSelectionOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [BackupPlanId]", false));
   }
+  if (request.GetBackupPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackupSelection", "Required field: BackupPlanId, must not be empty");
+    return GetBackupSelectionOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [BackupPlanId] must not be empty", false));
+  }
   if (!request.SelectionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBackupSelection", "Required field: SelectionId, is not set");
     return GetBackupSelectionOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SelectionId]", false));
+  }
+  if (request.GetSelectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackupSelection", "Required field: SelectionId, must not be empty");
+    return GetBackupSelectionOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [SelectionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1179,6 +1410,11 @@ GetBackupVaultAccessPolicyOutcome BackupClient::GetBackupVaultAccessPolicy(const
     return GetBackupVaultAccessPolicyOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackupVaultAccessPolicy", "Required field: BackupVaultName, must not be empty");
+    return GetBackupVaultAccessPolicyOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1198,6 +1434,11 @@ GetBackupVaultNotificationsOutcome BackupClient::GetBackupVaultNotifications(con
     return GetBackupVaultNotificationsOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackupVaultNotifications", "Required field: BackupVaultName, must not be empty");
+    return GetBackupVaultNotificationsOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1216,6 +1457,11 @@ GetLegalHoldOutcome BackupClient::GetLegalHold(const GetLegalHoldRequest& reques
     AWS_LOGSTREAM_ERROR("GetLegalHold", "Required field: LegalHoldId, is not set");
     return GetLegalHoldOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [LegalHoldId]", false));
+  }
+  if (request.GetLegalHoldId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLegalHold", "Required field: LegalHoldId, must not be empty");
+    return GetLegalHoldOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [LegalHoldId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1266,10 +1512,20 @@ GetRecoveryPointIndexDetailsOutcome BackupClient::GetRecoveryPointIndexDetails(c
     return GetRecoveryPointIndexDetailsOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecoveryPointIndexDetails", "Required field: BackupVaultName, must not be empty");
+    return GetRecoveryPointIndexDetailsOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
   if (!request.RecoveryPointArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRecoveryPointIndexDetails", "Required field: RecoveryPointArn, is not set");
     return GetRecoveryPointIndexDetailsOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [RecoveryPointArn]", false));
+  }
+  if (request.GetRecoveryPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecoveryPointIndexDetails", "Required field: RecoveryPointArn, must not be empty");
+    return GetRecoveryPointIndexDetailsOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RecoveryPointArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1293,10 +1549,20 @@ GetRecoveryPointRestoreMetadataOutcome BackupClient::GetRecoveryPointRestoreMeta
     return GetRecoveryPointRestoreMetadataOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecoveryPointRestoreMetadata", "Required field: BackupVaultName, must not be empty");
+    return GetRecoveryPointRestoreMetadataOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
   if (!request.RecoveryPointArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRecoveryPointRestoreMetadata", "Required field: RecoveryPointArn, is not set");
     return GetRecoveryPointRestoreMetadataOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [RecoveryPointArn]", false));
+  }
+  if (request.GetRecoveryPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecoveryPointRestoreMetadata", "Required field: RecoveryPointArn, must not be empty");
+    return GetRecoveryPointRestoreMetadataOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RecoveryPointArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1318,6 +1584,11 @@ GetRestoreJobMetadataOutcome BackupClient::GetRestoreJobMetadata(const GetRestor
     AWS_LOGSTREAM_ERROR("GetRestoreJobMetadata", "Required field: RestoreJobId, is not set");
     return GetRestoreJobMetadataOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [RestoreJobId]", false));
+  }
+  if (request.GetRestoreJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRestoreJobMetadata", "Required field: RestoreJobId, must not be empty");
+    return GetRestoreJobMetadataOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestoreJobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1361,6 +1632,12 @@ GetRestoreTestingPlanOutcome BackupClient::GetRestoreTestingPlan(const GetRestor
     return GetRestoreTestingPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [RestoreTestingPlanName]", false));
   }
+  if (request.GetRestoreTestingPlanName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRestoreTestingPlan", "Required field: RestoreTestingPlanName, must not be empty");
+    return GetRestoreTestingPlanOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [RestoreTestingPlanName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1379,10 +1656,22 @@ GetRestoreTestingSelectionOutcome BackupClient::GetRestoreTestingSelection(const
     return GetRestoreTestingSelectionOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [RestoreTestingPlanName]", false));
   }
+  if (request.GetRestoreTestingPlanName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRestoreTestingSelection", "Required field: RestoreTestingPlanName, must not be empty");
+    return GetRestoreTestingSelectionOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [RestoreTestingPlanName] must not be empty", false));
+  }
   if (!request.RestoreTestingSelectionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRestoreTestingSelection", "Required field: RestoreTestingSelectionName, is not set");
     return GetRestoreTestingSelectionOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestoreTestingSelectionName]", false));
+  }
+  if (request.GetRestoreTestingSelectionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRestoreTestingSelection", "Required field: RestoreTestingSelectionName, must not be empty");
+    return GetRestoreTestingSelectionOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [RestoreTestingSelectionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1415,6 +1704,12 @@ GetTieringConfigurationOutcome BackupClient::GetTieringConfiguration(const GetTi
     return GetTieringConfigurationOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [TieringConfigurationName]", false));
   }
+  if (request.GetTieringConfigurationName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTieringConfiguration", "Required field: TieringConfigurationName, must not be empty");
+    return GetTieringConfigurationOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [TieringConfigurationName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1445,6 +1740,11 @@ ListBackupAccessPointsByRecoveryPointOutcome BackupClient::ListBackupAccessPoint
     return ListBackupAccessPointsByRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecoveryPointArn]", false));
   }
+  if (request.GetRecoveryPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBackupAccessPointsByRecoveryPoint", "Required field: RecoveryPointArn, must not be empty");
+    return ListBackupAccessPointsByRecoveryPointOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RecoveryPointArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1463,6 +1763,11 @@ ListBackupAccessPointsByResourceOutcome BackupClient::ListBackupAccessPointsByRe
     AWS_LOGSTREAM_ERROR("ListBackupAccessPointsByResource", "Required field: ResourceArn, is not set");
     return ListBackupAccessPointsByResourceOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                        "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBackupAccessPointsByResource", "Required field: ResourceArn, must not be empty");
+    return ListBackupAccessPointsByResourceOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1514,6 +1819,11 @@ ListBackupPlanVersionsOutcome BackupClient::ListBackupPlanVersions(const ListBac
     return ListBackupPlanVersionsOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [BackupPlanId]", false));
   }
+  if (request.GetBackupPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBackupPlanVersions", "Required field: BackupPlanId, must not be empty");
+    return ListBackupPlanVersionsOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupPlanId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1543,6 +1853,11 @@ ListBackupSelectionsOutcome BackupClient::ListBackupSelections(const ListBackupS
     AWS_LOGSTREAM_ERROR("ListBackupSelections", "Required field: BackupPlanId, is not set");
     return ListBackupSelectionsOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BackupPlanId]", false));
+  }
+  if (request.GetBackupPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBackupSelections", "Required field: BackupPlanId, must not be empty");
+    return ListBackupSelectionsOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [BackupPlanId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1638,6 +1953,11 @@ ListProtectedResourcesByBackupVaultOutcome BackupClient::ListProtectedResourcesB
     return ListProtectedResourcesByBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProtectedResourcesByBackupVault", "Required field: BackupVaultName, must not be empty");
+    return ListProtectedResourcesByBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1657,6 +1977,11 @@ ListRecoveryPointsByBackupVaultOutcome BackupClient::ListRecoveryPointsByBackupV
     AWS_LOGSTREAM_ERROR("ListRecoveryPointsByBackupVault", "Required field: BackupVaultName, is not set");
     return ListRecoveryPointsByBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [BackupVaultName]", false));
+  }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecoveryPointsByBackupVault", "Required field: BackupVaultName, must not be empty");
+    return ListRecoveryPointsByBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1678,6 +2003,11 @@ ListRecoveryPointsByLegalHoldOutcome BackupClient::ListRecoveryPointsByLegalHold
     return ListRecoveryPointsByLegalHoldOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [LegalHoldId]", false));
   }
+  if (request.GetLegalHoldId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecoveryPointsByLegalHold", "Required field: LegalHoldId, must not be empty");
+    return ListRecoveryPointsByLegalHoldOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LegalHoldId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1696,6 +2026,11 @@ ListRecoveryPointsByResourceOutcome BackupClient::ListRecoveryPointsByResource(c
     AWS_LOGSTREAM_ERROR("ListRecoveryPointsByResource", "Required field: ResourceArn, is not set");
     return ListRecoveryPointsByResourceOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecoveryPointsByResource", "Required field: ResourceArn, must not be empty");
+    return ListRecoveryPointsByResourceOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1737,6 +2072,11 @@ ListRestoreAccessBackupVaultsOutcome BackupClient::ListRestoreAccessBackupVaults
     AWS_LOGSTREAM_ERROR("ListRestoreAccessBackupVaults", "Required field: BackupVaultName, is not set");
     return ListRestoreAccessBackupVaultsOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [BackupVaultName]", false));
+  }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRestoreAccessBackupVaults", "Required field: BackupVaultName, must not be empty");
+    return ListRestoreAccessBackupVaultsOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1780,6 +2120,11 @@ ListRestoreJobsByProtectedResourceOutcome BackupClient::ListRestoreJobsByProtect
     return ListRestoreJobsByProtectedResourceOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRestoreJobsByProtectedResource", "Required field: ResourceArn, must not be empty");
+    return ListRestoreJobsByProtectedResourceOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1809,6 +2154,12 @@ ListRestoreTestingSelectionsOutcome BackupClient::ListRestoreTestingSelections(c
     AWS_LOGSTREAM_ERROR("ListRestoreTestingSelections", "Required field: RestoreTestingPlanName, is not set");
     return ListRestoreTestingSelectionsOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestoreTestingPlanName]", false));
+  }
+  if (request.GetRestoreTestingPlanName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRestoreTestingSelections", "Required field: RestoreTestingPlanName, must not be empty");
+    return ListRestoreTestingSelectionsOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [RestoreTestingPlanName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1850,6 +2201,11 @@ ListTagsOutcome BackupClient::ListTags(const ListTagsRequest& request) const {
     return ListTagsOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTags", "Required field: ResourceArn, must not be empty");
+    return ListTagsOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1878,6 +2234,11 @@ PutBackupVaultAccessPolicyOutcome BackupClient::PutBackupVaultAccessPolicy(const
     return PutBackupVaultAccessPolicyOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBackupVaultAccessPolicy", "Required field: BackupVaultName, must not be empty");
+    return PutBackupVaultAccessPolicyOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1898,6 +2259,11 @@ PutBackupVaultLockConfigurationOutcome BackupClient::PutBackupVaultLockConfigura
     return PutBackupVaultLockConfigurationOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBackupVaultLockConfiguration", "Required field: BackupVaultName, must not be empty");
+    return PutBackupVaultLockConfigurationOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1917,6 +2283,11 @@ PutBackupVaultNotificationsOutcome BackupClient::PutBackupVaultNotifications(con
     return PutBackupVaultNotificationsOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutBackupVaultNotifications", "Required field: BackupVaultName, must not be empty");
+    return PutBackupVaultNotificationsOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1935,6 +2306,11 @@ PutRestoreValidationResultOutcome BackupClient::PutRestoreValidationResult(const
     AWS_LOGSTREAM_ERROR("PutRestoreValidationResult", "Required field: RestoreJobId, is not set");
     return PutRestoreValidationResultOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [RestoreJobId]", false));
+  }
+  if (request.GetRestoreJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutRestoreValidationResult", "Required field: RestoreJobId, must not be empty");
+    return PutRestoreValidationResultOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestoreJobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1956,10 +2332,21 @@ RevokeRestoreAccessBackupVaultOutcome BackupClient::RevokeRestoreAccessBackupVau
     return RevokeRestoreAccessBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeRestoreAccessBackupVault", "Required field: BackupVaultName, must not be empty");
+    return RevokeRestoreAccessBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
   if (!request.RestoreAccessBackupVaultArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RevokeRestoreAccessBackupVault", "Required field: RestoreAccessBackupVaultArn, is not set");
     return RevokeRestoreAccessBackupVaultOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestoreAccessBackupVaultArn]", false));
+  }
+  if (request.GetRestoreAccessBackupVaultArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeRestoreAccessBackupVault", "Required field: RestoreAccessBackupVaultArn, must not be empty");
+    return RevokeRestoreAccessBackupVaultOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [RestoreAccessBackupVaultArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2001,6 +2388,11 @@ StartReportJobOutcome BackupClient::StartReportJob(const StartReportJobRequest& 
     return StartReportJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ReportPlanName]", false));
   }
+  if (request.GetReportPlanName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartReportJob", "Required field: ReportPlanName, must not be empty");
+    return StartReportJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ReportPlanName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2039,6 +2431,11 @@ StopBackupJobOutcome BackupClient::StopBackupJob(const StopBackupJobRequest& req
     return StopBackupJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [BackupJobId]", false));
   }
+  if (request.GetBackupJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopBackupJob", "Required field: BackupJobId, must not be empty");
+    return StopBackupJobOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [BackupJobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2055,6 +2452,11 @@ TagResourceOutcome BackupClient::TagResource(const TagResourceRequest& request) 
     AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, is not set");
     return TagResourceOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2073,6 +2475,11 @@ UntagResourceOutcome BackupClient::UntagResource(const UntagResourceRequest& req
     return UntagResourceOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2089,6 +2496,11 @@ UpdateBackupPlanOutcome BackupClient::UpdateBackupPlan(const UpdateBackupPlanReq
     AWS_LOGSTREAM_ERROR("UpdateBackupPlan", "Required field: BackupPlanId, is not set");
     return UpdateBackupPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [BackupPlanId]", false));
+  }
+  if (request.GetBackupPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBackupPlan", "Required field: BackupPlanId, must not be empty");
+    return UpdateBackupPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [BackupPlanId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2107,6 +2519,11 @@ UpdateFrameworkOutcome BackupClient::UpdateFramework(const UpdateFrameworkReques
     AWS_LOGSTREAM_ERROR("UpdateFramework", "Required field: FrameworkName, is not set");
     return UpdateFrameworkOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [FrameworkName]", false));
+  }
+  if (request.GetFrameworkName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFramework", "Required field: FrameworkName, must not be empty");
+    return UpdateFrameworkOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [FrameworkName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2138,10 +2555,20 @@ UpdateRecoveryPointIndexSettingsOutcome BackupClient::UpdateRecoveryPointIndexSe
     return UpdateRecoveryPointIndexSettingsOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                        "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecoveryPointIndexSettings", "Required field: BackupVaultName, must not be empty");
+    return UpdateRecoveryPointIndexSettingsOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
   if (!request.RecoveryPointArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRecoveryPointIndexSettings", "Required field: RecoveryPointArn, is not set");
     return UpdateRecoveryPointIndexSettingsOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                        "Missing required field [RecoveryPointArn]", false));
+  }
+  if (request.GetRecoveryPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecoveryPointIndexSettings", "Required field: RecoveryPointArn, must not be empty");
+    return UpdateRecoveryPointIndexSettingsOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RecoveryPointArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2164,10 +2591,20 @@ UpdateRecoveryPointLifecycleOutcome BackupClient::UpdateRecoveryPointLifecycle(c
     return UpdateRecoveryPointLifecycleOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [BackupVaultName]", false));
   }
+  if (request.GetBackupVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecoveryPointLifecycle", "Required field: BackupVaultName, must not be empty");
+    return UpdateRecoveryPointLifecycleOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BackupVaultName] must not be empty", false));
+  }
   if (!request.RecoveryPointArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRecoveryPointLifecycle", "Required field: RecoveryPointArn, is not set");
     return UpdateRecoveryPointLifecycleOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [RecoveryPointArn]", false));
+  }
+  if (request.GetRecoveryPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecoveryPointLifecycle", "Required field: RecoveryPointArn, must not be empty");
+    return UpdateRecoveryPointLifecycleOutcome(Aws::Client::AWSError<BackupErrors>(
+        BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RecoveryPointArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2200,6 +2637,11 @@ UpdateReportPlanOutcome BackupClient::UpdateReportPlan(const UpdateReportPlanReq
     return UpdateReportPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ReportPlanName]", false));
   }
+  if (request.GetReportPlanName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateReportPlan", "Required field: ReportPlanName, must not be empty");
+    return UpdateReportPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ReportPlanName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2217,6 +2659,12 @@ UpdateRestoreTestingPlanOutcome BackupClient::UpdateRestoreTestingPlan(const Upd
     AWS_LOGSTREAM_ERROR("UpdateRestoreTestingPlan", "Required field: RestoreTestingPlanName, is not set");
     return UpdateRestoreTestingPlanOutcome(Aws::Client::AWSError<BackupErrors>(BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RestoreTestingPlanName]", false));
+  }
+  if (request.GetRestoreTestingPlanName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRestoreTestingPlan", "Required field: RestoreTestingPlanName, must not be empty");
+    return UpdateRestoreTestingPlanOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [RestoreTestingPlanName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2237,10 +2685,22 @@ UpdateRestoreTestingSelectionOutcome BackupClient::UpdateRestoreTestingSelection
     return UpdateRestoreTestingSelectionOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestoreTestingPlanName]", false));
   }
+  if (request.GetRestoreTestingPlanName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRestoreTestingSelection", "Required field: RestoreTestingPlanName, must not be empty");
+    return UpdateRestoreTestingSelectionOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [RestoreTestingPlanName] must not be empty", false));
+  }
   if (!request.RestoreTestingSelectionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRestoreTestingSelection", "Required field: RestoreTestingSelectionName, is not set");
     return UpdateRestoreTestingSelectionOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestoreTestingSelectionName]", false));
+  }
+  if (request.GetRestoreTestingSelectionName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRestoreTestingSelection", "Required field: RestoreTestingSelectionName, must not be empty");
+    return UpdateRestoreTestingSelectionOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [RestoreTestingSelectionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2261,6 +2721,12 @@ UpdateTieringConfigurationOutcome BackupClient::UpdateTieringConfiguration(const
     AWS_LOGSTREAM_ERROR("UpdateTieringConfiguration", "Required field: TieringConfigurationName, is not set");
     return UpdateTieringConfigurationOutcome(Aws::Client::AWSError<BackupErrors>(
         BackupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TieringConfigurationName]", false));
+  }
+  if (request.GetTieringConfigurationName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTieringConfiguration", "Required field: TieringConfigurationName, must not be empty");
+    return UpdateTieringConfigurationOutcome(
+        Aws::Client::AWSError<BackupErrors>(BackupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [TieringConfigurationName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -218,15 +218,30 @@ AbortMultipartUploadOutcome GlacierClient::AbortMultipartUpload(const AbortMulti
     return AbortMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("AbortMultipartUpload", "Required field: AccountId, must not be empty");
+    return AbortMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AbortMultipartUpload", "Required field: VaultName, is not set");
     return AbortMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [VaultName]", false));
   }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("AbortMultipartUpload", "Required field: VaultName, must not be empty");
+    return AbortMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VaultName] must not be empty", false));
+  }
   if (!request.UploadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AbortMultipartUpload", "Required field: UploadId, is not set");
     return AbortMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [UploadId]", false));
+  }
+  if (request.GetUploadId().empty()) {
+    AWS_LOGSTREAM_ERROR("AbortMultipartUpload", "Required field: UploadId, must not be empty");
+    return AbortMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UploadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -249,10 +264,20 @@ AbortVaultLockOutcome GlacierClient::AbortVaultLock(const AbortVaultLockRequest&
     return AbortVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("AbortVaultLock", "Required field: AccountId, must not be empty");
+    return AbortVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AbortVaultLock", "Required field: VaultName, is not set");
     return AbortVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("AbortVaultLock", "Required field: VaultName, must not be empty");
+    return AbortVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -273,10 +298,20 @@ AddTagsToVaultOutcome GlacierClient::AddTagsToVault(const AddTagsToVaultRequest&
     return AddTagsToVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("AddTagsToVault", "Required field: AccountId, must not be empty");
+    return AddTagsToVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AddTagsToVault", "Required field: VaultName, is not set");
     return AddTagsToVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("AddTagsToVault", "Required field: VaultName, must not be empty");
+    return AddTagsToVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -300,15 +335,30 @@ CompleteMultipartUploadOutcome GlacierClient::CompleteMultipartUpload(const Comp
     return CompleteMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CompleteMultipartUpload", "Required field: AccountId, must not be empty");
+    return CompleteMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CompleteMultipartUpload", "Required field: VaultName, is not set");
     return CompleteMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [VaultName]", false));
   }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("CompleteMultipartUpload", "Required field: VaultName, must not be empty");
+    return CompleteMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VaultName] must not be empty", false));
+  }
   if (!request.UploadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CompleteMultipartUpload", "Required field: UploadId, is not set");
     return CompleteMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [UploadId]", false));
+  }
+  if (request.GetUploadId().empty()) {
+    AWS_LOGSTREAM_ERROR("CompleteMultipartUpload", "Required field: UploadId, must not be empty");
+    return CompleteMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UploadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -331,15 +381,30 @@ CompleteVaultLockOutcome GlacierClient::CompleteVaultLock(const CompleteVaultLoc
     return CompleteVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CompleteVaultLock", "Required field: AccountId, must not be empty");
+    return CompleteVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CompleteVaultLock", "Required field: VaultName, is not set");
     return CompleteVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [VaultName]", false));
   }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("CompleteVaultLock", "Required field: VaultName, must not be empty");
+    return CompleteVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [VaultName] must not be empty", false));
+  }
   if (!request.LockIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CompleteVaultLock", "Required field: LockId, is not set");
     return CompleteVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [LockId]", false));
+  }
+  if (request.GetLockId().empty()) {
+    AWS_LOGSTREAM_ERROR("CompleteVaultLock", "Required field: LockId, must not be empty");
+    return CompleteVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [LockId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -362,10 +427,20 @@ CreateVaultOutcome GlacierClient::CreateVault(const CreateVaultRequest& request)
     return CreateVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateVault", "Required field: AccountId, must not be empty");
+    return CreateVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateVault", "Required field: VaultName, is not set");
     return CreateVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateVault", "Required field: VaultName, must not be empty");
+    return CreateVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -385,15 +460,30 @@ DeleteArchiveOutcome GlacierClient::DeleteArchive(const DeleteArchiveRequest& re
     return DeleteArchiveOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteArchive", "Required field: AccountId, must not be empty");
+    return DeleteArchiveOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteArchive", "Required field: VaultName, is not set");
     return DeleteArchiveOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [VaultName]", false));
   }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteArchive", "Required field: VaultName, must not be empty");
+    return DeleteArchiveOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [VaultName] must not be empty", false));
+  }
   if (!request.ArchiveIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteArchive", "Required field: ArchiveId, is not set");
     return DeleteArchiveOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ArchiveId]", false));
+  }
+  if (request.GetArchiveId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteArchive", "Required field: ArchiveId, must not be empty");
+    return DeleteArchiveOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ArchiveId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -415,10 +505,20 @@ DeleteVaultOutcome GlacierClient::DeleteVault(const DeleteVaultRequest& request)
     return DeleteVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVault", "Required field: AccountId, must not be empty");
+    return DeleteVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteVault", "Required field: VaultName, is not set");
     return DeleteVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVault", "Required field: VaultName, must not be empty");
+    return DeleteVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -438,10 +538,20 @@ DeleteVaultAccessPolicyOutcome GlacierClient::DeleteVaultAccessPolicy(const Dele
     return DeleteVaultAccessPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVaultAccessPolicy", "Required field: AccountId, must not be empty");
+    return DeleteVaultAccessPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteVaultAccessPolicy", "Required field: VaultName, is not set");
     return DeleteVaultAccessPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVaultAccessPolicy", "Required field: VaultName, must not be empty");
+    return DeleteVaultAccessPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -463,10 +573,20 @@ DeleteVaultNotificationsOutcome GlacierClient::DeleteVaultNotifications(const De
     return DeleteVaultNotificationsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVaultNotifications", "Required field: AccountId, must not be empty");
+    return DeleteVaultNotificationsOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteVaultNotifications", "Required field: VaultName, is not set");
     return DeleteVaultNotificationsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVaultNotifications", "Required field: VaultName, must not be empty");
+    return DeleteVaultNotificationsOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -488,15 +608,30 @@ DescribeJobOutcome GlacierClient::DescribeJob(const DescribeJobRequest& request)
     return DescribeJobOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeJob", "Required field: AccountId, must not be empty");
+    return DescribeJobOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeJob", "Required field: VaultName, is not set");
     return DescribeJobOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [VaultName]", false));
   }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeJob", "Required field: VaultName, must not be empty");
+    return DescribeJobOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [VaultName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeJob", "Required field: JobId, is not set");
     return DescribeJobOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeJob", "Required field: JobId, must not be empty");
+    return DescribeJobOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -518,10 +653,20 @@ DescribeVaultOutcome GlacierClient::DescribeVault(const DescribeVaultRequest& re
     return DescribeVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVault", "Required field: AccountId, must not be empty");
+    return DescribeVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeVault", "Required field: VaultName, is not set");
     return DescribeVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVault", "Required field: VaultName, must not be empty");
+    return DescribeVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -540,6 +685,11 @@ GetDataRetrievalPolicyOutcome GlacierClient::GetDataRetrievalPolicy(const GetDat
     AWS_LOGSTREAM_ERROR("GetDataRetrievalPolicy", "Required field: AccountId, is not set");
     return GetDataRetrievalPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataRetrievalPolicy", "Required field: AccountId, must not be empty");
+    return GetDataRetrievalPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -561,15 +711,30 @@ GetJobOutputOutcome GlacierClient::GetJobOutput(const GetJobOutputRequest& reque
     return GetJobOutputOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJobOutput", "Required field: AccountId, must not be empty");
+    return GetJobOutputOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetJobOutput", "Required field: VaultName, is not set");
     return GetJobOutputOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [VaultName]", false));
   }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJobOutput", "Required field: VaultName, must not be empty");
+    return GetJobOutputOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [VaultName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetJobOutput", "Required field: JobId, is not set");
     return GetJobOutputOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJobOutput", "Required field: JobId, must not be empty");
+    return GetJobOutputOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [JobId] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetJobOutput, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -616,10 +781,20 @@ GetVaultAccessPolicyOutcome GlacierClient::GetVaultAccessPolicy(const GetVaultAc
     return GetVaultAccessPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVaultAccessPolicy", "Required field: AccountId, must not be empty");
+    return GetVaultAccessPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetVaultAccessPolicy", "Required field: VaultName, is not set");
     return GetVaultAccessPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVaultAccessPolicy", "Required field: VaultName, must not be empty");
+    return GetVaultAccessPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -641,10 +816,20 @@ GetVaultLockOutcome GlacierClient::GetVaultLock(const GetVaultLockRequest& reque
     return GetVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVaultLock", "Required field: AccountId, must not be empty");
+    return GetVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetVaultLock", "Required field: VaultName, is not set");
     return GetVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVaultLock", "Required field: VaultName, must not be empty");
+    return GetVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -665,10 +850,20 @@ GetVaultNotificationsOutcome GlacierClient::GetVaultNotifications(const GetVault
     return GetVaultNotificationsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVaultNotifications", "Required field: AccountId, must not be empty");
+    return GetVaultNotificationsOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetVaultNotifications", "Required field: VaultName, is not set");
     return GetVaultNotificationsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVaultNotifications", "Required field: VaultName, must not be empty");
+    return GetVaultNotificationsOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -690,10 +885,20 @@ InitiateJobOutcome GlacierClient::InitiateJob(const InitiateJobRequest& request)
     return InitiateJobOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("InitiateJob", "Required field: AccountId, must not be empty");
+    return InitiateJobOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("InitiateJob", "Required field: VaultName, is not set");
     return InitiateJobOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("InitiateJob", "Required field: VaultName, must not be empty");
+    return InitiateJobOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -714,10 +919,20 @@ InitiateMultipartUploadOutcome GlacierClient::InitiateMultipartUpload(const Init
     return InitiateMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("InitiateMultipartUpload", "Required field: AccountId, must not be empty");
+    return InitiateMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("InitiateMultipartUpload", "Required field: VaultName, is not set");
     return InitiateMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("InitiateMultipartUpload", "Required field: VaultName, must not be empty");
+    return InitiateMultipartUploadOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -739,10 +954,20 @@ InitiateVaultLockOutcome GlacierClient::InitiateVaultLock(const InitiateVaultLoc
     return InitiateVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("InitiateVaultLock", "Required field: AccountId, must not be empty");
+    return InitiateVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("InitiateVaultLock", "Required field: VaultName, is not set");
     return InitiateVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("InitiateVaultLock", "Required field: VaultName, must not be empty");
+    return InitiateVaultLockOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -764,10 +989,20 @@ ListJobsOutcome GlacierClient::ListJobs(const ListJobsRequest& request) const {
     return ListJobsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobs", "Required field: AccountId, must not be empty");
+    return ListJobsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListJobs", "Required field: VaultName, is not set");
     return ListJobsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobs", "Required field: VaultName, must not be empty");
+    return ListJobsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -788,10 +1023,20 @@ ListMultipartUploadsOutcome GlacierClient::ListMultipartUploads(const ListMultip
     return ListMultipartUploadsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMultipartUploads", "Required field: AccountId, must not be empty");
+    return ListMultipartUploadsOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListMultipartUploads", "Required field: VaultName, is not set");
     return ListMultipartUploadsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMultipartUploads", "Required field: VaultName, must not be empty");
+    return ListMultipartUploadsOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -813,15 +1058,30 @@ ListPartsOutcome GlacierClient::ListParts(const ListPartsRequest& request) const
     return ListPartsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListParts", "Required field: AccountId, must not be empty");
+    return ListPartsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListParts", "Required field: VaultName, is not set");
     return ListPartsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [VaultName]", false));
   }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListParts", "Required field: VaultName, must not be empty");
+    return ListPartsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [VaultName] must not be empty", false));
+  }
   if (!request.UploadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListParts", "Required field: UploadId, is not set");
     return ListPartsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [UploadId]", false));
+  }
+  if (request.GetUploadId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListParts", "Required field: UploadId, must not be empty");
+    return ListPartsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [UploadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -843,6 +1103,11 @@ ListProvisionedCapacityOutcome GlacierClient::ListProvisionedCapacity(const List
     return ListProvisionedCapacityOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProvisionedCapacity", "Required field: AccountId, must not be empty");
+    return ListProvisionedCapacityOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -861,10 +1126,20 @@ ListTagsForVaultOutcome GlacierClient::ListTagsForVault(const ListTagsForVaultRe
     return ListTagsForVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForVault", "Required field: AccountId, must not be empty");
+    return ListTagsForVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTagsForVault", "Required field: VaultName, is not set");
     return ListTagsForVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForVault", "Required field: VaultName, must not be empty");
+    return ListTagsForVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -886,6 +1161,11 @@ ListVaultsOutcome GlacierClient::ListVaults(const ListVaultsRequest& request) co
     return ListVaultsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVaults", "Required field: AccountId, must not be empty");
+    return ListVaultsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -902,6 +1182,11 @@ PurchaseProvisionedCapacityOutcome GlacierClient::PurchaseProvisionedCapacity(co
     AWS_LOGSTREAM_ERROR("PurchaseProvisionedCapacity", "Required field: AccountId, is not set");
     return PurchaseProvisionedCapacityOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("PurchaseProvisionedCapacity", "Required field: AccountId, must not be empty");
+    return PurchaseProvisionedCapacityOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -921,10 +1206,20 @@ RemoveTagsFromVaultOutcome GlacierClient::RemoveTagsFromVault(const RemoveTagsFr
     return RemoveTagsFromVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveTagsFromVault", "Required field: AccountId, must not be empty");
+    return RemoveTagsFromVaultOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveTagsFromVault", "Required field: VaultName, is not set");
     return RemoveTagsFromVaultOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveTagsFromVault", "Required field: VaultName, must not be empty");
+    return RemoveTagsFromVaultOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -949,6 +1244,11 @@ SetDataRetrievalPolicyOutcome GlacierClient::SetDataRetrievalPolicy(const SetDat
     return SetDataRetrievalPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("SetDataRetrievalPolicy", "Required field: AccountId, must not be empty");
+    return SetDataRetrievalPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -967,10 +1267,20 @@ SetVaultAccessPolicyOutcome GlacierClient::SetVaultAccessPolicy(const SetVaultAc
     return SetVaultAccessPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("SetVaultAccessPolicy", "Required field: AccountId, must not be empty");
+    return SetVaultAccessPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SetVaultAccessPolicy", "Required field: VaultName, is not set");
     return SetVaultAccessPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("SetVaultAccessPolicy", "Required field: VaultName, must not be empty");
+    return SetVaultAccessPolicyOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -992,10 +1302,20 @@ SetVaultNotificationsOutcome GlacierClient::SetVaultNotifications(const SetVault
     return SetVaultNotificationsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("SetVaultNotifications", "Required field: AccountId, must not be empty");
+    return SetVaultNotificationsOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SetVaultNotifications", "Required field: VaultName, is not set");
     return SetVaultNotificationsOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [VaultName]", false));
+  }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("SetVaultNotifications", "Required field: VaultName, must not be empty");
+    return SetVaultNotificationsOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VaultName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1017,10 +1337,20 @@ UploadArchiveOutcome GlacierClient::UploadArchive(const UploadArchiveRequest& re
     return UploadArchiveOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [VaultName]", false));
   }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("UploadArchive", "Required field: VaultName, must not be empty");
+    return UploadArchiveOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [VaultName] must not be empty", false));
+  }
   if (!request.AccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UploadArchive", "Required field: AccountId, is not set");
     return UploadArchiveOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("UploadArchive", "Required field: AccountId, must not be empty");
+    return UploadArchiveOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1041,15 +1371,30 @@ UploadMultipartPartOutcome GlacierClient::UploadMultipartPart(const UploadMultip
     return UploadMultipartPartOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("UploadMultipartPart", "Required field: AccountId, must not be empty");
+    return UploadMultipartPartOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.VaultNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UploadMultipartPart", "Required field: VaultName, is not set");
     return UploadMultipartPartOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [VaultName]", false));
   }
+  if (request.GetVaultName().empty()) {
+    AWS_LOGSTREAM_ERROR("UploadMultipartPart", "Required field: VaultName, must not be empty");
+    return UploadMultipartPartOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VaultName] must not be empty", false));
+  }
   if (!request.UploadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UploadMultipartPart", "Required field: UploadId, is not set");
     return UploadMultipartPartOutcome(Aws::Client::AWSError<GlacierErrors>(GlacierErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [UploadId]", false));
+  }
+  if (request.GetUploadId().empty()) {
+    AWS_LOGSTREAM_ERROR("UploadMultipartPart", "Required field: UploadId, must not be empty");
+    return UploadMultipartPartOutcome(Aws::Client::AWSError<GlacierErrors>(
+        GlacierErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UploadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

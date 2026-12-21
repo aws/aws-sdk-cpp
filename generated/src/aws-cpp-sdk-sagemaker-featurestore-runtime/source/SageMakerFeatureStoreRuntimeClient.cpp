@@ -218,6 +218,12 @@ DeleteRecordOutcome SageMakerFeatureStoreRuntimeClient::DeleteRecord(const Delet
     return DeleteRecordOutcome(Aws::Client::AWSError<SageMakerFeatureStoreRuntimeErrors>(
         SageMakerFeatureStoreRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FeatureGroupName]", false));
   }
+  if (request.GetFeatureGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRecord", "Required field: FeatureGroupName, must not be empty");
+    return DeleteRecordOutcome(Aws::Client::AWSError<SageMakerFeatureStoreRuntimeErrors>(
+        SageMakerFeatureStoreRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [FeatureGroupName] must not be empty", false));
+  }
   if (!request.RecordIdentifierValueAsStringHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRecord", "Required field: RecordIdentifierValueAsString, is not set");
     return DeleteRecordOutcome(Aws::Client::AWSError<SageMakerFeatureStoreRuntimeErrors>(
@@ -246,6 +252,12 @@ GetRecordOutcome SageMakerFeatureStoreRuntimeClient::GetRecord(const GetRecordRe
     return GetRecordOutcome(Aws::Client::AWSError<SageMakerFeatureStoreRuntimeErrors>(
         SageMakerFeatureStoreRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FeatureGroupName]", false));
   }
+  if (request.GetFeatureGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecord", "Required field: FeatureGroupName, must not be empty");
+    return GetRecordOutcome(Aws::Client::AWSError<SageMakerFeatureStoreRuntimeErrors>(
+        SageMakerFeatureStoreRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [FeatureGroupName] must not be empty", false));
+  }
   if (!request.RecordIdentifierValueAsStringHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRecord", "Required field: RecordIdentifierValueAsString, is not set");
     return GetRecordOutcome(Aws::Client::AWSError<SageMakerFeatureStoreRuntimeErrors>(
@@ -269,6 +281,12 @@ ListRecordsOutcome SageMakerFeatureStoreRuntimeClient::ListRecords(const ListRec
     return ListRecordsOutcome(Aws::Client::AWSError<SageMakerFeatureStoreRuntimeErrors>(
         SageMakerFeatureStoreRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FeatureGroupName]", false));
   }
+  if (request.GetFeatureGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecords", "Required field: FeatureGroupName, must not be empty");
+    return ListRecordsOutcome(Aws::Client::AWSError<SageMakerFeatureStoreRuntimeErrors>(
+        SageMakerFeatureStoreRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [FeatureGroupName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -287,6 +305,12 @@ PutRecordOutcome SageMakerFeatureStoreRuntimeClient::PutRecord(const PutRecordRe
     return PutRecordOutcome(Aws::Client::AWSError<SageMakerFeatureStoreRuntimeErrors>(
         SageMakerFeatureStoreRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FeatureGroupName]", false));
   }
+  if (request.GetFeatureGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutRecord", "Required field: FeatureGroupName, must not be empty");
+    return PutRecordOutcome(Aws::Client::AWSError<SageMakerFeatureStoreRuntimeErrors>(
+        SageMakerFeatureStoreRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [FeatureGroupName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -303,6 +327,12 @@ UpdateRecordOutcome SageMakerFeatureStoreRuntimeClient::UpdateRecord(const Updat
     AWS_LOGSTREAM_ERROR("UpdateRecord", "Required field: FeatureGroupName, is not set");
     return UpdateRecordOutcome(Aws::Client::AWSError<SageMakerFeatureStoreRuntimeErrors>(
         SageMakerFeatureStoreRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FeatureGroupName]", false));
+  }
+  if (request.GetFeatureGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecord", "Required field: FeatureGroupName, must not be empty");
+    return UpdateRecordOutcome(Aws::Client::AWSError<SageMakerFeatureStoreRuntimeErrors>(
+        SageMakerFeatureStoreRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [FeatureGroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

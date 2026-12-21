@@ -208,6 +208,11 @@ GetPlaceOutcome GeoPlacesClient::GetPlace(const GetPlaceRequest& request) const 
     return GetPlaceOutcome(Aws::Client::AWSError<GeoPlacesErrors>(GeoPlacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [PlaceId]", false));
   }
+  if (request.GetPlaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPlace", "Required field: PlaceId, must not be empty");
+    return GetPlaceOutcome(Aws::Client::AWSError<GeoPlacesErrors>(GeoPlacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [PlaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;

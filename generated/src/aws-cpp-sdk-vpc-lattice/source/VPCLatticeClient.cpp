@@ -254,10 +254,22 @@ BatchUpdateRuleOutcome VPCLatticeClient::BatchUpdateRule(const BatchUpdateRuleRe
     return BatchUpdateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ServiceIdentifier]", false));
   }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchUpdateRule", "Required field: ServiceIdentifier, must not be empty");
+    return BatchUpdateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [ServiceIdentifier] must not be empty", false));
+  }
   if (!request.ListenerIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchUpdateRule", "Required field: ListenerIdentifier, is not set");
     return BatchUpdateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ListenerIdentifier]", false));
+  }
+  if (request.GetListenerIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchUpdateRule", "Required field: ListenerIdentifier, must not be empty");
+    return BatchUpdateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [ListenerIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -290,6 +302,12 @@ CreateListenerOutcome VPCLatticeClient::CreateListener(const CreateListenerReque
     AWS_LOGSTREAM_ERROR("CreateListener", "Required field: ServiceIdentifier, is not set");
     return CreateListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ServiceIdentifier]", false));
+  }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateListener", "Required field: ServiceIdentifier, must not be empty");
+    return CreateListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ServiceIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -331,10 +349,20 @@ CreateRuleOutcome VPCLatticeClient::CreateRule(const CreateRuleRequest& request)
     return CreateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ServiceIdentifier]", false));
   }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRule", "Required field: ServiceIdentifier, must not be empty");
+    return CreateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ServiceIdentifier] must not be empty", false));
+  }
   if (!request.ListenerIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateRule", "Required field: ListenerIdentifier, is not set");
     return CreateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ListenerIdentifier]", false));
+  }
+  if (request.GetListenerIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRule", "Required field: ListenerIdentifier, must not be empty");
+    return CreateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ListenerIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -424,6 +452,12 @@ DeleteAccessLogSubscriptionOutcome VPCLatticeClient::DeleteAccessLogSubscription
     return DeleteAccessLogSubscriptionOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
         VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccessLogSubscriptionIdentifier]", false));
   }
+  if (request.GetAccessLogSubscriptionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessLogSubscription", "Required field: AccessLogSubscriptionIdentifier, must not be empty");
+    return DeleteAccessLogSubscriptionOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [AccessLogSubscriptionIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -441,6 +475,12 @@ DeleteAuthPolicyOutcome VPCLatticeClient::DeleteAuthPolicy(const DeleteAuthPolic
     AWS_LOGSTREAM_ERROR("DeleteAuthPolicy", "Required field: ResourceIdentifier, is not set");
     return DeleteAuthPolicyOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceIdentifier]", false));
+  }
+  if (request.GetResourceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAuthPolicy", "Required field: ResourceIdentifier, must not be empty");
+    return DeleteAuthPolicyOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ResourceIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -460,6 +500,12 @@ DeleteDomainVerificationOutcome VPCLatticeClient::DeleteDomainVerification(const
     return DeleteDomainVerificationOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
         VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainVerificationIdentifier]", false));
   }
+  if (request.GetDomainVerificationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomainVerification", "Required field: DomainVerificationIdentifier, must not be empty");
+    return DeleteDomainVerificationOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DomainVerificationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -478,10 +524,22 @@ DeleteListenerOutcome VPCLatticeClient::DeleteListener(const DeleteListenerReque
     return DeleteListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ServiceIdentifier]", false));
   }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteListener", "Required field: ServiceIdentifier, must not be empty");
+    return DeleteListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ServiceIdentifier] must not be empty", false));
+  }
   if (!request.ListenerIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteListener", "Required field: ListenerIdentifier, is not set");
     return DeleteListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ListenerIdentifier]", false));
+  }
+  if (request.GetListenerIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteListener", "Required field: ListenerIdentifier, must not be empty");
+    return DeleteListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ListenerIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -502,6 +560,12 @@ DeleteResourceConfigurationOutcome VPCLatticeClient::DeleteResourceConfiguration
     return DeleteResourceConfigurationOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
         VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceConfigurationIdentifier]", false));
   }
+  if (request.GetResourceConfigurationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourceConfiguration", "Required field: ResourceConfigurationIdentifier, must not be empty");
+    return DeleteResourceConfigurationOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceConfigurationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -521,6 +585,12 @@ DeleteResourceEndpointAssociationOutcome VPCLatticeClient::DeleteResourceEndpoin
     return DeleteResourceEndpointAssociationOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
         VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceEndpointAssociationIdentifier]", false));
   }
+  if (request.GetResourceEndpointAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourceEndpointAssociation", "Required field: ResourceEndpointAssociationIdentifier, must not be empty");
+    return DeleteResourceEndpointAssociationOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceEndpointAssociationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -538,6 +608,12 @@ DeleteResourceGatewayOutcome VPCLatticeClient::DeleteResourceGateway(const Delet
     AWS_LOGSTREAM_ERROR("DeleteResourceGateway", "Required field: ResourceGatewayIdentifier, is not set");
     return DeleteResourceGatewayOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
         VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceGatewayIdentifier]", false));
+  }
+  if (request.GetResourceGatewayIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourceGateway", "Required field: ResourceGatewayIdentifier, must not be empty");
+    return DeleteResourceGatewayOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceGatewayIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -557,6 +633,11 @@ DeleteResourcePolicyOutcome VPCLatticeClient::DeleteResourcePolicy(const DeleteR
     return DeleteResourcePolicyOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return DeleteResourcePolicyOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
+        VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -575,15 +656,30 @@ DeleteRuleOutcome VPCLatticeClient::DeleteRule(const DeleteRuleRequest& request)
     return DeleteRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ServiceIdentifier]", false));
   }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRule", "Required field: ServiceIdentifier, must not be empty");
+    return DeleteRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ServiceIdentifier] must not be empty", false));
+  }
   if (!request.ListenerIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRule", "Required field: ListenerIdentifier, is not set");
     return DeleteRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ListenerIdentifier]", false));
   }
+  if (request.GetListenerIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRule", "Required field: ListenerIdentifier, must not be empty");
+    return DeleteRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ListenerIdentifier] must not be empty", false));
+  }
   if (!request.RuleIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRule", "Required field: RuleIdentifier, is not set");
     return DeleteRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [RuleIdentifier]", false));
+  }
+  if (request.GetRuleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRule", "Required field: RuleIdentifier, must not be empty");
+    return DeleteRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [RuleIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -606,6 +702,12 @@ DeleteServiceOutcome VPCLatticeClient::DeleteService(const DeleteServiceRequest&
     return DeleteServiceOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ServiceIdentifier]", false));
   }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteService", "Required field: ServiceIdentifier, must not be empty");
+    return DeleteServiceOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE,
+                                                                        "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ServiceIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -622,6 +724,12 @@ DeleteServiceNetworkOutcome VPCLatticeClient::DeleteServiceNetwork(const DeleteS
     AWS_LOGSTREAM_ERROR("DeleteServiceNetwork", "Required field: ServiceNetworkIdentifier, is not set");
     return DeleteServiceNetworkOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ServiceNetworkIdentifier]", false));
+  }
+  if (request.GetServiceNetworkIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteServiceNetwork", "Required field: ServiceNetworkIdentifier, must not be empty");
+    return DeleteServiceNetworkOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ServiceNetworkIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -644,6 +752,13 @@ DeleteServiceNetworkResourceAssociationOutcome VPCLatticeClient::DeleteServiceNe
         Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                 "Missing required field [ServiceNetworkResourceAssociationIdentifier]", false));
   }
+  if (request.GetServiceNetworkResourceAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteServiceNetworkResourceAssociation",
+                        "Required field: ServiceNetworkResourceAssociationIdentifier, must not be empty");
+    return DeleteServiceNetworkResourceAssociationOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ServiceNetworkResourceAssociationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -663,6 +778,13 @@ DeleteServiceNetworkServiceAssociationOutcome VPCLatticeClient::DeleteServiceNet
     return DeleteServiceNetworkServiceAssociationOutcome(
         Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                 "Missing required field [ServiceNetworkServiceAssociationIdentifier]", false));
+  }
+  if (request.GetServiceNetworkServiceAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteServiceNetworkServiceAssociation",
+                        "Required field: ServiceNetworkServiceAssociationIdentifier, must not be empty");
+    return DeleteServiceNetworkServiceAssociationOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ServiceNetworkServiceAssociationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -684,6 +806,12 @@ DeleteServiceNetworkVpcAssociationOutcome VPCLatticeClient::DeleteServiceNetwork
         Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                 "Missing required field [ServiceNetworkVpcAssociationIdentifier]", false));
   }
+  if (request.GetServiceNetworkVpcAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteServiceNetworkVpcAssociation", "Required field: ServiceNetworkVpcAssociationIdentifier, must not be empty");
+    return DeleteServiceNetworkVpcAssociationOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ServiceNetworkVpcAssociationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -702,6 +830,12 @@ DeleteTargetGroupOutcome VPCLatticeClient::DeleteTargetGroup(const DeleteTargetG
     return DeleteTargetGroupOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [TargetGroupIdentifier]", false));
   }
+  if (request.GetTargetGroupIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTargetGroup", "Required field: TargetGroupIdentifier, must not be empty");
+    return DeleteTargetGroupOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [TargetGroupIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -719,6 +853,12 @@ DeregisterTargetsOutcome VPCLatticeClient::DeregisterTargets(const DeregisterTar
     AWS_LOGSTREAM_ERROR("DeregisterTargets", "Required field: TargetGroupIdentifier, is not set");
     return DeregisterTargetsOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [TargetGroupIdentifier]", false));
+  }
+  if (request.GetTargetGroupIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterTargets", "Required field: TargetGroupIdentifier, must not be empty");
+    return DeregisterTargetsOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [TargetGroupIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -739,6 +879,12 @@ GetAccessLogSubscriptionOutcome VPCLatticeClient::GetAccessLogSubscription(const
     return GetAccessLogSubscriptionOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
         VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccessLogSubscriptionIdentifier]", false));
   }
+  if (request.GetAccessLogSubscriptionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAccessLogSubscription", "Required field: AccessLogSubscriptionIdentifier, must not be empty");
+    return GetAccessLogSubscriptionOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [AccessLogSubscriptionIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -757,6 +903,12 @@ GetAuthPolicyOutcome VPCLatticeClient::GetAuthPolicy(const GetAuthPolicyRequest&
     return GetAuthPolicyOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceIdentifier]", false));
   }
+  if (request.GetResourceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAuthPolicy", "Required field: ResourceIdentifier, must not be empty");
+    return GetAuthPolicyOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE,
+                                                                        "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ResourceIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -773,6 +925,12 @@ GetDomainVerificationOutcome VPCLatticeClient::GetDomainVerification(const GetDo
     AWS_LOGSTREAM_ERROR("GetDomainVerification", "Required field: DomainVerificationIdentifier, is not set");
     return GetDomainVerificationOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
         VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainVerificationIdentifier]", false));
+  }
+  if (request.GetDomainVerificationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainVerification", "Required field: DomainVerificationIdentifier, must not be empty");
+    return GetDomainVerificationOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DomainVerificationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -792,10 +950,20 @@ GetListenerOutcome VPCLatticeClient::GetListener(const GetListenerRequest& reque
     return GetListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ServiceIdentifier]", false));
   }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetListener", "Required field: ServiceIdentifier, must not be empty");
+    return GetListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ServiceIdentifier] must not be empty", false));
+  }
   if (!request.ListenerIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetListener", "Required field: ListenerIdentifier, is not set");
     return GetListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ListenerIdentifier]", false));
+  }
+  if (request.GetListenerIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetListener", "Required field: ListenerIdentifier, must not be empty");
+    return GetListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ListenerIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -816,6 +984,12 @@ GetResourceConfigurationOutcome VPCLatticeClient::GetResourceConfiguration(const
     return GetResourceConfigurationOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
         VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceConfigurationIdentifier]", false));
   }
+  if (request.GetResourceConfigurationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourceConfiguration", "Required field: ResourceConfigurationIdentifier, must not be empty");
+    return GetResourceConfigurationOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceConfigurationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -833,6 +1007,12 @@ GetResourceGatewayOutcome VPCLatticeClient::GetResourceGateway(const GetResource
     AWS_LOGSTREAM_ERROR("GetResourceGateway", "Required field: ResourceGatewayIdentifier, is not set");
     return GetResourceGatewayOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceGatewayIdentifier]", false));
+  }
+  if (request.GetResourceGatewayIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourceGateway", "Required field: ResourceGatewayIdentifier, must not be empty");
+    return GetResourceGatewayOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceGatewayIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -852,6 +1032,11 @@ GetResourcePolicyOutcome VPCLatticeClient::GetResourcePolicy(const GetResourcePo
     return GetResourcePolicyOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return GetResourcePolicyOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
+        VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -870,15 +1055,30 @@ GetRuleOutcome VPCLatticeClient::GetRule(const GetRuleRequest& request) const {
     return GetRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ServiceIdentifier]", false));
   }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRule", "Required field: ServiceIdentifier, must not be empty");
+    return GetRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ServiceIdentifier] must not be empty", false));
+  }
   if (!request.ListenerIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRule", "Required field: ListenerIdentifier, is not set");
     return GetRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ListenerIdentifier]", false));
   }
+  if (request.GetListenerIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRule", "Required field: ListenerIdentifier, must not be empty");
+    return GetRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ListenerIdentifier] must not be empty", false));
+  }
   if (!request.RuleIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRule", "Required field: RuleIdentifier, is not set");
     return GetRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [RuleIdentifier]", false));
+  }
+  if (request.GetRuleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRule", "Required field: RuleIdentifier, must not be empty");
+    return GetRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [RuleIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -901,6 +1101,11 @@ GetServiceOutcome VPCLatticeClient::GetService(const GetServiceRequest& request)
     return GetServiceOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ServiceIdentifier]", false));
   }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetService", "Required field: ServiceIdentifier, must not be empty");
+    return GetServiceOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ServiceIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -917,6 +1122,12 @@ GetServiceNetworkOutcome VPCLatticeClient::GetServiceNetwork(const GetServiceNet
     AWS_LOGSTREAM_ERROR("GetServiceNetwork", "Required field: ServiceNetworkIdentifier, is not set");
     return GetServiceNetworkOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ServiceNetworkIdentifier]", false));
+  }
+  if (request.GetServiceNetworkIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetServiceNetwork", "Required field: ServiceNetworkIdentifier, must not be empty");
+    return GetServiceNetworkOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ServiceNetworkIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -938,6 +1149,13 @@ GetServiceNetworkResourceAssociationOutcome VPCLatticeClient::GetServiceNetworkR
         Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                 "Missing required field [ServiceNetworkResourceAssociationIdentifier]", false));
   }
+  if (request.GetServiceNetworkResourceAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetServiceNetworkResourceAssociation",
+                        "Required field: ServiceNetworkResourceAssociationIdentifier, must not be empty");
+    return GetServiceNetworkResourceAssociationOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ServiceNetworkResourceAssociationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -957,6 +1175,13 @@ GetServiceNetworkServiceAssociationOutcome VPCLatticeClient::GetServiceNetworkSe
     return GetServiceNetworkServiceAssociationOutcome(
         Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                 "Missing required field [ServiceNetworkServiceAssociationIdentifier]", false));
+  }
+  if (request.GetServiceNetworkServiceAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetServiceNetworkServiceAssociation",
+                        "Required field: ServiceNetworkServiceAssociationIdentifier, must not be empty");
+    return GetServiceNetworkServiceAssociationOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ServiceNetworkServiceAssociationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -978,6 +1203,12 @@ GetServiceNetworkVpcAssociationOutcome VPCLatticeClient::GetServiceNetworkVpcAss
         Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                 "Missing required field [ServiceNetworkVpcAssociationIdentifier]", false));
   }
+  if (request.GetServiceNetworkVpcAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetServiceNetworkVpcAssociation", "Required field: ServiceNetworkVpcAssociationIdentifier, must not be empty");
+    return GetServiceNetworkVpcAssociationOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ServiceNetworkVpcAssociationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -995,6 +1226,12 @@ GetTargetGroupOutcome VPCLatticeClient::GetTargetGroup(const GetTargetGroupReque
     AWS_LOGSTREAM_ERROR("GetTargetGroup", "Required field: TargetGroupIdentifier, is not set");
     return GetTargetGroupOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [TargetGroupIdentifier]", false));
+  }
+  if (request.GetTargetGroupIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTargetGroup", "Required field: TargetGroupIdentifier, must not be empty");
+    return GetTargetGroupOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [TargetGroupIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1040,6 +1277,12 @@ ListListenersOutcome VPCLatticeClient::ListListeners(const ListListenersRequest&
     AWS_LOGSTREAM_ERROR("ListListeners", "Required field: ServiceIdentifier, is not set");
     return ListListenersOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ServiceIdentifier]", false));
+  }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListListeners", "Required field: ServiceIdentifier, must not be empty");
+    return ListListenersOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE,
+                                                                        "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ServiceIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1099,10 +1342,20 @@ ListRulesOutcome VPCLatticeClient::ListRules(const ListRulesRequest& request) co
     return ListRulesOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ServiceIdentifier]", false));
   }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRules", "Required field: ServiceIdentifier, must not be empty");
+    return ListRulesOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ServiceIdentifier] must not be empty", false));
+  }
   if (!request.ListenerIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRules", "Required field: ListenerIdentifier, is not set");
     return ListRulesOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ListenerIdentifier]", false));
+  }
+  if (request.GetListenerIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRules", "Required field: ListenerIdentifier, must not be empty");
+    return ListRulesOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ListenerIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1199,6 +1452,11 @@ ListTagsForResourceOutcome VPCLatticeClient::ListTagsForResource(const ListTagsF
     return ListTagsForResourceOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
+        VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1228,6 +1486,11 @@ ListTargetsOutcome VPCLatticeClient::ListTargets(const ListTargetsRequest& reque
     return ListTargetsOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [TargetGroupIdentifier]", false));
   }
+  if (request.GetTargetGroupIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTargets", "Required field: TargetGroupIdentifier, must not be empty");
+    return ListTargetsOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [TargetGroupIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1246,6 +1509,12 @@ PutAuthPolicyOutcome VPCLatticeClient::PutAuthPolicy(const PutAuthPolicyRequest&
     return PutAuthPolicyOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceIdentifier]", false));
   }
+  if (request.GetResourceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PutAuthPolicy", "Required field: ResourceIdentifier, must not be empty");
+    return PutAuthPolicyOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE,
+                                                                        "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ResourceIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1262,6 +1531,11 @@ PutResourcePolicyOutcome VPCLatticeClient::PutResourcePolicy(const PutResourcePo
     AWS_LOGSTREAM_ERROR("PutResourcePolicy", "Required field: ResourceArn, is not set");
     return PutResourcePolicyOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return PutResourcePolicyOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
+        VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1280,6 +1554,12 @@ RegisterTargetsOutcome VPCLatticeClient::RegisterTargets(const RegisterTargetsRe
     AWS_LOGSTREAM_ERROR("RegisterTargets", "Required field: TargetGroupIdentifier, is not set");
     return RegisterTargetsOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [TargetGroupIdentifier]", false));
+  }
+  if (request.GetTargetGroupIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterTargets", "Required field: TargetGroupIdentifier, must not be empty");
+    return RegisterTargetsOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [TargetGroupIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1311,6 +1591,11 @@ TagResourceOutcome VPCLatticeClient::TagResource(const TagResourceRequest& reque
     return TagResourceOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1327,6 +1612,11 @@ UntagResourceOutcome VPCLatticeClient::UntagResource(const UntagResourceRequest&
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
+        VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1350,6 +1640,12 @@ UpdateAccessLogSubscriptionOutcome VPCLatticeClient::UpdateAccessLogSubscription
     return UpdateAccessLogSubscriptionOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
         VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccessLogSubscriptionIdentifier]", false));
   }
+  if (request.GetAccessLogSubscriptionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAccessLogSubscription", "Required field: AccessLogSubscriptionIdentifier, must not be empty");
+    return UpdateAccessLogSubscriptionOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [AccessLogSubscriptionIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1368,10 +1664,22 @@ UpdateListenerOutcome VPCLatticeClient::UpdateListener(const UpdateListenerReque
     return UpdateListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ServiceIdentifier]", false));
   }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateListener", "Required field: ServiceIdentifier, must not be empty");
+    return UpdateListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ServiceIdentifier] must not be empty", false));
+  }
   if (!request.ListenerIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateListener", "Required field: ListenerIdentifier, is not set");
     return UpdateListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ListenerIdentifier]", false));
+  }
+  if (request.GetListenerIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateListener", "Required field: ListenerIdentifier, must not be empty");
+    return UpdateListenerOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ListenerIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1392,6 +1700,12 @@ UpdateResourceConfigurationOutcome VPCLatticeClient::UpdateResourceConfiguration
     return UpdateResourceConfigurationOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
         VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceConfigurationIdentifier]", false));
   }
+  if (request.GetResourceConfigurationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateResourceConfiguration", "Required field: ResourceConfigurationIdentifier, must not be empty");
+    return UpdateResourceConfigurationOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceConfigurationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1409,6 +1723,12 @@ UpdateResourceGatewayOutcome VPCLatticeClient::UpdateResourceGateway(const Updat
     AWS_LOGSTREAM_ERROR("UpdateResourceGateway", "Required field: ResourceGatewayIdentifier, is not set");
     return UpdateResourceGatewayOutcome(Aws::Client::AWSError<VPCLatticeErrors>(
         VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceGatewayIdentifier]", false));
+  }
+  if (request.GetResourceGatewayIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateResourceGateway", "Required field: ResourceGatewayIdentifier, must not be empty");
+    return UpdateResourceGatewayOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ResourceGatewayIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1428,15 +1748,30 @@ UpdateRuleOutcome VPCLatticeClient::UpdateRule(const UpdateRuleRequest& request)
     return UpdateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ServiceIdentifier]", false));
   }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRule", "Required field: ServiceIdentifier, must not be empty");
+    return UpdateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ServiceIdentifier] must not be empty", false));
+  }
   if (!request.ListenerIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRule", "Required field: ListenerIdentifier, is not set");
     return UpdateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ListenerIdentifier]", false));
   }
+  if (request.GetListenerIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRule", "Required field: ListenerIdentifier, must not be empty");
+    return UpdateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ListenerIdentifier] must not be empty", false));
+  }
   if (!request.RuleIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRule", "Required field: RuleIdentifier, is not set");
     return UpdateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [RuleIdentifier]", false));
+  }
+  if (request.GetRuleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRule", "Required field: RuleIdentifier, must not be empty");
+    return UpdateRuleOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [RuleIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1459,6 +1794,12 @@ UpdateServiceOutcome VPCLatticeClient::UpdateService(const UpdateServiceRequest&
     return UpdateServiceOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ServiceIdentifier]", false));
   }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateService", "Required field: ServiceIdentifier, must not be empty");
+    return UpdateServiceOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE,
+                                                                        "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ServiceIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1475,6 +1816,12 @@ UpdateServiceNetworkOutcome VPCLatticeClient::UpdateServiceNetwork(const UpdateS
     AWS_LOGSTREAM_ERROR("UpdateServiceNetwork", "Required field: ServiceNetworkIdentifier, is not set");
     return UpdateServiceNetworkOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ServiceNetworkIdentifier]", false));
+  }
+  if (request.GetServiceNetworkIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateServiceNetwork", "Required field: ServiceNetworkIdentifier, must not be empty");
+    return UpdateServiceNetworkOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ServiceNetworkIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1496,6 +1843,12 @@ UpdateServiceNetworkVpcAssociationOutcome VPCLatticeClient::UpdateServiceNetwork
         Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                 "Missing required field [ServiceNetworkVpcAssociationIdentifier]", false));
   }
+  if (request.GetServiceNetworkVpcAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateServiceNetworkVpcAssociation", "Required field: ServiceNetworkVpcAssociationIdentifier, must not be empty");
+    return UpdateServiceNetworkVpcAssociationOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ServiceNetworkVpcAssociationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1513,6 +1866,12 @@ UpdateTargetGroupOutcome VPCLatticeClient::UpdateTargetGroup(const UpdateTargetG
     AWS_LOGSTREAM_ERROR("UpdateTargetGroup", "Required field: TargetGroupIdentifier, is not set");
     return UpdateTargetGroupOutcome(Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [TargetGroupIdentifier]", false));
+  }
+  if (request.GetTargetGroupIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTargetGroup", "Required field: TargetGroupIdentifier, must not be empty");
+    return UpdateTargetGroupOutcome(
+        Aws::Client::AWSError<VPCLatticeErrors>(VPCLatticeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [TargetGroupIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

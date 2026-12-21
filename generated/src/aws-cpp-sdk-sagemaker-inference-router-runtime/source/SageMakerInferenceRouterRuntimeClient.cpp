@@ -201,6 +201,12 @@ InvokeInferenceRouterOutcome SageMakerInferenceRouterRuntimeClient::InvokeInfere
         SageMakerInferenceRouterRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InferenceRouterName]",
         false));
   }
+  if (request.GetInferenceRouterName().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeInferenceRouter", "Required field: InferenceRouterName, must not be empty");
+    return InvokeInferenceRouterOutcome(Aws::Client::AWSError<SageMakerInferenceRouterRuntimeErrors>(
+        SageMakerInferenceRouterRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [InferenceRouterName] must not be empty", false));
+  }
   if (!request.RoutingTargetNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("InvokeInferenceRouter", "Required field: RoutingTargetName, is not set");
     return InvokeInferenceRouterOutcome(Aws::Client::AWSError<SageMakerInferenceRouterRuntimeErrors>(
@@ -245,6 +251,12 @@ InvokeInferenceRouterAsyncOutcome SageMakerInferenceRouterRuntimeClient::InvokeI
     return InvokeInferenceRouterAsyncOutcome(Aws::Client::AWSError<SageMakerInferenceRouterRuntimeErrors>(
         SageMakerInferenceRouterRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InferenceRouterName]",
         false));
+  }
+  if (request.GetInferenceRouterName().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeInferenceRouterAsync", "Required field: InferenceRouterName, must not be empty");
+    return InvokeInferenceRouterAsyncOutcome(Aws::Client::AWSError<SageMakerInferenceRouterRuntimeErrors>(
+        SageMakerInferenceRouterRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [InferenceRouterName] must not be empty", false));
   }
   if (!request.RoutingTargetNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("InvokeInferenceRouterAsync", "Required field: RoutingTargetName, is not set");

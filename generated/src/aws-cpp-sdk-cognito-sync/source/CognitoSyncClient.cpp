@@ -198,6 +198,11 @@ BulkPublishOutcome CognitoSyncClient::BulkPublish(const BulkPublishRequest& requ
     return BulkPublishOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("BulkPublish", "Required field: IdentityPoolId, must not be empty");
+    return BulkPublishOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -216,15 +221,30 @@ DeleteDatasetOutcome CognitoSyncClient::DeleteDataset(const DeleteDatasetRequest
     return DeleteDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataset", "Required field: IdentityPoolId, must not be empty");
+    return DeleteDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
   if (!request.IdentityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataset", "Required field: IdentityId, is not set");
     return DeleteDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [IdentityId]", false));
   }
+  if (request.GetIdentityId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataset", "Required field: IdentityId, must not be empty");
+    return DeleteDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityId] must not be empty", false));
+  }
   if (!request.DatasetNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataset", "Required field: DatasetName, is not set");
     return DeleteDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DatasetName]", false));
+  }
+  if (request.GetDatasetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataset", "Required field: DatasetName, must not be empty");
+    return DeleteDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -247,15 +267,30 @@ DescribeDatasetOutcome CognitoSyncClient::DescribeDataset(const DescribeDatasetR
     return DescribeDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDataset", "Required field: IdentityPoolId, must not be empty");
+    return DescribeDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
   if (!request.IdentityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeDataset", "Required field: IdentityId, is not set");
     return DescribeDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [IdentityId]", false));
   }
+  if (request.GetIdentityId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDataset", "Required field: IdentityId, must not be empty");
+    return DescribeDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityId] must not be empty", false));
+  }
   if (!request.DatasetNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeDataset", "Required field: DatasetName, is not set");
     return DescribeDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DatasetName]", false));
+  }
+  if (request.GetDatasetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDataset", "Required field: DatasetName, must not be empty");
+    return DescribeDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -279,6 +314,11 @@ DescribeIdentityPoolUsageOutcome CognitoSyncClient::DescribeIdentityPoolUsage(co
     return DescribeIdentityPoolUsageOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
         CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeIdentityPoolUsage", "Required field: IdentityPoolId, must not be empty");
+    return DescribeIdentityPoolUsageOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -297,10 +337,20 @@ DescribeIdentityUsageOutcome CognitoSyncClient::DescribeIdentityUsage(const Desc
     return DescribeIdentityUsageOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeIdentityUsage", "Required field: IdentityPoolId, must not be empty");
+    return DescribeIdentityUsageOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
   if (!request.IdentityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeIdentityUsage", "Required field: IdentityId, is not set");
     return DescribeIdentityUsageOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [IdentityId]", false));
+  }
+  if (request.GetIdentityId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeIdentityUsage", "Required field: IdentityId, must not be empty");
+    return DescribeIdentityUsageOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -322,6 +372,11 @@ GetBulkPublishDetailsOutcome CognitoSyncClient::GetBulkPublishDetails(const GetB
     return GetBulkPublishDetailsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBulkPublishDetails", "Required field: IdentityPoolId, must not be empty");
+    return GetBulkPublishDetailsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -340,6 +395,11 @@ GetCognitoEventsOutcome CognitoSyncClient::GetCognitoEvents(const GetCognitoEven
     AWS_LOGSTREAM_ERROR("GetCognitoEvents", "Required field: IdentityPoolId, is not set");
     return GetCognitoEventsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [IdentityPoolId]", false));
+  }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCognitoEvents", "Required field: IdentityPoolId, must not be empty");
+    return GetCognitoEventsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -361,6 +421,11 @@ GetIdentityPoolConfigurationOutcome CognitoSyncClient::GetIdentityPoolConfigurat
     return GetIdentityPoolConfigurationOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
         CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIdentityPoolConfiguration", "Required field: IdentityPoolId, must not be empty");
+    return GetIdentityPoolConfigurationOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -380,10 +445,20 @@ ListDatasetsOutcome CognitoSyncClient::ListDatasets(const ListDatasetsRequest& r
     return ListDatasetsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDatasets", "Required field: IdentityPoolId, must not be empty");
+    return ListDatasetsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
   if (!request.IdentityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDatasets", "Required field: IdentityId, is not set");
     return ListDatasetsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [IdentityId]", false));
+  }
+  if (request.GetIdentityId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDatasets", "Required field: IdentityId, must not be empty");
+    return ListDatasetsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -416,15 +491,30 @@ ListRecordsOutcome CognitoSyncClient::ListRecords(const ListRecordsRequest& requ
     return ListRecordsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecords", "Required field: IdentityPoolId, must not be empty");
+    return ListRecordsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
   if (!request.IdentityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRecords", "Required field: IdentityId, is not set");
     return ListRecordsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [IdentityId]", false));
   }
+  if (request.GetIdentityId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecords", "Required field: IdentityId, must not be empty");
+    return ListRecordsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityId] must not be empty", false));
+  }
   if (!request.DatasetNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRecords", "Required field: DatasetName, is not set");
     return ListRecordsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DatasetName]", false));
+  }
+  if (request.GetDatasetName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecords", "Required field: DatasetName, must not be empty");
+    return ListRecordsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -448,10 +538,20 @@ RegisterDeviceOutcome CognitoSyncClient::RegisterDevice(const RegisterDeviceRequ
     return RegisterDeviceOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterDevice", "Required field: IdentityPoolId, must not be empty");
+    return RegisterDeviceOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
   if (!request.IdentityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RegisterDevice", "Required field: IdentityId, is not set");
     return RegisterDeviceOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [IdentityId]", false));
+  }
+  if (request.GetIdentityId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterDevice", "Required field: IdentityId, must not be empty");
+    return RegisterDeviceOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -473,6 +573,11 @@ SetCognitoEventsOutcome CognitoSyncClient::SetCognitoEvents(const SetCognitoEven
     return SetCognitoEventsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("SetCognitoEvents", "Required field: IdentityPoolId, must not be empty");
+    return SetCognitoEventsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -493,6 +598,11 @@ SetIdentityPoolConfigurationOutcome CognitoSyncClient::SetIdentityPoolConfigurat
     return SetIdentityPoolConfigurationOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
         CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("SetIdentityPoolConfiguration", "Required field: IdentityPoolId, must not be empty");
+    return SetIdentityPoolConfigurationOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -512,20 +622,40 @@ SubscribeToDatasetOutcome CognitoSyncClient::SubscribeToDataset(const SubscribeT
     return SubscribeToDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("SubscribeToDataset", "Required field: IdentityPoolId, must not be empty");
+    return SubscribeToDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
   if (!request.IdentityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SubscribeToDataset", "Required field: IdentityId, is not set");
     return SubscribeToDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [IdentityId]", false));
+  }
+  if (request.GetIdentityId().empty()) {
+    AWS_LOGSTREAM_ERROR("SubscribeToDataset", "Required field: IdentityId, must not be empty");
+    return SubscribeToDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityId] must not be empty", false));
   }
   if (!request.DatasetNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SubscribeToDataset", "Required field: DatasetName, is not set");
     return SubscribeToDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DatasetName]", false));
   }
+  if (request.GetDatasetName().empty()) {
+    AWS_LOGSTREAM_ERROR("SubscribeToDataset", "Required field: DatasetName, must not be empty");
+    return SubscribeToDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetName] must not be empty", false));
+  }
   if (!request.DeviceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SubscribeToDataset", "Required field: DeviceId, is not set");
     return SubscribeToDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DeviceId]", false));
+  }
+  if (request.GetDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("SubscribeToDataset", "Required field: DeviceId, must not be empty");
+    return SubscribeToDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -551,20 +681,40 @@ UnsubscribeFromDatasetOutcome CognitoSyncClient::UnsubscribeFromDataset(const Un
     return UnsubscribeFromDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("UnsubscribeFromDataset", "Required field: IdentityPoolId, must not be empty");
+    return UnsubscribeFromDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
   if (!request.IdentityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UnsubscribeFromDataset", "Required field: IdentityId, is not set");
     return UnsubscribeFromDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [IdentityId]", false));
+  }
+  if (request.GetIdentityId().empty()) {
+    AWS_LOGSTREAM_ERROR("UnsubscribeFromDataset", "Required field: IdentityId, must not be empty");
+    return UnsubscribeFromDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityId] must not be empty", false));
   }
   if (!request.DatasetNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UnsubscribeFromDataset", "Required field: DatasetName, is not set");
     return UnsubscribeFromDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DatasetName]", false));
   }
+  if (request.GetDatasetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UnsubscribeFromDataset", "Required field: DatasetName, must not be empty");
+    return UnsubscribeFromDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetName] must not be empty", false));
+  }
   if (!request.DeviceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UnsubscribeFromDataset", "Required field: DeviceId, is not set");
     return UnsubscribeFromDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DeviceId]", false));
+  }
+  if (request.GetDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UnsubscribeFromDataset", "Required field: DeviceId, must not be empty");
+    return UnsubscribeFromDatasetOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -590,15 +740,30 @@ UpdateRecordsOutcome CognitoSyncClient::UpdateRecords(const UpdateRecordsRequest
     return UpdateRecordsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [IdentityPoolId]", false));
   }
+  if (request.GetIdentityPoolId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecords", "Required field: IdentityPoolId, must not be empty");
+    return UpdateRecordsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityPoolId] must not be empty", false));
+  }
   if (!request.IdentityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRecords", "Required field: IdentityId, is not set");
     return UpdateRecordsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [IdentityId]", false));
   }
+  if (request.GetIdentityId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecords", "Required field: IdentityId, must not be empty");
+    return UpdateRecordsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IdentityId] must not be empty", false));
+  }
   if (!request.DatasetNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRecords", "Required field: DatasetName, is not set");
     return UpdateRecordsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(CognitoSyncErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DatasetName]", false));
+  }
+  if (request.GetDatasetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecords", "Required field: DatasetName, must not be empty");
+    return UpdateRecordsOutcome(Aws::Client::AWSError<CognitoSyncErrors>(
+        CognitoSyncErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -213,6 +213,12 @@ AddNotificationChannelsOutcome CodeGuruProfilerClient::AddNotificationChannels(c
     return AddNotificationChannelsOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
   }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("AddNotificationChannels", "Required field: ProfilingGroupName, must not be empty");
+    return AddNotificationChannelsOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -232,6 +238,12 @@ BatchGetFrameMetricDataOutcome CodeGuruProfilerClient::BatchGetFrameMetricData(c
     return BatchGetFrameMetricDataOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
   }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetFrameMetricData", "Required field: ProfilingGroupName, must not be empty");
+    return BatchGetFrameMetricDataOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -250,6 +262,12 @@ ConfigureAgentOutcome CodeGuruProfilerClient::ConfigureAgent(const ConfigureAgen
     AWS_LOGSTREAM_ERROR("ConfigureAgent", "Required field: ProfilingGroupName, is not set");
     return ConfigureAgentOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
+  }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("ConfigureAgent", "Required field: ProfilingGroupName, must not be empty");
+    return ConfigureAgentOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -286,6 +304,12 @@ DeleteProfilingGroupOutcome CodeGuruProfilerClient::DeleteProfilingGroup(const D
     return DeleteProfilingGroupOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
   }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfilingGroup", "Required field: ProfilingGroupName, must not be empty");
+    return DeleteProfilingGroupOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -303,6 +327,12 @@ DescribeProfilingGroupOutcome CodeGuruProfilerClient::DescribeProfilingGroup(con
     AWS_LOGSTREAM_ERROR("DescribeProfilingGroup", "Required field: ProfilingGroupName, is not set");
     return DescribeProfilingGroupOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
+  }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeProfilingGroup", "Required field: ProfilingGroupName, must not be empty");
+    return DescribeProfilingGroupOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -335,6 +365,12 @@ GetNotificationConfigurationOutcome CodeGuruProfilerClient::GetNotificationConfi
     return GetNotificationConfigurationOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
   }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNotificationConfiguration", "Required field: ProfilingGroupName, must not be empty");
+    return GetNotificationConfigurationOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -353,6 +389,12 @@ GetPolicyOutcome CodeGuruProfilerClient::GetPolicy(const GetPolicyRequest& reque
     AWS_LOGSTREAM_ERROR("GetPolicy", "Required field: ProfilingGroupName, is not set");
     return GetPolicyOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ProfilingGroupName]", false));
+  }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPolicy", "Required field: ProfilingGroupName, must not be empty");
+    return GetPolicyOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [ProfilingGroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -373,6 +415,12 @@ GetProfileOutcome CodeGuruProfilerClient::GetProfile(const GetProfileRequest& re
     AWS_LOGSTREAM_ERROR("GetProfile", "Required field: ProfilingGroupName, is not set");
     return GetProfileOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProfilingGroupName]", false));
+  }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfile", "Required field: ProfilingGroupName, must not be empty");
+    return GetProfileOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ProfilingGroupName] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetProfile, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -415,6 +463,12 @@ GetRecommendationsOutcome CodeGuruProfilerClient::GetRecommendations(const GetRe
     return GetRecommendationsOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
   }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecommendations", "Required field: ProfilingGroupName, must not be empty");
+    return GetRecommendationsOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
+  }
   if (!request.StartTimeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRecommendations", "Required field: StartTime, is not set");
     return GetRecommendationsOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
@@ -443,6 +497,12 @@ ListFindingsReportsOutcome CodeGuruProfilerClient::ListFindingsReports(const Lis
     AWS_LOGSTREAM_ERROR("ListFindingsReports", "Required field: ProfilingGroupName, is not set");
     return ListFindingsReportsOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
+  }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFindingsReports", "Required field: ProfilingGroupName, must not be empty");
+    return ListFindingsReportsOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
   }
   if (!request.StartTimeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListFindingsReports", "Required field: StartTime, is not set");
@@ -477,6 +537,12 @@ ListProfileTimesOutcome CodeGuruProfilerClient::ListProfileTimes(const ListProfi
     AWS_LOGSTREAM_ERROR("ListProfileTimes", "Required field: ProfilingGroupName, is not set");
     return ListProfileTimesOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
+  }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProfileTimes", "Required field: ProfilingGroupName, must not be empty");
+    return ListProfileTimesOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
   }
   if (!request.StartTimeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListProfileTimes", "Required field: StartTime, is not set");
@@ -513,6 +579,12 @@ ListTagsForResourceOutcome CodeGuruProfilerClient::ListTagsForResource(const Lis
     return ListTagsForResourceOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -530,6 +602,12 @@ PostAgentProfileOutcome CodeGuruProfilerClient::PostAgentProfile(const PostAgent
     AWS_LOGSTREAM_ERROR("PostAgentProfile", "Required field: ProfilingGroupName, is not set");
     return PostAgentProfileOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
+  }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("PostAgentProfile", "Required field: ProfilingGroupName, must not be empty");
+    return PostAgentProfileOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -555,6 +633,12 @@ PutPermissionOutcome CodeGuruProfilerClient::PutPermission(const PutPermissionRe
     return PutPermissionOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
   }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutPermission", "Required field: ProfilingGroupName, must not be empty");
+    return PutPermissionOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -574,10 +658,21 @@ RemoveNotificationChannelOutcome CodeGuruProfilerClient::RemoveNotificationChann
     return RemoveNotificationChannelOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelId]", false));
   }
+  if (request.GetChannelId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveNotificationChannel", "Required field: ChannelId, must not be empty");
+    return RemoveNotificationChannelOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
+        CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelId] must not be empty", false));
+  }
   if (!request.ProfilingGroupNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveNotificationChannel", "Required field: ProfilingGroupName, is not set");
     return RemoveNotificationChannelOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
+  }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveNotificationChannel", "Required field: ProfilingGroupName, must not be empty");
+    return RemoveNotificationChannelOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -604,6 +699,12 @@ RemovePermissionOutcome CodeGuruProfilerClient::RemovePermission(const RemovePer
     return RemovePermissionOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
   }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("RemovePermission", "Required field: ProfilingGroupName, must not be empty");
+    return RemovePermissionOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
+  }
   if (!request.RevisionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemovePermission", "Required field: RevisionId, is not set");
     return RemovePermissionOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
@@ -629,10 +730,22 @@ SubmitFeedbackOutcome CodeGuruProfilerClient::SubmitFeedback(const SubmitFeedbac
     return SubmitFeedbackOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AnomalyInstanceId]", false));
   }
+  if (request.GetAnomalyInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("SubmitFeedback", "Required field: AnomalyInstanceId, must not be empty");
+    return SubmitFeedbackOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [AnomalyInstanceId] must not be empty", false));
+  }
   if (!request.ProfilingGroupNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SubmitFeedback", "Required field: ProfilingGroupName, is not set");
     return SubmitFeedbackOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
+  }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("SubmitFeedback", "Required field: ProfilingGroupName, must not be empty");
+    return SubmitFeedbackOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -654,6 +767,12 @@ TagResourceOutcome CodeGuruProfilerClient::TagResource(const TagResourceRequest&
     return TagResourceOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -670,6 +789,12 @@ UntagResourceOutcome CodeGuruProfilerClient::UntagResource(const UntagResourceRe
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -692,6 +817,12 @@ UpdateProfilingGroupOutcome CodeGuruProfilerClient::UpdateProfilingGroup(const U
     AWS_LOGSTREAM_ERROR("UpdateProfilingGroup", "Required field: ProfilingGroupName, is not set");
     return UpdateProfilingGroupOutcome(Aws::Client::AWSError<CodeGuruProfilerErrors>(
         CodeGuruProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfilingGroupName]", false));
+  }
+  if (request.GetProfilingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProfilingGroup", "Required field: ProfilingGroupName, must not be empty");
+    return UpdateProfilingGroupOutcome(
+        Aws::Client::AWSError<CodeGuruProfilerErrors>(CodeGuruProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProfilingGroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

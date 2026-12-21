@@ -233,6 +233,11 @@ BatchCreateUserOutcome WickrClient::BatchCreateUser(const BatchCreateUserRequest
     return BatchCreateUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchCreateUser", "Required field: NetworkId, must not be empty");
+    return BatchCreateUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -251,6 +256,11 @@ BatchDeleteUserOutcome WickrClient::BatchDeleteUser(const BatchDeleteUserRequest
     AWS_LOGSTREAM_ERROR("BatchDeleteUser", "Required field: NetworkId, is not set");
     return BatchDeleteUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteUser", "Required field: NetworkId, must not be empty");
+    return BatchDeleteUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -271,6 +281,11 @@ BatchLookupUserUnameOutcome WickrClient::BatchLookupUserUname(const BatchLookupU
     return BatchLookupUserUnameOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchLookupUserUname", "Required field: NetworkId, must not be empty");
+    return BatchLookupUserUnameOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -289,6 +304,11 @@ BatchReinviteUserOutcome WickrClient::BatchReinviteUser(const BatchReinviteUserR
     AWS_LOGSTREAM_ERROR("BatchReinviteUser", "Required field: NetworkId, is not set");
     return BatchReinviteUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchReinviteUser", "Required field: NetworkId, must not be empty");
+    return BatchReinviteUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -309,10 +329,20 @@ BatchResetDevicesForUserOutcome WickrClient::BatchResetDevicesForUser(const Batc
     return BatchResetDevicesForUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchResetDevicesForUser", "Required field: NetworkId, must not be empty");
+    return BatchResetDevicesForUserOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchResetDevicesForUser", "Required field: UserId, is not set");
     return BatchResetDevicesForUserOutcome(
         Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchResetDevicesForUser", "Required field: UserId, must not be empty");
+    return BatchResetDevicesForUserOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -334,6 +364,11 @@ BatchToggleUserSuspendStatusOutcome WickrClient::BatchToggleUserSuspendStatus(co
     AWS_LOGSTREAM_ERROR("BatchToggleUserSuspendStatus", "Required field: NetworkId, is not set");
     return BatchToggleUserSuspendStatusOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchToggleUserSuspendStatus", "Required field: NetworkId, must not be empty");
+    return BatchToggleUserSuspendStatusOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NetworkId] must not be empty", false));
   }
   if (!request.SuspendHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchToggleUserSuspendStatus", "Required field: Suspend, is not set");
@@ -359,6 +394,11 @@ CreateBotOutcome WickrClient::CreateBot(const CreateBotRequest& request) const {
     return CreateBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBot", "Required field: NetworkId, must not be empty");
+    return CreateBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -376,6 +416,11 @@ CreateDataRetentionBotOutcome WickrClient::CreateDataRetentionBot(const CreateDa
     AWS_LOGSTREAM_ERROR("CreateDataRetentionBot", "Required field: NetworkId, is not set");
     return CreateDataRetentionBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataRetentionBot", "Required field: NetworkId, must not be empty");
+    return CreateDataRetentionBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -396,6 +441,11 @@ CreateDataRetentionBotChallengeOutcome WickrClient::CreateDataRetentionBotChalle
     AWS_LOGSTREAM_ERROR("CreateDataRetentionBotChallenge", "Required field: NetworkId, is not set");
     return CreateDataRetentionBotChallengeOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataRetentionBotChallenge", "Required field: NetworkId, must not be empty");
+    return CreateDataRetentionBotChallengeOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -426,6 +476,11 @@ CreateSecurityGroupOutcome WickrClient::CreateSecurityGroup(const CreateSecurity
     return CreateSecurityGroupOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSecurityGroup", "Required field: NetworkId, must not be empty");
+    return CreateSecurityGroupOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -445,10 +500,20 @@ DeleteBotOutcome WickrClient::DeleteBot(const DeleteBotRequest& request) const {
     return DeleteBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBot", "Required field: NetworkId, must not be empty");
+    return DeleteBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBot", "Required field: BotId, is not set");
     return DeleteBotOutcome(
         Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBot", "Required field: BotId, must not be empty");
+    return DeleteBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -469,6 +534,11 @@ DeleteDataRetentionBotOutcome WickrClient::DeleteDataRetentionBot(const DeleteDa
     return DeleteDataRetentionBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataRetentionBot", "Required field: NetworkId, must not be empty");
+    return DeleteDataRetentionBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -488,6 +558,11 @@ DeleteNetworkOutcome WickrClient::DeleteNetwork(const DeleteNetworkRequest& requ
     return DeleteNetworkOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNetwork", "Required field: NetworkId, must not be empty");
+    return DeleteNetworkOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -505,10 +580,20 @@ DeleteSecurityGroupOutcome WickrClient::DeleteSecurityGroup(const DeleteSecurity
     return DeleteSecurityGroupOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSecurityGroup", "Required field: NetworkId, must not be empty");
+    return DeleteSecurityGroupOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.GroupIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSecurityGroup", "Required field: GroupId, is not set");
     return DeleteSecurityGroupOutcome(
         Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroupId]", false));
+  }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSecurityGroup", "Required field: GroupId, must not be empty");
+    return DeleteSecurityGroupOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [GroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -530,10 +615,20 @@ GetBotOutcome WickrClient::GetBot(const GetBotRequest& request) const {
     return GetBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                             "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBot", "Required field: NetworkId, must not be empty");
+    return GetBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                            "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBot", "Required field: BotId, is not set");
     return GetBotOutcome(
         Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBot", "Required field: BotId, must not be empty");
+    return GetBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                            "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -554,6 +649,11 @@ GetBotsCountOutcome WickrClient::GetBotsCount(const GetBotsCountRequest& request
     return GetBotsCountOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBotsCount", "Required field: NetworkId, must not be empty");
+    return GetBotsCountOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -571,6 +671,11 @@ GetDataRetentionBotOutcome WickrClient::GetDataRetentionBot(const GetDataRetenti
     AWS_LOGSTREAM_ERROR("GetDataRetentionBot", "Required field: NetworkId, is not set");
     return GetDataRetentionBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataRetentionBot", "Required field: NetworkId, must not be empty");
+    return GetDataRetentionBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -591,6 +696,11 @@ GetGuestUserHistoryCountOutcome WickrClient::GetGuestUserHistoryCount(const GetG
     return GetGuestUserHistoryCountOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGuestUserHistoryCount", "Required field: NetworkId, must not be empty");
+    return GetGuestUserHistoryCountOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -610,6 +720,11 @@ GetNetworkOutcome WickrClient::GetNetwork(const GetNetworkRequest& request) cons
     return GetNetworkOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNetwork", "Required field: NetworkId, must not be empty");
+    return GetNetworkOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -626,6 +741,11 @@ GetNetworkSettingsOutcome WickrClient::GetNetworkSettings(const GetNetworkSettin
     AWS_LOGSTREAM_ERROR("GetNetworkSettings", "Required field: NetworkId, is not set");
     return GetNetworkSettingsOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNetworkSettings", "Required field: NetworkId, must not be empty");
+    return GetNetworkSettingsOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -646,6 +766,11 @@ GetOidcInfoOutcome WickrClient::GetOidcInfo(const GetOidcInfoRequest& request) c
     return GetOidcInfoOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOidcInfo", "Required field: NetworkId, must not be empty");
+    return GetOidcInfoOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -663,6 +788,11 @@ GetOpentdfConfigOutcome WickrClient::GetOpentdfConfig(const GetOpentdfConfigRequ
     AWS_LOGSTREAM_ERROR("GetOpentdfConfig", "Required field: NetworkId, is not set");
     return GetOpentdfConfigOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOpentdfConfig", "Required field: NetworkId, must not be empty");
+    return GetOpentdfConfigOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -683,10 +813,20 @@ GetSecurityGroupOutcome WickrClient::GetSecurityGroup(const GetSecurityGroupRequ
     return GetSecurityGroupOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSecurityGroup", "Required field: NetworkId, must not be empty");
+    return GetSecurityGroupOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.GroupIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSecurityGroup", "Required field: GroupId, is not set");
     return GetSecurityGroupOutcome(
         Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroupId]", false));
+  }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSecurityGroup", "Required field: GroupId, must not be empty");
+    return GetSecurityGroupOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [GroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -709,6 +849,11 @@ GetServerlessDataRetentionResourcesOutcome WickrClient::GetServerlessDataRetenti
     return GetServerlessDataRetentionResourcesOutcome(Aws::Client::AWSError<WickrErrors>(
         WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetServerlessDataRetentionResources", "Required field: NetworkId, must not be empty");
+    return GetServerlessDataRetentionResourcesOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -728,10 +873,20 @@ GetUserOutcome WickrClient::GetUser(const GetUserRequest& request) const {
     return GetUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                              "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUser", "Required field: NetworkId, must not be empty");
+    return GetUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetUser", "Required field: UserId, is not set");
     return GetUserOutcome(
         Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUser", "Required field: UserId, must not be empty");
+    return GetUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -752,6 +907,11 @@ GetUsersCountOutcome WickrClient::GetUsersCount(const GetUsersCountRequest& requ
     return GetUsersCountOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUsersCount", "Required field: NetworkId, must not be empty");
+    return GetUsersCountOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -769,6 +929,11 @@ ListBlockedGuestUsersOutcome WickrClient::ListBlockedGuestUsers(const ListBlocke
     AWS_LOGSTREAM_ERROR("ListBlockedGuestUsers", "Required field: NetworkId, is not set");
     return ListBlockedGuestUsersOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBlockedGuestUsers", "Required field: NetworkId, must not be empty");
+    return ListBlockedGuestUsersOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -789,6 +954,11 @@ ListBotsOutcome WickrClient::ListBots(const ListBotsRequest& request) const {
     return ListBotsOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                               "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBots", "Required field: NetworkId, must not be empty");
+    return ListBotsOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -807,10 +977,20 @@ ListDevicesForUserOutcome WickrClient::ListDevicesForUser(const ListDevicesForUs
     return ListDevicesForUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDevicesForUser", "Required field: NetworkId, must not be empty");
+    return ListDevicesForUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDevicesForUser", "Required field: UserId, is not set");
     return ListDevicesForUserOutcome(
         Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDevicesForUser", "Required field: UserId, must not be empty");
+    return ListDevicesForUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -832,6 +1012,11 @@ ListGuestUsersOutcome WickrClient::ListGuestUsers(const ListGuestUsersRequest& r
     AWS_LOGSTREAM_ERROR("ListGuestUsers", "Required field: NetworkId, is not set");
     return ListGuestUsersOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListGuestUsers", "Required field: NetworkId, must not be empty");
+    return ListGuestUsersOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -861,10 +1046,20 @@ ListSecurityGroupUsersOutcome WickrClient::ListSecurityGroupUsers(const ListSecu
     return ListSecurityGroupUsersOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSecurityGroupUsers", "Required field: NetworkId, must not be empty");
+    return ListSecurityGroupUsersOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.GroupIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSecurityGroupUsers", "Required field: GroupId, is not set");
     return ListSecurityGroupUsersOutcome(
         Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroupId]", false));
+  }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSecurityGroupUsers", "Required field: GroupId, must not be empty");
+    return ListSecurityGroupUsersOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [GroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -887,6 +1082,11 @@ ListSecurityGroupsOutcome WickrClient::ListSecurityGroups(const ListSecurityGrou
     return ListSecurityGroupsOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSecurityGroups", "Required field: NetworkId, must not be empty");
+    return ListSecurityGroupsOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -906,6 +1106,11 @@ ListTagsForResourceOutcome WickrClient::ListTagsForResource(const ListTagsForRes
     return ListTagsForResourceOutcome(
         Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: Arn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -923,6 +1128,11 @@ ListUsersOutcome WickrClient::ListUsers(const ListUsersRequest& request) const {
     AWS_LOGSTREAM_ERROR("ListUsers", "Required field: NetworkId, is not set");
     return ListUsersOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUsers", "Required field: NetworkId, must not be empty");
+    return ListUsersOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -943,6 +1153,11 @@ PutServerlessDataRetentionResourcesOutcome WickrClient::PutServerlessDataRetenti
     return PutServerlessDataRetentionResourcesOutcome(Aws::Client::AWSError<WickrErrors>(
         WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutServerlessDataRetentionResources", "Required field: NetworkId, must not be empty");
+    return PutServerlessDataRetentionResourcesOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -961,6 +1176,11 @@ RegisterOidcConfigOutcome WickrClient::RegisterOidcConfig(const RegisterOidcConf
     AWS_LOGSTREAM_ERROR("RegisterOidcConfig", "Required field: NetworkId, is not set");
     return RegisterOidcConfigOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterOidcConfig", "Required field: NetworkId, must not be empty");
+    return RegisterOidcConfigOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -981,6 +1201,11 @@ RegisterOidcConfigTestOutcome WickrClient::RegisterOidcConfigTest(const Register
     return RegisterOidcConfigTestOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterOidcConfigTest", "Required field: NetworkId, must not be empty");
+    return RegisterOidcConfigTestOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -999,6 +1224,11 @@ RegisterOpentdfConfigOutcome WickrClient::RegisterOpentdfConfig(const RegisterOp
     AWS_LOGSTREAM_ERROR("RegisterOpentdfConfig", "Required field: NetworkId, is not set");
     return RegisterOpentdfConfigOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterOpentdfConfig", "Required field: NetworkId, must not be empty");
+    return RegisterOpentdfConfigOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1020,6 +1250,11 @@ RegisterServerlessDataRetentionPortfolioOutcome WickrClient::RegisterServerlessD
     return RegisterServerlessDataRetentionPortfolioOutcome(Aws::Client::AWSError<WickrErrors>(
         WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterServerlessDataRetentionPortfolio", "Required field: NetworkId, must not be empty");
+    return RegisterServerlessDataRetentionPortfolioOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1040,6 +1275,11 @@ StartServerlessDataRetentionBotDeviceOutcome WickrClient::StartServerlessDataRet
     return StartServerlessDataRetentionBotDeviceOutcome(Aws::Client::AWSError<WickrErrors>(
         WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartServerlessDataRetentionBotDevice", "Required field: NetworkId, must not be empty");
+    return StartServerlessDataRetentionBotDeviceOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1058,6 +1298,11 @@ StopDataRetentionBotDeviceOutcome WickrClient::StopDataRetentionBotDevice(const 
     AWS_LOGSTREAM_ERROR("StopDataRetentionBotDevice", "Required field: NetworkId, is not set");
     return StopDataRetentionBotDeviceOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDataRetentionBotDevice", "Required field: NetworkId, must not be empty");
+    return StopDataRetentionBotDeviceOutcome(Aws::Client::AWSError<WickrErrors>(
+        WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1078,6 +1323,11 @@ TagResourceOutcome WickrClient::TagResource(const TagResourceRequest& request) c
     return TagResourceOutcome(
         Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: Arn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1094,6 +1344,11 @@ UntagResourceOutcome WickrClient::UntagResource(const UntagResourceRequest& requ
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Arn, is not set");
     return UntagResourceOutcome(
         Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Arn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Arn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1117,10 +1372,20 @@ UpdateBotOutcome WickrClient::UpdateBot(const UpdateBotRequest& request) const {
     return UpdateBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBot", "Required field: NetworkId, must not be empty");
+    return UpdateBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBot", "Required field: BotId, is not set");
     return UpdateBotOutcome(
         Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBot", "Required field: BotId, must not be empty");
+    return UpdateBotOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1141,6 +1406,11 @@ UpdateDataRetentionOutcome WickrClient::UpdateDataRetention(const UpdateDataRete
     return UpdateDataRetentionOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataRetention", "Required field: NetworkId, must not be empty");
+    return UpdateDataRetentionOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1160,10 +1430,20 @@ UpdateGuestUserOutcome WickrClient::UpdateGuestUser(const UpdateGuestUserRequest
     return UpdateGuestUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGuestUser", "Required field: NetworkId, must not be empty");
+    return UpdateGuestUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.UsernameHashHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateGuestUser", "Required field: UsernameHash, is not set");
     return UpdateGuestUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [UsernameHash]", false));
+  }
+  if (request.GetUsernameHash().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGuestUser", "Required field: UsernameHash, must not be empty");
+    return UpdateGuestUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [UsernameHash] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1185,6 +1465,11 @@ UpdateNetworkOutcome WickrClient::UpdateNetwork(const UpdateNetworkRequest& requ
     return UpdateNetworkOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNetwork", "Required field: NetworkId, must not be empty");
+    return UpdateNetworkOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1201,6 +1486,11 @@ UpdateNetworkSettingsOutcome WickrClient::UpdateNetworkSettings(const UpdateNetw
     AWS_LOGSTREAM_ERROR("UpdateNetworkSettings", "Required field: NetworkId, is not set");
     return UpdateNetworkSettingsOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNetworkSettings", "Required field: NetworkId, must not be empty");
+    return UpdateNetworkSettingsOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1221,10 +1511,20 @@ UpdateSecurityGroupOutcome WickrClient::UpdateSecurityGroup(const UpdateSecurity
     return UpdateSecurityGroupOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSecurityGroup", "Required field: NetworkId, must not be empty");
+    return UpdateSecurityGroupOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.GroupIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSecurityGroup", "Required field: GroupId, is not set");
     return UpdateSecurityGroupOutcome(
         Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroupId]", false));
+  }
+  if (request.GetGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSecurityGroup", "Required field: GroupId, must not be empty");
+    return UpdateSecurityGroupOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [GroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1245,6 +1545,11 @@ UpdateUserOutcome WickrClient::UpdateUser(const UpdateUserRequest& request) cons
     AWS_LOGSTREAM_ERROR("UpdateUser", "Required field: NetworkId, is not set");
     return UpdateUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUser", "Required field: NetworkId, must not be empty");
+    return UpdateUserOutcome(Aws::Client::AWSError<WickrErrors>(WickrErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

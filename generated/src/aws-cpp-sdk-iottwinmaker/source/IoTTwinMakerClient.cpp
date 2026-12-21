@@ -222,6 +222,11 @@ BatchPutPropertyValuesOutcome IoTTwinMakerClient::BatchPutPropertyValues(const B
     return BatchPutPropertyValuesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
         IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchPutPropertyValues", "Required field: WorkspaceId, must not be empty");
+    return BatchPutPropertyValuesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -240,6 +245,12 @@ CancelMetadataTransferJobOutcome IoTTwinMakerClient::CancelMetadataTransferJob(c
     AWS_LOGSTREAM_ERROR("CancelMetadataTransferJob", "Required field: MetadataTransferJobId, is not set");
     return CancelMetadataTransferJobOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
         IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MetadataTransferJobId]", false));
+  }
+  if (request.GetMetadataTransferJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelMetadataTransferJob", "Required field: MetadataTransferJobId, must not be empty");
+    return CancelMetadataTransferJobOutcome(
+        Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MetadataTransferJobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -260,10 +271,21 @@ CreateComponentTypeOutcome IoTTwinMakerClient::CreateComponentType(const CreateC
     return CreateComponentTypeOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateComponentType", "Required field: WorkspaceId, must not be empty");
+    return CreateComponentTypeOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.ComponentTypeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateComponentType", "Required field: ComponentTypeId, is not set");
     return CreateComponentTypeOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ComponentTypeId]", false));
+  }
+  if (request.GetComponentTypeId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateComponentType", "Required field: ComponentTypeId, must not be empty");
+    return CreateComponentTypeOutcome(
+        Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ComponentTypeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -284,6 +306,11 @@ CreateEntityOutcome IoTTwinMakerClient::CreateEntity(const CreateEntityRequest& 
     AWS_LOGSTREAM_ERROR("CreateEntity", "Required field: WorkspaceId, is not set");
     return CreateEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateEntity", "Required field: WorkspaceId, must not be empty");
+    return CreateEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -314,6 +341,11 @@ CreateSceneOutcome IoTTwinMakerClient::CreateScene(const CreateSceneRequest& req
     return CreateSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateScene", "Required field: WorkspaceId, must not be empty");
+    return CreateSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -332,10 +364,20 @@ CreateSyncJobOutcome IoTTwinMakerClient::CreateSyncJob(const CreateSyncJobReques
     return CreateSyncJobOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSyncJob", "Required field: WorkspaceId, must not be empty");
+    return CreateSyncJobOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.SyncSourceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSyncJob", "Required field: SyncSource, is not set");
     return CreateSyncJobOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SyncSource]", false));
+  }
+  if (request.GetSyncSource().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSyncJob", "Required field: SyncSource, must not be empty");
+    return CreateSyncJobOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SyncSource] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -356,6 +398,11 @@ CreateWorkspaceOutcome IoTTwinMakerClient::CreateWorkspace(const CreateWorkspace
     return CreateWorkspaceOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateWorkspace", "Required field: WorkspaceId, must not be empty");
+    return CreateWorkspaceOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -374,10 +421,21 @@ DeleteComponentTypeOutcome IoTTwinMakerClient::DeleteComponentType(const DeleteC
     return DeleteComponentTypeOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteComponentType", "Required field: WorkspaceId, must not be empty");
+    return DeleteComponentTypeOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.ComponentTypeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteComponentType", "Required field: ComponentTypeId, is not set");
     return DeleteComponentTypeOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ComponentTypeId]", false));
+  }
+  if (request.GetComponentTypeId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteComponentType", "Required field: ComponentTypeId, must not be empty");
+    return DeleteComponentTypeOutcome(
+        Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ComponentTypeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -399,10 +457,20 @@ DeleteEntityOutcome IoTTwinMakerClient::DeleteEntity(const DeleteEntityRequest& 
     return DeleteEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEntity", "Required field: WorkspaceId, must not be empty");
+    return DeleteEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.EntityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteEntity", "Required field: EntityId, is not set");
     return DeleteEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [EntityId]", false));
+  }
+  if (request.GetEntityId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEntity", "Required field: EntityId, must not be empty");
+    return DeleteEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -423,10 +491,20 @@ DeleteSceneOutcome IoTTwinMakerClient::DeleteScene(const DeleteSceneRequest& req
     return DeleteSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteScene", "Required field: WorkspaceId, must not be empty");
+    return DeleteSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.SceneIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteScene", "Required field: SceneId, is not set");
     return DeleteSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [SceneId]", false));
+  }
+  if (request.GetSceneId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteScene", "Required field: SceneId, must not be empty");
+    return DeleteSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SceneId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -447,10 +525,20 @@ DeleteSyncJobOutcome IoTTwinMakerClient::DeleteSyncJob(const DeleteSyncJobReques
     return DeleteSyncJobOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSyncJob", "Required field: WorkspaceId, must not be empty");
+    return DeleteSyncJobOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.SyncSourceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSyncJob", "Required field: SyncSource, is not set");
     return DeleteSyncJobOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SyncSource]", false));
+  }
+  if (request.GetSyncSource().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSyncJob", "Required field: SyncSource, must not be empty");
+    return DeleteSyncJobOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SyncSource] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -470,6 +558,11 @@ DeleteWorkspaceOutcome IoTTwinMakerClient::DeleteWorkspace(const DeleteWorkspace
     AWS_LOGSTREAM_ERROR("DeleteWorkspace", "Required field: WorkspaceId, is not set");
     return DeleteWorkspaceOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkspace", "Required field: WorkspaceId, must not be empty");
+    return DeleteWorkspaceOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -499,10 +592,21 @@ GetComponentTypeOutcome IoTTwinMakerClient::GetComponentType(const GetComponentT
     return GetComponentTypeOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetComponentType", "Required field: WorkspaceId, must not be empty");
+    return GetComponentTypeOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.ComponentTypeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetComponentType", "Required field: ComponentTypeId, is not set");
     return GetComponentTypeOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ComponentTypeId]", false));
+  }
+  if (request.GetComponentTypeId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetComponentType", "Required field: ComponentTypeId, must not be empty");
+    return GetComponentTypeOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ComponentTypeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -524,10 +628,20 @@ GetEntityOutcome IoTTwinMakerClient::GetEntity(const GetEntityRequest& request) 
     return GetEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEntity", "Required field: WorkspaceId, must not be empty");
+    return GetEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.EntityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEntity", "Required field: EntityId, is not set");
     return GetEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [EntityId]", false));
+  }
+  if (request.GetEntityId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEntity", "Required field: EntityId, must not be empty");
+    return GetEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -547,6 +661,12 @@ GetMetadataTransferJobOutcome IoTTwinMakerClient::GetMetadataTransferJob(const G
     AWS_LOGSTREAM_ERROR("GetMetadataTransferJob", "Required field: MetadataTransferJobId, is not set");
     return GetMetadataTransferJobOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
         IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MetadataTransferJobId]", false));
+  }
+  if (request.GetMetadataTransferJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMetadataTransferJob", "Required field: MetadataTransferJobId, must not be empty");
+    return GetMetadataTransferJobOutcome(
+        Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MetadataTransferJobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -576,6 +696,11 @@ GetPropertyValueOutcome IoTTwinMakerClient::GetPropertyValue(const GetPropertyVa
     return GetPropertyValueOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPropertyValue", "Required field: WorkspaceId, must not be empty");
+    return GetPropertyValueOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -594,6 +719,11 @@ GetPropertyValueHistoryOutcome IoTTwinMakerClient::GetPropertyValueHistory(const
     AWS_LOGSTREAM_ERROR("GetPropertyValueHistory", "Required field: WorkspaceId, is not set");
     return GetPropertyValueHistoryOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
         IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPropertyValueHistory", "Required field: WorkspaceId, must not be empty");
+    return GetPropertyValueHistoryOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -614,10 +744,20 @@ GetSceneOutcome IoTTwinMakerClient::GetScene(const GetSceneRequest& request) con
     return GetSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetScene", "Required field: WorkspaceId, must not be empty");
+    return GetSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.SceneIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetScene", "Required field: SceneId, is not set");
     return GetSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [SceneId]", false));
+  }
+  if (request.GetSceneId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetScene", "Required field: SceneId, must not be empty");
+    return GetSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [SceneId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -638,6 +778,11 @@ GetSyncJobOutcome IoTTwinMakerClient::GetSyncJob(const GetSyncJobRequest& reques
     return GetSyncJobOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [SyncSource]", false));
   }
+  if (request.GetSyncSource().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSyncJob", "Required field: SyncSource, must not be empty");
+    return GetSyncJobOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SyncSource] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -655,6 +800,11 @@ GetWorkspaceOutcome IoTTwinMakerClient::GetWorkspace(const GetWorkspaceRequest& 
     return GetWorkspaceOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkspace", "Required field: WorkspaceId, must not be empty");
+    return GetWorkspaceOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -671,6 +821,11 @@ ListComponentTypesOutcome IoTTwinMakerClient::ListComponentTypes(const ListCompo
     AWS_LOGSTREAM_ERROR("ListComponentTypes", "Required field: WorkspaceId, is not set");
     return ListComponentTypesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListComponentTypes", "Required field: WorkspaceId, must not be empty");
+    return ListComponentTypesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -691,10 +846,20 @@ ListComponentsOutcome IoTTwinMakerClient::ListComponents(const ListComponentsReq
     return ListComponentsOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListComponents", "Required field: WorkspaceId, must not be empty");
+    return ListComponentsOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.EntityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListComponents", "Required field: EntityId, is not set");
     return ListComponentsOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [EntityId]", false));
+  }
+  if (request.GetEntityId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListComponents", "Required field: EntityId, must not be empty");
+    return ListComponentsOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -715,6 +880,11 @@ ListEntitiesOutcome IoTTwinMakerClient::ListEntities(const ListEntitiesRequest& 
     AWS_LOGSTREAM_ERROR("ListEntities", "Required field: WorkspaceId, is not set");
     return ListEntitiesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEntities", "Required field: WorkspaceId, must not be empty");
+    return ListEntitiesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -745,6 +915,11 @@ ListPropertiesOutcome IoTTwinMakerClient::ListProperties(const ListPropertiesReq
     return ListPropertiesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProperties", "Required field: WorkspaceId, must not be empty");
+    return ListPropertiesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -762,6 +937,11 @@ ListScenesOutcome IoTTwinMakerClient::ListScenes(const ListScenesRequest& reques
     AWS_LOGSTREAM_ERROR("ListScenes", "Required field: WorkspaceId, is not set");
     return ListScenesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListScenes", "Required field: WorkspaceId, must not be empty");
+    return ListScenesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -781,6 +961,11 @@ ListSyncJobsOutcome IoTTwinMakerClient::ListSyncJobs(const ListSyncJobsRequest& 
     return ListSyncJobsOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSyncJobs", "Required field: WorkspaceId, must not be empty");
+    return ListSyncJobsOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -799,10 +984,20 @@ ListSyncResourcesOutcome IoTTwinMakerClient::ListSyncResources(const ListSyncRes
     return ListSyncResourcesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSyncResources", "Required field: WorkspaceId, must not be empty");
+    return ListSyncResourcesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.SyncSourceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSyncResources", "Required field: SyncSource, is not set");
     return ListSyncResourcesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [SyncSource]", false));
+  }
+  if (request.GetSyncSource().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSyncResources", "Required field: SyncSource, must not be empty");
+    return ListSyncResourcesOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SyncSource] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -877,10 +1072,21 @@ UpdateComponentTypeOutcome IoTTwinMakerClient::UpdateComponentType(const UpdateC
     return UpdateComponentTypeOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateComponentType", "Required field: WorkspaceId, must not be empty");
+    return UpdateComponentTypeOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.ComponentTypeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateComponentType", "Required field: ComponentTypeId, is not set");
     return UpdateComponentTypeOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ComponentTypeId]", false));
+  }
+  if (request.GetComponentTypeId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateComponentType", "Required field: ComponentTypeId, must not be empty");
+    return UpdateComponentTypeOutcome(
+        Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ComponentTypeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -902,10 +1108,20 @@ UpdateEntityOutcome IoTTwinMakerClient::UpdateEntity(const UpdateEntityRequest& 
     return UpdateEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEntity", "Required field: WorkspaceId, must not be empty");
+    return UpdateEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.EntityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateEntity", "Required field: EntityId, is not set");
     return UpdateEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [EntityId]", false));
+  }
+  if (request.GetEntityId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEntity", "Required field: EntityId, must not be empty");
+    return UpdateEntityOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -937,10 +1153,20 @@ UpdateSceneOutcome IoTTwinMakerClient::UpdateScene(const UpdateSceneRequest& req
     return UpdateSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateScene", "Required field: WorkspaceId, must not be empty");
+    return UpdateSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.SceneIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateScene", "Required field: SceneId, is not set");
     return UpdateSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [SceneId]", false));
+  }
+  if (request.GetSceneId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateScene", "Required field: SceneId, must not be empty");
+    return UpdateSceneOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SceneId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -960,6 +1186,11 @@ UpdateWorkspaceOutcome IoTTwinMakerClient::UpdateWorkspace(const UpdateWorkspace
     AWS_LOGSTREAM_ERROR("UpdateWorkspace", "Required field: WorkspaceId, is not set");
     return UpdateWorkspaceOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(IoTTwinMakerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkspace", "Required field: WorkspaceId, must not be empty");
+    return UpdateWorkspaceOutcome(Aws::Client::AWSError<IoTTwinMakerErrors>(
+        IoTTwinMakerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

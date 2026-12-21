@@ -839,6 +839,11 @@ ListResolvedTestRunTargetResourcesOutcome Resiliencehubv2Client::ListResolvedTes
     return ListResolvedTestRunTargetResourcesOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
         Resiliencehubv2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestRunId]", false));
   }
+  if (request.GetTestRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListResolvedTestRunTargetResources", "Required field: TestRunId, must not be empty");
+    return ListResolvedTestRunTargetResourcesOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
+        Resiliencehubv2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestRunId] must not be empty", false));
+  }
   if (!request.ServiceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListResolvedTestRunTargetResources", "Required field: ServiceArn, is not set");
     return ListResolvedTestRunTargetResourcesOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
@@ -984,6 +989,12 @@ ListTagsForResourceOutcome Resiliencehubv2Client::ListTagsForResource(const List
     return ListTagsForResourceOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
         Resiliencehubv2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<Resiliencehubv2Errors>(Resiliencehubv2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1001,6 +1012,11 @@ ListTestRunDependenciesOutcome Resiliencehubv2Client::ListTestRunDependencies(co
     AWS_LOGSTREAM_ERROR("ListTestRunDependencies", "Required field: TestRunId, is not set");
     return ListTestRunDependenciesOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
         Resiliencehubv2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestRunId]", false));
+  }
+  if (request.GetTestRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTestRunDependencies", "Required field: TestRunId, must not be empty");
+    return ListTestRunDependenciesOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
+        Resiliencehubv2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestRunId] must not be empty", false));
   }
   if (!request.ServiceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTestRunDependencies", "Required field: ServiceArn, is not set");
@@ -1026,6 +1042,11 @@ ListTestRunEventsOutcome Resiliencehubv2Client::ListTestRunEvents(const ListTest
     return ListTestRunEventsOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
         Resiliencehubv2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestRunId]", false));
   }
+  if (request.GetTestRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTestRunEvents", "Required field: TestRunId, must not be empty");
+    return ListTestRunEventsOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
+        Resiliencehubv2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestRunId] must not be empty", false));
+  }
   if (!request.ServiceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTestRunEvents", "Required field: ServiceArn, is not set");
     return ListTestRunEventsOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
@@ -1049,6 +1070,11 @@ ListTestRunSourceEventsOutcome Resiliencehubv2Client::ListTestRunSourceEvents(co
     AWS_LOGSTREAM_ERROR("ListTestRunSourceEvents", "Required field: TestRunId, is not set");
     return ListTestRunSourceEventsOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
         Resiliencehubv2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestRunId]", false));
+  }
+  if (request.GetTestRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTestRunSourceEvents", "Required field: TestRunId, must not be empty");
+    return ListTestRunSourceEventsOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
+        Resiliencehubv2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestRunId] must not be empty", false));
   }
   if (!request.ServiceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTestRunSourceEvents", "Required field: ServiceArn, is not set");
@@ -1078,6 +1104,11 @@ ListTestRunSourcesOutcome Resiliencehubv2Client::ListTestRunSources(const ListTe
     AWS_LOGSTREAM_ERROR("ListTestRunSources", "Required field: TestRunId, is not set");
     return ListTestRunSourcesOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
         Resiliencehubv2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestRunId]", false));
+  }
+  if (request.GetTestRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTestRunSources", "Required field: TestRunId, must not be empty");
+    return ListTestRunSourcesOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
+        Resiliencehubv2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestRunId] must not be empty", false));
   }
   if (!request.ServiceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTestRunSources", "Required field: ServiceArn, is not set");
@@ -1118,6 +1149,11 @@ ListTestSourcesOutcome Resiliencehubv2Client::ListTestSources(const ListTestSour
     AWS_LOGSTREAM_ERROR("ListTestSources", "Required field: TestId, is not set");
     return ListTestSourcesOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
         Resiliencehubv2Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestId]", false));
+  }
+  if (request.GetTestId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTestSources", "Required field: TestId, must not be empty");
+    return ListTestSourcesOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(
+        Resiliencehubv2Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestId] must not be empty", false));
   }
   if (!request.ServiceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTestSources", "Required field: ServiceArn, is not set");
@@ -1268,6 +1304,12 @@ TagResourceOutcome Resiliencehubv2Client::TagResource(const TagResourceRequest& 
     return TagResourceOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(Resiliencehubv2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(Resiliencehubv2Errors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1284,6 +1326,12 @@ UntagResourceOutcome Resiliencehubv2Client::UntagResource(const UntagResourceReq
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(Resiliencehubv2Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<Resiliencehubv2Errors>(Resiliencehubv2Errors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");

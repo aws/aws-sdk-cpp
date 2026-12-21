@@ -319,6 +319,11 @@ UntagResourceOutcome CodeStarNotificationsClient::UntagResource(const UntagResou
     return UntagResourceOutcome(Aws::Client::AWSError<CodeStarNotificationsErrors>(
         CodeStarNotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Arn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<CodeStarNotificationsErrors>(
+        CodeStarNotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<CodeStarNotificationsErrors>(

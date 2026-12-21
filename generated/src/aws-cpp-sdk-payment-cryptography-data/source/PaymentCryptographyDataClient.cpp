@@ -205,6 +205,12 @@ DecryptDataOutcome PaymentCryptographyDataClient::DecryptData(const DecryptDataR
     return DecryptDataOutcome(Aws::Client::AWSError<PaymentCryptographyDataErrors>(
         PaymentCryptographyDataErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KeyIdentifier]", false));
   }
+  if (request.GetKeyIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DecryptData", "Required field: KeyIdentifier, must not be empty");
+    return DecryptDataOutcome(Aws::Client::AWSError<PaymentCryptographyDataErrors>(
+        PaymentCryptographyDataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [KeyIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -222,6 +228,12 @@ EncryptDataOutcome PaymentCryptographyDataClient::EncryptData(const EncryptDataR
     AWS_LOGSTREAM_ERROR("EncryptData", "Required field: KeyIdentifier, is not set");
     return EncryptDataOutcome(Aws::Client::AWSError<PaymentCryptographyDataErrors>(
         PaymentCryptographyDataErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KeyIdentifier]", false));
+  }
+  if (request.GetKeyIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("EncryptData", "Required field: KeyIdentifier, must not be empty");
+    return EncryptDataOutcome(Aws::Client::AWSError<PaymentCryptographyDataErrors>(
+        PaymentCryptographyDataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [KeyIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -308,6 +320,12 @@ ReEncryptDataOutcome PaymentCryptographyDataClient::ReEncryptData(const ReEncryp
     AWS_LOGSTREAM_ERROR("ReEncryptData", "Required field: IncomingKeyIdentifier, is not set");
     return ReEncryptDataOutcome(Aws::Client::AWSError<PaymentCryptographyDataErrors>(
         PaymentCryptographyDataErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IncomingKeyIdentifier]", false));
+  }
+  if (request.GetIncomingKeyIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ReEncryptData", "Required field: IncomingKeyIdentifier, must not be empty");
+    return ReEncryptDataOutcome(Aws::Client::AWSError<PaymentCryptographyDataErrors>(
+        PaymentCryptographyDataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [IncomingKeyIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

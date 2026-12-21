@@ -195,15 +195,30 @@ DeleteSessionOutcome LexRuntimeServiceClient::DeleteSession(const DeleteSessionR
     return DeleteSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
         LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotName]", false));
   }
+  if (request.GetBotName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSession", "Required field: BotName, must not be empty");
+    return DeleteSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotName] must not be empty", false));
+  }
   if (!request.BotAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSession", "Required field: BotAlias, is not set");
     return DeleteSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
         LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotAlias]", false));
   }
+  if (request.GetBotAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSession", "Required field: BotAlias, must not be empty");
+    return DeleteSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotAlias] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSession", "Required field: UserId, is not set");
     return DeleteSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
         LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSession", "Required field: UserId, must not be empty");
+    return DeleteSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -227,15 +242,30 @@ GetSessionOutcome LexRuntimeServiceClient::GetSession(const GetSessionRequest& r
     return GetSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotName]", false));
   }
+  if (request.GetBotName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: BotName, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotName] must not be empty", false));
+  }
   if (!request.BotAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSession", "Required field: BotAlias, is not set");
     return GetSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotAlias]", false));
   }
+  if (request.GetBotAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: BotAlias, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotAlias] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSession", "Required field: UserId, is not set");
     return GetSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: UserId, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -261,15 +291,30 @@ PostContentOutcome LexRuntimeServiceClient::PostContent(const PostContentRequest
     return PostContentOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
         LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotName]", false));
   }
+  if (request.GetBotName().empty()) {
+    AWS_LOGSTREAM_ERROR("PostContent", "Required field: BotName, must not be empty");
+    return PostContentOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotName] must not be empty", false));
+  }
   if (!request.BotAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PostContent", "Required field: BotAlias, is not set");
     return PostContentOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
         LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotAlias]", false));
   }
+  if (request.GetBotAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("PostContent", "Required field: BotAlias, must not be empty");
+    return PostContentOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotAlias] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PostContent", "Required field: UserId, is not set");
     return PostContentOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
         LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("PostContent", "Required field: UserId, must not be empty");
+    return PostContentOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, PostContent, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -311,15 +356,30 @@ PostTextOutcome LexRuntimeServiceClient::PostText(const PostTextRequest& request
     return PostTextOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotName]", false));
   }
+  if (request.GetBotName().empty()) {
+    AWS_LOGSTREAM_ERROR("PostText", "Required field: BotName, must not be empty");
+    return PostTextOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotName] must not be empty", false));
+  }
   if (!request.BotAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PostText", "Required field: BotAlias, is not set");
     return PostTextOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [BotAlias]", false));
   }
+  if (request.GetBotAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("PostText", "Required field: BotAlias, must not be empty");
+    return PostTextOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotAlias] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PostText", "Required field: UserId, is not set");
     return PostTextOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("PostText", "Required field: UserId, must not be empty");
+    return PostTextOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -345,15 +405,30 @@ PutSessionOutcome LexRuntimeServiceClient::PutSession(const PutSessionRequest& r
     return PutSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotName]", false));
   }
+  if (request.GetBotName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutSession", "Required field: BotName, must not be empty");
+    return PutSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotName] must not be empty", false));
+  }
   if (!request.BotAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutSession", "Required field: BotAlias, is not set");
     return PutSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [BotAlias]", false));
   }
+  if (request.GetBotAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("PutSession", "Required field: BotAlias, must not be empty");
+    return PutSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotAlias] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutSession", "Required field: UserId, is not set");
     return PutSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(LexRuntimeServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutSession", "Required field: UserId, must not be empty");
+    return PutSessionOutcome(Aws::Client::AWSError<LexRuntimeServiceErrors>(
+        LexRuntimeServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, PutSession, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});

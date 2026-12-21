@@ -204,6 +204,12 @@ CopyBlueprintStageOutcome BedrockDataAutomationClient::CopyBlueprintStage(const 
     return CopyBlueprintStageOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BlueprintArn]", false));
   }
+  if (request.GetBlueprintArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CopyBlueprintStage", "Required field: BlueprintArn, must not be empty");
+    return CopyBlueprintStageOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [BlueprintArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -228,6 +234,12 @@ CreateBlueprintVersionOutcome BedrockDataAutomationClient::CreateBlueprintVersio
     AWS_LOGSTREAM_ERROR("CreateBlueprintVersion", "Required field: BlueprintArn, is not set");
     return CreateBlueprintVersionOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BlueprintArn]", false));
+  }
+  if (request.GetBlueprintArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBlueprintVersion", "Required field: BlueprintArn, must not be empty");
+    return CreateBlueprintVersionOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [BlueprintArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -263,6 +275,12 @@ DeleteBlueprintOutcome BedrockDataAutomationClient::DeleteBlueprint(const Delete
     return DeleteBlueprintOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BlueprintArn]", false));
   }
+  if (request.GetBlueprintArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBlueprint", "Required field: BlueprintArn, must not be empty");
+    return DeleteBlueprintOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [BlueprintArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -280,6 +298,12 @@ DeleteDataAutomationLibraryOutcome BedrockDataAutomationClient::DeleteDataAutoma
     AWS_LOGSTREAM_ERROR("DeleteDataAutomationLibrary", "Required field: LibraryArn, is not set");
     return DeleteDataAutomationLibraryOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LibraryArn]", false));
+  }
+  if (request.GetLibraryArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataAutomationLibrary", "Required field: LibraryArn, must not be empty");
+    return DeleteDataAutomationLibraryOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [LibraryArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -299,6 +323,12 @@ DeleteDataAutomationProjectOutcome BedrockDataAutomationClient::DeleteDataAutoma
     return DeleteDataAutomationProjectOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectArn]", false));
   }
+  if (request.GetProjectArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataAutomationProject", "Required field: ProjectArn, must not be empty");
+    return DeleteDataAutomationProjectOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ProjectArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -316,6 +346,12 @@ GetBlueprintOutcome BedrockDataAutomationClient::GetBlueprint(const GetBlueprint
     return GetBlueprintOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BlueprintArn]", false));
   }
+  if (request.GetBlueprintArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBlueprint", "Required field: BlueprintArn, must not be empty");
+    return GetBlueprintOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [BlueprintArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -332,6 +368,12 @@ GetBlueprintOptimizationStatusOutcome BedrockDataAutomationClient::GetBlueprintO
     AWS_LOGSTREAM_ERROR("GetBlueprintOptimizationStatus", "Required field: InvocationArn, is not set");
     return GetBlueprintOptimizationStatusOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InvocationArn]", false));
+  }
+  if (request.GetInvocationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBlueprintOptimizationStatus", "Required field: InvocationArn, must not be empty");
+    return GetBlueprintOptimizationStatusOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [InvocationArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -351,6 +393,12 @@ GetDataAutomationLibraryOutcome BedrockDataAutomationClient::GetDataAutomationLi
     return GetDataAutomationLibraryOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LibraryArn]", false));
   }
+  if (request.GetLibraryArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataAutomationLibrary", "Required field: LibraryArn, must not be empty");
+    return GetDataAutomationLibraryOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [LibraryArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -369,6 +417,12 @@ GetDataAutomationLibraryEntityOutcome BedrockDataAutomationClient::GetDataAutoma
     return GetDataAutomationLibraryEntityOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LibraryArn]", false));
   }
+  if (request.GetLibraryArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataAutomationLibraryEntity", "Required field: LibraryArn, must not be empty");
+    return GetDataAutomationLibraryEntityOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [LibraryArn] must not be empty", false));
+  }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataAutomationLibraryEntity", "Required field: EntityType, is not set");
     return GetDataAutomationLibraryEntityOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
@@ -378,6 +432,12 @@ GetDataAutomationLibraryEntityOutcome BedrockDataAutomationClient::GetDataAutoma
     AWS_LOGSTREAM_ERROR("GetDataAutomationLibraryEntity", "Required field: EntityId, is not set");
     return GetDataAutomationLibraryEntityOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EntityId]", false));
+  }
+  if (request.GetEntityId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataAutomationLibraryEntity", "Required field: EntityId, must not be empty");
+    return GetDataAutomationLibraryEntityOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [EntityId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -401,10 +461,22 @@ GetDataAutomationLibraryIngestionJobOutcome BedrockDataAutomationClient::GetData
     return GetDataAutomationLibraryIngestionJobOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LibraryArn]", false));
   }
+  if (request.GetLibraryArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataAutomationLibraryIngestionJob", "Required field: LibraryArn, must not be empty");
+    return GetDataAutomationLibraryIngestionJobOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [LibraryArn] must not be empty", false));
+  }
   if (!request.JobArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataAutomationLibraryIngestionJob", "Required field: JobArn, is not set");
     return GetDataAutomationLibraryIngestionJobOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobArn]", false));
+  }
+  if (request.GetJobArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataAutomationLibraryIngestionJob", "Required field: JobArn, must not be empty");
+    return GetDataAutomationLibraryIngestionJobOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [JobArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -425,6 +497,12 @@ GetDataAutomationProjectOutcome BedrockDataAutomationClient::GetDataAutomationPr
     AWS_LOGSTREAM_ERROR("GetDataAutomationProject", "Required field: ProjectArn, is not set");
     return GetDataAutomationProjectOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectArn]", false));
+  }
+  if (request.GetProjectArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataAutomationProject", "Required field: ProjectArn, must not be empty");
+    return GetDataAutomationProjectOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ProjectArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -451,6 +529,12 @@ InvokeDataAutomationLibraryIngestionJobOutcome BedrockDataAutomationClient::Invo
     AWS_LOGSTREAM_ERROR("InvokeDataAutomationLibraryIngestionJob", "Required field: LibraryArn, is not set");
     return InvokeDataAutomationLibraryIngestionJobOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LibraryArn]", false));
+  }
+  if (request.GetLibraryArn().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeDataAutomationLibraryIngestionJob", "Required field: LibraryArn, must not be empty");
+    return InvokeDataAutomationLibraryIngestionJobOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [LibraryArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -485,6 +569,12 @@ ListDataAutomationLibraryEntitiesOutcome BedrockDataAutomationClient::ListDataAu
     return ListDataAutomationLibraryEntitiesOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LibraryArn]", false));
   }
+  if (request.GetLibraryArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataAutomationLibraryEntities", "Required field: LibraryArn, must not be empty");
+    return ListDataAutomationLibraryEntitiesOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [LibraryArn] must not be empty", false));
+  }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDataAutomationLibraryEntities", "Required field: EntityType, is not set");
     return ListDataAutomationLibraryEntitiesOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
@@ -510,6 +600,12 @@ ListDataAutomationLibraryIngestionJobsOutcome BedrockDataAutomationClient::ListD
     AWS_LOGSTREAM_ERROR("ListDataAutomationLibraryIngestionJobs", "Required field: LibraryArn, is not set");
     return ListDataAutomationLibraryIngestionJobsOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LibraryArn]", false));
+  }
+  if (request.GetLibraryArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataAutomationLibraryIngestionJobs", "Required field: LibraryArn, must not be empty");
+    return ListDataAutomationLibraryIngestionJobsOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [LibraryArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -556,6 +652,12 @@ UpdateBlueprintOutcome BedrockDataAutomationClient::UpdateBlueprint(const Update
     return UpdateBlueprintOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BlueprintArn]", false));
   }
+  if (request.GetBlueprintArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBlueprint", "Required field: BlueprintArn, must not be empty");
+    return UpdateBlueprintOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [BlueprintArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -574,6 +676,12 @@ UpdateDataAutomationLibraryOutcome BedrockDataAutomationClient::UpdateDataAutoma
     return UpdateDataAutomationLibraryOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LibraryArn]", false));
   }
+  if (request.GetLibraryArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataAutomationLibrary", "Required field: LibraryArn, must not be empty");
+    return UpdateDataAutomationLibraryOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [LibraryArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -591,6 +699,12 @@ UpdateDataAutomationProjectOutcome BedrockDataAutomationClient::UpdateDataAutoma
     AWS_LOGSTREAM_ERROR("UpdateDataAutomationProject", "Required field: ProjectArn, is not set");
     return UpdateDataAutomationProjectOutcome(Aws::Client::AWSError<BedrockDataAutomationErrors>(
         BedrockDataAutomationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectArn]", false));
+  }
+  if (request.GetProjectArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataAutomationProject", "Required field: ProjectArn, must not be empty");
+    return UpdateDataAutomationProjectOutcome(
+        Aws::Client::AWSError<BedrockDataAutomationErrors>(BedrockDataAutomationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ProjectArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(

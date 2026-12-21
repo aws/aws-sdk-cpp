@@ -252,6 +252,11 @@ CreateChannelOutcome MediaTailorClient::CreateChannel(const CreateChannelRequest
     return CreateChannelOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateChannel", "Required field: ChannelName, must not be empty");
+    return CreateChannelOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -269,10 +274,21 @@ CreateLiveSourceOutcome MediaTailorClient::CreateLiveSource(const CreateLiveSour
     return CreateLiveSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [LiveSourceName]", false));
   }
+  if (request.GetLiveSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLiveSource", "Required field: LiveSourceName, must not be empty");
+    return CreateLiveSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LiveSourceName] must not be empty", false));
+  }
   if (!request.SourceLocationNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateLiveSource", "Required field: SourceLocationName, is not set");
     return CreateLiveSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [SourceLocationName]", false));
+  }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLiveSource", "Required field: SourceLocationName, must not be empty");
+    return CreateLiveSourceOutcome(
+        Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [SourceLocationName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -294,10 +310,21 @@ CreatePrefetchScheduleOutcome MediaTailorClient::CreatePrefetchSchedule(const Cr
     return CreatePrefetchScheduleOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePrefetchSchedule", "Required field: Name, must not be empty");
+    return CreatePrefetchScheduleOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
   if (!request.PlaybackConfigurationNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreatePrefetchSchedule", "Required field: PlaybackConfigurationName, is not set");
     return CreatePrefetchScheduleOutcome(Aws::Client::AWSError<MediaTailorErrors>(
         MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PlaybackConfigurationName]", false));
+  }
+  if (request.GetPlaybackConfigurationName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePrefetchSchedule", "Required field: PlaybackConfigurationName, must not be empty");
+    return CreatePrefetchScheduleOutcome(
+        Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [PlaybackConfigurationName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -318,10 +345,20 @@ CreateProgramOutcome MediaTailorClient::CreateProgram(const CreateProgramRequest
     return CreateProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProgram", "Required field: ChannelName, must not be empty");
+    return CreateProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
   if (!request.ProgramNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateProgram", "Required field: ProgramName, is not set");
     return CreateProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ProgramName]", false));
+  }
+  if (request.GetProgramName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProgram", "Required field: ProgramName, must not be empty");
+    return CreateProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -342,6 +379,12 @@ CreateSourceLocationOutcome MediaTailorClient::CreateSourceLocation(const Create
     return CreateSourceLocationOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [SourceLocationName]", false));
   }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSourceLocation", "Required field: SourceLocationName, must not be empty");
+    return CreateSourceLocationOutcome(
+        Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [SourceLocationName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -360,10 +403,21 @@ CreateVodSourceOutcome MediaTailorClient::CreateVodSource(const CreateVodSourceR
     return CreateVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SourceLocationName]", false));
   }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateVodSource", "Required field: SourceLocationName, must not be empty");
+    return CreateVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [SourceLocationName] must not be empty", false));
+  }
   if (!request.VodSourceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateVodSource", "Required field: VodSourceName, is not set");
     return CreateVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [VodSourceName]", false));
+  }
+  if (request.GetVodSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateVodSource", "Required field: VodSourceName, must not be empty");
+    return CreateVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VodSourceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -385,6 +439,11 @@ DeleteChannelOutcome MediaTailorClient::DeleteChannel(const DeleteChannelRequest
     return DeleteChannelOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannel", "Required field: ChannelName, must not be empty");
+    return DeleteChannelOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -401,6 +460,11 @@ DeleteChannelPolicyOutcome MediaTailorClient::DeleteChannelPolicy(const DeleteCh
     AWS_LOGSTREAM_ERROR("DeleteChannelPolicy", "Required field: ChannelName, is not set");
     return DeleteChannelPolicyOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannelPolicy", "Required field: ChannelName, must not be empty");
+    return DeleteChannelPolicyOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -421,6 +485,11 @@ DeleteFunctionOutcome MediaTailorClient::DeleteFunction(const DeleteFunctionRequ
     return DeleteFunctionOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [FunctionId]", false));
   }
+  if (request.GetFunctionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFunction", "Required field: FunctionId, must not be empty");
+    return DeleteFunctionOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -438,10 +507,21 @@ DeleteLiveSourceOutcome MediaTailorClient::DeleteLiveSource(const DeleteLiveSour
     return DeleteLiveSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [LiveSourceName]", false));
   }
+  if (request.GetLiveSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLiveSource", "Required field: LiveSourceName, must not be empty");
+    return DeleteLiveSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LiveSourceName] must not be empty", false));
+  }
   if (!request.SourceLocationNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLiveSource", "Required field: SourceLocationName, is not set");
     return DeleteLiveSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [SourceLocationName]", false));
+  }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLiveSource", "Required field: SourceLocationName, must not be empty");
+    return DeleteLiveSourceOutcome(
+        Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [SourceLocationName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -463,6 +543,11 @@ DeletePlaybackConfigurationOutcome MediaTailorClient::DeletePlaybackConfiguratio
     return DeletePlaybackConfigurationOutcome(Aws::Client::AWSError<MediaTailorErrors>(
         MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePlaybackConfiguration", "Required field: Name, must not be empty");
+    return DeletePlaybackConfigurationOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -481,10 +566,21 @@ DeletePrefetchScheduleOutcome MediaTailorClient::DeletePrefetchSchedule(const De
     return DeletePrefetchScheduleOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePrefetchSchedule", "Required field: Name, must not be empty");
+    return DeletePrefetchScheduleOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
   if (!request.PlaybackConfigurationNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeletePrefetchSchedule", "Required field: PlaybackConfigurationName, is not set");
     return DeletePrefetchScheduleOutcome(Aws::Client::AWSError<MediaTailorErrors>(
         MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PlaybackConfigurationName]", false));
+  }
+  if (request.GetPlaybackConfigurationName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePrefetchSchedule", "Required field: PlaybackConfigurationName, must not be empty");
+    return DeletePrefetchScheduleOutcome(
+        Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [PlaybackConfigurationName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -505,10 +601,20 @@ DeleteProgramOutcome MediaTailorClient::DeleteProgram(const DeleteProgramRequest
     return DeleteProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProgram", "Required field: ChannelName, must not be empty");
+    return DeleteProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
   if (!request.ProgramNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProgram", "Required field: ProgramName, is not set");
     return DeleteProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ProgramName]", false));
+  }
+  if (request.GetProgramName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProgram", "Required field: ProgramName, must not be empty");
+    return DeleteProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -529,6 +635,12 @@ DeleteSourceLocationOutcome MediaTailorClient::DeleteSourceLocation(const Delete
     return DeleteSourceLocationOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [SourceLocationName]", false));
   }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSourceLocation", "Required field: SourceLocationName, must not be empty");
+    return DeleteSourceLocationOutcome(
+        Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [SourceLocationName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -547,10 +659,21 @@ DeleteVodSourceOutcome MediaTailorClient::DeleteVodSource(const DeleteVodSourceR
     return DeleteVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SourceLocationName]", false));
   }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVodSource", "Required field: SourceLocationName, must not be empty");
+    return DeleteVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [SourceLocationName] must not be empty", false));
+  }
   if (!request.VodSourceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteVodSource", "Required field: VodSourceName, is not set");
     return DeleteVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [VodSourceName]", false));
+  }
+  if (request.GetVodSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVodSource", "Required field: VodSourceName, must not be empty");
+    return DeleteVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VodSourceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -572,6 +695,11 @@ DescribeChannelOutcome MediaTailorClient::DescribeChannel(const DescribeChannelR
     return DescribeChannelOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannel", "Required field: ChannelName, must not be empty");
+    return DescribeChannelOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -590,10 +718,21 @@ DescribeLiveSourceOutcome MediaTailorClient::DescribeLiveSource(const DescribeLi
     return DescribeLiveSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [LiveSourceName]", false));
   }
+  if (request.GetLiveSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeLiveSource", "Required field: LiveSourceName, must not be empty");
+    return DescribeLiveSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LiveSourceName] must not be empty", false));
+  }
   if (!request.SourceLocationNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeLiveSource", "Required field: SourceLocationName, is not set");
     return DescribeLiveSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [SourceLocationName]", false));
+  }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeLiveSource", "Required field: SourceLocationName, must not be empty");
+    return DescribeLiveSourceOutcome(
+        Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [SourceLocationName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -615,10 +754,20 @@ DescribeProgramOutcome MediaTailorClient::DescribeProgram(const DescribeProgramR
     return DescribeProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeProgram", "Required field: ChannelName, must not be empty");
+    return DescribeProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
   if (!request.ProgramNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeProgram", "Required field: ProgramName, is not set");
     return DescribeProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProgramName]", false));
+  }
+  if (request.GetProgramName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeProgram", "Required field: ProgramName, must not be empty");
+    return DescribeProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -640,6 +789,12 @@ DescribeSourceLocationOutcome MediaTailorClient::DescribeSourceLocation(const De
     return DescribeSourceLocationOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [SourceLocationName]", false));
   }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSourceLocation", "Required field: SourceLocationName, must not be empty");
+    return DescribeSourceLocationOutcome(
+        Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [SourceLocationName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -658,10 +813,21 @@ DescribeVodSourceOutcome MediaTailorClient::DescribeVodSource(const DescribeVodS
     return DescribeVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [SourceLocationName]", false));
   }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVodSource", "Required field: SourceLocationName, must not be empty");
+    return DescribeVodSourceOutcome(
+        Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [SourceLocationName] must not be empty", false));
+  }
   if (!request.VodSourceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeVodSource", "Required field: VodSourceName, is not set");
     return DescribeVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [VodSourceName]", false));
+  }
+  if (request.GetVodSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVodSource", "Required field: VodSourceName, must not be empty");
+    return DescribeVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VodSourceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -683,6 +849,11 @@ GetChannelPolicyOutcome MediaTailorClient::GetChannelPolicy(const GetChannelPoli
     return GetChannelPolicyOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannelPolicy", "Required field: ChannelName, must not be empty");
+    return GetChannelPolicyOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -701,6 +872,11 @@ GetChannelScheduleOutcome MediaTailorClient::GetChannelSchedule(const GetChannel
     AWS_LOGSTREAM_ERROR("GetChannelSchedule", "Required field: ChannelName, is not set");
     return GetChannelScheduleOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChannelSchedule", "Required field: ChannelName, must not be empty");
+    return GetChannelScheduleOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -721,6 +897,11 @@ GetFunctionOutcome MediaTailorClient::GetFunction(const GetFunctionRequest& requ
     return GetFunctionOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [FunctionId]", false));
   }
+  if (request.GetFunctionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunction", "Required field: FunctionId, must not be empty");
+    return GetFunctionOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -737,6 +918,11 @@ GetPlaybackConfigurationOutcome MediaTailorClient::GetPlaybackConfiguration(cons
     AWS_LOGSTREAM_ERROR("GetPlaybackConfiguration", "Required field: Name, is not set");
     return GetPlaybackConfigurationOutcome(Aws::Client::AWSError<MediaTailorErrors>(
         MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPlaybackConfiguration", "Required field: Name, must not be empty");
+    return GetPlaybackConfigurationOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -756,10 +942,21 @@ GetPrefetchScheduleOutcome MediaTailorClient::GetPrefetchSchedule(const GetPrefe
     return GetPrefetchScheduleOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPrefetchSchedule", "Required field: Name, must not be empty");
+    return GetPrefetchScheduleOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
   if (!request.PlaybackConfigurationNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPrefetchSchedule", "Required field: PlaybackConfigurationName, is not set");
     return GetPrefetchScheduleOutcome(Aws::Client::AWSError<MediaTailorErrors>(
         MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PlaybackConfigurationName]", false));
+  }
+  if (request.GetPlaybackConfigurationName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPrefetchSchedule", "Required field: PlaybackConfigurationName, must not be empty");
+    return GetPrefetchScheduleOutcome(
+        Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [PlaybackConfigurationName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -816,6 +1013,12 @@ ListLiveSourcesOutcome MediaTailorClient::ListLiveSources(const ListLiveSourcesR
     return ListLiveSourcesOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SourceLocationName]", false));
   }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLiveSources", "Required field: SourceLocationName, must not be empty");
+    return ListLiveSourcesOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [SourceLocationName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -846,6 +1049,12 @@ ListPrefetchSchedulesOutcome MediaTailorClient::ListPrefetchSchedules(const List
     return ListPrefetchSchedulesOutcome(Aws::Client::AWSError<MediaTailorErrors>(
         MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PlaybackConfigurationName]", false));
   }
+  if (request.GetPlaybackConfigurationName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPrefetchSchedules", "Required field: PlaybackConfigurationName, must not be empty");
+    return ListPrefetchSchedulesOutcome(
+        Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [PlaybackConfigurationName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -875,6 +1084,11 @@ ListTagsForResourceOutcome MediaTailorClient::ListTagsForResource(const ListTags
     return ListTagsForResourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -892,6 +1106,12 @@ ListVodSourcesOutcome MediaTailorClient::ListVodSources(const ListVodSourcesRequ
     AWS_LOGSTREAM_ERROR("ListVodSources", "Required field: SourceLocationName, is not set");
     return ListVodSourcesOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SourceLocationName]", false));
+  }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVodSources", "Required field: SourceLocationName, must not be empty");
+    return ListVodSourcesOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [SourceLocationName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -911,6 +1131,11 @@ PutChannelPolicyOutcome MediaTailorClient::PutChannelPolicy(const PutChannelPoli
     return PutChannelPolicyOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutChannelPolicy", "Required field: ChannelName, must not be empty");
+    return PutChannelPolicyOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -929,6 +1154,11 @@ PutFunctionOutcome MediaTailorClient::PutFunction(const PutFunctionRequest& requ
     AWS_LOGSTREAM_ERROR("PutFunction", "Required field: FunctionId, is not set");
     return PutFunctionOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [FunctionId]", false));
+  }
+  if (request.GetFunctionId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutFunction", "Required field: FunctionId, must not be empty");
+    return PutFunctionOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -958,6 +1188,11 @@ StartChannelOutcome MediaTailorClient::StartChannel(const StartChannelRequest& r
     return StartChannelOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartChannel", "Required field: ChannelName, must not be empty");
+    return StartChannelOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -975,6 +1210,11 @@ StopChannelOutcome MediaTailorClient::StopChannel(const StopChannelRequest& requ
     AWS_LOGSTREAM_ERROR("StopChannel", "Required field: ChannelName, is not set");
     return StopChannelOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ChannelName]", false));
+  }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopChannel", "Required field: ChannelName, must not be empty");
+    return StopChannelOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -994,6 +1234,11 @@ TagResourceOutcome MediaTailorClient::TagResource(const TagResourceRequest& requ
     return TagResourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1010,6 +1255,11 @@ UntagResourceOutcome MediaTailorClient::UntagResource(const UntagResourceRequest
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1033,6 +1283,11 @@ UpdateChannelOutcome MediaTailorClient::UpdateChannel(const UpdateChannelRequest
     return UpdateChannelOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannel", "Required field: ChannelName, must not be empty");
+    return UpdateChannelOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1050,10 +1305,21 @@ UpdateLiveSourceOutcome MediaTailorClient::UpdateLiveSource(const UpdateLiveSour
     return UpdateLiveSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [LiveSourceName]", false));
   }
+  if (request.GetLiveSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLiveSource", "Required field: LiveSourceName, must not be empty");
+    return UpdateLiveSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LiveSourceName] must not be empty", false));
+  }
   if (!request.SourceLocationNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateLiveSource", "Required field: SourceLocationName, is not set");
     return UpdateLiveSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [SourceLocationName]", false));
+  }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLiveSource", "Required field: SourceLocationName, must not be empty");
+    return UpdateLiveSourceOutcome(
+        Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [SourceLocationName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1075,10 +1341,20 @@ UpdateProgramOutcome MediaTailorClient::UpdateProgram(const UpdateProgramRequest
     return UpdateProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ChannelName]", false));
   }
+  if (request.GetChannelName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProgram", "Required field: ChannelName, must not be empty");
+    return UpdateProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelName] must not be empty", false));
+  }
   if (!request.ProgramNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateProgram", "Required field: ProgramName, is not set");
     return UpdateProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ProgramName]", false));
+  }
+  if (request.GetProgramName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProgram", "Required field: ProgramName, must not be empty");
+    return UpdateProgramOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1099,6 +1375,12 @@ UpdateSourceLocationOutcome MediaTailorClient::UpdateSourceLocation(const Update
     return UpdateSourceLocationOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [SourceLocationName]", false));
   }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSourceLocation", "Required field: SourceLocationName, must not be empty");
+    return UpdateSourceLocationOutcome(
+        Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [SourceLocationName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1117,10 +1399,21 @@ UpdateVodSourceOutcome MediaTailorClient::UpdateVodSource(const UpdateVodSourceR
     return UpdateVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SourceLocationName]", false));
   }
+  if (request.GetSourceLocationName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVodSource", "Required field: SourceLocationName, must not be empty");
+    return UpdateVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [SourceLocationName] must not be empty", false));
+  }
   if (!request.VodSourceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateVodSource", "Required field: VodSourceName, is not set");
     return UpdateVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(MediaTailorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [VodSourceName]", false));
+  }
+  if (request.GetVodSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVodSource", "Required field: VodSourceName, must not be empty");
+    return UpdateVodSourceOutcome(Aws::Client::AWSError<MediaTailorErrors>(
+        MediaTailorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VodSourceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -231,6 +231,12 @@ CreateAlertManagerDefinitionOutcome PrometheusServiceClient::CreateAlertManagerD
     return CreateAlertManagerDefinitionOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAlertManagerDefinition", "Required field: WorkspaceId, must not be empty");
+    return CreateAlertManagerDefinitionOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -249,6 +255,12 @@ CreateAnomalyDetectorOutcome PrometheusServiceClient::CreateAnomalyDetector(cons
     AWS_LOGSTREAM_ERROR("CreateAnomalyDetector", "Required field: WorkspaceId, is not set");
     return CreateAnomalyDetectorOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAnomalyDetector", "Required field: WorkspaceId, must not be empty");
+    return CreateAnomalyDetectorOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -270,6 +282,12 @@ CreateLoggingConfigurationOutcome PrometheusServiceClient::CreateLoggingConfigur
     return CreateLoggingConfigurationOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLoggingConfiguration", "Required field: WorkspaceId, must not be empty");
+    return CreateLoggingConfigurationOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -290,6 +308,12 @@ CreateQueryLoggingConfigurationOutcome PrometheusServiceClient::CreateQueryLoggi
     return CreateQueryLoggingConfigurationOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateQueryLoggingConfiguration", "Required field: WorkspaceId, must not be empty");
+    return CreateQueryLoggingConfigurationOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -308,6 +332,12 @@ CreateRuleGroupsNamespaceOutcome PrometheusServiceClient::CreateRuleGroupsNamesp
     AWS_LOGSTREAM_ERROR("CreateRuleGroupsNamespace", "Required field: WorkspaceId, is not set");
     return CreateRuleGroupsNamespaceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRuleGroupsNamespace", "Required field: WorkspaceId, must not be empty");
+    return CreateRuleGroupsNamespaceOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -350,6 +380,12 @@ DeleteAlertManagerDefinitionOutcome PrometheusServiceClient::DeleteAlertManagerD
     return DeleteAlertManagerDefinitionOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAlertManagerDefinition", "Required field: WorkspaceId, must not be empty");
+    return DeleteAlertManagerDefinitionOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -369,10 +405,22 @@ DeleteAnomalyDetectorOutcome PrometheusServiceClient::DeleteAnomalyDetector(cons
     return DeleteAnomalyDetectorOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnomalyDetector", "Required field: WorkspaceId, must not be empty");
+    return DeleteAnomalyDetectorOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.AnomalyDetectorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAnomalyDetector", "Required field: AnomalyDetectorId, is not set");
     return DeleteAnomalyDetectorOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AnomalyDetectorId]", false));
+  }
+  if (request.GetAnomalyDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnomalyDetector", "Required field: AnomalyDetectorId, must not be empty");
+    return DeleteAnomalyDetectorOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [AnomalyDetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -395,6 +443,12 @@ DeleteLoggingConfigurationOutcome PrometheusServiceClient::DeleteLoggingConfigur
     return DeleteLoggingConfigurationOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLoggingConfiguration", "Required field: WorkspaceId, must not be empty");
+    return DeleteLoggingConfigurationOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -415,6 +469,12 @@ DeleteQueryLoggingConfigurationOutcome PrometheusServiceClient::DeleteQueryLoggi
     return DeleteQueryLoggingConfigurationOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQueryLoggingConfiguration", "Required field: WorkspaceId, must not be empty");
+    return DeleteQueryLoggingConfigurationOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -433,6 +493,12 @@ DeleteResourcePolicyOutcome PrometheusServiceClient::DeleteResourcePolicy(const 
     AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: WorkspaceId, is not set");
     return DeleteResourcePolicyOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: WorkspaceId, must not be empty");
+    return DeleteResourcePolicyOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -453,10 +519,21 @@ DeleteRuleGroupsNamespaceOutcome PrometheusServiceClient::DeleteRuleGroupsNamesp
     return DeleteRuleGroupsNamespaceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRuleGroupsNamespace", "Required field: WorkspaceId, must not be empty");
+    return DeleteRuleGroupsNamespaceOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRuleGroupsNamespace", "Required field: Name, is not set");
     return DeleteRuleGroupsNamespaceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRuleGroupsNamespace", "Required field: Name, must not be empty");
+    return DeleteRuleGroupsNamespaceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
+        PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -478,6 +555,12 @@ DeleteScraperOutcome PrometheusServiceClient::DeleteScraper(const DeleteScraperR
     return DeleteScraperOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScraperId]", false));
   }
+  if (request.GetScraperId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteScraper", "Required field: ScraperId, must not be empty");
+    return DeleteScraperOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [ScraperId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -495,6 +578,12 @@ DeleteScraperLoggingConfigurationOutcome PrometheusServiceClient::DeleteScraperL
     AWS_LOGSTREAM_ERROR("DeleteScraperLoggingConfiguration", "Required field: ScraperId, is not set");
     return DeleteScraperLoggingConfigurationOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScraperId]", false));
+  }
+  if (request.GetScraperId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteScraperLoggingConfiguration", "Required field: ScraperId, must not be empty");
+    return DeleteScraperLoggingConfigurationOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ScraperId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -515,6 +604,12 @@ DeleteWorkspaceOutcome PrometheusServiceClient::DeleteWorkspace(const DeleteWork
     return DeleteWorkspaceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkspace", "Required field: WorkspaceId, must not be empty");
+    return DeleteWorkspaceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -533,6 +628,12 @@ DescribeAlertManagerDefinitionOutcome PrometheusServiceClient::DescribeAlertMana
     AWS_LOGSTREAM_ERROR("DescribeAlertManagerDefinition", "Required field: WorkspaceId, is not set");
     return DescribeAlertManagerDefinitionOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAlertManagerDefinition", "Required field: WorkspaceId, must not be empty");
+    return DescribeAlertManagerDefinitionOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -553,10 +654,22 @@ DescribeAnomalyDetectorOutcome PrometheusServiceClient::DescribeAnomalyDetector(
     return DescribeAnomalyDetectorOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAnomalyDetector", "Required field: WorkspaceId, must not be empty");
+    return DescribeAnomalyDetectorOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.AnomalyDetectorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeAnomalyDetector", "Required field: AnomalyDetectorId, is not set");
     return DescribeAnomalyDetectorOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AnomalyDetectorId]", false));
+  }
+  if (request.GetAnomalyDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAnomalyDetector", "Required field: AnomalyDetectorId, must not be empty");
+    return DescribeAnomalyDetectorOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [AnomalyDetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -579,6 +692,12 @@ DescribeLoggingConfigurationOutcome PrometheusServiceClient::DescribeLoggingConf
     return DescribeLoggingConfigurationOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeLoggingConfiguration", "Required field: WorkspaceId, must not be empty");
+    return DescribeLoggingConfigurationOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -599,6 +718,12 @@ DescribeQueryLoggingConfigurationOutcome PrometheusServiceClient::DescribeQueryL
     return DescribeQueryLoggingConfigurationOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeQueryLoggingConfiguration", "Required field: WorkspaceId, must not be empty");
+    return DescribeQueryLoggingConfigurationOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -617,6 +742,12 @@ DescribeResourcePolicyOutcome PrometheusServiceClient::DescribeResourcePolicy(co
     AWS_LOGSTREAM_ERROR("DescribeResourcePolicy", "Required field: WorkspaceId, is not set");
     return DescribeResourcePolicyOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeResourcePolicy", "Required field: WorkspaceId, must not be empty");
+    return DescribeResourcePolicyOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -638,10 +769,21 @@ DescribeRuleGroupsNamespaceOutcome PrometheusServiceClient::DescribeRuleGroupsNa
     return DescribeRuleGroupsNamespaceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeRuleGroupsNamespace", "Required field: WorkspaceId, must not be empty");
+    return DescribeRuleGroupsNamespaceOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeRuleGroupsNamespace", "Required field: Name, is not set");
     return DescribeRuleGroupsNamespaceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeRuleGroupsNamespace", "Required field: Name, must not be empty");
+    return DescribeRuleGroupsNamespaceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
+        PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -663,6 +805,12 @@ DescribeScraperOutcome PrometheusServiceClient::DescribeScraper(const DescribeSc
     return DescribeScraperOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScraperId]", false));
   }
+  if (request.GetScraperId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeScraper", "Required field: ScraperId, must not be empty");
+    return DescribeScraperOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [ScraperId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -681,6 +829,12 @@ DescribeScraperLoggingConfigurationOutcome PrometheusServiceClient::DescribeScra
     AWS_LOGSTREAM_ERROR("DescribeScraperLoggingConfiguration", "Required field: ScraperId, is not set");
     return DescribeScraperLoggingConfigurationOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScraperId]", false));
+  }
+  if (request.GetScraperId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeScraperLoggingConfiguration", "Required field: ScraperId, must not be empty");
+    return DescribeScraperLoggingConfigurationOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ScraperId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -701,6 +855,12 @@ DescribeWorkspaceOutcome PrometheusServiceClient::DescribeWorkspace(const Descri
     return DescribeWorkspaceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeWorkspace", "Required field: WorkspaceId, must not be empty");
+    return DescribeWorkspaceOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -719,6 +879,12 @@ DescribeWorkspaceConfigurationOutcome PrometheusServiceClient::DescribeWorkspace
     AWS_LOGSTREAM_ERROR("DescribeWorkspaceConfiguration", "Required field: WorkspaceId, is not set");
     return DescribeWorkspaceConfigurationOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeWorkspaceConfiguration", "Required field: WorkspaceId, must not be empty");
+    return DescribeWorkspaceConfigurationOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -751,6 +917,12 @@ ListAnomalyDetectorsOutcome PrometheusServiceClient::ListAnomalyDetectors(const 
     return ListAnomalyDetectorsOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAnomalyDetectors", "Required field: WorkspaceId, must not be empty");
+    return ListAnomalyDetectorsOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -769,6 +941,12 @@ ListRuleGroupsNamespacesOutcome PrometheusServiceClient::ListRuleGroupsNamespace
     AWS_LOGSTREAM_ERROR("ListRuleGroupsNamespaces", "Required field: WorkspaceId, is not set");
     return ListRuleGroupsNamespacesOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRuleGroupsNamespaces", "Required field: WorkspaceId, must not be empty");
+    return ListRuleGroupsNamespacesOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -799,6 +977,12 @@ ListTagsForResourceOutcome PrometheusServiceClient::ListTagsForResource(const Li
     return ListTagsForResourceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -827,6 +1011,12 @@ PutAlertManagerDefinitionOutcome PrometheusServiceClient::PutAlertManagerDefinit
     return PutAlertManagerDefinitionOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutAlertManagerDefinition", "Required field: WorkspaceId, must not be empty");
+    return PutAlertManagerDefinitionOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -846,10 +1036,22 @@ PutAnomalyDetectorOutcome PrometheusServiceClient::PutAnomalyDetector(const PutA
     return PutAnomalyDetectorOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutAnomalyDetector", "Required field: WorkspaceId, must not be empty");
+    return PutAnomalyDetectorOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.AnomalyDetectorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutAnomalyDetector", "Required field: AnomalyDetectorId, is not set");
     return PutAnomalyDetectorOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AnomalyDetectorId]", false));
+  }
+  if (request.GetAnomalyDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutAnomalyDetector", "Required field: AnomalyDetectorId, must not be empty");
+    return PutAnomalyDetectorOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [AnomalyDetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -871,6 +1073,12 @@ PutResourcePolicyOutcome PrometheusServiceClient::PutResourcePolicy(const PutRes
     return PutResourcePolicyOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutResourcePolicy", "Required field: WorkspaceId, must not be empty");
+    return PutResourcePolicyOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -890,10 +1098,21 @@ PutRuleGroupsNamespaceOutcome PrometheusServiceClient::PutRuleGroupsNamespace(co
     return PutRuleGroupsNamespaceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutRuleGroupsNamespace", "Required field: WorkspaceId, must not be empty");
+    return PutRuleGroupsNamespaceOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutRuleGroupsNamespace", "Required field: Name, is not set");
     return PutRuleGroupsNamespaceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutRuleGroupsNamespace", "Required field: Name, must not be empty");
+    return PutRuleGroupsNamespaceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
+        PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -915,6 +1134,12 @@ TagResourceOutcome PrometheusServiceClient::TagResource(const TagResourceRequest
     return TagResourceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -931,6 +1156,12 @@ UntagResourceOutcome PrometheusServiceClient::UntagResource(const UntagResourceR
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -955,6 +1186,12 @@ UpdateLoggingConfigurationOutcome PrometheusServiceClient::UpdateLoggingConfigur
     return UpdateLoggingConfigurationOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLoggingConfiguration", "Required field: WorkspaceId, must not be empty");
+    return UpdateLoggingConfigurationOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -975,6 +1212,12 @@ UpdateQueryLoggingConfigurationOutcome PrometheusServiceClient::UpdateQueryLoggi
     return UpdateQueryLoggingConfigurationOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQueryLoggingConfiguration", "Required field: WorkspaceId, must not be empty");
+    return UpdateQueryLoggingConfigurationOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -994,6 +1237,12 @@ UpdateScraperOutcome PrometheusServiceClient::UpdateScraper(const UpdateScraperR
     return UpdateScraperOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScraperId]", false));
   }
+  if (request.GetScraperId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateScraper", "Required field: ScraperId, must not be empty");
+    return UpdateScraperOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [ScraperId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1011,6 +1260,12 @@ UpdateScraperLoggingConfigurationOutcome PrometheusServiceClient::UpdateScraperL
     AWS_LOGSTREAM_ERROR("UpdateScraperLoggingConfiguration", "Required field: ScraperId, is not set");
     return UpdateScraperLoggingConfigurationOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScraperId]", false));
+  }
+  if (request.GetScraperId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateScraperLoggingConfiguration", "Required field: ScraperId, must not be empty");
+    return UpdateScraperLoggingConfigurationOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ScraperId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1031,6 +1286,12 @@ UpdateWorkspaceAliasOutcome PrometheusServiceClient::UpdateWorkspaceAlias(const 
     return UpdateWorkspaceAliasOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkspaceAlias", "Required field: WorkspaceId, must not be empty");
+    return UpdateWorkspaceAliasOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1050,6 +1311,12 @@ UpdateWorkspaceConfigurationOutcome PrometheusServiceClient::UpdateWorkspaceConf
     AWS_LOGSTREAM_ERROR("UpdateWorkspaceConfiguration", "Required field: WorkspaceId, is not set");
     return UpdateWorkspaceConfigurationOutcome(Aws::Client::AWSError<PrometheusServiceErrors>(
         PrometheusServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkspaceConfiguration", "Required field: WorkspaceId, must not be empty");
+    return UpdateWorkspaceConfigurationOutcome(
+        Aws::Client::AWSError<PrometheusServiceErrors>(PrometheusServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -381,10 +381,20 @@ AcceptPredictionsOutcome DataZoneClient::AcceptPredictions(const AcceptPredictio
     return AcceptPredictionsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AcceptPredictions", "Required field: DomainIdentifier, must not be empty");
+    return AcceptPredictionsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AcceptPredictions", "Required field: Identifier, is not set");
     return AcceptPredictionsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AcceptPredictions", "Required field: Identifier, must not be empty");
+    return AcceptPredictionsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -407,10 +417,20 @@ AcceptSubscriptionRequestOutcome DataZoneClient::AcceptSubscriptionRequest(const
     return AcceptSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AcceptSubscriptionRequest", "Required field: DomainIdentifier, must not be empty");
+    return AcceptSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AcceptSubscriptionRequest", "Required field: Identifier, is not set");
     return AcceptSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AcceptSubscriptionRequest", "Required field: Identifier, must not be empty");
+    return AcceptSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -433,6 +453,11 @@ AddEntityOwnerOutcome DataZoneClient::AddEntityOwner(const AddEntityOwnerRequest
     return AddEntityOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AddEntityOwner", "Required field: DomainIdentifier, must not be empty");
+    return AddEntityOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AddEntityOwner", "Required field: EntityType, is not set");
     return AddEntityOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -442,6 +467,11 @@ AddEntityOwnerOutcome DataZoneClient::AddEntityOwner(const AddEntityOwnerRequest
     AWS_LOGSTREAM_ERROR("AddEntityOwner", "Required field: EntityIdentifier, is not set");
     return AddEntityOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AddEntityOwner", "Required field: EntityIdentifier, must not be empty");
+    return AddEntityOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [EntityIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -464,6 +494,11 @@ AddPolicyGrantOutcome DataZoneClient::AddPolicyGrant(const AddPolicyGrantRequest
     return AddPolicyGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AddPolicyGrant", "Required field: DomainIdentifier, must not be empty");
+    return AddPolicyGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AddPolicyGrant", "Required field: EntityType, is not set");
     return AddPolicyGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -473,6 +508,11 @@ AddPolicyGrantOutcome DataZoneClient::AddPolicyGrant(const AddPolicyGrantRequest
     AWS_LOGSTREAM_ERROR("AddPolicyGrant", "Required field: EntityIdentifier, is not set");
     return AddPolicyGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AddPolicyGrant", "Required field: EntityIdentifier, must not be empty");
+    return AddPolicyGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [EntityIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -495,15 +535,32 @@ AssociateEnvironmentRoleOutcome DataZoneClient::AssociateEnvironmentRole(const A
     return AssociateEnvironmentRoleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateEnvironmentRole", "Required field: DomainIdentifier, must not be empty");
+    return AssociateEnvironmentRoleOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateEnvironmentRole", "Required field: EnvironmentIdentifier, is not set");
     return AssociateEnvironmentRoleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateEnvironmentRole", "Required field: EnvironmentIdentifier, must not be empty");
+    return AssociateEnvironmentRoleOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentRoleArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateEnvironmentRole", "Required field: EnvironmentRoleArn, is not set");
     return AssociateEnvironmentRoleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [EnvironmentRoleArn]", false));
+  }
+  if (request.GetEnvironmentRoleArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateEnvironmentRole", "Required field: EnvironmentRoleArn, must not be empty");
+    return AssociateEnvironmentRoleOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentRoleArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -527,10 +584,20 @@ AssociateGovernedTermsOutcome DataZoneClient::AssociateGovernedTerms(const Assoc
     return AssociateGovernedTermsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateGovernedTerms", "Required field: DomainIdentifier, must not be empty");
+    return AssociateGovernedTermsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateGovernedTerms", "Required field: EntityIdentifier, is not set");
     return AssociateGovernedTermsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateGovernedTerms", "Required field: EntityIdentifier, must not be empty");
+    return AssociateGovernedTermsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityIdentifier] must not be empty", false));
   }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateGovernedTerms", "Required field: EntityType, is not set");
@@ -559,6 +626,11 @@ BatchGetAttributesMetadataOutcome DataZoneClient::BatchGetAttributesMetadata(con
     return BatchGetAttributesMetadataOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetAttributesMetadata", "Required field: DomainIdentifier, must not be empty");
+    return BatchGetAttributesMetadataOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchGetAttributesMetadata", "Required field: EntityType, is not set");
     return BatchGetAttributesMetadataOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -568,6 +640,11 @@ BatchGetAttributesMetadataOutcome DataZoneClient::BatchGetAttributesMetadata(con
     AWS_LOGSTREAM_ERROR("BatchGetAttributesMetadata", "Required field: EntityIdentifier, is not set");
     return BatchGetAttributesMetadataOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetAttributesMetadata", "Required field: EntityIdentifier, must not be empty");
+    return BatchGetAttributesMetadataOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityIdentifier] must not be empty", false));
   }
   if (!request.AttributeIdentifiersHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchGetAttributesMetadata", "Required field: AttributeIdentifiers, is not set");
@@ -596,6 +673,11 @@ BatchPutAttributesMetadataOutcome DataZoneClient::BatchPutAttributesMetadata(con
     return BatchPutAttributesMetadataOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchPutAttributesMetadata", "Required field: DomainIdentifier, must not be empty");
+    return BatchPutAttributesMetadataOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchPutAttributesMetadata", "Required field: EntityType, is not set");
     return BatchPutAttributesMetadataOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -605,6 +687,11 @@ BatchPutAttributesMetadataOutcome DataZoneClient::BatchPutAttributesMetadata(con
     AWS_LOGSTREAM_ERROR("BatchPutAttributesMetadata", "Required field: EntityIdentifier, is not set");
     return BatchPutAttributesMetadataOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchPutAttributesMetadata", "Required field: EntityIdentifier, must not be empty");
+    return BatchPutAttributesMetadataOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -628,10 +715,20 @@ CancelMetadataGenerationRunOutcome DataZoneClient::CancelMetadataGenerationRun(c
     return CancelMetadataGenerationRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelMetadataGenerationRun", "Required field: DomainIdentifier, must not be empty");
+    return CancelMetadataGenerationRunOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelMetadataGenerationRun", "Required field: Identifier, is not set");
     return CancelMetadataGenerationRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelMetadataGenerationRun", "Required field: Identifier, must not be empty");
+    return CancelMetadataGenerationRunOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -654,10 +751,20 @@ CancelSubscriptionOutcome DataZoneClient::CancelSubscription(const CancelSubscri
     return CancelSubscriptionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelSubscription", "Required field: DomainIdentifier, must not be empty");
+    return CancelSubscriptionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelSubscription", "Required field: Identifier, is not set");
     return CancelSubscriptionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelSubscription", "Required field: Identifier, must not be empty");
+    return CancelSubscriptionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -680,6 +787,11 @@ CreateAccountPoolOutcome DataZoneClient::CreateAccountPool(const CreateAccountPo
     return CreateAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAccountPool", "Required field: DomainIdentifier, must not be empty");
+    return CreateAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -699,6 +811,11 @@ CreateAssetOutcome DataZoneClient::CreateAsset(const CreateAssetRequest& request
     return CreateAssetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAsset", "Required field: DomainIdentifier, must not be empty");
+    return CreateAssetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -717,10 +834,20 @@ CreateAssetFilterOutcome DataZoneClient::CreateAssetFilter(const CreateAssetFilt
     return CreateAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAssetFilter", "Required field: DomainIdentifier, must not be empty");
+    return CreateAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.AssetIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAssetFilter", "Required field: AssetIdentifier, is not set");
     return CreateAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AssetIdentifier]", false));
+  }
+  if (request.GetAssetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAssetFilter", "Required field: AssetIdentifier, must not be empty");
+    return CreateAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -743,10 +870,20 @@ CreateAssetRevisionOutcome DataZoneClient::CreateAssetRevision(const CreateAsset
     return CreateAssetRevisionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAssetRevision", "Required field: DomainIdentifier, must not be empty");
+    return CreateAssetRevisionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAssetRevision", "Required field: Identifier, is not set");
     return CreateAssetRevisionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAssetRevision", "Required field: Identifier, must not be empty");
+    return CreateAssetRevisionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -769,6 +906,11 @@ CreateAssetTypeOutcome DataZoneClient::CreateAssetType(const CreateAssetTypeRequ
     return CreateAssetTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAssetType", "Required field: DomainIdentifier, must not be empty");
+    return CreateAssetTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -787,6 +929,11 @@ CreateConnectionOutcome DataZoneClient::CreateConnection(const CreateConnectionR
     AWS_LOGSTREAM_ERROR("CreateConnection", "Required field: DomainIdentifier, is not set");
     return CreateConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateConnection", "Required field: DomainIdentifier, must not be empty");
+    return CreateConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -807,6 +954,11 @@ CreateDataProductOutcome DataZoneClient::CreateDataProduct(const CreateDataProdu
     return CreateDataProductOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataProduct", "Required field: DomainIdentifier, must not be empty");
+    return CreateDataProductOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -826,10 +978,20 @@ CreateDataProductRevisionOutcome DataZoneClient::CreateDataProductRevision(const
     return CreateDataProductRevisionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataProductRevision", "Required field: DomainIdentifier, must not be empty");
+    return CreateDataProductRevisionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateDataProductRevision", "Required field: Identifier, is not set");
     return CreateDataProductRevisionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataProductRevision", "Required field: Identifier, must not be empty");
+    return CreateDataProductRevisionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -852,6 +1014,11 @@ CreateDataSourceOutcome DataZoneClient::CreateDataSource(const CreateDataSourceR
     return CreateDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataSource", "Required field: DomainIdentifier, must not be empty");
+    return CreateDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -870,6 +1037,11 @@ CreateDesignationOutcome DataZoneClient::CreateDesignation(const CreateDesignati
     AWS_LOGSTREAM_ERROR("CreateDesignation", "Required field: DomainIdentifier, is not set");
     return CreateDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDesignation", "Required field: DomainIdentifier, must not be empty");
+    return CreateDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -900,6 +1072,11 @@ CreateDomainUnitOutcome DataZoneClient::CreateDomainUnit(const CreateDomainUnitR
     return CreateDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDomainUnit", "Required field: DomainIdentifier, must not be empty");
+    return CreateDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -918,6 +1095,11 @@ CreateEnvironmentOutcome DataZoneClient::CreateEnvironment(const CreateEnvironme
     AWS_LOGSTREAM_ERROR("CreateEnvironment", "Required field: DomainIdentifier, is not set");
     return CreateEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateEnvironment", "Required field: DomainIdentifier, must not be empty");
+    return CreateEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -938,10 +1120,21 @@ CreateEnvironmentActionOutcome DataZoneClient::CreateEnvironmentAction(const Cre
     return CreateEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateEnvironmentAction", "Required field: DomainIdentifier, must not be empty");
+    return CreateEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateEnvironmentAction", "Required field: EnvironmentIdentifier, is not set");
     return CreateEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [EnvironmentIdentifier]", false));
+  }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateEnvironmentAction", "Required field: EnvironmentIdentifier, must not be empty");
+    return CreateEnvironmentActionOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -964,6 +1157,11 @@ CreateEnvironmentBlueprintOutcome DataZoneClient::CreateEnvironmentBlueprint(con
     return CreateEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateEnvironmentBlueprint", "Required field: DomainIdentifier, must not be empty");
+    return CreateEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -982,6 +1180,11 @@ CreateEnvironmentProfileOutcome DataZoneClient::CreateEnvironmentProfile(const C
     AWS_LOGSTREAM_ERROR("CreateEnvironmentProfile", "Required field: DomainIdentifier, is not set");
     return CreateEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateEnvironmentProfile", "Required field: DomainIdentifier, must not be empty");
+    return CreateEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1002,6 +1205,11 @@ CreateFormTypeOutcome DataZoneClient::CreateFormType(const CreateFormTypeRequest
     return CreateFormTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFormType", "Required field: DomainIdentifier, must not be empty");
+    return CreateFormTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1020,6 +1228,11 @@ CreateGlossaryOutcome DataZoneClient::CreateGlossary(const CreateGlossaryRequest
     return CreateGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGlossary", "Required field: DomainIdentifier, must not be empty");
+    return CreateGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1037,6 +1250,11 @@ CreateGlossaryTermOutcome DataZoneClient::CreateGlossaryTerm(const CreateGlossar
     AWS_LOGSTREAM_ERROR("CreateGlossaryTerm", "Required field: DomainIdentifier, is not set");
     return CreateGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGlossaryTerm", "Required field: DomainIdentifier, must not be empty");
+    return CreateGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1057,6 +1275,11 @@ CreateGroupProfileOutcome DataZoneClient::CreateGroupProfile(const CreateGroupPr
     return CreateGroupProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGroupProfile", "Required field: DomainIdentifier, must not be empty");
+    return CreateGroupProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1075,6 +1298,11 @@ CreateListingChangeSetOutcome DataZoneClient::CreateListingChangeSet(const Creat
     AWS_LOGSTREAM_ERROR("CreateListingChangeSet", "Required field: DomainIdentifier, is not set");
     return CreateListingChangeSetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateListingChangeSet", "Required field: DomainIdentifier, must not be empty");
+    return CreateListingChangeSetOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1095,6 +1323,11 @@ CreateNotebookOutcome DataZoneClient::CreateNotebook(const CreateNotebookRequest
     return CreateNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateNotebook", "Required field: DomainIdentifier, must not be empty");
+    return CreateNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1112,6 +1345,11 @@ CreateProjectOutcome DataZoneClient::CreateProject(const CreateProjectRequest& r
     AWS_LOGSTREAM_ERROR("CreateProject", "Required field: DomainIdentifier, is not set");
     return CreateProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProject", "Required field: DomainIdentifier, must not be empty");
+    return CreateProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1131,10 +1369,20 @@ CreateProjectMembershipOutcome DataZoneClient::CreateProjectMembership(const Cre
     return CreateProjectMembershipOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProjectMembership", "Required field: DomainIdentifier, must not be empty");
+    return CreateProjectMembershipOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.ProjectIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateProjectMembership", "Required field: ProjectIdentifier, is not set");
     return CreateProjectMembershipOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ProjectIdentifier]", false));
+  }
+  if (request.GetProjectIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProjectMembership", "Required field: ProjectIdentifier, must not be empty");
+    return CreateProjectMembershipOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1157,6 +1405,11 @@ CreateProjectProfileOutcome DataZoneClient::CreateProjectProfile(const CreatePro
     return CreateProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProjectProfile", "Required field: DomainIdentifier, must not be empty");
+    return CreateProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1176,6 +1429,11 @@ CreateRuleOutcome DataZoneClient::CreateRule(const CreateRuleRequest& request) c
     return CreateRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRule", "Required field: DomainIdentifier, must not be empty");
+    return CreateRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1193,6 +1451,11 @@ CreateSubscriptionGrantOutcome DataZoneClient::CreateSubscriptionGrant(const Cre
     AWS_LOGSTREAM_ERROR("CreateSubscriptionGrant", "Required field: DomainIdentifier, is not set");
     return CreateSubscriptionGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSubscriptionGrant", "Required field: DomainIdentifier, must not be empty");
+    return CreateSubscriptionGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1213,6 +1476,11 @@ CreateSubscriptionRequestOutcome DataZoneClient::CreateSubscriptionRequest(const
     return CreateSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSubscriptionRequest", "Required field: DomainIdentifier, must not be empty");
+    return CreateSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1232,10 +1500,21 @@ CreateSubscriptionTargetOutcome DataZoneClient::CreateSubscriptionTarget(const C
     return CreateSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSubscriptionTarget", "Required field: DomainIdentifier, must not be empty");
+    return CreateSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSubscriptionTarget", "Required field: EnvironmentIdentifier, is not set");
     return CreateSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [EnvironmentIdentifier]", false));
+  }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSubscriptionTarget", "Required field: EnvironmentIdentifier, must not be empty");
+    return CreateSubscriptionTargetOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1258,6 +1537,11 @@ CreateUserProfileOutcome DataZoneClient::CreateUserProfile(const CreateUserProfi
     return CreateUserProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateUserProfile", "Required field: DomainIdentifier, must not be empty");
+    return CreateUserProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1277,10 +1561,20 @@ DeleteAccountPoolOutcome DataZoneClient::DeleteAccountPool(const DeleteAccountPo
     return DeleteAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccountPool", "Required field: DomainIdentifier, must not be empty");
+    return DeleteAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAccountPool", "Required field: Identifier, is not set");
     return DeleteAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccountPool", "Required field: Identifier, must not be empty");
+    return DeleteAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1302,10 +1596,20 @@ DeleteAssetOutcome DataZoneClient::DeleteAsset(const DeleteAssetRequest& request
     return DeleteAssetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAsset", "Required field: DomainIdentifier, must not be empty");
+    return DeleteAssetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAsset", "Required field: Identifier, is not set");
     return DeleteAssetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAsset", "Required field: Identifier, must not be empty");
+    return DeleteAssetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1326,15 +1630,30 @@ DeleteAssetFilterOutcome DataZoneClient::DeleteAssetFilter(const DeleteAssetFilt
     return DeleteAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssetFilter", "Required field: DomainIdentifier, must not be empty");
+    return DeleteAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.AssetIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAssetFilter", "Required field: AssetIdentifier, is not set");
     return DeleteAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AssetIdentifier]", false));
   }
+  if (request.GetAssetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssetFilter", "Required field: AssetIdentifier, must not be empty");
+    return DeleteAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAssetFilter", "Required field: Identifier, is not set");
     return DeleteAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssetFilter", "Required field: Identifier, must not be empty");
+    return DeleteAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1358,10 +1677,20 @@ DeleteAssetTypeOutcome DataZoneClient::DeleteAssetType(const DeleteAssetTypeRequ
     return DeleteAssetTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssetType", "Required field: DomainIdentifier, must not be empty");
+    return DeleteAssetTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAssetType", "Required field: Identifier, is not set");
     return DeleteAssetTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssetType", "Required field: Identifier, must not be empty");
+    return DeleteAssetTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1383,10 +1712,20 @@ DeleteConnectionOutcome DataZoneClient::DeleteConnection(const DeleteConnectionR
     return DeleteConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConnection", "Required field: DomainIdentifier, must not be empty");
+    return DeleteConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteConnection", "Required field: Identifier, is not set");
     return DeleteConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConnection", "Required field: Identifier, must not be empty");
+    return DeleteConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1409,6 +1748,11 @@ DeleteDataExportConfigurationOutcome DataZoneClient::DeleteDataExportConfigurati
     return DeleteDataExportConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataExportConfiguration", "Required field: DomainIdentifier, must not be empty");
+    return DeleteDataExportConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1428,10 +1772,20 @@ DeleteDataProductOutcome DataZoneClient::DeleteDataProduct(const DeleteDataProdu
     return DeleteDataProductOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataProduct", "Required field: DomainIdentifier, must not be empty");
+    return DeleteDataProductOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataProduct", "Required field: Identifier, is not set");
     return DeleteDataProductOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataProduct", "Required field: Identifier, must not be empty");
+    return DeleteDataProductOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1453,10 +1807,20 @@ DeleteDataSourceOutcome DataZoneClient::DeleteDataSource(const DeleteDataSourceR
     return DeleteDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: DomainIdentifier, must not be empty");
+    return DeleteDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: Identifier, is not set");
     return DeleteDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: Identifier, must not be empty");
+    return DeleteDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1478,10 +1842,20 @@ DeleteDesignationOutcome DataZoneClient::DeleteDesignation(const DeleteDesignati
     return DeleteDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDesignation", "Required field: DomainIdentifier, must not be empty");
+    return DeleteDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDesignation", "Required field: Identifier, is not set");
     return DeleteDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDesignation", "Required field: Identifier, must not be empty");
+    return DeleteDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1503,6 +1877,11 @@ DeleteDomainOutcome DataZoneClient::DeleteDomain(const DeleteDomainRequest& requ
     return DeleteDomainOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomain", "Required field: Identifier, must not be empty");
+    return DeleteDomainOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1520,10 +1899,20 @@ DeleteDomainUnitOutcome DataZoneClient::DeleteDomainUnit(const DeleteDomainUnitR
     return DeleteDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomainUnit", "Required field: DomainIdentifier, must not be empty");
+    return DeleteDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDomainUnit", "Required field: Identifier, is not set");
     return DeleteDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomainUnit", "Required field: Identifier, must not be empty");
+    return DeleteDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1545,10 +1934,20 @@ DeleteEnvironmentOutcome DataZoneClient::DeleteEnvironment(const DeleteEnvironme
     return DeleteEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironment", "Required field: DomainIdentifier, must not be empty");
+    return DeleteEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteEnvironment", "Required field: Identifier, is not set");
     return DeleteEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironment", "Required field: Identifier, must not be empty");
+    return DeleteEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1570,15 +1969,31 @@ DeleteEnvironmentActionOutcome DataZoneClient::DeleteEnvironmentAction(const Del
     return DeleteEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironmentAction", "Required field: DomainIdentifier, must not be empty");
+    return DeleteEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteEnvironmentAction", "Required field: EnvironmentIdentifier, is not set");
     return DeleteEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironmentAction", "Required field: EnvironmentIdentifier, must not be empty");
+    return DeleteEnvironmentActionOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteEnvironmentAction", "Required field: Identifier, is not set");
     return DeleteEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironmentAction", "Required field: Identifier, must not be empty");
+    return DeleteEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1602,10 +2017,20 @@ DeleteEnvironmentBlueprintOutcome DataZoneClient::DeleteEnvironmentBlueprint(con
     return DeleteEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironmentBlueprint", "Required field: DomainIdentifier, must not be empty");
+    return DeleteEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteEnvironmentBlueprint", "Required field: Identifier, is not set");
     return DeleteEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironmentBlueprint", "Required field: Identifier, must not be empty");
+    return DeleteEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1628,10 +2053,21 @@ DeleteEnvironmentBlueprintConfigurationOutcome DataZoneClient::DeleteEnvironment
     return DeleteEnvironmentBlueprintConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironmentBlueprintConfiguration", "Required field: DomainIdentifier, must not be empty");
+    return DeleteEnvironmentBlueprintConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentBlueprintIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteEnvironmentBlueprintConfiguration", "Required field: EnvironmentBlueprintIdentifier, is not set");
     return DeleteEnvironmentBlueprintConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentBlueprintIdentifier]", false));
+  }
+  if (request.GetEnvironmentBlueprintIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironmentBlueprintConfiguration", "Required field: EnvironmentBlueprintIdentifier, must not be empty");
+    return DeleteEnvironmentBlueprintConfigurationOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentBlueprintIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1653,10 +2089,20 @@ DeleteEnvironmentProfileOutcome DataZoneClient::DeleteEnvironmentProfile(const D
     return DeleteEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironmentProfile", "Required field: DomainIdentifier, must not be empty");
+    return DeleteEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteEnvironmentProfile", "Required field: Identifier, is not set");
     return DeleteEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironmentProfile", "Required field: Identifier, must not be empty");
+    return DeleteEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1678,10 +2124,20 @@ DeleteFormTypeOutcome DataZoneClient::DeleteFormType(const DeleteFormTypeRequest
     return DeleteFormTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFormType", "Required field: DomainIdentifier, must not be empty");
+    return DeleteFormTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.FormTypeIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteFormType", "Required field: FormTypeIdentifier, is not set");
     return DeleteFormTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [FormTypeIdentifier]", false));
+  }
+  if (request.GetFormTypeIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFormType", "Required field: FormTypeIdentifier, must not be empty");
+    return DeleteFormTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [FormTypeIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1702,10 +2158,20 @@ DeleteGlossaryOutcome DataZoneClient::DeleteGlossary(const DeleteGlossaryRequest
     return DeleteGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGlossary", "Required field: DomainIdentifier, must not be empty");
+    return DeleteGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteGlossary", "Required field: Identifier, is not set");
     return DeleteGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGlossary", "Required field: Identifier, must not be empty");
+    return DeleteGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1726,10 +2192,20 @@ DeleteGlossaryTermOutcome DataZoneClient::DeleteGlossaryTerm(const DeleteGlossar
     return DeleteGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGlossaryTerm", "Required field: DomainIdentifier, must not be empty");
+    return DeleteGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteGlossaryTerm", "Required field: Identifier, is not set");
     return DeleteGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGlossaryTerm", "Required field: Identifier, must not be empty");
+    return DeleteGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1751,10 +2227,20 @@ DeleteLineageEventOutcome DataZoneClient::DeleteLineageEvent(const DeleteLineage
     return DeleteLineageEventOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLineageEvent", "Required field: DomainIdentifier, must not be empty");
+    return DeleteLineageEventOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLineageEvent", "Required field: Identifier, is not set");
     return DeleteLineageEventOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLineageEvent", "Required field: Identifier, must not be empty");
+    return DeleteLineageEventOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1776,10 +2262,20 @@ DeleteListingOutcome DataZoneClient::DeleteListing(const DeleteListingRequest& r
     return DeleteListingOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteListing", "Required field: DomainIdentifier, must not be empty");
+    return DeleteListingOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteListing", "Required field: Identifier, is not set");
     return DeleteListingOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteListing", "Required field: Identifier, must not be empty");
+    return DeleteListingOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1800,10 +2296,20 @@ DeleteNotebookOutcome DataZoneClient::DeleteNotebook(const DeleteNotebookRequest
     return DeleteNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNotebook", "Required field: DomainIdentifier, must not be empty");
+    return DeleteNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteNotebook", "Required field: Identifier, is not set");
     return DeleteNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNotebook", "Required field: Identifier, must not be empty");
+    return DeleteNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1824,10 +2330,20 @@ DeleteProjectOutcome DataZoneClient::DeleteProject(const DeleteProjectRequest& r
     return DeleteProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProject", "Required field: DomainIdentifier, must not be empty");
+    return DeleteProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProject", "Required field: Identifier, is not set");
     return DeleteProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProject", "Required field: Identifier, must not be empty");
+    return DeleteProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1848,10 +2364,20 @@ DeleteProjectMembershipOutcome DataZoneClient::DeleteProjectMembership(const Del
     return DeleteProjectMembershipOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProjectMembership", "Required field: DomainIdentifier, must not be empty");
+    return DeleteProjectMembershipOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.ProjectIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProjectMembership", "Required field: ProjectIdentifier, is not set");
     return DeleteProjectMembershipOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ProjectIdentifier]", false));
+  }
+  if (request.GetProjectIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProjectMembership", "Required field: ProjectIdentifier, must not be empty");
+    return DeleteProjectMembershipOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1874,10 +2400,20 @@ DeleteProjectProfileOutcome DataZoneClient::DeleteProjectProfile(const DeletePro
     return DeleteProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProjectProfile", "Required field: DomainIdentifier, must not be empty");
+    return DeleteProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProjectProfile", "Required field: Identifier, is not set");
     return DeleteProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProjectProfile", "Required field: Identifier, must not be empty");
+    return DeleteProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1899,10 +2435,20 @@ DeleteRuleOutcome DataZoneClient::DeleteRule(const DeleteRuleRequest& request) c
     return DeleteRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRule", "Required field: DomainIdentifier, must not be empty");
+    return DeleteRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRule", "Required field: Identifier, is not set");
     return DeleteRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRule", "Required field: Identifier, must not be empty");
+    return DeleteRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1923,10 +2469,20 @@ DeleteSubscriptionGrantOutcome DataZoneClient::DeleteSubscriptionGrant(const Del
     return DeleteSubscriptionGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSubscriptionGrant", "Required field: DomainIdentifier, must not be empty");
+    return DeleteSubscriptionGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSubscriptionGrant", "Required field: Identifier, is not set");
     return DeleteSubscriptionGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSubscriptionGrant", "Required field: Identifier, must not be empty");
+    return DeleteSubscriptionGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1948,10 +2504,20 @@ DeleteSubscriptionRequestOutcome DataZoneClient::DeleteSubscriptionRequest(const
     return DeleteSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSubscriptionRequest", "Required field: DomainIdentifier, must not be empty");
+    return DeleteSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSubscriptionRequest", "Required field: Identifier, is not set");
     return DeleteSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSubscriptionRequest", "Required field: Identifier, must not be empty");
+    return DeleteSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1973,15 +2539,31 @@ DeleteSubscriptionTargetOutcome DataZoneClient::DeleteSubscriptionTarget(const D
     return DeleteSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSubscriptionTarget", "Required field: DomainIdentifier, must not be empty");
+    return DeleteSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSubscriptionTarget", "Required field: EnvironmentIdentifier, is not set");
     return DeleteSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSubscriptionTarget", "Required field: EnvironmentIdentifier, must not be empty");
+    return DeleteSubscriptionTargetOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSubscriptionTarget", "Required field: Identifier, is not set");
     return DeleteSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSubscriptionTarget", "Required field: Identifier, must not be empty");
+    return DeleteSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2005,10 +2587,20 @@ DeleteTimeSeriesDataPointsOutcome DataZoneClient::DeleteTimeSeriesDataPoints(con
     return DeleteTimeSeriesDataPointsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTimeSeriesDataPoints", "Required field: DomainIdentifier, must not be empty");
+    return DeleteTimeSeriesDataPointsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTimeSeriesDataPoints", "Required field: EntityIdentifier, is not set");
     return DeleteTimeSeriesDataPointsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTimeSeriesDataPoints", "Required field: EntityIdentifier, must not be empty");
+    return DeleteTimeSeriesDataPointsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityIdentifier] must not be empty", false));
   }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTimeSeriesDataPoints", "Required field: EntityType, is not set");
@@ -2043,15 +2635,32 @@ DisassociateEnvironmentRoleOutcome DataZoneClient::DisassociateEnvironmentRole(c
     return DisassociateEnvironmentRoleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateEnvironmentRole", "Required field: DomainIdentifier, must not be empty");
+    return DisassociateEnvironmentRoleOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateEnvironmentRole", "Required field: EnvironmentIdentifier, is not set");
     return DisassociateEnvironmentRoleOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateEnvironmentRole", "Required field: EnvironmentIdentifier, must not be empty");
+    return DisassociateEnvironmentRoleOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentRoleArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateEnvironmentRole", "Required field: EnvironmentRoleArn, is not set");
     return DisassociateEnvironmentRoleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [EnvironmentRoleArn]", false));
+  }
+  if (request.GetEnvironmentRoleArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateEnvironmentRole", "Required field: EnvironmentRoleArn, must not be empty");
+    return DisassociateEnvironmentRoleOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentRoleArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2075,10 +2684,20 @@ DisassociateGovernedTermsOutcome DataZoneClient::DisassociateGovernedTerms(const
     return DisassociateGovernedTermsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateGovernedTerms", "Required field: DomainIdentifier, must not be empty");
+    return DisassociateGovernedTermsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateGovernedTerms", "Required field: EntityIdentifier, is not set");
     return DisassociateGovernedTermsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateGovernedTerms", "Required field: EntityIdentifier, must not be empty");
+    return DisassociateGovernedTermsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityIdentifier] must not be empty", false));
   }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateGovernedTerms", "Required field: EntityType, is not set");
@@ -2107,10 +2726,20 @@ GetAccountPoolOutcome DataZoneClient::GetAccountPool(const GetAccountPoolRequest
     return GetAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAccountPool", "Required field: DomainIdentifier, must not be empty");
+    return GetAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAccountPool", "Required field: Identifier, is not set");
     return GetAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAccountPool", "Required field: Identifier, must not be empty");
+    return GetAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2131,10 +2760,20 @@ GetAssetOutcome DataZoneClient::GetAsset(const GetAssetRequest& request) const {
     return GetAssetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAsset", "Required field: DomainIdentifier, must not be empty");
+    return GetAssetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAsset", "Required field: Identifier, is not set");
     return GetAssetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAsset", "Required field: Identifier, must not be empty");
+    return GetAssetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2155,15 +2794,30 @@ GetAssetFilterOutcome DataZoneClient::GetAssetFilter(const GetAssetFilterRequest
     return GetAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssetFilter", "Required field: DomainIdentifier, must not be empty");
+    return GetAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.AssetIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAssetFilter", "Required field: AssetIdentifier, is not set");
     return GetAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AssetIdentifier]", false));
   }
+  if (request.GetAssetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssetFilter", "Required field: AssetIdentifier, must not be empty");
+    return GetAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AssetIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAssetFilter", "Required field: Identifier, is not set");
     return GetAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssetFilter", "Required field: Identifier, must not be empty");
+    return GetAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2186,10 +2840,20 @@ GetAssetTypeOutcome DataZoneClient::GetAssetType(const GetAssetTypeRequest& requ
     return GetAssetTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssetType", "Required field: DomainIdentifier, must not be empty");
+    return GetAssetTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAssetType", "Required field: Identifier, is not set");
     return GetAssetTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssetType", "Required field: Identifier, must not be empty");
+    return GetAssetTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2210,10 +2874,20 @@ GetConnectionOutcome DataZoneClient::GetConnection(const GetConnectionRequest& r
     return GetConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnection", "Required field: DomainIdentifier, must not be empty");
+    return GetConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetConnection", "Required field: Identifier, is not set");
     return GetConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnection", "Required field: Identifier, must not be empty");
+    return GetConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2234,6 +2908,11 @@ GetDataExportConfigurationOutcome DataZoneClient::GetDataExportConfiguration(con
     return GetDataExportConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataExportConfiguration", "Required field: DomainIdentifier, must not be empty");
+    return GetDataExportConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2253,10 +2932,20 @@ GetDataProductOutcome DataZoneClient::GetDataProduct(const GetDataProductRequest
     return GetDataProductOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataProduct", "Required field: DomainIdentifier, must not be empty");
+    return GetDataProductOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataProduct", "Required field: Identifier, is not set");
     return GetDataProductOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataProduct", "Required field: Identifier, must not be empty");
+    return GetDataProductOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2277,10 +2966,20 @@ GetDataSourceOutcome DataZoneClient::GetDataSource(const GetDataSourceRequest& r
     return GetDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: DomainIdentifier, must not be empty");
+    return GetDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: Identifier, is not set");
     return GetDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: Identifier, must not be empty");
+    return GetDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2301,10 +3000,20 @@ GetDataSourceRunOutcome DataZoneClient::GetDataSourceRun(const GetDataSourceRunR
     return GetDataSourceRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSourceRun", "Required field: DomainIdentifier, must not be empty");
+    return GetDataSourceRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataSourceRun", "Required field: Identifier, is not set");
     return GetDataSourceRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSourceRun", "Required field: Identifier, must not be empty");
+    return GetDataSourceRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2326,10 +3035,20 @@ GetDesignationOutcome DataZoneClient::GetDesignation(const GetDesignationRequest
     return GetDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDesignation", "Required field: DomainIdentifier, must not be empty");
+    return GetDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDesignation", "Required field: Identifier, is not set");
     return GetDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDesignation", "Required field: Identifier, must not be empty");
+    return GetDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2350,6 +3069,11 @@ GetDomainOutcome DataZoneClient::GetDomain(const GetDomainRequest& request) cons
     return GetDomainOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomain", "Required field: Identifier, must not be empty");
+    return GetDomainOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2367,10 +3091,20 @@ GetDomainUnitOutcome DataZoneClient::GetDomainUnit(const GetDomainUnitRequest& r
     return GetDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainUnit", "Required field: DomainIdentifier, must not be empty");
+    return GetDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDomainUnit", "Required field: Identifier, is not set");
     return GetDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainUnit", "Required field: Identifier, must not be empty");
+    return GetDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2391,10 +3125,20 @@ GetEnvironmentOutcome DataZoneClient::GetEnvironment(const GetEnvironmentRequest
     return GetEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironment", "Required field: DomainIdentifier, must not be empty");
+    return GetEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEnvironment", "Required field: Identifier, is not set");
     return GetEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironment", "Required field: Identifier, must not be empty");
+    return GetEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2415,15 +3159,31 @@ GetEnvironmentActionOutcome DataZoneClient::GetEnvironmentAction(const GetEnviro
     return GetEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironmentAction", "Required field: DomainIdentifier, must not be empty");
+    return GetEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEnvironmentAction", "Required field: EnvironmentIdentifier, is not set");
     return GetEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironmentAction", "Required field: EnvironmentIdentifier, must not be empty");
+    return GetEnvironmentActionOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEnvironmentAction", "Required field: Identifier, is not set");
     return GetEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironmentAction", "Required field: Identifier, must not be empty");
+    return GetEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2447,10 +3207,20 @@ GetEnvironmentBlueprintOutcome DataZoneClient::GetEnvironmentBlueprint(const Get
     return GetEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironmentBlueprint", "Required field: DomainIdentifier, must not be empty");
+    return GetEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEnvironmentBlueprint", "Required field: Identifier, is not set");
     return GetEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironmentBlueprint", "Required field: Identifier, must not be empty");
+    return GetEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2473,10 +3243,21 @@ GetEnvironmentBlueprintConfigurationOutcome DataZoneClient::GetEnvironmentBluepr
     return GetEnvironmentBlueprintConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironmentBlueprintConfiguration", "Required field: DomainIdentifier, must not be empty");
+    return GetEnvironmentBlueprintConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentBlueprintIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEnvironmentBlueprintConfiguration", "Required field: EnvironmentBlueprintIdentifier, is not set");
     return GetEnvironmentBlueprintConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentBlueprintIdentifier]", false));
+  }
+  if (request.GetEnvironmentBlueprintIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironmentBlueprintConfiguration", "Required field: EnvironmentBlueprintIdentifier, must not be empty");
+    return GetEnvironmentBlueprintConfigurationOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentBlueprintIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2498,10 +3279,21 @@ GetEnvironmentCredentialsOutcome DataZoneClient::GetEnvironmentCredentials(const
     return GetEnvironmentCredentialsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironmentCredentials", "Required field: DomainIdentifier, must not be empty");
+    return GetEnvironmentCredentialsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEnvironmentCredentials", "Required field: EnvironmentIdentifier, is not set");
     return GetEnvironmentCredentialsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [EnvironmentIdentifier]", false));
+  }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironmentCredentials", "Required field: EnvironmentIdentifier, must not be empty");
+    return GetEnvironmentCredentialsOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2524,10 +3316,20 @@ GetEnvironmentProfileOutcome DataZoneClient::GetEnvironmentProfile(const GetEnvi
     return GetEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironmentProfile", "Required field: DomainIdentifier, must not be empty");
+    return GetEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEnvironmentProfile", "Required field: Identifier, is not set");
     return GetEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironmentProfile", "Required field: Identifier, must not be empty");
+    return GetEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2549,10 +3351,20 @@ GetFormTypeOutcome DataZoneClient::GetFormType(const GetFormTypeRequest& request
     return GetFormTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFormType", "Required field: DomainIdentifier, must not be empty");
+    return GetFormTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.FormTypeIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetFormType", "Required field: FormTypeIdentifier, is not set");
     return GetFormTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FormTypeIdentifier]", false));
+  }
+  if (request.GetFormTypeIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFormType", "Required field: FormTypeIdentifier, must not be empty");
+    return GetFormTypeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FormTypeIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2573,10 +3385,20 @@ GetGlossaryOutcome DataZoneClient::GetGlossary(const GetGlossaryRequest& request
     return GetGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGlossary", "Required field: DomainIdentifier, must not be empty");
+    return GetGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetGlossary", "Required field: Identifier, is not set");
     return GetGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGlossary", "Required field: Identifier, must not be empty");
+    return GetGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2597,10 +3419,20 @@ GetGlossaryTermOutcome DataZoneClient::GetGlossaryTerm(const GetGlossaryTermRequ
     return GetGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGlossaryTerm", "Required field: DomainIdentifier, must not be empty");
+    return GetGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetGlossaryTerm", "Required field: Identifier, is not set");
     return GetGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGlossaryTerm", "Required field: Identifier, must not be empty");
+    return GetGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2622,10 +3454,20 @@ GetGroupProfileOutcome DataZoneClient::GetGroupProfile(const GetGroupProfileRequ
     return GetGroupProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGroupProfile", "Required field: DomainIdentifier, must not be empty");
+    return GetGroupProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.GroupIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetGroupProfile", "Required field: GroupIdentifier, is not set");
     return GetGroupProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [GroupIdentifier]", false));
+  }
+  if (request.GetGroupIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGroupProfile", "Required field: GroupIdentifier, must not be empty");
+    return GetGroupProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [GroupIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2647,6 +3489,11 @@ GetIamPortalLoginUrlOutcome DataZoneClient::GetIamPortalLoginUrl(const GetIamPor
     return GetIamPortalLoginUrlOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIamPortalLoginUrl", "Required field: DomainIdentifier, must not be empty");
+    return GetIamPortalLoginUrlOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2666,10 +3513,20 @@ GetJobRunOutcome DataZoneClient::GetJobRun(const GetJobRunRequest& request) cons
     return GetJobRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJobRun", "Required field: DomainIdentifier, must not be empty");
+    return GetJobRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetJobRun", "Required field: Identifier, is not set");
     return GetJobRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJobRun", "Required field: Identifier, must not be empty");
+    return GetJobRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2692,10 +3549,20 @@ GetLineageEventOutcome DataZoneClient::GetLineageEvent(const GetLineageEventRequ
     return GetLineageEventOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLineageEvent", "Required field: DomainIdentifier, must not be empty");
+    return GetLineageEventOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetLineageEvent", "Required field: Identifier, is not set");
     return GetLineageEventOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLineageEvent", "Required field: Identifier, must not be empty");
+    return GetLineageEventOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Identifier] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetLineageEvent, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -2735,10 +3602,20 @@ GetLineageNodeOutcome DataZoneClient::GetLineageNode(const GetLineageNodeRequest
     return GetLineageNodeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLineageNode", "Required field: DomainIdentifier, must not be empty");
+    return GetLineageNodeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetLineageNode", "Required field: Identifier, is not set");
     return GetLineageNodeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLineageNode", "Required field: Identifier, must not be empty");
+    return GetLineageNodeOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2759,10 +3636,20 @@ GetListingOutcome DataZoneClient::GetListing(const GetListingRequest& request) c
     return GetListingOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetListing", "Required field: DomainIdentifier, must not be empty");
+    return GetListingOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetListing", "Required field: Identifier, is not set");
     return GetListingOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetListing", "Required field: Identifier, must not be empty");
+    return GetListingOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2783,10 +3670,20 @@ GetMetadataGenerationRunOutcome DataZoneClient::GetMetadataGenerationRun(const G
     return GetMetadataGenerationRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMetadataGenerationRun", "Required field: DomainIdentifier, must not be empty");
+    return GetMetadataGenerationRunOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMetadataGenerationRun", "Required field: Identifier, is not set");
     return GetMetadataGenerationRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMetadataGenerationRun", "Required field: Identifier, must not be empty");
+    return GetMetadataGenerationRunOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2808,10 +3705,20 @@ GetNotebookOutcome DataZoneClient::GetNotebook(const GetNotebookRequest& request
     return GetNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNotebook", "Required field: DomainIdentifier, must not be empty");
+    return GetNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetNotebook", "Required field: Identifier, is not set");
     return GetNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNotebook", "Required field: Identifier, must not be empty");
+    return GetNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2832,10 +3739,20 @@ GetNotebookExportOutcome DataZoneClient::GetNotebookExport(const GetNotebookExpo
     return GetNotebookExportOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNotebookExport", "Required field: DomainIdentifier, must not be empty");
+    return GetNotebookExportOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetNotebookExport", "Required field: Identifier, is not set");
     return GetNotebookExportOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNotebookExport", "Required field: Identifier, must not be empty");
+    return GetNotebookExportOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2857,10 +3774,20 @@ GetNotebookRunOutcome DataZoneClient::GetNotebookRun(const GetNotebookRunRequest
     return GetNotebookRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNotebookRun", "Required field: DomainIdentifier, must not be empty");
+    return GetNotebookRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetNotebookRun", "Required field: Identifier, is not set");
     return GetNotebookRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNotebookRun", "Required field: Identifier, must not be empty");
+    return GetNotebookRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2881,10 +3808,20 @@ GetProjectOutcome DataZoneClient::GetProject(const GetProjectRequest& request) c
     return GetProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProject", "Required field: DomainIdentifier, must not be empty");
+    return GetProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProject", "Required field: Identifier, is not set");
     return GetProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProject", "Required field: Identifier, must not be empty");
+    return GetProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2905,10 +3842,20 @@ GetProjectProfileOutcome DataZoneClient::GetProjectProfile(const GetProjectProfi
     return GetProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProjectProfile", "Required field: DomainIdentifier, must not be empty");
+    return GetProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProjectProfile", "Required field: Identifier, is not set");
     return GetProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProjectProfile", "Required field: Identifier, must not be empty");
+    return GetProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2930,10 +3877,20 @@ GetRuleOutcome DataZoneClient::GetRule(const GetRuleRequest& request) const {
     return GetRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRule", "Required field: DomainIdentifier, must not be empty");
+    return GetRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRule", "Required field: Identifier, is not set");
     return GetRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRule", "Required field: Identifier, must not be empty");
+    return GetRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2954,10 +3911,20 @@ GetSubscriptionOutcome DataZoneClient::GetSubscription(const GetSubscriptionRequ
     return GetSubscriptionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscription", "Required field: DomainIdentifier, must not be empty");
+    return GetSubscriptionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSubscription", "Required field: Identifier, is not set");
     return GetSubscriptionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscription", "Required field: Identifier, must not be empty");
+    return GetSubscriptionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2979,10 +3946,20 @@ GetSubscriptionGrantOutcome DataZoneClient::GetSubscriptionGrant(const GetSubscr
     return GetSubscriptionGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscriptionGrant", "Required field: DomainIdentifier, must not be empty");
+    return GetSubscriptionGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSubscriptionGrant", "Required field: Identifier, is not set");
     return GetSubscriptionGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscriptionGrant", "Required field: Identifier, must not be empty");
+    return GetSubscriptionGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3005,10 +3982,20 @@ GetSubscriptionRequestDetailsOutcome DataZoneClient::GetSubscriptionRequestDetai
     return GetSubscriptionRequestDetailsOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscriptionRequestDetails", "Required field: DomainIdentifier, must not be empty");
+    return GetSubscriptionRequestDetailsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSubscriptionRequestDetails", "Required field: Identifier, is not set");
     return GetSubscriptionRequestDetailsOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscriptionRequestDetails", "Required field: Identifier, must not be empty");
+    return GetSubscriptionRequestDetailsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3030,15 +4017,31 @@ GetSubscriptionTargetOutcome DataZoneClient::GetSubscriptionTarget(const GetSubs
     return GetSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscriptionTarget", "Required field: DomainIdentifier, must not be empty");
+    return GetSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSubscriptionTarget", "Required field: EnvironmentIdentifier, is not set");
     return GetSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscriptionTarget", "Required field: EnvironmentIdentifier, must not be empty");
+    return GetSubscriptionTargetOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSubscriptionTarget", "Required field: Identifier, is not set");
     return GetSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscriptionTarget", "Required field: Identifier, must not be empty");
+    return GetSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3062,10 +4065,20 @@ GetTimeSeriesDataPointOutcome DataZoneClient::GetTimeSeriesDataPoint(const GetTi
     return GetTimeSeriesDataPointOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTimeSeriesDataPoint", "Required field: DomainIdentifier, must not be empty");
+    return GetTimeSeriesDataPointOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTimeSeriesDataPoint", "Required field: EntityIdentifier, is not set");
     return GetTimeSeriesDataPointOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTimeSeriesDataPoint", "Required field: EntityIdentifier, must not be empty");
+    return GetTimeSeriesDataPointOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityIdentifier] must not be empty", false));
   }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTimeSeriesDataPoint", "Required field: EntityType, is not set");
@@ -3076,6 +4089,11 @@ GetTimeSeriesDataPointOutcome DataZoneClient::GetTimeSeriesDataPoint(const GetTi
     AWS_LOGSTREAM_ERROR("GetTimeSeriesDataPoint", "Required field: Identifier, is not set");
     return GetTimeSeriesDataPointOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTimeSeriesDataPoint", "Required field: Identifier, must not be empty");
+    return GetTimeSeriesDataPointOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
   if (!request.FormNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTimeSeriesDataPoint", "Required field: FormName, is not set");
@@ -3106,10 +4124,20 @@ GetUserProfileOutcome DataZoneClient::GetUserProfile(const GetUserProfileRequest
     return GetUserProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUserProfile", "Required field: DomainIdentifier, must not be empty");
+    return GetUserProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.UserIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetUserProfile", "Required field: UserIdentifier, is not set");
     return GetUserProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [UserIdentifier]", false));
+  }
+  if (request.GetUserIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUserProfile", "Required field: UserIdentifier, must not be empty");
+    return GetUserProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [UserIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3130,6 +4158,11 @@ ListAccountPoolsOutcome DataZoneClient::ListAccountPools(const ListAccountPoolsR
     return ListAccountPoolsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAccountPools", "Required field: DomainIdentifier, must not be empty");
+    return ListAccountPoolsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3149,10 +4182,20 @@ ListAccountsInAccountPoolOutcome DataZoneClient::ListAccountsInAccountPool(const
     return ListAccountsInAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAccountsInAccountPool", "Required field: DomainIdentifier, must not be empty");
+    return ListAccountsInAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAccountsInAccountPool", "Required field: Identifier, is not set");
     return ListAccountsInAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAccountsInAccountPool", "Required field: Identifier, must not be empty");
+    return ListAccountsInAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3175,10 +4218,20 @@ ListAssetFiltersOutcome DataZoneClient::ListAssetFilters(const ListAssetFiltersR
     return ListAssetFiltersOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssetFilters", "Required field: DomainIdentifier, must not be empty");
+    return ListAssetFiltersOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.AssetIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAssetFilters", "Required field: AssetIdentifier, is not set");
     return ListAssetFiltersOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AssetIdentifier]", false));
+  }
+  if (request.GetAssetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssetFilters", "Required field: AssetIdentifier, must not be empty");
+    return ListAssetFiltersOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [AssetIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3201,10 +4254,20 @@ ListAssetRevisionsOutcome DataZoneClient::ListAssetRevisions(const ListAssetRevi
     return ListAssetRevisionsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssetRevisions", "Required field: DomainIdentifier, must not be empty");
+    return ListAssetRevisionsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAssetRevisions", "Required field: Identifier, is not set");
     return ListAssetRevisionsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssetRevisions", "Required field: Identifier, must not be empty");
+    return ListAssetRevisionsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3227,6 +4290,11 @@ ListConnectionsOutcome DataZoneClient::ListConnections(const ListConnectionsRequ
     return ListConnectionsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListConnections", "Required field: DomainIdentifier, must not be empty");
+    return ListConnectionsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3246,10 +4314,20 @@ ListDataProductRevisionsOutcome DataZoneClient::ListDataProductRevisions(const L
     return ListDataProductRevisionsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataProductRevisions", "Required field: DomainIdentifier, must not be empty");
+    return ListDataProductRevisionsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDataProductRevisions", "Required field: Identifier, is not set");
     return ListDataProductRevisionsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataProductRevisions", "Required field: Identifier, must not be empty");
+    return ListDataProductRevisionsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3272,10 +4350,20 @@ ListDataSourceRunActivitiesOutcome DataZoneClient::ListDataSourceRunActivities(c
     return ListDataSourceRunActivitiesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSourceRunActivities", "Required field: DomainIdentifier, must not be empty");
+    return ListDataSourceRunActivitiesOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDataSourceRunActivities", "Required field: Identifier, is not set");
     return ListDataSourceRunActivitiesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSourceRunActivities", "Required field: Identifier, must not be empty");
+    return ListDataSourceRunActivitiesOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3298,10 +4386,21 @@ ListDataSourceRunsOutcome DataZoneClient::ListDataSourceRuns(const ListDataSourc
     return ListDataSourceRunsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSourceRuns", "Required field: DomainIdentifier, must not be empty");
+    return ListDataSourceRunsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.DataSourceIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDataSourceRuns", "Required field: DataSourceIdentifier, is not set");
     return ListDataSourceRunsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DataSourceIdentifier]", false));
+  }
+  if (request.GetDataSourceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSourceRuns", "Required field: DataSourceIdentifier, must not be empty");
+    return ListDataSourceRunsOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [DataSourceIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3323,6 +4422,11 @@ ListDataSourcesOutcome DataZoneClient::ListDataSources(const ListDataSourcesRequ
     AWS_LOGSTREAM_ERROR("ListDataSources", "Required field: DomainIdentifier, is not set");
     return ListDataSourcesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSources", "Required field: DomainIdentifier, must not be empty");
+    return ListDataSourcesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DomainIdentifier] must not be empty", false));
   }
   if (!request.ProjectIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDataSources", "Required field: ProjectIdentifier, is not set");
@@ -3348,6 +4452,11 @@ ListDesignationsOutcome DataZoneClient::ListDesignations(const ListDesignationsR
     return ListDesignationsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDesignations", "Required field: DomainIdentifier, must not be empty");
+    return ListDesignationsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3366,6 +4475,11 @@ ListDomainUnitsForParentOutcome DataZoneClient::ListDomainUnitsForParent(const L
     AWS_LOGSTREAM_ERROR("ListDomainUnitsForParent", "Required field: DomainIdentifier, is not set");
     return ListDomainUnitsForParentOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDomainUnitsForParent", "Required field: DomainIdentifier, must not be empty");
+    return ListDomainUnitsForParentOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
   }
   if (!request.ParentDomainUnitIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDomainUnitsForParent", "Required field: ParentDomainUnitIdentifier, is not set");
@@ -3401,6 +4515,11 @@ ListEntityOwnersOutcome DataZoneClient::ListEntityOwners(const ListEntityOwnersR
     return ListEntityOwnersOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEntityOwners", "Required field: DomainIdentifier, must not be empty");
+    return ListEntityOwnersOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListEntityOwners", "Required field: EntityType, is not set");
     return ListEntityOwnersOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -3410,6 +4529,11 @@ ListEntityOwnersOutcome DataZoneClient::ListEntityOwners(const ListEntityOwnersR
     AWS_LOGSTREAM_ERROR("ListEntityOwners", "Required field: EntityIdentifier, is not set");
     return ListEntityOwnersOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEntityOwners", "Required field: EntityIdentifier, must not be empty");
+    return ListEntityOwnersOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [EntityIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3433,10 +4557,21 @@ ListEnvironmentActionsOutcome DataZoneClient::ListEnvironmentActions(const ListE
     return ListEnvironmentActionsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEnvironmentActions", "Required field: DomainIdentifier, must not be empty");
+    return ListEnvironmentActionsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListEnvironmentActions", "Required field: EnvironmentIdentifier, is not set");
     return ListEnvironmentActionsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [EnvironmentIdentifier]", false));
+  }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEnvironmentActions", "Required field: EnvironmentIdentifier, must not be empty");
+    return ListEnvironmentActionsOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3460,6 +4595,11 @@ ListEnvironmentBlueprintConfigurationsOutcome DataZoneClient::ListEnvironmentBlu
     return ListEnvironmentBlueprintConfigurationsOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEnvironmentBlueprintConfigurations", "Required field: DomainIdentifier, must not be empty");
+    return ListEnvironmentBlueprintConfigurationsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3478,6 +4618,11 @@ ListEnvironmentBlueprintsOutcome DataZoneClient::ListEnvironmentBlueprints(const
     AWS_LOGSTREAM_ERROR("ListEnvironmentBlueprints", "Required field: DomainIdentifier, is not set");
     return ListEnvironmentBlueprintsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEnvironmentBlueprints", "Required field: DomainIdentifier, must not be empty");
+    return ListEnvironmentBlueprintsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3498,6 +4643,11 @@ ListEnvironmentProfilesOutcome DataZoneClient::ListEnvironmentProfiles(const Lis
     return ListEnvironmentProfilesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEnvironmentProfiles", "Required field: DomainIdentifier, must not be empty");
+    return ListEnvironmentProfilesOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3516,6 +4666,11 @@ ListEnvironmentsOutcome DataZoneClient::ListEnvironments(const ListEnvironmentsR
     AWS_LOGSTREAM_ERROR("ListEnvironments", "Required field: DomainIdentifier, is not set");
     return ListEnvironmentsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEnvironments", "Required field: DomainIdentifier, must not be empty");
+    return ListEnvironmentsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
   }
   if (!request.ProjectIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListEnvironments", "Required field: ProjectIdentifier, is not set");
@@ -3541,10 +4696,20 @@ ListJobRunsOutcome DataZoneClient::ListJobRuns(const ListJobRunsRequest& request
     return ListJobRunsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobRuns", "Required field: DomainIdentifier, must not be empty");
+    return ListJobRunsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.JobIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListJobRuns", "Required field: JobIdentifier, is not set");
     return ListJobRunsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [JobIdentifier]", false));
+  }
+  if (request.GetJobIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobRuns", "Required field: JobIdentifier, must not be empty");
+    return ListJobRunsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [JobIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3566,6 +4731,11 @@ ListLineageEventsOutcome DataZoneClient::ListLineageEvents(const ListLineageEven
     return ListLineageEventsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLineageEvents", "Required field: DomainIdentifier, must not be empty");
+    return ListLineageEventsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3585,10 +4755,20 @@ ListLineageNodeHistoryOutcome DataZoneClient::ListLineageNodeHistory(const ListL
     return ListLineageNodeHistoryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLineageNodeHistory", "Required field: DomainIdentifier, must not be empty");
+    return ListLineageNodeHistoryOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListLineageNodeHistory", "Required field: Identifier, is not set");
     return ListLineageNodeHistoryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLineageNodeHistory", "Required field: Identifier, must not be empty");
+    return ListLineageNodeHistoryOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3611,6 +4791,11 @@ ListMetadataGenerationRunsOutcome DataZoneClient::ListMetadataGenerationRuns(con
     return ListMetadataGenerationRunsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMetadataGenerationRuns", "Required field: DomainIdentifier, must not be empty");
+    return ListMetadataGenerationRunsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3629,6 +4814,11 @@ ListNotebookRunsOutcome DataZoneClient::ListNotebookRuns(const ListNotebookRunsR
     AWS_LOGSTREAM_ERROR("ListNotebookRuns", "Required field: DomainIdentifier, is not set");
     return ListNotebookRunsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNotebookRuns", "Required field: DomainIdentifier, must not be empty");
+    return ListNotebookRunsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
   }
   if (!request.OwningProjectIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListNotebookRuns", "Required field: OwningProjectIdentifier, is not set");
@@ -3654,6 +4844,11 @@ ListNotebooksOutcome DataZoneClient::ListNotebooks(const ListNotebooksRequest& r
     return ListNotebooksOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNotebooks", "Required field: DomainIdentifier, must not be empty");
+    return ListNotebooksOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.OwningProjectIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListNotebooks", "Required field: OwningProjectIdentifier, is not set");
     return ListNotebooksOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -3676,6 +4871,11 @@ ListNotificationsOutcome DataZoneClient::ListNotifications(const ListNotificatio
     AWS_LOGSTREAM_ERROR("ListNotifications", "Required field: DomainIdentifier, is not set");
     return ListNotificationsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNotifications", "Required field: DomainIdentifier, must not be empty");
+    return ListNotificationsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
   }
   if (!request.TypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListNotifications", "Required field: Type, is not set");
@@ -3701,6 +4901,11 @@ ListPolicyGrantsOutcome DataZoneClient::ListPolicyGrants(const ListPolicyGrantsR
     return ListPolicyGrantsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPolicyGrants", "Required field: DomainIdentifier, must not be empty");
+    return ListPolicyGrantsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListPolicyGrants", "Required field: EntityType, is not set");
     return ListPolicyGrantsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -3710,6 +4915,11 @@ ListPolicyGrantsOutcome DataZoneClient::ListPolicyGrants(const ListPolicyGrantsR
     AWS_LOGSTREAM_ERROR("ListPolicyGrants", "Required field: EntityIdentifier, is not set");
     return ListPolicyGrantsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPolicyGrants", "Required field: EntityIdentifier, must not be empty");
+    return ListPolicyGrantsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [EntityIdentifier] must not be empty", false));
   }
   if (!request.PolicyTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListPolicyGrants", "Required field: PolicyType, is not set");
@@ -3738,10 +4948,20 @@ ListProjectMembershipsOutcome DataZoneClient::ListProjectMemberships(const ListP
     return ListProjectMembershipsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProjectMemberships", "Required field: DomainIdentifier, must not be empty");
+    return ListProjectMembershipsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.ProjectIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListProjectMemberships", "Required field: ProjectIdentifier, is not set");
     return ListProjectMembershipsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ProjectIdentifier]", false));
+  }
+  if (request.GetProjectIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProjectMemberships", "Required field: ProjectIdentifier, must not be empty");
+    return ListProjectMembershipsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3764,6 +4984,11 @@ ListProjectProfilesOutcome DataZoneClient::ListProjectProfiles(const ListProject
     return ListProjectProfilesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProjectProfiles", "Required field: DomainIdentifier, must not be empty");
+    return ListProjectProfilesOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3783,6 +5008,11 @@ ListProjectsOutcome DataZoneClient::ListProjects(const ListProjectsRequest& requ
     return ListProjectsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProjects", "Required field: DomainIdentifier, must not be empty");
+    return ListProjectsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3801,6 +5031,11 @@ ListRulesOutcome DataZoneClient::ListRules(const ListRulesRequest& request) cons
     return ListRulesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRules", "Required field: DomainIdentifier, must not be empty");
+    return ListRulesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.TargetTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRules", "Required field: TargetType, is not set");
     return ListRulesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -3810,6 +5045,11 @@ ListRulesOutcome DataZoneClient::ListRules(const ListRulesRequest& request) cons
     AWS_LOGSTREAM_ERROR("ListRules", "Required field: TargetIdentifier, is not set");
     return ListRulesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [TargetIdentifier]", false));
+  }
+  if (request.GetTargetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRules", "Required field: TargetIdentifier, must not be empty");
+    return ListRulesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [TargetIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3831,6 +5071,11 @@ ListSubscriptionGrantsOutcome DataZoneClient::ListSubscriptionGrants(const ListS
     return ListSubscriptionGrantsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSubscriptionGrants", "Required field: DomainIdentifier, must not be empty");
+    return ListSubscriptionGrantsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3849,6 +5094,11 @@ ListSubscriptionRequestsOutcome DataZoneClient::ListSubscriptionRequests(const L
     AWS_LOGSTREAM_ERROR("ListSubscriptionRequests", "Required field: DomainIdentifier, is not set");
     return ListSubscriptionRequestsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSubscriptionRequests", "Required field: DomainIdentifier, must not be empty");
+    return ListSubscriptionRequestsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3869,10 +5119,21 @@ ListSubscriptionTargetsOutcome DataZoneClient::ListSubscriptionTargets(const Lis
     return ListSubscriptionTargetsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSubscriptionTargets", "Required field: DomainIdentifier, must not be empty");
+    return ListSubscriptionTargetsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSubscriptionTargets", "Required field: EnvironmentIdentifier, is not set");
     return ListSubscriptionTargetsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [EnvironmentIdentifier]", false));
+  }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSubscriptionTargets", "Required field: EnvironmentIdentifier, must not be empty");
+    return ListSubscriptionTargetsOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3895,6 +5156,11 @@ ListSubscriptionsOutcome DataZoneClient::ListSubscriptions(const ListSubscriptio
     return ListSubscriptionsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSubscriptions", "Required field: DomainIdentifier, must not be empty");
+    return ListSubscriptionsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3914,6 +5180,11 @@ ListTagsForResourceOutcome DataZoneClient::ListTagsForResource(const ListTagsFor
     return ListTagsForResourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3932,10 +5203,20 @@ ListTimeSeriesDataPointsOutcome DataZoneClient::ListTimeSeriesDataPoints(const L
     return ListTimeSeriesDataPointsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTimeSeriesDataPoints", "Required field: DomainIdentifier, must not be empty");
+    return ListTimeSeriesDataPointsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTimeSeriesDataPoints", "Required field: EntityIdentifier, is not set");
     return ListTimeSeriesDataPointsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTimeSeriesDataPoints", "Required field: EntityIdentifier, must not be empty");
+    return ListTimeSeriesDataPointsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityIdentifier] must not be empty", false));
   }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTimeSeriesDataPoints", "Required field: EntityType, is not set");
@@ -3970,6 +5251,11 @@ PostLineageEventOutcome DataZoneClient::PostLineageEvent(const PostLineageEventR
     return PostLineageEventOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PostLineageEvent", "Required field: DomainIdentifier, must not be empty");
+    return PostLineageEventOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3989,10 +5275,20 @@ PostTimeSeriesDataPointsOutcome DataZoneClient::PostTimeSeriesDataPoints(const P
     return PostTimeSeriesDataPointsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PostTimeSeriesDataPoints", "Required field: DomainIdentifier, must not be empty");
+    return PostTimeSeriesDataPointsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PostTimeSeriesDataPoints", "Required field: EntityIdentifier, is not set");
     return PostTimeSeriesDataPointsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PostTimeSeriesDataPoints", "Required field: EntityIdentifier, must not be empty");
+    return PostTimeSeriesDataPointsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityIdentifier] must not be empty", false));
   }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PostTimeSeriesDataPoints", "Required field: EntityType, is not set");
@@ -4022,6 +5318,11 @@ PutDataExportConfigurationOutcome DataZoneClient::PutDataExportConfiguration(con
     return PutDataExportConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PutDataExportConfiguration", "Required field: DomainIdentifier, must not be empty");
+    return PutDataExportConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -4042,10 +5343,21 @@ PutEnvironmentBlueprintConfigurationOutcome DataZoneClient::PutEnvironmentBluepr
     return PutEnvironmentBlueprintConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PutEnvironmentBlueprintConfiguration", "Required field: DomainIdentifier, must not be empty");
+    return PutEnvironmentBlueprintConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentBlueprintIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutEnvironmentBlueprintConfiguration", "Required field: EnvironmentBlueprintIdentifier, is not set");
     return PutEnvironmentBlueprintConfigurationOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentBlueprintIdentifier]", false));
+  }
+  if (request.GetEnvironmentBlueprintIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PutEnvironmentBlueprintConfiguration", "Required field: EnvironmentBlueprintIdentifier, must not be empty");
+    return PutEnvironmentBlueprintConfigurationOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentBlueprintIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4067,6 +5379,11 @@ QueryGraphOutcome DataZoneClient::QueryGraph(const QueryGraphRequest& request) c
     return QueryGraphOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("QueryGraph", "Required field: DomainIdentifier, must not be empty");
+    return QueryGraphOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -4085,10 +5402,20 @@ RejectPredictionsOutcome DataZoneClient::RejectPredictions(const RejectPredictio
     return RejectPredictionsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectPredictions", "Required field: DomainIdentifier, must not be empty");
+    return RejectPredictionsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RejectPredictions", "Required field: Identifier, is not set");
     return RejectPredictionsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectPredictions", "Required field: Identifier, must not be empty");
+    return RejectPredictionsOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4111,10 +5438,20 @@ RejectSubscriptionRequestOutcome DataZoneClient::RejectSubscriptionRequest(const
     return RejectSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectSubscriptionRequest", "Required field: DomainIdentifier, must not be empty");
+    return RejectSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RejectSubscriptionRequest", "Required field: Identifier, is not set");
     return RejectSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectSubscriptionRequest", "Required field: Identifier, must not be empty");
+    return RejectSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4137,6 +5474,11 @@ RemoveEntityOwnerOutcome DataZoneClient::RemoveEntityOwner(const RemoveEntityOwn
     return RemoveEntityOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveEntityOwner", "Required field: DomainIdentifier, must not be empty");
+    return RemoveEntityOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveEntityOwner", "Required field: EntityType, is not set");
     return RemoveEntityOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -4146,6 +5488,11 @@ RemoveEntityOwnerOutcome DataZoneClient::RemoveEntityOwner(const RemoveEntityOwn
     AWS_LOGSTREAM_ERROR("RemoveEntityOwner", "Required field: EntityIdentifier, is not set");
     return RemoveEntityOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveEntityOwner", "Required field: EntityIdentifier, must not be empty");
+    return RemoveEntityOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4169,6 +5516,11 @@ RemovePolicyGrantOutcome DataZoneClient::RemovePolicyGrant(const RemovePolicyGra
     return RemovePolicyGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RemovePolicyGrant", "Required field: DomainIdentifier, must not be empty");
+    return RemovePolicyGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EntityTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemovePolicyGrant", "Required field: EntityType, is not set");
     return RemovePolicyGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -4178,6 +5530,11 @@ RemovePolicyGrantOutcome DataZoneClient::RemovePolicyGrant(const RemovePolicyGra
     AWS_LOGSTREAM_ERROR("RemovePolicyGrant", "Required field: EntityIdentifier, is not set");
     return RemovePolicyGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [EntityIdentifier]", false));
+  }
+  if (request.GetEntityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RemovePolicyGrant", "Required field: EntityIdentifier, must not be empty");
+    return RemovePolicyGrantOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EntityIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4201,10 +5558,20 @@ RevokeSubscriptionOutcome DataZoneClient::RevokeSubscription(const RevokeSubscri
     return RevokeSubscriptionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeSubscription", "Required field: DomainIdentifier, must not be empty");
+    return RevokeSubscriptionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RevokeSubscription", "Required field: Identifier, is not set");
     return RevokeSubscriptionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeSubscription", "Required field: Identifier, must not be empty");
+    return RevokeSubscriptionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4227,6 +5594,11 @@ SearchOutcome DataZoneClient::Search(const SearchRequest& request) const {
     return SearchOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("Search", "Required field: DomainIdentifier, must not be empty");
+    return SearchOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -4244,6 +5616,11 @@ SearchGroupProfilesOutcome DataZoneClient::SearchGroupProfiles(const SearchGroup
     AWS_LOGSTREAM_ERROR("SearchGroupProfiles", "Required field: DomainIdentifier, is not set");
     return SearchGroupProfilesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchGroupProfiles", "Required field: DomainIdentifier, must not be empty");
+    return SearchGroupProfilesOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4264,6 +5641,11 @@ SearchListingsOutcome DataZoneClient::SearchListings(const SearchListingsRequest
     return SearchListingsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchListings", "Required field: DomainIdentifier, must not be empty");
+    return SearchListingsOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -4282,6 +5664,11 @@ SearchTypesOutcome DataZoneClient::SearchTypes(const SearchTypesRequest& request
     return SearchTypesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchTypes", "Required field: DomainIdentifier, must not be empty");
+    return SearchTypesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -4299,6 +5686,11 @@ SearchUserProfilesOutcome DataZoneClient::SearchUserProfiles(const SearchUserPro
     AWS_LOGSTREAM_ERROR("SearchUserProfiles", "Required field: DomainIdentifier, is not set");
     return SearchUserProfilesOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchUserProfiles", "Required field: DomainIdentifier, must not be empty");
+    return SearchUserProfilesOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4319,10 +5711,21 @@ StartDataSourceRunOutcome DataZoneClient::StartDataSourceRun(const StartDataSour
     return StartDataSourceRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDataSourceRun", "Required field: DomainIdentifier, must not be empty");
+    return StartDataSourceRunOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.DataSourceIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartDataSourceRun", "Required field: DataSourceIdentifier, is not set");
     return StartDataSourceRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DataSourceIdentifier]", false));
+  }
+  if (request.GetDataSourceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDataSourceRun", "Required field: DataSourceIdentifier, must not be empty");
+    return StartDataSourceRunOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [DataSourceIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4345,6 +5748,11 @@ StartMetadataGenerationRunOutcome DataZoneClient::StartMetadataGenerationRun(con
     return StartMetadataGenerationRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartMetadataGenerationRun", "Required field: DomainIdentifier, must not be empty");
+    return StartMetadataGenerationRunOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -4363,6 +5771,11 @@ StartNotebookExportOutcome DataZoneClient::StartNotebookExport(const StartNotebo
     AWS_LOGSTREAM_ERROR("StartNotebookExport", "Required field: DomainIdentifier, is not set");
     return StartNotebookExportOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartNotebookExport", "Required field: DomainIdentifier, must not be empty");
+    return StartNotebookExportOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4383,6 +5796,11 @@ StartNotebookImportOutcome DataZoneClient::StartNotebookImport(const StartNotebo
     return StartNotebookImportOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartNotebookImport", "Required field: DomainIdentifier, must not be empty");
+    return StartNotebookImportOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -4401,6 +5819,11 @@ StartNotebookRunOutcome DataZoneClient::StartNotebookRun(const StartNotebookRunR
     AWS_LOGSTREAM_ERROR("StartNotebookRun", "Required field: DomainIdentifier, is not set");
     return StartNotebookRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
+  }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartNotebookRun", "Required field: DomainIdentifier, must not be empty");
+    return StartNotebookRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4421,6 +5844,11 @@ StartNotebookSyncOutcome DataZoneClient::StartNotebookSync(const StartNotebookSy
     return StartNotebookSyncOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartNotebookSync", "Required field: DomainIdentifier, must not be empty");
+    return StartNotebookSyncOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -4440,10 +5868,20 @@ StopNotebookRunOutcome DataZoneClient::StopNotebookRun(const StopNotebookRunRequ
     return StopNotebookRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StopNotebookRun", "Required field: DomainIdentifier, must not be empty");
+    return StopNotebookRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopNotebookRun", "Required field: Identifier, is not set");
     return StopNotebookRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StopNotebookRun", "Required field: Identifier, must not be empty");
+    return StopNotebookRunOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4466,6 +5904,11 @@ TagResourceOutcome DataZoneClient::TagResource(const TagResourceRequest& request
     return TagResourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -4482,6 +5925,11 @@ UntagResourceOutcome DataZoneClient::UntagResource(const UntagResourceRequest& r
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -4505,10 +5953,20 @@ UpdateAccountPoolOutcome DataZoneClient::UpdateAccountPool(const UpdateAccountPo
     return UpdateAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAccountPool", "Required field: DomainIdentifier, must not be empty");
+    return UpdateAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAccountPool", "Required field: Identifier, is not set");
     return UpdateAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAccountPool", "Required field: Identifier, must not be empty");
+    return UpdateAccountPoolOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4530,15 +5988,30 @@ UpdateAssetFilterOutcome DataZoneClient::UpdateAssetFilter(const UpdateAssetFilt
     return UpdateAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssetFilter", "Required field: DomainIdentifier, must not be empty");
+    return UpdateAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.AssetIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAssetFilter", "Required field: AssetIdentifier, is not set");
     return UpdateAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AssetIdentifier]", false));
   }
+  if (request.GetAssetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssetFilter", "Required field: AssetIdentifier, must not be empty");
+    return UpdateAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAssetFilter", "Required field: Identifier, is not set");
     return UpdateAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssetFilter", "Required field: Identifier, must not be empty");
+    return UpdateAssetFilterOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4562,10 +6035,20 @@ UpdateAssetOwnerOutcome DataZoneClient::UpdateAssetOwner(const UpdateAssetOwnerR
     return UpdateAssetOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssetOwner", "Required field: DomainIdentifier, must not be empty");
+    return UpdateAssetOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAssetOwner", "Required field: Identifier, is not set");
     return UpdateAssetOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssetOwner", "Required field: Identifier, must not be empty");
+    return UpdateAssetOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4587,10 +6070,20 @@ UpdateConnectionOutcome DataZoneClient::UpdateConnection(const UpdateConnectionR
     return UpdateConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConnection", "Required field: DomainIdentifier, must not be empty");
+    return UpdateConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateConnection", "Required field: Identifier, is not set");
     return UpdateConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConnection", "Required field: Identifier, must not be empty");
+    return UpdateConnectionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4612,10 +6105,20 @@ UpdateDataSourceOutcome DataZoneClient::UpdateDataSource(const UpdateDataSourceR
     return UpdateDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: DomainIdentifier, must not be empty");
+    return UpdateDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: Identifier, is not set");
     return UpdateDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: Identifier, must not be empty");
+    return UpdateDataSourceOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4637,10 +6140,20 @@ UpdateDesignationOutcome DataZoneClient::UpdateDesignation(const UpdateDesignati
     return UpdateDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDesignation", "Required field: DomainIdentifier, must not be empty");
+    return UpdateDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDesignation", "Required field: Identifier, is not set");
     return UpdateDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDesignation", "Required field: Identifier, must not be empty");
+    return UpdateDesignationOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4662,6 +6175,11 @@ UpdateDomainOutcome DataZoneClient::UpdateDomain(const UpdateDomainRequest& requ
     return UpdateDomainOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomain", "Required field: Identifier, must not be empty");
+    return UpdateDomainOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -4679,10 +6197,20 @@ UpdateDomainUnitOutcome DataZoneClient::UpdateDomainUnit(const UpdateDomainUnitR
     return UpdateDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainUnit", "Required field: DomainIdentifier, must not be empty");
+    return UpdateDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDomainUnit", "Required field: Identifier, is not set");
     return UpdateDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainUnit", "Required field: Identifier, must not be empty");
+    return UpdateDomainUnitOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4704,10 +6232,20 @@ UpdateEnvironmentOutcome DataZoneClient::UpdateEnvironment(const UpdateEnvironme
     return UpdateEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironment", "Required field: DomainIdentifier, must not be empty");
+    return UpdateEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateEnvironment", "Required field: Identifier, is not set");
     return UpdateEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironment", "Required field: Identifier, must not be empty");
+    return UpdateEnvironmentOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4729,15 +6267,31 @@ UpdateEnvironmentActionOutcome DataZoneClient::UpdateEnvironmentAction(const Upd
     return UpdateEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironmentAction", "Required field: DomainIdentifier, must not be empty");
+    return UpdateEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateEnvironmentAction", "Required field: EnvironmentIdentifier, is not set");
     return UpdateEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironmentAction", "Required field: EnvironmentIdentifier, must not be empty");
+    return UpdateEnvironmentActionOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateEnvironmentAction", "Required field: Identifier, is not set");
     return UpdateEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironmentAction", "Required field: Identifier, must not be empty");
+    return UpdateEnvironmentActionOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4761,10 +6315,20 @@ UpdateEnvironmentBlueprintOutcome DataZoneClient::UpdateEnvironmentBlueprint(con
     return UpdateEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironmentBlueprint", "Required field: DomainIdentifier, must not be empty");
+    return UpdateEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateEnvironmentBlueprint", "Required field: Identifier, is not set");
     return UpdateEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironmentBlueprint", "Required field: Identifier, must not be empty");
+    return UpdateEnvironmentBlueprintOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4786,10 +6350,20 @@ UpdateEnvironmentProfileOutcome DataZoneClient::UpdateEnvironmentProfile(const U
     return UpdateEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironmentProfile", "Required field: DomainIdentifier, must not be empty");
+    return UpdateEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateEnvironmentProfile", "Required field: Identifier, is not set");
     return UpdateEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironmentProfile", "Required field: Identifier, must not be empty");
+    return UpdateEnvironmentProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4811,10 +6385,20 @@ UpdateGlossaryOutcome DataZoneClient::UpdateGlossary(const UpdateGlossaryRequest
     return UpdateGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGlossary", "Required field: DomainIdentifier, must not be empty");
+    return UpdateGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateGlossary", "Required field: Identifier, is not set");
     return UpdateGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGlossary", "Required field: Identifier, must not be empty");
+    return UpdateGlossaryOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4835,10 +6419,20 @@ UpdateGlossaryTermOutcome DataZoneClient::UpdateGlossaryTerm(const UpdateGlossar
     return UpdateGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGlossaryTerm", "Required field: DomainIdentifier, must not be empty");
+    return UpdateGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateGlossaryTerm", "Required field: Identifier, is not set");
     return UpdateGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGlossaryTerm", "Required field: Identifier, must not be empty");
+    return UpdateGlossaryTermOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4860,10 +6454,20 @@ UpdateGroupProfileOutcome DataZoneClient::UpdateGroupProfile(const UpdateGroupPr
     return UpdateGroupProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGroupProfile", "Required field: DomainIdentifier, must not be empty");
+    return UpdateGroupProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.GroupIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateGroupProfile", "Required field: GroupIdentifier, is not set");
     return UpdateGroupProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [GroupIdentifier]", false));
+  }
+  if (request.GetGroupIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGroupProfile", "Required field: GroupIdentifier, must not be empty");
+    return UpdateGroupProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GroupIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4885,10 +6489,20 @@ UpdateNotebookOutcome DataZoneClient::UpdateNotebook(const UpdateNotebookRequest
     return UpdateNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNotebook", "Required field: DomainIdentifier, must not be empty");
+    return UpdateNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateNotebook", "Required field: Identifier, is not set");
     return UpdateNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNotebook", "Required field: Identifier, must not be empty");
+    return UpdateNotebookOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4909,10 +6523,20 @@ UpdateProjectOutcome DataZoneClient::UpdateProject(const UpdateProjectRequest& r
     return UpdateProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProject", "Required field: DomainIdentifier, must not be empty");
+    return UpdateProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateProject", "Required field: Identifier, is not set");
     return UpdateProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProject", "Required field: Identifier, must not be empty");
+    return UpdateProjectOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4933,10 +6557,20 @@ UpdateProjectProfileOutcome DataZoneClient::UpdateProjectProfile(const UpdatePro
     return UpdateProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProjectProfile", "Required field: DomainIdentifier, must not be empty");
+    return UpdateProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateProjectProfile", "Required field: Identifier, is not set");
     return UpdateProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProjectProfile", "Required field: Identifier, must not be empty");
+    return UpdateProjectProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -4958,6 +6592,11 @@ UpdateRootDomainUnitOwnerOutcome DataZoneClient::UpdateRootDomainUnitOwner(const
     return UpdateRootDomainUnitOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRootDomainUnitOwner", "Required field: DomainIdentifier, must not be empty");
+    return UpdateRootDomainUnitOwnerOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -4977,10 +6616,20 @@ UpdateRuleOutcome DataZoneClient::UpdateRule(const UpdateRuleRequest& request) c
     return UpdateRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRule", "Required field: DomainIdentifier, must not be empty");
+    return UpdateRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRule", "Required field: Identifier, is not set");
     return UpdateRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRule", "Required field: Identifier, must not be empty");
+    return UpdateRuleOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -5002,15 +6651,30 @@ UpdateSubscriptionGrantStatusOutcome DataZoneClient::UpdateSubscriptionGrantStat
     return UpdateSubscriptionGrantStatusOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSubscriptionGrantStatus", "Required field: DomainIdentifier, must not be empty");
+    return UpdateSubscriptionGrantStatusOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSubscriptionGrantStatus", "Required field: Identifier, is not set");
     return UpdateSubscriptionGrantStatusOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSubscriptionGrantStatus", "Required field: Identifier, must not be empty");
+    return UpdateSubscriptionGrantStatusOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
   if (!request.AssetIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSubscriptionGrantStatus", "Required field: AssetIdentifier, is not set");
     return UpdateSubscriptionGrantStatusOutcome(Aws::Client::AWSError<DataZoneErrors>(
         DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssetIdentifier]", false));
+  }
+  if (request.GetAssetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSubscriptionGrantStatus", "Required field: AssetIdentifier, must not be empty");
+    return UpdateSubscriptionGrantStatusOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -5034,10 +6698,20 @@ UpdateSubscriptionRequestOutcome DataZoneClient::UpdateSubscriptionRequest(const
     return UpdateSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSubscriptionRequest", "Required field: DomainIdentifier, must not be empty");
+    return UpdateSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSubscriptionRequest", "Required field: Identifier, is not set");
     return UpdateSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSubscriptionRequest", "Required field: Identifier, must not be empty");
+    return UpdateSubscriptionRequestOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -5059,15 +6733,31 @@ UpdateSubscriptionTargetOutcome DataZoneClient::UpdateSubscriptionTarget(const U
     return UpdateSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSubscriptionTarget", "Required field: DomainIdentifier, must not be empty");
+    return UpdateSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSubscriptionTarget", "Required field: EnvironmentIdentifier, is not set");
     return UpdateSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSubscriptionTarget", "Required field: EnvironmentIdentifier, must not be empty");
+    return UpdateSubscriptionTargetOutcome(
+        Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
   if (!request.IdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSubscriptionTarget", "Required field: Identifier, is not set");
     return UpdateSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSubscriptionTarget", "Required field: Identifier, must not be empty");
+    return UpdateSubscriptionTargetOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -5091,10 +6781,20 @@ UpdateUserProfileOutcome DataZoneClient::UpdateUserProfile(const UpdateUserProfi
     return UpdateUserProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainIdentifier]", false));
   }
+  if (request.GetDomainIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUserProfile", "Required field: DomainIdentifier, must not be empty");
+    return UpdateUserProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainIdentifier] must not be empty", false));
+  }
   if (!request.UserIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateUserProfile", "Required field: UserIdentifier, is not set");
     return UpdateUserProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(DataZoneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [UserIdentifier]", false));
+  }
+  if (request.GetUserIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUserProfile", "Required field: UserIdentifier, must not be empty");
+    return UpdateUserProfileOutcome(Aws::Client::AWSError<DataZoneErrors>(
+        DataZoneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

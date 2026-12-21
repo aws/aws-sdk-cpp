@@ -289,6 +289,11 @@ ConstantQueryStringOutcome RestJsonProtocolClient::ConstantQueryString(const Con
     return ConstantQueryStringOutcome(Aws::Client::AWSError<RestJsonProtocolErrors>(
         RestJsonProtocolErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Hello]", false));
   }
+  if (request.GetHello().empty()) {
+    AWS_LOGSTREAM_ERROR("ConstantQueryString", "Required field: Hello, must not be empty");
+    return ConstantQueryStringOutcome(Aws::Client::AWSError<RestJsonProtocolErrors>(
+        RestJsonProtocolErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Hello] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -736,10 +741,20 @@ HttpRequestWithGreedyLabelInPathOutcome RestJsonProtocolClient::HttpRequestWithG
     return HttpRequestWithGreedyLabelInPathOutcome(Aws::Client::AWSError<RestJsonProtocolErrors>(
         RestJsonProtocolErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Foo]", false));
   }
+  if (request.GetFoo().empty()) {
+    AWS_LOGSTREAM_ERROR("HttpRequestWithGreedyLabelInPath", "Required field: Foo, must not be empty");
+    return HttpRequestWithGreedyLabelInPathOutcome(Aws::Client::AWSError<RestJsonProtocolErrors>(
+        RestJsonProtocolErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Foo] must not be empty", false));
+  }
   if (!request.BazHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("HttpRequestWithGreedyLabelInPath", "Required field: Baz, is not set");
     return HttpRequestWithGreedyLabelInPathOutcome(Aws::Client::AWSError<RestJsonProtocolErrors>(
         RestJsonProtocolErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Baz]", false));
+  }
+  if (request.GetBaz().empty()) {
+    AWS_LOGSTREAM_ERROR("HttpRequestWithGreedyLabelInPath", "Required field: Baz, must not be empty");
+    return HttpRequestWithGreedyLabelInPathOutcome(Aws::Client::AWSError<RestJsonProtocolErrors>(
+        RestJsonProtocolErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Baz] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -760,6 +775,11 @@ HttpRequestWithLabelsOutcome RestJsonProtocolClient::HttpRequestWithLabels(const
     AWS_LOGSTREAM_ERROR("HttpRequestWithLabels", "Required field: String, is not set");
     return HttpRequestWithLabelsOutcome(Aws::Client::AWSError<RestJsonProtocolErrors>(
         RestJsonProtocolErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [String]", false));
+  }
+  if (request.GetString().empty()) {
+    AWS_LOGSTREAM_ERROR("HttpRequestWithLabels", "Required field: String, must not be empty");
+    return HttpRequestWithLabelsOutcome(Aws::Client::AWSError<RestJsonProtocolErrors>(
+        RestJsonProtocolErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [String] must not be empty", false));
   }
   if (!request.ShortHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("HttpRequestWithLabels", "Required field: Short, is not set");
@@ -876,6 +896,11 @@ HttpRequestWithRegexLiteralOutcome RestJsonProtocolClient::HttpRequestWithRegexL
     AWS_LOGSTREAM_ERROR("HttpRequestWithRegexLiteral", "Required field: Str, is not set");
     return HttpRequestWithRegexLiteralOutcome(Aws::Client::AWSError<RestJsonProtocolErrors>(
         RestJsonProtocolErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Str]", false));
+  }
+  if (request.GetStr().empty()) {
+    AWS_LOGSTREAM_ERROR("HttpRequestWithRegexLiteral", "Required field: Str, must not be empty");
+    return HttpRequestWithRegexLiteralOutcome(Aws::Client::AWSError<RestJsonProtocolErrors>(
+        RestJsonProtocolErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Str] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

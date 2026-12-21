@@ -208,6 +208,12 @@ GetOrganizationRecommendationOutcome TrustedAdvisorClient::GetOrganizationRecomm
         Aws::Client::AWSError<TrustedAdvisorErrors>(TrustedAdvisorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                     "Missing required field [OrganizationRecommendationIdentifier]", false));
   }
+  if (request.GetOrganizationRecommendationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOrganizationRecommendation", "Required field: OrganizationRecommendationIdentifier, must not be empty");
+    return GetOrganizationRecommendationOutcome(
+        Aws::Client::AWSError<TrustedAdvisorErrors>(TrustedAdvisorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OrganizationRecommendationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -225,6 +231,12 @@ GetRecommendationOutcome TrustedAdvisorClient::GetRecommendation(const GetRecomm
     AWS_LOGSTREAM_ERROR("GetRecommendation", "Required field: RecommendationIdentifier, is not set");
     return GetRecommendationOutcome(Aws::Client::AWSError<TrustedAdvisorErrors>(
         TrustedAdvisorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommendationIdentifier]", false));
+  }
+  if (request.GetRecommendationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecommendation", "Required field: RecommendationIdentifier, must not be empty");
+    return GetRecommendationOutcome(
+        Aws::Client::AWSError<TrustedAdvisorErrors>(TrustedAdvisorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [RecommendationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -256,6 +268,13 @@ ListOrganizationRecommendationAccountsOutcome TrustedAdvisorClient::ListOrganiza
         Aws::Client::AWSError<TrustedAdvisorErrors>(TrustedAdvisorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                     "Missing required field [OrganizationRecommendationIdentifier]", false));
   }
+  if (request.GetOrganizationRecommendationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListOrganizationRecommendationAccounts",
+                        "Required field: OrganizationRecommendationIdentifier, must not be empty");
+    return ListOrganizationRecommendationAccountsOutcome(
+        Aws::Client::AWSError<TrustedAdvisorErrors>(TrustedAdvisorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OrganizationRecommendationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -276,6 +295,13 @@ ListOrganizationRecommendationResourcesOutcome TrustedAdvisorClient::ListOrganiz
     return ListOrganizationRecommendationResourcesOutcome(
         Aws::Client::AWSError<TrustedAdvisorErrors>(TrustedAdvisorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                     "Missing required field [OrganizationRecommendationIdentifier]", false));
+  }
+  if (request.GetOrganizationRecommendationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListOrganizationRecommendationResources",
+                        "Required field: OrganizationRecommendationIdentifier, must not be empty");
+    return ListOrganizationRecommendationResourcesOutcome(
+        Aws::Client::AWSError<TrustedAdvisorErrors>(TrustedAdvisorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OrganizationRecommendationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -309,6 +335,12 @@ ListRecommendationResourcesOutcome TrustedAdvisorClient::ListRecommendationResou
     return ListRecommendationResourcesOutcome(Aws::Client::AWSError<TrustedAdvisorErrors>(
         TrustedAdvisorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommendationIdentifier]", false));
   }
+  if (request.GetRecommendationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecommendationResources", "Required field: RecommendationIdentifier, must not be empty");
+    return ListRecommendationResourcesOutcome(
+        Aws::Client::AWSError<TrustedAdvisorErrors>(TrustedAdvisorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [RecommendationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -340,6 +372,12 @@ ListRecommendationsForResourceOutcome TrustedAdvisorClient::ListRecommendationsF
     return ListRecommendationsForResourceOutcome(Aws::Client::AWSError<TrustedAdvisorErrors>(
         TrustedAdvisorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AwsResourceArn]", false));
   }
+  if (request.GetAwsResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecommendationsForResource", "Required field: AwsResourceArn, must not be empty");
+    return ListRecommendationsForResourceOutcome(
+        Aws::Client::AWSError<TrustedAdvisorErrors>(TrustedAdvisorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [AwsResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -360,6 +398,13 @@ UpdateOrganizationRecommendationLifecycleOutcome TrustedAdvisorClient::UpdateOrg
         Aws::Client::AWSError<TrustedAdvisorErrors>(TrustedAdvisorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                     "Missing required field [OrganizationRecommendationIdentifier]", false));
   }
+  if (request.GetOrganizationRecommendationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateOrganizationRecommendationLifecycle",
+                        "Required field: OrganizationRecommendationIdentifier, must not be empty");
+    return UpdateOrganizationRecommendationLifecycleOutcome(
+        Aws::Client::AWSError<TrustedAdvisorErrors>(TrustedAdvisorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [OrganizationRecommendationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -379,6 +424,12 @@ UpdateRecommendationLifecycleOutcome TrustedAdvisorClient::UpdateRecommendationL
     AWS_LOGSTREAM_ERROR("UpdateRecommendationLifecycle", "Required field: RecommendationIdentifier, is not set");
     return UpdateRecommendationLifecycleOutcome(Aws::Client::AWSError<TrustedAdvisorErrors>(
         TrustedAdvisorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommendationIdentifier]", false));
+  }
+  if (request.GetRecommendationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecommendationLifecycle", "Required field: RecommendationIdentifier, must not be empty");
+    return UpdateRecommendationLifecycleOutcome(
+        Aws::Client::AWSError<TrustedAdvisorErrors>(TrustedAdvisorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [RecommendationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

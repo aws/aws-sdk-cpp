@@ -297,6 +297,11 @@ AssociateLensesOutcome WellArchitectedClient::AssociateLenses(const AssociateLen
     return AssociateLensesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateLenses", "Required field: WorkloadId, must not be empty");
+    return AssociateLensesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -315,6 +320,11 @@ AssociateProfilesOutcome WellArchitectedClient::AssociateProfiles(const Associat
     AWS_LOGSTREAM_ERROR("AssociateProfiles", "Required field: WorkloadId, is not set");
     return AssociateProfilesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
+  }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateProfiles", "Required field: WorkloadId, must not be empty");
+    return AssociateProfilesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -346,6 +356,11 @@ CreateAgentContextOutcome WellArchitectedClient::CreateAgentContext(const Create
     return CreateAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAgentContext", "Required field: ProfileArn, must not be empty");
+    return CreateAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -364,6 +379,11 @@ CreateAgentGoalOutcome WellArchitectedClient::CreateAgentGoal(const CreateAgentG
     AWS_LOGSTREAM_ERROR("CreateAgentGoal", "Required field: ProfileArn, is not set");
     return CreateAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
+  }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAgentGoal", "Required field: ProfileArn, must not be empty");
+    return CreateAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -419,6 +439,11 @@ CreateLensShareOutcome WellArchitectedClient::CreateLensShare(const CreateLensSh
     return CreateLensShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
   }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLensShare", "Required field: LensAlias, must not be empty");
+    return CreateLensShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -438,6 +463,11 @@ CreateLensVersionOutcome WellArchitectedClient::CreateLensVersion(const CreateLe
     return CreateLensVersionOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
   }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLensVersion", "Required field: LensAlias, must not be empty");
+    return CreateLensVersionOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -456,6 +486,11 @@ CreateMilestoneOutcome WellArchitectedClient::CreateMilestone(const CreateMilest
     AWS_LOGSTREAM_ERROR("CreateMilestone", "Required field: WorkloadId, is not set");
     return CreateMilestoneOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
+  }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMilestone", "Required field: WorkloadId, must not be empty");
+    return CreateMilestoneOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -485,6 +520,11 @@ CreateProfileShareOutcome WellArchitectedClient::CreateProfileShare(const Create
     AWS_LOGSTREAM_ERROR("CreateProfileShare", "Required field: ProfileArn, is not set");
     return CreateProfileShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
+  }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProfileShare", "Required field: ProfileArn, must not be empty");
+    return CreateProfileShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -516,6 +556,12 @@ CreateTemplateShareOutcome WellArchitectedClient::CreateTemplateShare(const Crea
     return CreateTemplateShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTemplateShare", "Required field: TemplateArn, must not be empty");
+    return CreateTemplateShareOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TemplateArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -544,6 +590,11 @@ CreateWorkloadShareOutcome WellArchitectedClient::CreateWorkloadShare(const Crea
     return CreateWorkloadShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateWorkloadShare", "Required field: WorkloadId, must not be empty");
+    return CreateWorkloadShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -563,10 +614,20 @@ DeleteAgentContextOutcome WellArchitectedClient::DeleteAgentContext(const Delete
     return DeleteAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentContext", "Required field: ProfileArn, must not be empty");
+    return DeleteAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAgentContext", "Required field: Id, is not set");
     return DeleteAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentContext", "Required field: Id, must not be empty");
+    return DeleteAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -588,10 +649,20 @@ DeleteAgentGoalOutcome WellArchitectedClient::DeleteAgentGoal(const DeleteAgentG
     return DeleteAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentGoal", "Required field: ProfileArn, must not be empty");
+    return DeleteAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAgentGoal", "Required field: Id, is not set");
     return DeleteAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER,
                                                                                "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentGoal", "Required field: Id, must not be empty");
+    return DeleteAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -614,6 +685,11 @@ DeleteAgentOrganizationalReportOutcome WellArchitectedClient::DeleteAgentOrganiz
     return DeleteAgentOrganizationalReportOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ReportId]", false));
   }
+  if (request.GetReportId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentOrganizationalReport", "Required field: ReportId, must not be empty");
+    return DeleteAgentOrganizationalReportOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReportId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -632,6 +708,11 @@ DeleteAgentProfileOutcome WellArchitectedClient::DeleteAgentProfile(const Delete
     return DeleteAgentProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentProfile", "Required field: ProfileArn, must not be empty");
+    return DeleteAgentProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -649,6 +730,11 @@ DeleteAgentProfilePolicyOutcome WellArchitectedClient::DeleteAgentProfilePolicy(
     AWS_LOGSTREAM_ERROR("DeleteAgentProfilePolicy", "Required field: ProfileArn, is not set");
     return DeleteAgentProfilePolicyOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
+  }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentProfilePolicy", "Required field: ProfileArn, must not be empty");
+    return DeleteAgentProfilePolicyOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -670,6 +756,12 @@ DeleteAgentRecommendationPolicyOutcome WellArchitectedClient::DeleteAgentRecomme
     return DeleteAgentRecommendationPolicyOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommendationArn]", false));
   }
+  if (request.GetRecommendationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentRecommendationPolicy", "Required field: RecommendationArn, must not be empty");
+    return DeleteAgentRecommendationPolicyOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [RecommendationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -688,6 +780,11 @@ DeleteLensOutcome WellArchitectedClient::DeleteLens(const DeleteLensRequest& req
     AWS_LOGSTREAM_ERROR("DeleteLens", "Required field: LensAlias, is not set");
     return DeleteLensOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [LensAlias]", false));
+  }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLens", "Required field: LensAlias, must not be empty");
+    return DeleteLensOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
   }
   if (!request.ClientRequestTokenHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLens", "Required field: ClientRequestToken, is not set");
@@ -716,10 +813,20 @@ DeleteLensShareOutcome WellArchitectedClient::DeleteLensShare(const DeleteLensSh
     return DeleteLensShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ShareId]", false));
   }
+  if (request.GetShareId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLensShare", "Required field: ShareId, must not be empty");
+    return DeleteLensShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ShareId] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLensShare", "Required field: LensAlias, is not set");
     return DeleteLensShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
+  }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLensShare", "Required field: LensAlias, must not be empty");
+    return DeleteLensShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
   }
   if (!request.ClientRequestTokenHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLensShare", "Required field: ClientRequestToken, is not set");
@@ -746,6 +853,11 @@ DeleteProfileOutcome WellArchitectedClient::DeleteProfile(const DeleteProfileReq
     return DeleteProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfile", "Required field: ProfileArn, must not be empty");
+    return DeleteProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
   if (!request.ClientRequestTokenHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProfile", "Required field: ClientRequestToken, is not set");
     return DeleteProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -768,10 +880,20 @@ DeleteProfileShareOutcome WellArchitectedClient::DeleteProfileShare(const Delete
     return DeleteProfileShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ShareId]", false));
   }
+  if (request.GetShareId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfileShare", "Required field: ShareId, must not be empty");
+    return DeleteProfileShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ShareId] must not be empty", false));
+  }
   if (!request.ProfileArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProfileShare", "Required field: ProfileArn, is not set");
     return DeleteProfileShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
+  }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfileShare", "Required field: ProfileArn, must not be empty");
+    return DeleteProfileShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
   }
   if (!request.ClientRequestTokenHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProfileShare", "Required field: ClientRequestToken, is not set");
@@ -798,6 +920,12 @@ DeleteReviewTemplateOutcome WellArchitectedClient::DeleteReviewTemplate(const De
     return DeleteReviewTemplateOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteReviewTemplate", "Required field: TemplateArn, must not be empty");
+    return DeleteReviewTemplateOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TemplateArn] must not be empty", false));
+  }
   if (!request.ClientRequestTokenHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteReviewTemplate", "Required field: ClientRequestToken, is not set");
     return DeleteReviewTemplateOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
@@ -821,10 +949,21 @@ DeleteTemplateShareOutcome WellArchitectedClient::DeleteTemplateShare(const Dele
     return DeleteTemplateShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ShareId]", false));
   }
+  if (request.GetShareId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplateShare", "Required field: ShareId, must not be empty");
+    return DeleteTemplateShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ShareId] must not be empty", false));
+  }
   if (!request.TemplateArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTemplateShare", "Required field: TemplateArn, is not set");
     return DeleteTemplateShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
+  }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplateShare", "Required field: TemplateArn, must not be empty");
+    return DeleteTemplateShareOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TemplateArn] must not be empty", false));
   }
   if (!request.ClientRequestTokenHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTemplateShare", "Required field: ClientRequestToken, is not set");
@@ -850,6 +989,11 @@ DeleteWorkloadOutcome WellArchitectedClient::DeleteWorkload(const DeleteWorkload
     return DeleteWorkloadOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkload", "Required field: WorkloadId, must not be empty");
+    return DeleteWorkloadOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
   if (!request.ClientRequestTokenHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteWorkload", "Required field: ClientRequestToken, is not set");
     return DeleteWorkloadOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -872,10 +1016,20 @@ DeleteWorkloadShareOutcome WellArchitectedClient::DeleteWorkloadShare(const Dele
     return DeleteWorkloadShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ShareId]", false));
   }
+  if (request.GetShareId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkloadShare", "Required field: ShareId, must not be empty");
+    return DeleteWorkloadShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ShareId] must not be empty", false));
+  }
   if (!request.WorkloadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteWorkloadShare", "Required field: WorkloadId, is not set");
     return DeleteWorkloadShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
+  }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkloadShare", "Required field: WorkloadId, must not be empty");
+    return DeleteWorkloadShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
   }
   if (!request.ClientRequestTokenHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteWorkloadShare", "Required field: ClientRequestToken, is not set");
@@ -902,6 +1056,11 @@ DisassociateLensesOutcome WellArchitectedClient::DisassociateLenses(const Disass
     return DisassociateLensesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateLenses", "Required field: WorkloadId, must not be empty");
+    return DisassociateLensesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -920,6 +1079,11 @@ DisassociateProfilesOutcome WellArchitectedClient::DisassociateProfiles(const Di
     AWS_LOGSTREAM_ERROR("DisassociateProfiles", "Required field: WorkloadId, is not set");
     return DisassociateProfilesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
+  }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateProfiles", "Required field: WorkloadId, must not be empty");
+    return DisassociateProfilesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -940,6 +1104,11 @@ ExportLensOutcome WellArchitectedClient::ExportLens(const ExportLensRequest& req
     return ExportLensOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [LensAlias]", false));
   }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportLens", "Required field: LensAlias, must not be empty");
+    return ExportLensOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -958,10 +1127,20 @@ GetAgentContextOutcome WellArchitectedClient::GetAgentContext(const GetAgentCont
     return GetAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentContext", "Required field: ProfileArn, must not be empty");
+    return GetAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentContext", "Required field: Id, is not set");
     return GetAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER,
                                                                                "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentContext", "Required field: Id, must not be empty");
+    return GetAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -983,10 +1162,20 @@ GetAgentGoalOutcome WellArchitectedClient::GetAgentGoal(const GetAgentGoalReques
     return GetAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentGoal", "Required field: ProfileArn, must not be empty");
+    return GetAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentGoal", "Required field: Id, is not set");
     return GetAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentGoal", "Required field: Id, must not be empty");
+    return GetAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1008,6 +1197,11 @@ GetAgentOrganizationalReportOutcome WellArchitectedClient::GetAgentOrganizationa
     return GetAgentOrganizationalReportOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ReportId]", false));
   }
+  if (request.GetReportId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentOrganizationalReport", "Required field: ReportId, must not be empty");
+    return GetAgentOrganizationalReportOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReportId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1026,6 +1220,11 @@ GetAgentOrganizationalReportDataOutcome WellArchitectedClient::GetAgentOrganizat
     AWS_LOGSTREAM_ERROR("GetAgentOrganizationalReportData", "Required field: ReportId, is not set");
     return GetAgentOrganizationalReportDataOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ReportId]", false));
+  }
+  if (request.GetReportId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentOrganizationalReportData", "Required field: ReportId, must not be empty");
+    return GetAgentOrganizationalReportDataOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReportId] must not be empty", false));
   }
   if (!request.FormatHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentOrganizationalReportData", "Required field: Format, is not set");
@@ -1062,6 +1261,11 @@ GetAgentProfileOutcome WellArchitectedClient::GetAgentProfile(const GetAgentProf
     return GetAgentProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentProfile", "Required field: ProfileArn, must not be empty");
+    return GetAgentProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1079,6 +1283,11 @@ GetAgentProfilePolicyOutcome WellArchitectedClient::GetAgentProfilePolicy(const 
     AWS_LOGSTREAM_ERROR("GetAgentProfilePolicy", "Required field: ProfileArn, is not set");
     return GetAgentProfilePolicyOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
+  }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentProfilePolicy", "Required field: ProfileArn, must not be empty");
+    return GetAgentProfilePolicyOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1099,6 +1308,12 @@ GetAgentRecommendationOutcome WellArchitectedClient::GetAgentRecommendation(cons
     return GetAgentRecommendationOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommendationArn]", false));
   }
+  if (request.GetRecommendationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentRecommendation", "Required field: RecommendationArn, must not be empty");
+    return GetAgentRecommendationOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [RecommendationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1118,10 +1333,21 @@ GetAgentRecommendationGenerationOutcome WellArchitectedClient::GetAgentRecommend
     return GetAgentRecommendationGenerationOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentRecommendationGeneration", "Required field: ProfileArn, must not be empty");
+    return GetAgentRecommendationGenerationOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
   if (!request.GenerationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentRecommendationGeneration", "Required field: GenerationId, is not set");
     return GetAgentRecommendationGenerationOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GenerationId]", false));
+  }
+  if (request.GetGenerationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentRecommendationGeneration", "Required field: GenerationId, must not be empty");
+    return GetAgentRecommendationGenerationOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [GenerationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1144,6 +1370,12 @@ GetAgentRecommendationPolicyOutcome WellArchitectedClient::GetAgentRecommendatio
     return GetAgentRecommendationPolicyOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommendationArn]", false));
   }
+  if (request.GetRecommendationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentRecommendationPolicy", "Required field: RecommendationArn, must not be empty");
+    return GetAgentRecommendationPolicyOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [RecommendationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1163,15 +1395,30 @@ GetAnswerOutcome WellArchitectedClient::GetAnswer(const GetAnswerRequest& reques
     return GetAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAnswer", "Required field: WorkloadId, must not be empty");
+    return GetAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAnswer", "Required field: LensAlias, is not set");
     return GetAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [LensAlias]", false));
   }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAnswer", "Required field: LensAlias, must not be empty");
+    return GetAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
+  }
   if (!request.QuestionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAnswer", "Required field: QuestionId, is not set");
     return GetAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [QuestionId]", false));
+  }
+  if (request.GetQuestionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAnswer", "Required field: QuestionId, must not be empty");
+    return GetAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QuestionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1222,6 +1469,11 @@ GetLensOutcome WellArchitectedClient::GetLens(const GetLensRequest& request) con
     return GetLensOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [LensAlias]", false));
   }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLens", "Required field: LensAlias, must not be empty");
+    return GetLensOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1239,10 +1491,20 @@ GetLensReviewOutcome WellArchitectedClient::GetLensReview(const GetLensReviewReq
     return GetLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLensReview", "Required field: WorkloadId, must not be empty");
+    return GetLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetLensReview", "Required field: LensAlias, is not set");
     return GetLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [LensAlias]", false));
+  }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLensReview", "Required field: LensAlias, must not be empty");
+    return GetLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1263,10 +1525,20 @@ GetLensReviewReportOutcome WellArchitectedClient::GetLensReviewReport(const GetL
     return GetLensReviewReportOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLensReviewReport", "Required field: WorkloadId, must not be empty");
+    return GetLensReviewReportOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetLensReviewReport", "Required field: LensAlias, is not set");
     return GetLensReviewReportOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
+  }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLensReviewReport", "Required field: LensAlias, must not be empty");
+    return GetLensReviewReportOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1289,6 +1561,11 @@ GetLensVersionDifferenceOutcome WellArchitectedClient::GetLensVersionDifference(
     return GetLensVersionDifferenceOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
   }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLensVersionDifference", "Required field: LensAlias, must not be empty");
+    return GetLensVersionDifferenceOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1307,6 +1584,11 @@ GetMilestoneOutcome WellArchitectedClient::GetMilestone(const GetMilestoneReques
     AWS_LOGSTREAM_ERROR("GetMilestone", "Required field: WorkloadId, is not set");
     return GetMilestoneOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [WorkloadId]", false));
+  }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMilestone", "Required field: WorkloadId, must not be empty");
+    return GetMilestoneOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
   }
   if (!request.MilestoneNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMilestone", "Required field: MilestoneNumber, is not set");
@@ -1331,6 +1613,11 @@ GetProfileOutcome WellArchitectedClient::GetProfile(const GetProfileRequest& req
     AWS_LOGSTREAM_ERROR("GetProfile", "Required field: ProfileArn, is not set");
     return GetProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ProfileArn]", false));
+  }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfile", "Required field: ProfileArn, must not be empty");
+    return GetProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1360,6 +1647,12 @@ GetReviewTemplateOutcome WellArchitectedClient::GetReviewTemplate(const GetRevie
     return GetReviewTemplateOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReviewTemplate", "Required field: TemplateArn, must not be empty");
+    return GetReviewTemplateOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [TemplateArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1378,15 +1671,31 @@ GetReviewTemplateAnswerOutcome WellArchitectedClient::GetReviewTemplateAnswer(co
     return GetReviewTemplateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReviewTemplateAnswer", "Required field: TemplateArn, must not be empty");
+    return GetReviewTemplateAnswerOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TemplateArn] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetReviewTemplateAnswer", "Required field: LensAlias, is not set");
     return GetReviewTemplateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
   }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReviewTemplateAnswer", "Required field: LensAlias, must not be empty");
+    return GetReviewTemplateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
+  }
   if (!request.QuestionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetReviewTemplateAnswer", "Required field: QuestionId, is not set");
     return GetReviewTemplateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QuestionId]", false));
+  }
+  if (request.GetQuestionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReviewTemplateAnswer", "Required field: QuestionId, must not be empty");
+    return GetReviewTemplateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QuestionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1411,10 +1720,21 @@ GetReviewTemplateLensReviewOutcome WellArchitectedClient::GetReviewTemplateLensR
     return GetReviewTemplateLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReviewTemplateLensReview", "Required field: TemplateArn, must not be empty");
+    return GetReviewTemplateLensReviewOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TemplateArn] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetReviewTemplateLensReview", "Required field: LensAlias, is not set");
     return GetReviewTemplateLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
+  }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReviewTemplateLensReview", "Required field: LensAlias, must not be empty");
+    return GetReviewTemplateLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1435,6 +1755,11 @@ GetWorkloadOutcome WellArchitectedClient::GetWorkload(const GetWorkloadRequest& 
     AWS_LOGSTREAM_ERROR("GetWorkload", "Required field: WorkloadId, is not set");
     return GetWorkloadOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkloadId]", false));
+  }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkload", "Required field: WorkloadId, must not be empty");
+    return GetWorkloadOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1463,6 +1788,11 @@ ListAgentContextsOutcome WellArchitectedClient::ListAgentContexts(const ListAgen
     return ListAgentContextsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAgentContexts", "Required field: ProfileArn, must not be empty");
+    return ListAgentContextsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1481,6 +1811,11 @@ ListAgentGoalsOutcome WellArchitectedClient::ListAgentGoals(const ListAgentGoals
     AWS_LOGSTREAM_ERROR("ListAgentGoals", "Required field: ProfileArn, is not set");
     return ListAgentGoalsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ProfileArn]", false));
+  }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAgentGoals", "Required field: ProfileArn, must not be empty");
+    return ListAgentGoalsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1524,6 +1859,11 @@ ListAgentRecommendationGenerationsOutcome WellArchitectedClient::ListAgentRecomm
     return ListAgentRecommendationGenerationsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAgentRecommendationGenerations", "Required field: ProfileArn, must not be empty");
+    return ListAgentRecommendationGenerationsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1544,6 +1884,12 @@ ListAgentRecommendationItemsOutcome WellArchitectedClient::ListAgentRecommendati
     return ListAgentRecommendationItemsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommendationArn]", false));
   }
+  if (request.GetRecommendationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAgentRecommendationItems", "Required field: RecommendationArn, must not be empty");
+    return ListAgentRecommendationItemsOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [RecommendationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1562,6 +1908,11 @@ ListAgentRecommendationsOutcome WellArchitectedClient::ListAgentRecommendations(
     AWS_LOGSTREAM_ERROR("ListAgentRecommendations", "Required field: ProfileArn, is not set");
     return ListAgentRecommendationsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
+  }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAgentRecommendations", "Required field: ProfileArn, must not be empty");
+    return ListAgentRecommendationsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1582,10 +1933,20 @@ ListAnswersOutcome WellArchitectedClient::ListAnswers(const ListAnswersRequest& 
     return ListAnswersOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAnswers", "Required field: WorkloadId, must not be empty");
+    return ListAnswersOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAnswers", "Required field: LensAlias, is not set");
     return ListAnswersOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [LensAlias]", false));
+  }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAnswers", "Required field: LensAlias, must not be empty");
+    return ListAnswersOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1607,6 +1968,11 @@ ListCheckDetailsOutcome WellArchitectedClient::ListCheckDetails(const ListCheckD
     return ListCheckDetailsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCheckDetails", "Required field: WorkloadId, must not be empty");
+    return ListCheckDetailsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1625,6 +1991,11 @@ ListCheckSummariesOutcome WellArchitectedClient::ListCheckSummaries(const ListCh
     AWS_LOGSTREAM_ERROR("ListCheckSummaries", "Required field: WorkloadId, is not set");
     return ListCheckSummariesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
+  }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCheckSummaries", "Required field: WorkloadId, must not be empty");
+    return ListCheckSummariesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1646,10 +2017,20 @@ ListLensReviewImprovementsOutcome WellArchitectedClient::ListLensReviewImproveme
     return ListLensReviewImprovementsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLensReviewImprovements", "Required field: WorkloadId, must not be empty");
+    return ListLensReviewImprovementsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListLensReviewImprovements", "Required field: LensAlias, is not set");
     return ListLensReviewImprovementsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
+  }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLensReviewImprovements", "Required field: LensAlias, must not be empty");
+    return ListLensReviewImprovementsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1672,6 +2053,11 @@ ListLensReviewsOutcome WellArchitectedClient::ListLensReviews(const ListLensRevi
     return ListLensReviewsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLensReviews", "Required field: WorkloadId, must not be empty");
+    return ListLensReviewsOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1690,6 +2076,11 @@ ListLensSharesOutcome WellArchitectedClient::ListLensShares(const ListLensShares
     AWS_LOGSTREAM_ERROR("ListLensShares", "Required field: LensAlias, is not set");
     return ListLensSharesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [LensAlias]", false));
+  }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLensShares", "Required field: LensAlias, must not be empty");
+    return ListLensSharesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1718,6 +2109,11 @@ ListMilestonesOutcome WellArchitectedClient::ListMilestones(const ListMilestones
     AWS_LOGSTREAM_ERROR("ListMilestones", "Required field: WorkloadId, is not set");
     return ListMilestonesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [WorkloadId]", false));
+  }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMilestones", "Required field: WorkloadId, must not be empty");
+    return ListMilestonesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1759,6 +2155,11 @@ ListProfileSharesOutcome WellArchitectedClient::ListProfileShares(const ListProf
     return ListProfileSharesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProfileShares", "Required field: ProfileArn, must not be empty");
+    return ListProfileSharesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1788,10 +2189,21 @@ ListReviewTemplateAnswersOutcome WellArchitectedClient::ListReviewTemplateAnswer
     return ListReviewTemplateAnswersOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListReviewTemplateAnswers", "Required field: TemplateArn, must not be empty");
+    return ListReviewTemplateAnswersOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TemplateArn] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListReviewTemplateAnswers", "Required field: LensAlias, is not set");
     return ListReviewTemplateAnswersOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
+  }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("ListReviewTemplateAnswers", "Required field: LensAlias, must not be empty");
+    return ListReviewTemplateAnswersOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1836,6 +2248,12 @@ ListTagsForResourceOutcome WellArchitectedClient::ListTagsForResource(const List
     return ListTagsForResourceOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadArn]", false));
   }
+  if (request.GetWorkloadArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: WorkloadArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [WorkloadArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1854,6 +2272,12 @@ ListTemplateSharesOutcome WellArchitectedClient::ListTemplateShares(const ListTe
     return ListTemplateSharesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTemplateShares", "Required field: TemplateArn, must not be empty");
+    return ListTemplateSharesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [TemplateArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1871,6 +2295,11 @@ ListWorkloadSharesOutcome WellArchitectedClient::ListWorkloadShares(const ListWo
     AWS_LOGSTREAM_ERROR("ListWorkloadShares", "Required field: WorkloadId, is not set");
     return ListWorkloadSharesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
+  }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkloadShares", "Required field: WorkloadId, must not be empty");
+    return ListWorkloadSharesOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1912,6 +2341,11 @@ PutAgentProfilePolicyOutcome WellArchitectedClient::PutAgentProfilePolicy(const 
     return PutAgentProfilePolicyOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutAgentProfilePolicy", "Required field: ProfileArn, must not be empty");
+    return PutAgentProfilePolicyOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1931,6 +2365,12 @@ PutAgentRecommendationFeedbackOutcome WellArchitectedClient::PutAgentRecommendat
     AWS_LOGSTREAM_ERROR("PutAgentRecommendationFeedback", "Required field: RecommendationArn, is not set");
     return PutAgentRecommendationFeedbackOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommendationArn]", false));
+  }
+  if (request.GetRecommendationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutAgentRecommendationFeedback", "Required field: RecommendationArn, must not be empty");
+    return PutAgentRecommendationFeedbackOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [RecommendationArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1952,6 +2392,12 @@ PutAgentRecommendationPolicyOutcome WellArchitectedClient::PutAgentRecommendatio
     return PutAgentRecommendationPolicyOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommendationArn]", false));
   }
+  if (request.GetRecommendationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutAgentRecommendationPolicy", "Required field: RecommendationArn, must not be empty");
+    return PutAgentRecommendationPolicyOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [RecommendationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1971,6 +2417,11 @@ SendAgentOrganizationalReportDataToS3Outcome WellArchitectedClient::SendAgentOrg
     AWS_LOGSTREAM_ERROR("SendAgentOrganizationalReportDataToS3", "Required field: ReportId, is not set");
     return SendAgentOrganizationalReportDataToS3Outcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ReportId]", false));
+  }
+  if (request.GetReportId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendAgentOrganizationalReportDataToS3", "Required field: ReportId, must not be empty");
+    return SendAgentOrganizationalReportDataToS3Outcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReportId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1992,6 +2443,11 @@ StartAgentRecommendationGenerationOutcome WellArchitectedClient::StartAgentRecom
     return StartAgentRecommendationGenerationOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartAgentRecommendationGeneration", "Required field: ProfileArn, must not be empty");
+    return StartAgentRecommendationGenerationOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2011,6 +2467,12 @@ TagResourceOutcome WellArchitectedClient::TagResource(const TagResourceRequest& 
     return TagResourceOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkloadArn]", false));
   }
+  if (request.GetWorkloadArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: WorkloadArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [WorkloadArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2027,6 +2489,12 @@ UntagResourceOutcome WellArchitectedClient::UntagResource(const UntagResourceReq
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: WorkloadArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [WorkloadArn]", false));
+  }
+  if (request.GetWorkloadArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: WorkloadArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [WorkloadArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -2050,10 +2518,20 @@ UpdateAgentContextOutcome WellArchitectedClient::UpdateAgentContext(const Update
     return UpdateAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentContext", "Required field: ProfileArn, must not be empty");
+    return UpdateAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAgentContext", "Required field: Id, is not set");
     return UpdateAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentContext", "Required field: Id, must not be empty");
+    return UpdateAgentContextOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2075,10 +2553,20 @@ UpdateAgentGoalOutcome WellArchitectedClient::UpdateAgentGoal(const UpdateAgentG
     return UpdateAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentGoal", "Required field: ProfileArn, must not be empty");
+    return UpdateAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAgentGoal", "Required field: Id, is not set");
     return UpdateAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER,
                                                                                "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentGoal", "Required field: Id, must not be empty");
+    return UpdateAgentGoalOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2101,6 +2589,11 @@ UpdateAgentOrganizationalProfileOutcome WellArchitectedClient::UpdateAgentOrgani
     return UpdateAgentOrganizationalProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentOrganizationalProfile", "Required field: ProfileArn, must not be empty");
+    return UpdateAgentOrganizationalProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2118,6 +2611,11 @@ UpdateAgentProfileOutcome WellArchitectedClient::UpdateAgentProfile(const Update
     AWS_LOGSTREAM_ERROR("UpdateAgentProfile", "Required field: ProfileArn, is not set");
     return UpdateAgentProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
+  }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentProfile", "Required field: ProfileArn, must not be empty");
+    return UpdateAgentProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2138,6 +2636,12 @@ UpdateAgentRecommendationStatusOutcome WellArchitectedClient::UpdateAgentRecomme
     return UpdateAgentRecommendationStatusOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecommendationArn]", false));
   }
+  if (request.GetRecommendationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentRecommendationStatus", "Required field: RecommendationArn, must not be empty");
+    return UpdateAgentRecommendationStatusOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [RecommendationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2157,15 +2661,30 @@ UpdateAnswerOutcome WellArchitectedClient::UpdateAnswer(const UpdateAnswerReques
     return UpdateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnswer", "Required field: WorkloadId, must not be empty");
+    return UpdateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAnswer", "Required field: LensAlias, is not set");
     return UpdateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [LensAlias]", false));
   }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnswer", "Required field: LensAlias, must not be empty");
+    return UpdateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
+  }
   if (!request.QuestionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAnswer", "Required field: QuestionId, is not set");
     return UpdateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [QuestionId]", false));
+  }
+  if (request.GetQuestionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnswer", "Required field: QuestionId, must not be empty");
+    return UpdateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QuestionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2199,6 +2718,11 @@ UpdateIntegrationOutcome WellArchitectedClient::UpdateIntegration(const UpdateIn
     return UpdateIntegrationOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegration", "Required field: WorkloadId, must not be empty");
+    return UpdateIntegrationOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2218,10 +2742,20 @@ UpdateLensReviewOutcome WellArchitectedClient::UpdateLensReview(const UpdateLens
     return UpdateLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLensReview", "Required field: WorkloadId, must not be empty");
+    return UpdateLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateLensReview", "Required field: LensAlias, is not set");
     return UpdateLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
+  }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLensReview", "Required field: LensAlias, must not be empty");
+    return UpdateLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2243,6 +2777,11 @@ UpdateProfileOutcome WellArchitectedClient::UpdateProfile(const UpdateProfileReq
     return UpdateProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ProfileArn]", false));
   }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProfile", "Required field: ProfileArn, must not be empty");
+    return UpdateProfileOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2259,6 +2798,12 @@ UpdateReviewTemplateOutcome WellArchitectedClient::UpdateReviewTemplate(const Up
     AWS_LOGSTREAM_ERROR("UpdateReviewTemplate", "Required field: TemplateArn, is not set");
     return UpdateReviewTemplateOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
+  }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateReviewTemplate", "Required field: TemplateArn, must not be empty");
+    return UpdateReviewTemplateOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TemplateArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2279,15 +2824,31 @@ UpdateReviewTemplateAnswerOutcome WellArchitectedClient::UpdateReviewTemplateAns
     return UpdateReviewTemplateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateReviewTemplateAnswer", "Required field: TemplateArn, must not be empty");
+    return UpdateReviewTemplateAnswerOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TemplateArn] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateReviewTemplateAnswer", "Required field: LensAlias, is not set");
     return UpdateReviewTemplateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
   }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateReviewTemplateAnswer", "Required field: LensAlias, must not be empty");
+    return UpdateReviewTemplateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
+  }
   if (!request.QuestionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateReviewTemplateAnswer", "Required field: QuestionId, is not set");
     return UpdateReviewTemplateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QuestionId]", false));
+  }
+  if (request.GetQuestionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateReviewTemplateAnswer", "Required field: QuestionId, must not be empty");
+    return UpdateReviewTemplateAnswerOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QuestionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2312,10 +2873,21 @@ UpdateReviewTemplateLensReviewOutcome WellArchitectedClient::UpdateReviewTemplat
     return UpdateReviewTemplateLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateReviewTemplateLensReview", "Required field: TemplateArn, must not be empty");
+    return UpdateReviewTemplateLensReviewOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TemplateArn] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateReviewTemplateLensReview", "Required field: LensAlias, is not set");
     return UpdateReviewTemplateLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
+  }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateReviewTemplateLensReview", "Required field: LensAlias, must not be empty");
+    return UpdateReviewTemplateLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2337,6 +2909,12 @@ UpdateShareInvitationOutcome WellArchitectedClient::UpdateShareInvitation(const 
     return UpdateShareInvitationOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ShareInvitationId]", false));
   }
+  if (request.GetShareInvitationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateShareInvitation", "Required field: ShareInvitationId, must not be empty");
+    return UpdateShareInvitationOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ShareInvitationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2355,6 +2933,11 @@ UpdateWorkloadOutcome WellArchitectedClient::UpdateWorkload(const UpdateWorkload
     return UpdateWorkloadOutcome(Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkload", "Required field: WorkloadId, must not be empty");
+    return UpdateWorkloadOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2372,10 +2955,20 @@ UpdateWorkloadShareOutcome WellArchitectedClient::UpdateWorkloadShare(const Upda
     return UpdateWorkloadShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ShareId]", false));
   }
+  if (request.GetShareId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkloadShare", "Required field: ShareId, must not be empty");
+    return UpdateWorkloadShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ShareId] must not be empty", false));
+  }
   if (!request.WorkloadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWorkloadShare", "Required field: WorkloadId, is not set");
     return UpdateWorkloadShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
+  }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkloadShare", "Required field: WorkloadId, must not be empty");
+    return UpdateWorkloadShareOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2397,10 +2990,20 @@ UpgradeLensReviewOutcome WellArchitectedClient::UpgradeLensReview(const UpgradeL
     return UpgradeLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpgradeLensReview", "Required field: WorkloadId, must not be empty");
+    return UpgradeLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpgradeLensReview", "Required field: LensAlias, is not set");
     return UpgradeLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
+  }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("UpgradeLensReview", "Required field: LensAlias, must not be empty");
+    return UpgradeLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2423,10 +3026,20 @@ UpgradeProfileVersionOutcome WellArchitectedClient::UpgradeProfileVersion(const 
     return UpgradeProfileVersionOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkloadId]", false));
   }
+  if (request.GetWorkloadId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpgradeProfileVersion", "Required field: WorkloadId, must not be empty");
+    return UpgradeProfileVersionOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkloadId] must not be empty", false));
+  }
   if (!request.ProfileArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpgradeProfileVersion", "Required field: ProfileArn, is not set");
     return UpgradeProfileVersionOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileArn]", false));
+  }
+  if (request.GetProfileArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpgradeProfileVersion", "Required field: ProfileArn, must not be empty");
+    return UpgradeProfileVersionOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2450,10 +3063,21 @@ UpgradeReviewTemplateLensReviewOutcome WellArchitectedClient::UpgradeReviewTempl
     return UpgradeReviewTemplateLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpgradeReviewTemplateLensReview", "Required field: TemplateArn, must not be empty");
+    return UpgradeReviewTemplateLensReviewOutcome(
+        Aws::Client::AWSError<WellArchitectedErrors>(WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TemplateArn] must not be empty", false));
+  }
   if (!request.LensAliasHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpgradeReviewTemplateLensReview", "Required field: LensAlias, is not set");
     return UpgradeReviewTemplateLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
         WellArchitectedErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [LensAlias]", false));
+  }
+  if (request.GetLensAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("UpgradeReviewTemplateLensReview", "Required field: LensAlias, must not be empty");
+    return UpgradeReviewTemplateLensReviewOutcome(Aws::Client::AWSError<WellArchitectedErrors>(
+        WellArchitectedErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LensAlias] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

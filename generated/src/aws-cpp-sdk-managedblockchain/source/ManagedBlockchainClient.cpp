@@ -223,6 +223,12 @@ CreateMemberOutcome ManagedBlockchainClient::CreateMember(const CreateMemberRequ
     return CreateMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMember", "Required field: NetworkId, must not be empty");
+    return CreateMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -251,6 +257,12 @@ CreateNodeOutcome ManagedBlockchainClient::CreateNode(const CreateNodeRequest& r
     return CreateNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateNode", "Required field: NetworkId, must not be empty");
+    return CreateNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -268,6 +280,12 @@ CreateProposalOutcome ManagedBlockchainClient::CreateProposal(const CreatePropos
     AWS_LOGSTREAM_ERROR("CreateProposal", "Required field: NetworkId, is not set");
     return CreateProposalOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
+  }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProposal", "Required field: NetworkId, must not be empty");
+    return CreateProposalOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [NetworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -287,6 +305,12 @@ DeleteAccessorOutcome ManagedBlockchainClient::DeleteAccessor(const DeleteAccess
     return DeleteAccessorOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccessorId]", false));
   }
+  if (request.GetAccessorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessor", "Required field: AccessorId, must not be empty");
+    return DeleteAccessorOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [AccessorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -304,10 +328,21 @@ DeleteMemberOutcome ManagedBlockchainClient::DeleteMember(const DeleteMemberRequ
     return DeleteMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMember", "Required field: NetworkId, must not be empty");
+    return DeleteMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.MemberIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMember", "Required field: MemberId, is not set");
     return DeleteMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MemberId]", false));
+  }
+  if (request.GetMemberId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMember", "Required field: MemberId, must not be empty");
+    return DeleteMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
+        ManagedBlockchainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MemberId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -328,10 +363,21 @@ DeleteNodeOutcome ManagedBlockchainClient::DeleteNode(const DeleteNodeRequest& r
     return DeleteNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNode", "Required field: NetworkId, must not be empty");
+    return DeleteNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.NodeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteNode", "Required field: NodeId, is not set");
     return DeleteNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [NodeId]", false));
+  }
+  if (request.GetNodeId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNode", "Required field: NodeId, must not be empty");
+    return DeleteNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
+        ManagedBlockchainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NodeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -352,6 +398,12 @@ GetAccessorOutcome ManagedBlockchainClient::GetAccessor(const GetAccessorRequest
     return GetAccessorOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccessorId]", false));
   }
+  if (request.GetAccessorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAccessor", "Required field: AccessorId, must not be empty");
+    return GetAccessorOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [AccessorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -369,10 +421,21 @@ GetMemberOutcome ManagedBlockchainClient::GetMember(const GetMemberRequest& requ
     return GetMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMember", "Required field: NetworkId, must not be empty");
+    return GetMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.MemberIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMember", "Required field: MemberId, is not set");
     return GetMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MemberId]", false));
+  }
+  if (request.GetMemberId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMember", "Required field: MemberId, must not be empty");
+    return GetMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
+        ManagedBlockchainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MemberId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -393,6 +456,12 @@ GetNetworkOutcome ManagedBlockchainClient::GetNetwork(const GetNetworkRequest& r
     return GetNetworkOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNetwork", "Required field: NetworkId, must not be empty");
+    return GetNetworkOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -410,10 +479,21 @@ GetNodeOutcome ManagedBlockchainClient::GetNode(const GetNodeRequest& request) c
     return GetNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNode", "Required field: NetworkId, must not be empty");
+    return GetNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.NodeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetNode", "Required field: NodeId, is not set");
     return GetNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [NodeId]", false));
+  }
+  if (request.GetNodeId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNode", "Required field: NodeId, must not be empty");
+    return GetNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
+        ManagedBlockchainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NodeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -434,10 +514,22 @@ GetProposalOutcome ManagedBlockchainClient::GetProposal(const GetProposalRequest
     return GetProposalOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProposal", "Required field: NetworkId, must not be empty");
+    return GetProposalOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.ProposalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProposal", "Required field: ProposalId, is not set");
     return GetProposalOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProposalId]", false));
+  }
+  if (request.GetProposalId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProposal", "Required field: ProposalId, must not be empty");
+    return GetProposalOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ProposalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -479,6 +571,12 @@ ListMembersOutcome ManagedBlockchainClient::ListMembers(const ListMembersRequest
     return ListMembersOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMembers", "Required field: NetworkId, must not be empty");
+    return ListMembersOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -507,6 +605,12 @@ ListNodesOutcome ManagedBlockchainClient::ListNodes(const ListNodesRequest& requ
     return ListNodesOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNodes", "Required field: NetworkId, must not be empty");
+    return ListNodesOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -525,10 +629,22 @@ ListProposalVotesOutcome ManagedBlockchainClient::ListProposalVotes(const ListPr
     return ListProposalVotesOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProposalVotes", "Required field: NetworkId, must not be empty");
+    return ListProposalVotesOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.ProposalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListProposalVotes", "Required field: ProposalId, is not set");
     return ListProposalVotesOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProposalId]", false));
+  }
+  if (request.GetProposalId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProposalVotes", "Required field: ProposalId, must not be empty");
+    return ListProposalVotesOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [ProposalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -551,6 +667,12 @@ ListProposalsOutcome ManagedBlockchainClient::ListProposals(const ListProposalsR
     return ListProposalsOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProposals", "Required field: NetworkId, must not be empty");
+    return ListProposalsOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [NetworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -568,6 +690,12 @@ ListTagsForResourceOutcome ManagedBlockchainClient::ListTagsForResource(const Li
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -587,6 +715,12 @@ RejectInvitationOutcome ManagedBlockchainClient::RejectInvitation(const RejectIn
     return RejectInvitationOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InvitationId]", false));
   }
+  if (request.GetInvitationId().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectInvitation", "Required field: InvitationId, must not be empty");
+    return RejectInvitationOutcome(
+        Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [InvitationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -605,6 +739,12 @@ TagResourceOutcome ManagedBlockchainClient::TagResource(const TagResourceRequest
     return TagResourceOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -621,6 +761,12 @@ UntagResourceOutcome ManagedBlockchainClient::UntagResource(const UntagResourceR
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -644,10 +790,21 @@ UpdateMemberOutcome ManagedBlockchainClient::UpdateMember(const UpdateMemberRequ
     return UpdateMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMember", "Required field: NetworkId, must not be empty");
+    return UpdateMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.MemberIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateMember", "Required field: MemberId, is not set");
     return UpdateMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MemberId]", false));
+  }
+  if (request.GetMemberId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMember", "Required field: MemberId, must not be empty");
+    return UpdateMemberOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
+        ManagedBlockchainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MemberId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -668,10 +825,21 @@ UpdateNodeOutcome ManagedBlockchainClient::UpdateNode(const UpdateNodeRequest& r
     return UpdateNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNode", "Required field: NetworkId, must not be empty");
+    return UpdateNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.NodeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateNode", "Required field: NodeId, is not set");
     return UpdateNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [NodeId]", false));
+  }
+  if (request.GetNodeId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNode", "Required field: NodeId, must not be empty");
+    return UpdateNodeOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
+        ManagedBlockchainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NodeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -692,10 +860,22 @@ VoteOnProposalOutcome ManagedBlockchainClient::VoteOnProposal(const VoteOnPropos
     return VoteOnProposalOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkId]", false));
   }
+  if (request.GetNetworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("VoteOnProposal", "Required field: NetworkId, must not be empty");
+    return VoteOnProposalOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [NetworkId] must not be empty", false));
+  }
   if (!request.ProposalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("VoteOnProposal", "Required field: ProposalId, is not set");
     return VoteOnProposalOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(
         ManagedBlockchainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProposalId]", false));
+  }
+  if (request.GetProposalId().empty()) {
+    AWS_LOGSTREAM_ERROR("VoteOnProposal", "Required field: ProposalId, must not be empty");
+    return VoteOnProposalOutcome(Aws::Client::AWSError<ManagedBlockchainErrors>(ManagedBlockchainErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [ProposalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

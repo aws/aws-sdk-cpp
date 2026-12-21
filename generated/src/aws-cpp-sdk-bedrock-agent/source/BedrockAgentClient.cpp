@@ -256,10 +256,20 @@ AssociateAgentCollaboratorOutcome BedrockAgentClient::AssociateAgentCollaborator
     return AssociateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateAgentCollaborator", "Required field: AgentId, must not be empty");
+    return AssociateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateAgentCollaborator", "Required field: AgentVersion, is not set");
     return AssociateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentVersion]", false));
+  }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateAgentCollaborator", "Required field: AgentVersion, must not be empty");
+    return AssociateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -282,10 +292,20 @@ AssociateAgentKnowledgeBaseOutcome BedrockAgentClient::AssociateAgentKnowledgeBa
     return AssociateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateAgentKnowledgeBase", "Required field: AgentId, must not be empty");
+    return AssociateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateAgentKnowledgeBase", "Required field: AgentVersion, is not set");
     return AssociateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentVersion]", false));
+  }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateAgentKnowledgeBase", "Required field: AgentVersion, must not be empty");
+    return AssociateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -313,10 +333,20 @@ CreateAgentActionGroupOutcome BedrockAgentClient::CreateAgentActionGroup(const C
     return CreateAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAgentActionGroup", "Required field: AgentId, must not be empty");
+    return CreateAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAgentActionGroup", "Required field: AgentVersion, is not set");
     return CreateAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentVersion]", false));
+  }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAgentActionGroup", "Required field: AgentVersion, must not be empty");
+    return CreateAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -338,6 +368,11 @@ CreateAgentAliasOutcome BedrockAgentClient::CreateAgentAlias(const CreateAgentAl
     return CreateAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAgentAlias", "Required field: AgentId, must not be empty");
+    return CreateAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -355,6 +390,12 @@ CreateDataSourceOutcome BedrockAgentClient::CreateDataSource(const CreateDataSou
     AWS_LOGSTREAM_ERROR("CreateDataSource", "Required field: KnowledgeBaseId, is not set");
     return CreateDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataSource", "Required field: KnowledgeBaseId, must not be empty");
+    return CreateDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -380,6 +421,12 @@ CreateFlowAliasOutcome BedrockAgentClient::CreateFlowAlias(const CreateFlowAlias
     return CreateFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [FlowIdentifier]", false));
   }
+  if (request.GetFlowIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFlowAlias", "Required field: FlowIdentifier, must not be empty");
+    return CreateFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [FlowIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -397,6 +444,12 @@ CreateFlowVersionOutcome BedrockAgentClient::CreateFlowVersion(const CreateFlowV
     AWS_LOGSTREAM_ERROR("CreateFlowVersion", "Required field: FlowIdentifier, is not set");
     return CreateFlowVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [FlowIdentifier]", false));
+  }
+  if (request.GetFlowIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFlowVersion", "Required field: FlowIdentifier, must not be empty");
+    return CreateFlowVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [FlowIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -429,6 +482,12 @@ CreatePromptVersionOutcome BedrockAgentClient::CreatePromptVersion(const CreateP
     return CreatePromptVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [PromptIdentifier]", false));
   }
+  if (request.GetPromptIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePromptVersion", "Required field: PromptIdentifier, must not be empty");
+    return CreatePromptVersionOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [PromptIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -455,6 +514,12 @@ CreateRetrievalInstructionVersionOutcome BedrockAgentClient::CreateRetrievalInst
     return CreateRetrievalInstructionVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RetrievalInstructionId]", false));
   }
+  if (request.GetRetrievalInstructionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRetrievalInstructionVersion", "Required field: RetrievalInstructionId, must not be empty");
+    return CreateRetrievalInstructionVersionOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [RetrievalInstructionId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -472,6 +537,12 @@ CreateVpcConfigurationOutcome BedrockAgentClient::CreateVpcConfiguration(const C
     AWS_LOGSTREAM_ERROR("CreateVpcConfiguration", "Required field: KnowledgeBaseId, is not set");
     return CreateVpcConfigurationOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateVpcConfiguration", "Required field: KnowledgeBaseId, must not be empty");
+    return CreateVpcConfigurationOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -491,6 +562,11 @@ DeleteAgentOutcome BedrockAgentClient::DeleteAgent(const DeleteAgentRequest& req
     return DeleteAgentOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgent", "Required field: AgentId, must not be empty");
+    return DeleteAgentOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -507,15 +583,30 @@ DeleteAgentActionGroupOutcome BedrockAgentClient::DeleteAgentActionGroup(const D
     return DeleteAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentActionGroup", "Required field: AgentId, must not be empty");
+    return DeleteAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAgentActionGroup", "Required field: AgentVersion, is not set");
     return DeleteAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentVersion]", false));
   }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentActionGroup", "Required field: AgentVersion, must not be empty");
+    return DeleteAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
+  }
   if (!request.ActionGroupIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAgentActionGroup", "Required field: ActionGroupId, is not set");
     return DeleteAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ActionGroupId]", false));
+  }
+  if (request.GetActionGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentActionGroup", "Required field: ActionGroupId, must not be empty");
+    return DeleteAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ActionGroupId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -538,10 +629,20 @@ DeleteAgentAliasOutcome BedrockAgentClient::DeleteAgentAlias(const DeleteAgentAl
     return DeleteAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentAlias", "Required field: AgentId, must not be empty");
+    return DeleteAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentAliasIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAgentAlias", "Required field: AgentAliasId, is not set");
     return DeleteAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AgentAliasId]", false));
+  }
+  if (request.GetAgentAliasId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentAlias", "Required field: AgentAliasId, must not be empty");
+    return DeleteAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentAliasId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -562,10 +663,20 @@ DeleteAgentVersionOutcome BedrockAgentClient::DeleteAgentVersion(const DeleteAge
     return DeleteAgentVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentVersion", "Required field: AgentId, must not be empty");
+    return DeleteAgentVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAgentVersion", "Required field: AgentVersion, is not set");
     return DeleteAgentVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AgentVersion]", false));
+  }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentVersion", "Required field: AgentVersion, must not be empty");
+    return DeleteAgentVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -586,10 +697,21 @@ DeleteDataSourceOutcome BedrockAgentClient::DeleteDataSource(const DeleteDataSou
     return DeleteDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: DataSourceId, is not set");
     return DeleteDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DataSourceId]", false));
+  }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: DataSourceId, must not be empty");
+    return DeleteDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -610,6 +732,12 @@ DeleteFlowOutcome BedrockAgentClient::DeleteFlow(const DeleteFlowRequest& reques
     return DeleteFlowOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [FlowIdentifier]", false));
   }
+  if (request.GetFlowIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFlow", "Required field: FlowIdentifier, must not be empty");
+    return DeleteFlowOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                       "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [FlowIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -626,10 +754,22 @@ DeleteFlowAliasOutcome BedrockAgentClient::DeleteFlowAlias(const DeleteFlowAlias
     return DeleteFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [FlowIdentifier]", false));
   }
+  if (request.GetFlowIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFlowAlias", "Required field: FlowIdentifier, must not be empty");
+    return DeleteFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [FlowIdentifier] must not be empty", false));
+  }
   if (!request.AliasIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteFlowAlias", "Required field: AliasIdentifier, is not set");
     return DeleteFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AliasIdentifier]", false));
+  }
+  if (request.GetAliasIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFlowAlias", "Required field: AliasIdentifier, must not be empty");
+    return DeleteFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [AliasIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -650,10 +790,21 @@ DeleteFlowVersionOutcome BedrockAgentClient::DeleteFlowVersion(const DeleteFlowV
     return DeleteFlowVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [FlowIdentifier]", false));
   }
+  if (request.GetFlowIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFlowVersion", "Required field: FlowIdentifier, must not be empty");
+    return DeleteFlowVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [FlowIdentifier] must not be empty", false));
+  }
   if (!request.FlowVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteFlowVersion", "Required field: FlowVersion, is not set");
     return DeleteFlowVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [FlowVersion]", false));
+  }
+  if (request.GetFlowVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFlowVersion", "Required field: FlowVersion, must not be empty");
+    return DeleteFlowVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowVersion] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -674,6 +825,12 @@ DeleteKnowledgeBaseOutcome BedrockAgentClient::DeleteKnowledgeBase(const DeleteK
     return DeleteKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKnowledgeBase", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteKnowledgeBaseOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -692,10 +849,21 @@ DeleteKnowledgeBaseDocumentsOutcome BedrockAgentClient::DeleteKnowledgeBaseDocum
     return DeleteKnowledgeBaseDocumentsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKnowledgeBaseDocuments", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteKnowledgeBaseDocumentsOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteKnowledgeBaseDocuments", "Required field: DataSourceId, is not set");
     return DeleteKnowledgeBaseDocumentsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataSourceId]", false));
+  }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKnowledgeBaseDocuments", "Required field: DataSourceId, must not be empty");
+    return DeleteKnowledgeBaseDocumentsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -717,6 +885,12 @@ DeletePromptOutcome BedrockAgentClient::DeletePrompt(const DeletePromptRequest& 
     return DeletePromptOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [PromptIdentifier]", false));
   }
+  if (request.GetPromptIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePrompt", "Required field: PromptIdentifier, must not be empty");
+    return DeletePromptOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [PromptIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -732,6 +906,11 @@ DeleteResourcePolicyOutcome BedrockAgentClient::DeleteResourcePolicy(const Delet
     AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: ResourceArn, is not set");
     return DeleteResourcePolicyOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return DeleteResourcePolicyOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -750,6 +929,12 @@ DeleteRetrievalInstructionOutcome BedrockAgentClient::DeleteRetrievalInstruction
     return DeleteRetrievalInstructionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RetrievalInstructionId]", false));
   }
+  if (request.GetRetrievalInstructionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRetrievalInstruction", "Required field: RetrievalInstructionId, must not be empty");
+    return DeleteRetrievalInstructionOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [RetrievalInstructionId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -767,10 +952,22 @@ DeleteVpcConfigurationOutcome BedrockAgentClient::DeleteVpcConfiguration(const D
     return DeleteVpcConfigurationOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVpcConfiguration", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteVpcConfigurationOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.VpcConfigurationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteVpcConfiguration", "Required field: VpcConfigurationId, is not set");
     return DeleteVpcConfigurationOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VpcConfigurationId]", false));
+  }
+  if (request.GetVpcConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVpcConfiguration", "Required field: VpcConfigurationId, must not be empty");
+    return DeleteVpcConfigurationOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [VpcConfigurationId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -792,15 +989,31 @@ DisassociateAgentCollaboratorOutcome BedrockAgentClient::DisassociateAgentCollab
     return DisassociateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateAgentCollaborator", "Required field: AgentId, must not be empty");
+    return DisassociateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateAgentCollaborator", "Required field: AgentVersion, is not set");
     return DisassociateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentVersion]", false));
   }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateAgentCollaborator", "Required field: AgentVersion, must not be empty");
+    return DisassociateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
+  }
   if (!request.CollaboratorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateAgentCollaborator", "Required field: CollaboratorId, is not set");
     return DisassociateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaboratorId]", false));
+  }
+  if (request.GetCollaboratorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateAgentCollaborator", "Required field: CollaboratorId, must not be empty");
+    return DisassociateAgentCollaboratorOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CollaboratorId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -824,15 +1037,31 @@ DisassociateAgentKnowledgeBaseOutcome BedrockAgentClient::DisassociateAgentKnowl
     return DisassociateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateAgentKnowledgeBase", "Required field: AgentId, must not be empty");
+    return DisassociateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateAgentKnowledgeBase", "Required field: AgentVersion, is not set");
     return DisassociateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentVersion]", false));
   }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateAgentKnowledgeBase", "Required field: AgentVersion, must not be empty");
+    return DisassociateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateAgentKnowledgeBase", "Required field: KnowledgeBaseId, is not set");
     return DisassociateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateAgentKnowledgeBase", "Required field: KnowledgeBaseId, must not be empty");
+    return DisassociateAgentKnowledgeBaseOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -855,6 +1084,11 @@ GetAgentOutcome BedrockAgentClient::GetAgent(const GetAgentRequest& request) con
     return GetAgentOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgent", "Required field: AgentId, must not be empty");
+    return GetAgentOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AgentId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -871,15 +1105,30 @@ GetAgentActionGroupOutcome BedrockAgentClient::GetAgentActionGroup(const GetAgen
     return GetAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentActionGroup", "Required field: AgentId, must not be empty");
+    return GetAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentActionGroup", "Required field: AgentVersion, is not set");
     return GetAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AgentVersion]", false));
   }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentActionGroup", "Required field: AgentVersion, must not be empty");
+    return GetAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
+  }
   if (!request.ActionGroupIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentActionGroup", "Required field: ActionGroupId, is not set");
     return GetAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ActionGroupId]", false));
+  }
+  if (request.GetActionGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentActionGroup", "Required field: ActionGroupId, must not be empty");
+    return GetAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ActionGroupId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -902,10 +1151,20 @@ GetAgentAliasOutcome BedrockAgentClient::GetAgentAlias(const GetAgentAliasReques
     return GetAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentAlias", "Required field: AgentId, must not be empty");
+    return GetAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentAliasIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentAlias", "Required field: AgentAliasId, is not set");
     return GetAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AgentAliasId]", false));
+  }
+  if (request.GetAgentAliasId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentAlias", "Required field: AgentAliasId, must not be empty");
+    return GetAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentAliasId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -925,15 +1184,31 @@ GetAgentCollaboratorOutcome BedrockAgentClient::GetAgentCollaborator(const GetAg
     return GetAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentCollaborator", "Required field: AgentId, must not be empty");
+    return GetAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentCollaborator", "Required field: AgentVersion, is not set");
     return GetAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AgentVersion]", false));
   }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentCollaborator", "Required field: AgentVersion, must not be empty");
+    return GetAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
+  }
   if (!request.CollaboratorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentCollaborator", "Required field: CollaboratorId, is not set");
     return GetAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [CollaboratorId]", false));
+  }
+  if (request.GetCollaboratorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentCollaborator", "Required field: CollaboratorId, must not be empty");
+    return GetAgentCollaboratorOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CollaboratorId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -956,15 +1231,31 @@ GetAgentKnowledgeBaseOutcome BedrockAgentClient::GetAgentKnowledgeBase(const Get
     return GetAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentKnowledgeBase", "Required field: AgentId, must not be empty");
+    return GetAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentKnowledgeBase", "Required field: AgentVersion, is not set");
     return GetAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentVersion]", false));
   }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentKnowledgeBase", "Required field: AgentVersion, must not be empty");
+    return GetAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentKnowledgeBase", "Required field: KnowledgeBaseId, is not set");
     return GetAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentKnowledgeBase", "Required field: KnowledgeBaseId, must not be empty");
+    return GetAgentKnowledgeBaseOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -987,10 +1278,20 @@ GetAgentVersionOutcome BedrockAgentClient::GetAgentVersion(const GetAgentVersion
     return GetAgentVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentVersion", "Required field: AgentId, must not be empty");
+    return GetAgentVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentVersion", "Required field: AgentVersion, is not set");
     return GetAgentVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AgentVersion]", false));
+  }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentVersion", "Required field: AgentVersion, must not be empty");
+    return GetAgentVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1011,10 +1312,21 @@ GetDataSourceOutcome BedrockAgentClient::GetDataSource(const GetDataSourceReques
     return GetDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: KnowledgeBaseId, must not be empty");
+    return GetDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: DataSourceId, is not set");
     return GetDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DataSourceId]", false));
+  }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: DataSourceId, must not be empty");
+    return GetDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1034,6 +1346,11 @@ GetFlowOutcome BedrockAgentClient::GetFlow(const GetFlowRequest& request) const 
     return GetFlowOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FlowIdentifier]", false));
   }
+  if (request.GetFlowIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFlow", "Required field: FlowIdentifier, must not be empty");
+    return GetFlowOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FlowIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1050,10 +1367,22 @@ GetFlowAliasOutcome BedrockAgentClient::GetFlowAlias(const GetFlowAliasRequest& 
     return GetFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [FlowIdentifier]", false));
   }
+  if (request.GetFlowIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFlowAlias", "Required field: FlowIdentifier, must not be empty");
+    return GetFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [FlowIdentifier] must not be empty", false));
+  }
   if (!request.AliasIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetFlowAlias", "Required field: AliasIdentifier, is not set");
     return GetFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AliasIdentifier]", false));
+  }
+  if (request.GetAliasIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFlowAlias", "Required field: AliasIdentifier, must not be empty");
+    return GetFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [AliasIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1073,10 +1402,21 @@ GetFlowVersionOutcome BedrockAgentClient::GetFlowVersion(const GetFlowVersionReq
     return GetFlowVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [FlowIdentifier]", false));
   }
+  if (request.GetFlowIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFlowVersion", "Required field: FlowIdentifier, must not be empty");
+    return GetFlowVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [FlowIdentifier] must not be empty", false));
+  }
   if (!request.FlowVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetFlowVersion", "Required field: FlowVersion, is not set");
     return GetFlowVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [FlowVersion]", false));
+  }
+  if (request.GetFlowVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFlowVersion", "Required field: FlowVersion, must not be empty");
+    return GetFlowVersionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowVersion] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1096,15 +1436,32 @@ GetIngestionJobOutcome BedrockAgentClient::GetIngestionJob(const GetIngestionJob
     return GetIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionJob", "Required field: KnowledgeBaseId, must not be empty");
+    return GetIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIngestionJob", "Required field: DataSourceId, is not set");
     return GetIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DataSourceId]", false));
   }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionJob", "Required field: DataSourceId, must not be empty");
+    return GetIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
+  }
   if (!request.IngestionJobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIngestionJob", "Required field: IngestionJobId, is not set");
     return GetIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [IngestionJobId]", false));
+  }
+  if (request.GetIngestionJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionJob", "Required field: IngestionJobId, must not be empty");
+    return GetIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [IngestionJobId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1127,6 +1484,12 @@ GetKnowledgeBaseOutcome BedrockAgentClient::GetKnowledgeBase(const GetKnowledgeB
     return GetKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetKnowledgeBase", "Required field: KnowledgeBaseId, must not be empty");
+    return GetKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1144,10 +1507,21 @@ GetKnowledgeBaseDocumentsOutcome BedrockAgentClient::GetKnowledgeBaseDocuments(c
     return GetKnowledgeBaseDocumentsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetKnowledgeBaseDocuments", "Required field: KnowledgeBaseId, must not be empty");
+    return GetKnowledgeBaseDocumentsOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetKnowledgeBaseDocuments", "Required field: DataSourceId, is not set");
     return GetKnowledgeBaseDocumentsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataSourceId]", false));
+  }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetKnowledgeBaseDocuments", "Required field: DataSourceId, must not be empty");
+    return GetKnowledgeBaseDocumentsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1169,6 +1543,12 @@ GetPromptOutcome BedrockAgentClient::GetPrompt(const GetPromptRequest& request) 
     return GetPromptOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [PromptIdentifier]", false));
   }
+  if (request.GetPromptIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPrompt", "Required field: PromptIdentifier, must not be empty");
+    return GetPromptOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                      "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [PromptIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1184,6 +1564,11 @@ GetResourcePolicyOutcome BedrockAgentClient::GetResourcePolicy(const GetResource
     AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: ResourceArn, is not set");
     return GetResourcePolicyOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return GetResourcePolicyOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1202,6 +1587,12 @@ GetRetrievalInstructionOutcome BedrockAgentClient::GetRetrievalInstruction(const
     return GetRetrievalInstructionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RetrievalInstructionId]", false));
   }
+  if (request.GetRetrievalInstructionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRetrievalInstruction", "Required field: RetrievalInstructionId, must not be empty");
+    return GetRetrievalInstructionOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [RetrievalInstructionId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1219,10 +1610,22 @@ GetVpcConfigurationOutcome BedrockAgentClient::GetVpcConfiguration(const GetVpcC
     return GetVpcConfigurationOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVpcConfiguration", "Required field: KnowledgeBaseId, must not be empty");
+    return GetVpcConfigurationOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.VpcConfigurationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetVpcConfiguration", "Required field: VpcConfigurationId, is not set");
     return GetVpcConfigurationOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [VpcConfigurationId]", false));
+  }
+  if (request.GetVpcConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVpcConfiguration", "Required field: VpcConfigurationId, must not be empty");
+    return GetVpcConfigurationOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [VpcConfigurationId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1244,10 +1647,21 @@ IngestKnowledgeBaseDocumentsOutcome BedrockAgentClient::IngestKnowledgeBaseDocum
     return IngestKnowledgeBaseDocumentsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("IngestKnowledgeBaseDocuments", "Required field: KnowledgeBaseId, must not be empty");
+    return IngestKnowledgeBaseDocumentsOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("IngestKnowledgeBaseDocuments", "Required field: DataSourceId, is not set");
     return IngestKnowledgeBaseDocumentsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataSourceId]", false));
+  }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("IngestKnowledgeBaseDocuments", "Required field: DataSourceId, must not be empty");
+    return IngestKnowledgeBaseDocumentsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1269,10 +1683,20 @@ ListAgentActionGroupsOutcome BedrockAgentClient::ListAgentActionGroups(const Lis
     return ListAgentActionGroupsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAgentActionGroups", "Required field: AgentId, must not be empty");
+    return ListAgentActionGroupsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAgentActionGroups", "Required field: AgentVersion, is not set");
     return ListAgentActionGroupsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentVersion]", false));
+  }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAgentActionGroups", "Required field: AgentVersion, must not be empty");
+    return ListAgentActionGroupsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1294,6 +1718,11 @@ ListAgentAliasesOutcome BedrockAgentClient::ListAgentAliases(const ListAgentAlia
     return ListAgentAliasesOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAgentAliases", "Required field: AgentId, must not be empty");
+    return ListAgentAliasesOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1312,10 +1741,20 @@ ListAgentCollaboratorsOutcome BedrockAgentClient::ListAgentCollaborators(const L
     return ListAgentCollaboratorsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAgentCollaborators", "Required field: AgentId, must not be empty");
+    return ListAgentCollaboratorsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAgentCollaborators", "Required field: AgentVersion, is not set");
     return ListAgentCollaboratorsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentVersion]", false));
+  }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAgentCollaborators", "Required field: AgentVersion, must not be empty");
+    return ListAgentCollaboratorsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1337,10 +1776,20 @@ ListAgentKnowledgeBasesOutcome BedrockAgentClient::ListAgentKnowledgeBases(const
     return ListAgentKnowledgeBasesOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAgentKnowledgeBases", "Required field: AgentId, must not be empty");
+    return ListAgentKnowledgeBasesOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAgentKnowledgeBases", "Required field: AgentVersion, is not set");
     return ListAgentKnowledgeBasesOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentVersion]", false));
+  }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAgentKnowledgeBases", "Required field: AgentVersion, must not be empty");
+    return ListAgentKnowledgeBasesOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1361,6 +1810,11 @@ ListAgentVersionsOutcome BedrockAgentClient::ListAgentVersions(const ListAgentVe
     AWS_LOGSTREAM_ERROR("ListAgentVersions", "Required field: AgentId, is not set");
     return ListAgentVersionsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AgentId]", false));
+  }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAgentVersions", "Required field: AgentId, must not be empty");
+    return ListAgentVersionsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1386,6 +1840,12 @@ ListDataSourcesOutcome BedrockAgentClient::ListDataSources(const ListDataSources
     return ListDataSourcesOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSources", "Required field: KnowledgeBaseId, must not be empty");
+    return ListDataSourcesOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1404,6 +1864,12 @@ ListFlowAliasesOutcome BedrockAgentClient::ListFlowAliases(const ListFlowAliases
     return ListFlowAliasesOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [FlowIdentifier]", false));
   }
+  if (request.GetFlowIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFlowAliases", "Required field: FlowIdentifier, must not be empty");
+    return ListFlowAliasesOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [FlowIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1421,6 +1887,12 @@ ListFlowVersionsOutcome BedrockAgentClient::ListFlowVersions(const ListFlowVersi
     AWS_LOGSTREAM_ERROR("ListFlowVersions", "Required field: FlowIdentifier, is not set");
     return ListFlowVersionsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FlowIdentifier]", false));
+  }
+  if (request.GetFlowIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFlowVersions", "Required field: FlowIdentifier, must not be empty");
+    return ListFlowVersionsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [FlowIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1446,10 +1918,21 @@ ListIngestionJobsOutcome BedrockAgentClient::ListIngestionJobs(const ListIngesti
     return ListIngestionJobsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIngestionJobs", "Required field: KnowledgeBaseId, must not be empty");
+    return ListIngestionJobsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListIngestionJobs", "Required field: DataSourceId, is not set");
     return ListIngestionJobsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DataSourceId]", false));
+  }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIngestionJobs", "Required field: DataSourceId, must not be empty");
+    return ListIngestionJobsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1471,10 +1954,21 @@ ListKnowledgeBaseDocumentsOutcome BedrockAgentClient::ListKnowledgeBaseDocuments
     return ListKnowledgeBaseDocumentsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListKnowledgeBaseDocuments", "Required field: KnowledgeBaseId, must not be empty");
+    return ListKnowledgeBaseDocumentsOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListKnowledgeBaseDocuments", "Required field: DataSourceId, is not set");
     return ListKnowledgeBaseDocumentsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataSourceId]", false));
+  }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListKnowledgeBaseDocuments", "Required field: DataSourceId, must not be empty");
+    return ListKnowledgeBaseDocumentsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1510,6 +2004,12 @@ ListRetrievalInstructionVersionsOutcome BedrockAgentClient::ListRetrievalInstruc
     return ListRetrievalInstructionVersionsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RetrievalInstructionId]", false));
   }
+  if (request.GetRetrievalInstructionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRetrievalInstructionVersions", "Required field: RetrievalInstructionId, must not be empty");
+    return ListRetrievalInstructionVersionsOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [RetrievalInstructionId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1535,6 +2035,11 @@ ListTagsForResourceOutcome BedrockAgentClient::ListTagsForResource(const ListTag
     return ListTagsForResourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1551,6 +2056,12 @@ ListVpcConfigurationsOutcome BedrockAgentClient::ListVpcConfigurations(const Lis
     AWS_LOGSTREAM_ERROR("ListVpcConfigurations", "Required field: KnowledgeBaseId, is not set");
     return ListVpcConfigurationsOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVpcConfigurations", "Required field: KnowledgeBaseId, must not be empty");
+    return ListVpcConfigurationsOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1570,6 +2081,11 @@ PrepareAgentOutcome BedrockAgentClient::PrepareAgent(const PrepareAgentRequest& 
     return PrepareAgentOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("PrepareAgent", "Required field: AgentId, must not be empty");
+    return PrepareAgentOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1586,6 +2102,12 @@ PrepareFlowOutcome BedrockAgentClient::PrepareFlow(const PrepareFlowRequest& req
     return PrepareFlowOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [FlowIdentifier]", false));
   }
+  if (request.GetFlowIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PrepareFlow", "Required field: FlowIdentifier, must not be empty");
+    return PrepareFlowOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                        "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [FlowIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1601,6 +2123,11 @@ PutResourcePolicyOutcome BedrockAgentClient::PutResourcePolicy(const PutResource
     AWS_LOGSTREAM_ERROR("PutResourcePolicy", "Required field: ResourceArn, is not set");
     return PutResourcePolicyOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return PutResourcePolicyOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1619,10 +2146,21 @@ StartIngestionJobOutcome BedrockAgentClient::StartIngestionJob(const StartIngest
     return StartIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartIngestionJob", "Required field: KnowledgeBaseId, must not be empty");
+    return StartIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartIngestionJob", "Required field: DataSourceId, is not set");
     return StartIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DataSourceId]", false));
+  }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartIngestionJob", "Required field: DataSourceId, must not be empty");
+    return StartIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1644,15 +2182,32 @@ StopIngestionJobOutcome BedrockAgentClient::StopIngestionJob(const StopIngestion
     return StopIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopIngestionJob", "Required field: KnowledgeBaseId, must not be empty");
+    return StopIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopIngestionJob", "Required field: DataSourceId, is not set");
     return StopIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DataSourceId]", false));
   }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopIngestionJob", "Required field: DataSourceId, must not be empty");
+    return StopIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
+  }
   if (!request.IngestionJobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopIngestionJob", "Required field: IngestionJobId, is not set");
     return StopIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [IngestionJobId]", false));
+  }
+  if (request.GetIngestionJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopIngestionJob", "Required field: IngestionJobId, must not be empty");
+    return StopIngestionJobOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [IngestionJobId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1676,6 +2231,11 @@ TagResourceOutcome BedrockAgentClient::TagResource(const TagResourceRequest& req
     return TagResourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1691,6 +2251,11 @@ UntagResourceOutcome BedrockAgentClient::UntagResource(const UntagResourceReques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1713,6 +2278,11 @@ UpdateAgentOutcome BedrockAgentClient::UpdateAgent(const UpdateAgentRequest& req
     return UpdateAgentOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgent", "Required field: AgentId, must not be empty");
+    return UpdateAgentOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1729,15 +2299,30 @@ UpdateAgentActionGroupOutcome BedrockAgentClient::UpdateAgentActionGroup(const U
     return UpdateAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentActionGroup", "Required field: AgentId, must not be empty");
+    return UpdateAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAgentActionGroup", "Required field: AgentVersion, is not set");
     return UpdateAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentVersion]", false));
   }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentActionGroup", "Required field: AgentVersion, must not be empty");
+    return UpdateAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
+  }
   if (!request.ActionGroupIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAgentActionGroup", "Required field: ActionGroupId, is not set");
     return UpdateAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ActionGroupId]", false));
+  }
+  if (request.GetActionGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentActionGroup", "Required field: ActionGroupId, must not be empty");
+    return UpdateAgentActionGroupOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ActionGroupId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1760,10 +2345,20 @@ UpdateAgentAliasOutcome BedrockAgentClient::UpdateAgentAlias(const UpdateAgentAl
     return UpdateAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentAlias", "Required field: AgentId, must not be empty");
+    return UpdateAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentAliasIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAgentAlias", "Required field: AgentAliasId, is not set");
     return UpdateAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AgentAliasId]", false));
+  }
+  if (request.GetAgentAliasId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentAlias", "Required field: AgentAliasId, must not be empty");
+    return UpdateAgentAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentAliasId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1784,15 +2379,31 @@ UpdateAgentCollaboratorOutcome BedrockAgentClient::UpdateAgentCollaborator(const
     return UpdateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentCollaborator", "Required field: AgentId, must not be empty");
+    return UpdateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAgentCollaborator", "Required field: AgentVersion, is not set");
     return UpdateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentVersion]", false));
   }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentCollaborator", "Required field: AgentVersion, must not be empty");
+    return UpdateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
+  }
   if (!request.CollaboratorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAgentCollaborator", "Required field: CollaboratorId, is not set");
     return UpdateAgentCollaboratorOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaboratorId]", false));
+  }
+  if (request.GetCollaboratorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentCollaborator", "Required field: CollaboratorId, must not be empty");
+    return UpdateAgentCollaboratorOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CollaboratorId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1815,15 +2426,31 @@ UpdateAgentKnowledgeBaseOutcome BedrockAgentClient::UpdateAgentKnowledgeBase(con
     return UpdateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentKnowledgeBase", "Required field: AgentId, must not be empty");
+    return UpdateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.AgentVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAgentKnowledgeBase", "Required field: AgentVersion, is not set");
     return UpdateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentVersion]", false));
   }
+  if (request.GetAgentVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentKnowledgeBase", "Required field: AgentVersion, must not be empty");
+    return UpdateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentVersion] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAgentKnowledgeBase", "Required field: KnowledgeBaseId, is not set");
     return UpdateAgentKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentKnowledgeBase", "Required field: KnowledgeBaseId, must not be empty");
+    return UpdateAgentKnowledgeBaseOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1846,10 +2473,21 @@ UpdateDataSourceOutcome BedrockAgentClient::UpdateDataSource(const UpdateDataSou
     return UpdateDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: KnowledgeBaseId, must not be empty");
+    return UpdateDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: DataSourceId, is not set");
     return UpdateDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DataSourceId]", false));
+  }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: DataSourceId, must not be empty");
+    return UpdateDataSourceOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
+        BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1870,6 +2508,12 @@ UpdateFlowOutcome BedrockAgentClient::UpdateFlow(const UpdateFlowRequest& reques
     return UpdateFlowOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [FlowIdentifier]", false));
   }
+  if (request.GetFlowIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFlow", "Required field: FlowIdentifier, must not be empty");
+    return UpdateFlowOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                       "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [FlowIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1886,10 +2530,22 @@ UpdateFlowAliasOutcome BedrockAgentClient::UpdateFlowAlias(const UpdateFlowAlias
     return UpdateFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [FlowIdentifier]", false));
   }
+  if (request.GetFlowIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFlowAlias", "Required field: FlowIdentifier, must not be empty");
+    return UpdateFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [FlowIdentifier] must not be empty", false));
+  }
   if (!request.AliasIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateFlowAlias", "Required field: AliasIdentifier, is not set");
     return UpdateFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AliasIdentifier]", false));
+  }
+  if (request.GetAliasIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFlowAlias", "Required field: AliasIdentifier, must not be empty");
+    return UpdateFlowAliasOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [AliasIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1910,6 +2566,12 @@ UpdateKnowledgeBaseOutcome BedrockAgentClient::UpdateKnowledgeBase(const UpdateK
     return UpdateKnowledgeBaseOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateKnowledgeBase", "Required field: KnowledgeBaseId, must not be empty");
+    return UpdateKnowledgeBaseOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1927,6 +2589,12 @@ UpdatePromptOutcome BedrockAgentClient::UpdatePrompt(const UpdatePromptRequest& 
     return UpdatePromptOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [PromptIdentifier]", false));
   }
+  if (request.GetPromptIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePrompt", "Required field: PromptIdentifier, must not be empty");
+    return UpdatePromptOutcome(Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [PromptIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1942,6 +2610,12 @@ UpdateRetrievalInstructionOutcome BedrockAgentClient::UpdateRetrievalInstruction
     AWS_LOGSTREAM_ERROR("UpdateRetrievalInstruction", "Required field: RetrievalInstructionId, is not set");
     return UpdateRetrievalInstructionOutcome(Aws::Client::AWSError<BedrockAgentErrors>(
         BedrockAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RetrievalInstructionId]", false));
+  }
+  if (request.GetRetrievalInstructionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRetrievalInstruction", "Required field: RetrievalInstructionId, must not be empty");
+    return UpdateRetrievalInstructionOutcome(
+        Aws::Client::AWSError<BedrockAgentErrors>(BedrockAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [RetrievalInstructionId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(

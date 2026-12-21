@@ -205,10 +205,20 @@ AssociateAttributeGroupOutcome AppRegistryClient::AssociateAttributeGroup(const 
     return AssociateAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(
         AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Application]", false));
   }
+  if (request.GetApplication().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateAttributeGroup", "Required field: Application, must not be empty");
+    return AssociateAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Application] must not be empty", false));
+  }
   if (!request.AttributeGroupHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateAttributeGroup", "Required field: AttributeGroup, is not set");
     return AssociateAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(
         AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttributeGroup]", false));
+  }
+  if (request.GetAttributeGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateAttributeGroup", "Required field: AttributeGroup, must not be empty");
+    return AssociateAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AttributeGroup] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -230,6 +240,11 @@ AssociateResourceOutcome AppRegistryClient::AssociateResource(const AssociateRes
     return AssociateResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Application]", false));
   }
+  if (request.GetApplication().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateResource", "Required field: Application, must not be empty");
+    return AssociateResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Application] must not be empty", false));
+  }
   if (!request.ResourceTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateResource", "Required field: ResourceType, is not set");
     return AssociateResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -239,6 +254,11 @@ AssociateResourceOutcome AppRegistryClient::AssociateResource(const AssociateRes
     AWS_LOGSTREAM_ERROR("AssociateResource", "Required field: Resource, is not set");
     return AssociateResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Resource]", false));
+  }
+  if (request.GetResource().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateResource", "Required field: Resource, must not be empty");
+    return AssociateResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Resource] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -283,6 +303,11 @@ DeleteApplicationOutcome AppRegistryClient::DeleteApplication(const DeleteApplic
     return DeleteApplicationOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Application]", false));
   }
+  if (request.GetApplication().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: Application, must not be empty");
+    return DeleteApplicationOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Application] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -300,6 +325,11 @@ DeleteAttributeGroupOutcome AppRegistryClient::DeleteAttributeGroup(const Delete
     AWS_LOGSTREAM_ERROR("DeleteAttributeGroup", "Required field: AttributeGroup, is not set");
     return DeleteAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AttributeGroup]", false));
+  }
+  if (request.GetAttributeGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAttributeGroup", "Required field: AttributeGroup, must not be empty");
+    return DeleteAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AttributeGroup] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -319,10 +349,20 @@ DisassociateAttributeGroupOutcome AppRegistryClient::DisassociateAttributeGroup(
     return DisassociateAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(
         AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Application]", false));
   }
+  if (request.GetApplication().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateAttributeGroup", "Required field: Application, must not be empty");
+    return DisassociateAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Application] must not be empty", false));
+  }
   if (!request.AttributeGroupHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateAttributeGroup", "Required field: AttributeGroup, is not set");
     return DisassociateAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(
         AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttributeGroup]", false));
+  }
+  if (request.GetAttributeGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateAttributeGroup", "Required field: AttributeGroup, must not be empty");
+    return DisassociateAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AttributeGroup] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -344,6 +384,11 @@ DisassociateResourceOutcome AppRegistryClient::DisassociateResource(const Disass
     return DisassociateResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Application]", false));
   }
+  if (request.GetApplication().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateResource", "Required field: Application, must not be empty");
+    return DisassociateResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Application] must not be empty", false));
+  }
   if (!request.ResourceTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateResource", "Required field: ResourceType, is not set");
     return DisassociateResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -353,6 +398,11 @@ DisassociateResourceOutcome AppRegistryClient::DisassociateResource(const Disass
     AWS_LOGSTREAM_ERROR("DisassociateResource", "Required field: Resource, is not set");
     return DisassociateResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Resource]", false));
+  }
+  if (request.GetResource().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateResource", "Required field: Resource, must not be empty");
+    return DisassociateResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Resource] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -375,6 +425,11 @@ GetApplicationOutcome AppRegistryClient::GetApplication(const GetApplicationRequ
     return GetApplicationOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Application]", false));
   }
+  if (request.GetApplication().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplication", "Required field: Application, must not be empty");
+    return GetApplicationOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Application] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -392,6 +447,11 @@ GetAssociatedResourceOutcome AppRegistryClient::GetAssociatedResource(const GetA
     return GetAssociatedResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Application]", false));
   }
+  if (request.GetApplication().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssociatedResource", "Required field: Application, must not be empty");
+    return GetAssociatedResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Application] must not be empty", false));
+  }
   if (!request.ResourceTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAssociatedResource", "Required field: ResourceType, is not set");
     return GetAssociatedResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -401,6 +461,11 @@ GetAssociatedResourceOutcome AppRegistryClient::GetAssociatedResource(const GetA
     AWS_LOGSTREAM_ERROR("GetAssociatedResource", "Required field: Resource, is not set");
     return GetAssociatedResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Resource]", false));
+  }
+  if (request.GetResource().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssociatedResource", "Required field: Resource, must not be empty");
+    return GetAssociatedResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Resource] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -422,6 +487,11 @@ GetAttributeGroupOutcome AppRegistryClient::GetAttributeGroup(const GetAttribute
     AWS_LOGSTREAM_ERROR("GetAttributeGroup", "Required field: AttributeGroup, is not set");
     return GetAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AttributeGroup]", false));
+  }
+  if (request.GetAttributeGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAttributeGroup", "Required field: AttributeGroup, must not be empty");
+    return GetAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AttributeGroup] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -464,6 +534,11 @@ ListAssociatedAttributeGroupsOutcome AppRegistryClient::ListAssociatedAttributeG
     return ListAssociatedAttributeGroupsOutcome(Aws::Client::AWSError<AppRegistryErrors>(
         AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Application]", false));
   }
+  if (request.GetApplication().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssociatedAttributeGroups", "Required field: Application, must not be empty");
+    return ListAssociatedAttributeGroupsOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Application] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -482,6 +557,11 @@ ListAssociatedResourcesOutcome AppRegistryClient::ListAssociatedResources(const 
     AWS_LOGSTREAM_ERROR("ListAssociatedResources", "Required field: Application, is not set");
     return ListAssociatedResourcesOutcome(Aws::Client::AWSError<AppRegistryErrors>(
         AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Application]", false));
+  }
+  if (request.GetApplication().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssociatedResources", "Required field: Application, must not be empty");
+    return ListAssociatedResourcesOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Application] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -514,6 +594,11 @@ ListAttributeGroupsForApplicationOutcome AppRegistryClient::ListAttributeGroupsF
     return ListAttributeGroupsForApplicationOutcome(Aws::Client::AWSError<AppRegistryErrors>(
         AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Application]", false));
   }
+  if (request.GetApplication().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAttributeGroupsForApplication", "Required field: Application, must not be empty");
+    return ListAttributeGroupsForApplicationOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Application] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -532,6 +617,11 @@ ListTagsForResourceOutcome AppRegistryClient::ListTagsForResource(const ListTags
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -567,6 +657,11 @@ SyncResourceOutcome AppRegistryClient::SyncResource(const SyncResourceRequest& r
     return SyncResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Resource]", false));
   }
+  if (request.GetResource().empty()) {
+    AWS_LOGSTREAM_ERROR("SyncResource", "Required field: Resource, must not be empty");
+    return SyncResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Resource] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -585,6 +680,11 @@ TagResourceOutcome AppRegistryClient::TagResource(const TagResourceRequest& requ
     return TagResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -601,6 +701,11 @@ UntagResourceOutcome AppRegistryClient::UntagResource(const UntagResourceRequest
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -624,6 +729,11 @@ UpdateApplicationOutcome AppRegistryClient::UpdateApplication(const UpdateApplic
     return UpdateApplicationOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Application]", false));
   }
+  if (request.GetApplication().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApplication", "Required field: Application, must not be empty");
+    return UpdateApplicationOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Application] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -641,6 +751,11 @@ UpdateAttributeGroupOutcome AppRegistryClient::UpdateAttributeGroup(const Update
     AWS_LOGSTREAM_ERROR("UpdateAttributeGroup", "Required field: AttributeGroup, is not set");
     return UpdateAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(AppRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AttributeGroup]", false));
+  }
+  if (request.GetAttributeGroup().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAttributeGroup", "Required field: AttributeGroup, must not be empty");
+    return UpdateAttributeGroupOutcome(Aws::Client::AWSError<AppRegistryErrors>(
+        AppRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AttributeGroup] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

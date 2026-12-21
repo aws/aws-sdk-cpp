@@ -205,6 +205,11 @@ CreateStreamOutcome DSQLClient::CreateStream(const CreateStreamRequest& request)
     return CreateStreamOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [ClusterIdentifier]", false));
   }
+  if (request.GetClusterIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateStream", "Required field: ClusterIdentifier, must not be empty");
+    return CreateStreamOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ClusterIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -222,6 +227,11 @@ DeleteClusterOutcome DSQLClient::DeleteCluster(const DeleteClusterRequest& reque
     return DeleteClusterOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCluster", "Required field: Identifier, must not be empty");
+    return DeleteClusterOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -238,6 +248,11 @@ DeleteClusterPolicyOutcome DSQLClient::DeleteClusterPolicy(const DeleteClusterPo
     AWS_LOGSTREAM_ERROR("DeleteClusterPolicy", "Required field: Identifier, is not set");
     return DeleteClusterPolicyOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteClusterPolicy", "Required field: Identifier, must not be empty");
+    return DeleteClusterPolicyOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -258,10 +273,20 @@ DeleteStreamOutcome DSQLClient::DeleteStream(const DeleteStreamRequest& request)
     return DeleteStreamOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [ClusterIdentifier]", false));
   }
+  if (request.GetClusterIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteStream", "Required field: ClusterIdentifier, must not be empty");
+    return DeleteStreamOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ClusterIdentifier] must not be empty", false));
+  }
   if (!request.StreamIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteStream", "Required field: StreamIdentifier, is not set");
     return DeleteStreamOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [StreamIdentifier]", false));
+  }
+  if (request.GetStreamIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteStream", "Required field: StreamIdentifier, must not be empty");
+    return DeleteStreamOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [StreamIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -281,6 +306,11 @@ GetClusterOutcome DSQLClient::GetCluster(const GetClusterRequest& request) const
     return GetClusterOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCluster", "Required field: Identifier, must not be empty");
+    return GetClusterOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -297,6 +327,11 @@ GetClusterPolicyOutcome DSQLClient::GetClusterPolicy(const GetClusterPolicyReque
     AWS_LOGSTREAM_ERROR("GetClusterPolicy", "Required field: Identifier, is not set");
     return GetClusterPolicyOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetClusterPolicy", "Required field: Identifier, must not be empty");
+    return GetClusterPolicyOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -317,10 +352,20 @@ GetStreamOutcome DSQLClient::GetStream(const GetStreamRequest& request) const {
     return GetStreamOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                               "Missing required field [ClusterIdentifier]", false));
   }
+  if (request.GetClusterIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStream", "Required field: ClusterIdentifier, must not be empty");
+    return GetStreamOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [ClusterIdentifier] must not be empty", false));
+  }
   if (!request.StreamIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetStream", "Required field: StreamIdentifier, is not set");
     return GetStreamOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                               "Missing required field [StreamIdentifier]", false));
+  }
+  if (request.GetStreamIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStream", "Required field: StreamIdentifier, must not be empty");
+    return GetStreamOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [StreamIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -339,6 +384,11 @@ GetVpcEndpointServiceNameOutcome DSQLClient::GetVpcEndpointServiceName(const Get
     AWS_LOGSTREAM_ERROR("GetVpcEndpointServiceName", "Required field: Identifier, is not set");
     return GetVpcEndpointServiceNameOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVpcEndpointServiceName", "Required field: Identifier, must not be empty");
+    return GetVpcEndpointServiceNameOutcome(Aws::Client::AWSError<DSQLErrors>(
+        DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -369,6 +419,11 @@ ListStreamsOutcome DSQLClient::ListStreams(const ListStreamsRequest& request) co
     return ListStreamsOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [ClusterIdentifier]", false));
   }
+  if (request.GetClusterIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListStreams", "Required field: ClusterIdentifier, must not be empty");
+    return ListStreamsOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [ClusterIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -385,6 +440,11 @@ ListTagsForResourceOutcome DSQLClient::ListTagsForResource(const ListTagsForReso
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -403,6 +463,11 @@ PutClusterPolicyOutcome DSQLClient::PutClusterPolicy(const PutClusterPolicyReque
     AWS_LOGSTREAM_ERROR("PutClusterPolicy", "Required field: Identifier, is not set");
     return PutClusterPolicyOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PutClusterPolicy", "Required field: Identifier, must not be empty");
+    return PutClusterPolicyOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -423,6 +488,11 @@ TagResourceOutcome DSQLClient::TagResource(const TagResourceRequest& request) co
     return TagResourceOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -439,6 +509,11 @@ UntagResourceOutcome DSQLClient::UntagResource(const UntagResourceRequest& reque
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -461,6 +536,11 @@ UpdateClusterOutcome DSQLClient::UpdateCluster(const UpdateClusterRequest& reque
     AWS_LOGSTREAM_ERROR("UpdateCluster", "Required field: Identifier, is not set");
     return UpdateClusterOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCluster", "Required field: Identifier, must not be empty");
+    return UpdateClusterOutcome(Aws::Client::AWSError<DSQLErrors>(DSQLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

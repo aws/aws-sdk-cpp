@@ -235,6 +235,11 @@ DeleteProfileOutcome Route53ProfilesClient::DeleteProfile(const DeleteProfileReq
     return DeleteProfileOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfile", "Required field: ProfileId, must not be empty");
+    return DeleteProfileOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
+        Route53ProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -252,10 +257,20 @@ DisassociateProfileOutcome Route53ProfilesClient::DisassociateProfile(const Disa
     return DisassociateProfileOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
         Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateProfile", "Required field: ProfileId, must not be empty");
+    return DisassociateProfileOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
+        Route53ProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateProfile", "Required field: ResourceId, is not set");
     return DisassociateProfileOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
         Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateProfile", "Required field: ResourceId, must not be empty");
+    return DisassociateProfileOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
+        Route53ProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -278,10 +293,21 @@ DisassociateResourceFromProfileOutcome Route53ProfilesClient::DisassociateResour
     return DisassociateResourceFromProfileOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
         Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateResourceFromProfile", "Required field: ProfileId, must not be empty");
+    return DisassociateResourceFromProfileOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
+        Route53ProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
   if (!request.ResourceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateResourceFromProfile", "Required field: ResourceArn, is not set");
     return DisassociateResourceFromProfileOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
         Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateResourceFromProfile", "Required field: ResourceArn, must not be empty");
+    return DisassociateResourceFromProfileOutcome(
+        Aws::Client::AWSError<Route53ProfilesErrors>(Route53ProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -304,6 +330,11 @@ GetProfileOutcome Route53ProfilesClient::GetProfile(const GetProfileRequest& req
     return GetProfileOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfile", "Required field: ProfileId, must not be empty");
+    return GetProfileOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
+        Route53ProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -320,6 +351,12 @@ GetProfileAssociationOutcome Route53ProfilesClient::GetProfileAssociation(const 
     AWS_LOGSTREAM_ERROR("GetProfileAssociation", "Required field: ProfileAssociationId, is not set");
     return GetProfileAssociationOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
         Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileAssociationId]", false));
+  }
+  if (request.GetProfileAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfileAssociation", "Required field: ProfileAssociationId, must not be empty");
+    return GetProfileAssociationOutcome(
+        Aws::Client::AWSError<Route53ProfilesErrors>(Route53ProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ProfileAssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -339,6 +376,12 @@ GetProfileResourceAssociationOutcome Route53ProfilesClient::GetProfileResourceAs
     AWS_LOGSTREAM_ERROR("GetProfileResourceAssociation", "Required field: ProfileResourceAssociationId, is not set");
     return GetProfileResourceAssociationOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
         Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileResourceAssociationId]", false));
+  }
+  if (request.GetProfileResourceAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfileResourceAssociation", "Required field: ProfileResourceAssociationId, must not be empty");
+    return GetProfileResourceAssociationOutcome(
+        Aws::Client::AWSError<Route53ProfilesErrors>(Route53ProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ProfileResourceAssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -370,6 +413,11 @@ ListProfileResourceAssociationsOutcome Route53ProfilesClient::ListProfileResourc
     return ListProfileResourceAssociationsOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
         Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProfileResourceAssociations", "Required field: ProfileId, must not be empty");
+    return ListProfileResourceAssociationsOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
+        Route53ProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -398,6 +446,12 @@ ListTagsForResourceOutcome Route53ProfilesClient::ListTagsForResource(const List
     return ListTagsForResourceOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
         Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<Route53ProfilesErrors>(Route53ProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -416,6 +470,12 @@ TagResourceOutcome Route53ProfilesClient::TagResource(const TagResourceRequest& 
     return TagResourceOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(Route53ProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -432,6 +492,12 @@ UntagResourceOutcome Route53ProfilesClient::UntagResource(const UntagResourceReq
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(Route53ProfilesErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -455,6 +521,12 @@ UpdateProfileAssociationOutcome Route53ProfilesClient::UpdateProfileAssociation(
     return UpdateProfileAssociationOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
         Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileAssociationId]", false));
   }
+  if (request.GetProfileAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProfileAssociation", "Required field: ProfileAssociationId, must not be empty");
+    return UpdateProfileAssociationOutcome(
+        Aws::Client::AWSError<Route53ProfilesErrors>(Route53ProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ProfileAssociationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -473,6 +545,12 @@ UpdateProfileResourceAssociationOutcome Route53ProfilesClient::UpdateProfileReso
     AWS_LOGSTREAM_ERROR("UpdateProfileResourceAssociation", "Required field: ProfileResourceAssociationId, is not set");
     return UpdateProfileResourceAssociationOutcome(Aws::Client::AWSError<Route53ProfilesErrors>(
         Route53ProfilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileResourceAssociationId]", false));
+  }
+  if (request.GetProfileResourceAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProfileResourceAssociation", "Required field: ProfileResourceAssociationId, must not be empty");
+    return UpdateProfileResourceAssociationOutcome(
+        Aws::Client::AWSError<Route53ProfilesErrors>(Route53ProfilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ProfileResourceAssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

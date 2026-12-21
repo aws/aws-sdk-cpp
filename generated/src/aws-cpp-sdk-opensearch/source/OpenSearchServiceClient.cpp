@@ -297,6 +297,12 @@ AcceptInboundConnectionOutcome OpenSearchServiceClient::AcceptInboundConnection(
     return AcceptInboundConnectionOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectionId]", false));
   }
+  if (request.GetConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("AcceptInboundConnection", "Required field: ConnectionId, must not be empty");
+    return AcceptInboundConnectionOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ConnectionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -315,6 +321,12 @@ AddDataSourceOutcome OpenSearchServiceClient::AddDataSource(const AddDataSourceR
     AWS_LOGSTREAM_ERROR("AddDataSource", "Required field: DomainName, is not set");
     return AddDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("AddDataSource", "Required field: DomainName, must not be empty");
+    return AddDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -345,6 +357,12 @@ AddReplicationPeerOutcome OpenSearchServiceClient::AddReplicationPeer(const AddR
     return AddReplicationPeerOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("AddReplicationPeer", "Required field: DomainName, must not be empty");
+    return AddReplicationPeerOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -374,10 +392,22 @@ AssociatePackageOutcome OpenSearchServiceClient::AssociatePackage(const Associat
     return AssociatePackageOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageID]", false));
   }
+  if (request.GetPackageID().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociatePackage", "Required field: PackageID, must not be empty");
+    return AssociatePackageOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [PackageID] must not be empty", false));
+  }
   if (!request.DomainNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociatePackage", "Required field: DomainName, is not set");
     return AssociatePackageOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociatePackage", "Required field: DomainName, must not be empty");
+    return AssociatePackageOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -409,6 +439,11 @@ AttachDataSourceOutcome OpenSearchServiceClient::AttachDataSource(const AttachDa
     return AttachDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("AttachDataSource", "Required field: Id, must not be empty");
+    return AttachDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -429,6 +464,12 @@ AuthorizeVpcEndpointAccessOutcome OpenSearchServiceClient::AuthorizeVpcEndpointA
     return AuthorizeVpcEndpointAccessOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("AuthorizeVpcEndpointAccess", "Required field: DomainName, must not be empty");
+    return AuthorizeVpcEndpointAccessOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -447,6 +488,12 @@ CancelDomainConfigChangeOutcome OpenSearchServiceClient::CancelDomainConfigChang
     AWS_LOGSTREAM_ERROR("CancelDomainConfigChange", "Required field: DomainName, is not set");
     return CancelDomainConfigChangeOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelDomainConfigChange", "Required field: DomainName, must not be empty");
+    return CancelDomainConfigChangeOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -467,10 +514,22 @@ CancelIngestionJobOutcome OpenSearchServiceClient::CancelIngestionJob(const Canc
     return CancelIngestionJobOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelIngestionJob", "Required field: DomainName, must not be empty");
+    return CancelIngestionJobOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
+  }
   if (!request.IngestionJobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelIngestionJob", "Required field: IngestionJobId, is not set");
     return CancelIngestionJobOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IngestionJobId]", false));
+  }
+  if (request.GetIngestionJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelIngestionJob", "Required field: IngestionJobId, must not be empty");
+    return CancelIngestionJobOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [IngestionJobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -538,6 +597,12 @@ CreateIndexOutcome OpenSearchServiceClient::CreateIndex(const CreateIndexRequest
     return CreateIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIndex", "Required field: DomainName, must not be empty");
+    return CreateIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -555,6 +620,12 @@ CreateIngestionJobOutcome OpenSearchServiceClient::CreateIngestionJob(const Crea
     AWS_LOGSTREAM_ERROR("CreateIngestionJob", "Required field: DomainName, is not set");
     return CreateIngestionJobOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIngestionJob", "Required field: DomainName, must not be empty");
+    return CreateIngestionJobOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -574,6 +645,12 @@ CreateIngestionStreamOutcome OpenSearchServiceClient::CreateIngestionStream(cons
     AWS_LOGSTREAM_ERROR("CreateIngestionStream", "Required field: DomainName, is not set");
     return CreateIngestionStreamOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIngestionStream", "Required field: DomainName, must not be empty");
+    return CreateIngestionStreamOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -626,6 +703,11 @@ DeleteApplicationOutcome OpenSearchServiceClient::DeleteApplication(const Delete
     return DeleteApplicationOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: Id, must not be empty");
+    return DeleteApplicationOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -644,10 +726,21 @@ DeleteDataSourceOutcome OpenSearchServiceClient::DeleteDataSource(const DeleteDa
     return DeleteDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: DomainName, must not be empty");
+    return DeleteDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [DomainName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: Name, is not set");
     return DeleteDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: Name, must not be empty");
+    return DeleteDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -670,6 +763,12 @@ DeleteDirectQueryDataSourceOutcome OpenSearchServiceClient::DeleteDirectQueryDat
     return DeleteDirectQueryDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataSourceName]", false));
   }
+  if (request.GetDataSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDirectQueryDataSource", "Required field: DataSourceName, must not be empty");
+    return DeleteDirectQueryDataSourceOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DataSourceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -688,6 +787,12 @@ DeleteDomainOutcome OpenSearchServiceClient::DeleteDomain(const DeleteDomainRequ
     return DeleteDomainOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomain", "Required field: DomainName, must not be empty");
+    return DeleteDomainOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -704,6 +809,12 @@ DeleteInboundConnectionOutcome OpenSearchServiceClient::DeleteInboundConnection(
     AWS_LOGSTREAM_ERROR("DeleteInboundConnection", "Required field: ConnectionId, is not set");
     return DeleteInboundConnectionOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectionId]", false));
+  }
+  if (request.GetConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInboundConnection", "Required field: ConnectionId, must not be empty");
+    return DeleteInboundConnectionOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ConnectionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -723,10 +834,22 @@ DeleteIndexOutcome OpenSearchServiceClient::DeleteIndex(const DeleteIndexRequest
     return DeleteIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIndex", "Required field: DomainName, must not be empty");
+    return DeleteIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [DomainName] must not be empty", false));
+  }
   if (!request.IndexNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIndex", "Required field: IndexName, is not set");
     return DeleteIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IndexName]", false));
+  }
+  if (request.GetIndexName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIndex", "Required field: IndexName, must not be empty");
+    return DeleteIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [IndexName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -747,10 +870,22 @@ DeleteIngestionStreamOutcome OpenSearchServiceClient::DeleteIngestionStream(cons
     return DeleteIngestionStreamOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIngestionStream", "Required field: DomainName, must not be empty");
+    return DeleteIngestionStreamOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
+  }
   if (!request.IngestionStreamIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIngestionStream", "Required field: IngestionStreamId, is not set");
     return DeleteIngestionStreamOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IngestionStreamId]", false));
+  }
+  if (request.GetIngestionStreamId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIngestionStream", "Required field: IngestionStreamId, must not be empty");
+    return DeleteIngestionStreamOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [IngestionStreamId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -772,6 +907,12 @@ DeleteOutboundConnectionOutcome OpenSearchServiceClient::DeleteOutboundConnectio
     return DeleteOutboundConnectionOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectionId]", false));
   }
+  if (request.GetConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOutboundConnection", "Required field: ConnectionId, must not be empty");
+    return DeleteOutboundConnectionOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ConnectionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -790,6 +931,12 @@ DeletePackageOutcome OpenSearchServiceClient::DeletePackage(const DeletePackageR
     return DeletePackageOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageID]", false));
   }
+  if (request.GetPackageID().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePackage", "Required field: PackageID, must not be empty");
+    return DeletePackageOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [PackageID] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -806,6 +953,12 @@ DeleteVpcEndpointOutcome OpenSearchServiceClient::DeleteVpcEndpoint(const Delete
     AWS_LOGSTREAM_ERROR("DeleteVpcEndpoint", "Required field: VpcEndpointId, is not set");
     return DeleteVpcEndpointOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VpcEndpointId]", false));
+  }
+  if (request.GetVpcEndpointId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVpcEndpoint", "Required field: VpcEndpointId, must not be empty");
+    return DeleteVpcEndpointOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [VpcEndpointId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -825,10 +978,22 @@ DeregisterCapabilityOutcome OpenSearchServiceClient::DeregisterCapability(const 
     return DeregisterCapabilityOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterCapability", "Required field: ApplicationId, must not be empty");
+    return DeregisterCapabilityOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.CapabilityNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeregisterCapability", "Required field: CapabilityName, is not set");
     return DeregisterCapabilityOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CapabilityName]", false));
+  }
+  if (request.GetCapabilityName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterCapability", "Required field: CapabilityName, must not be empty");
+    return DeregisterCapabilityOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [CapabilityName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -851,6 +1016,11 @@ DescribeDataSourceAttachmentOutcome OpenSearchServiceClient::DescribeDataSourceA
     return DescribeDataSourceAttachmentOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDataSourceAttachment", "Required field: Id, must not be empty");
+    return DescribeDataSourceAttachmentOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -870,6 +1040,12 @@ DescribeDomainOutcome OpenSearchServiceClient::DescribeDomain(const DescribeDoma
     return DescribeDomainOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDomain", "Required field: DomainName, must not be empty");
+    return DescribeDomainOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -886,6 +1062,12 @@ DescribeDomainAutoTunesOutcome OpenSearchServiceClient::DescribeDomainAutoTunes(
     AWS_LOGSTREAM_ERROR("DescribeDomainAutoTunes", "Required field: DomainName, is not set");
     return DescribeDomainAutoTunesOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDomainAutoTunes", "Required field: DomainName, must not be empty");
+    return DescribeDomainAutoTunesOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -907,6 +1089,12 @@ DescribeDomainChangeProgressOutcome OpenSearchServiceClient::DescribeDomainChang
     return DescribeDomainChangeProgressOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDomainChangeProgress", "Required field: DomainName, must not be empty");
+    return DescribeDomainChangeProgressOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -925,6 +1113,12 @@ DescribeDomainConfigOutcome OpenSearchServiceClient::DescribeDomainConfig(const 
     AWS_LOGSTREAM_ERROR("DescribeDomainConfig", "Required field: DomainName, is not set");
     return DescribeDomainConfigOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDomainConfig", "Required field: DomainName, must not be empty");
+    return DescribeDomainConfigOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -945,6 +1139,12 @@ DescribeDomainHealthOutcome OpenSearchServiceClient::DescribeDomainHealth(const 
     return DescribeDomainHealthOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDomainHealth", "Required field: DomainName, must not be empty");
+    return DescribeDomainHealthOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -964,6 +1164,12 @@ DescribeDomainNodesOutcome OpenSearchServiceClient::DescribeDomainNodes(const De
     return DescribeDomainNodesOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDomainNodes", "Required field: DomainName, must not be empty");
+    return DescribeDomainNodesOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -982,6 +1188,12 @@ DescribeDomainReplicationOutcome OpenSearchServiceClient::DescribeDomainReplicat
     AWS_LOGSTREAM_ERROR("DescribeDomainReplication", "Required field: DomainName, is not set");
     return DescribeDomainReplicationOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDomainReplication", "Required field: DomainName, must not be empty");
+    return DescribeDomainReplicationOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1012,6 +1224,12 @@ DescribeDryRunProgressOutcome OpenSearchServiceClient::DescribeDryRunProgress(co
     AWS_LOGSTREAM_ERROR("DescribeDryRunProgress", "Required field: DomainName, is not set");
     return DescribeDryRunProgressOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDryRunProgress", "Required field: DomainName, must not be empty");
+    return DescribeDryRunProgressOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1060,6 +1278,12 @@ DescribeInstanceTypeLimitsOutcome OpenSearchServiceClient::DescribeInstanceTypeL
     AWS_LOGSTREAM_ERROR("DescribeInstanceTypeLimits", "Required field: EngineVersion, is not set");
     return DescribeInstanceTypeLimitsOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EngineVersion]", false));
+  }
+  if (request.GetEngineVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeInstanceTypeLimits", "Required field: EngineVersion, must not be empty");
+    return DescribeInstanceTypeLimitsOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [EngineVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1138,6 +1362,11 @@ DetachDataSourceOutcome OpenSearchServiceClient::DetachDataSource(const DetachDa
     return DetachDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DetachDataSource", "Required field: Id, must not be empty");
+    return DetachDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1157,10 +1386,22 @@ DissociatePackageOutcome OpenSearchServiceClient::DissociatePackage(const Dissoc
     return DissociatePackageOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageID]", false));
   }
+  if (request.GetPackageID().empty()) {
+    AWS_LOGSTREAM_ERROR("DissociatePackage", "Required field: PackageID, must not be empty");
+    return DissociatePackageOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [PackageID] must not be empty", false));
+  }
   if (!request.DomainNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DissociatePackage", "Required field: DomainName, is not set");
     return DissociatePackageOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DissociatePackage", "Required field: DomainName, must not be empty");
+    return DissociatePackageOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1192,6 +1433,12 @@ FailoverReplicationOutcome OpenSearchServiceClient::FailoverReplication(const Fa
     return FailoverReplicationOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("FailoverReplication", "Required field: DomainName, must not be empty");
+    return FailoverReplicationOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1211,6 +1458,11 @@ GetApplicationOutcome OpenSearchServiceClient::GetApplication(const GetApplicati
     return GetApplicationOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::MISSING_PARAMETER,
                                                                                 "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplication", "Required field: Id, must not be empty");
+    return GetApplicationOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1228,10 +1480,22 @@ GetCapabilityOutcome OpenSearchServiceClient::GetCapability(const GetCapabilityR
     return GetCapabilityOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCapability", "Required field: ApplicationId, must not be empty");
+    return GetCapabilityOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.CapabilityNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCapability", "Required field: CapabilityName, is not set");
     return GetCapabilityOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CapabilityName]", false));
+  }
+  if (request.GetCapabilityName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCapability", "Required field: CapabilityName, must not be empty");
+    return GetCapabilityOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [CapabilityName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1263,10 +1527,21 @@ GetDataSourceOutcome OpenSearchServiceClient::GetDataSource(const GetDataSourceR
     return GetDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: DomainName, must not be empty");
+    return GetDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [DomainName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: Name, is not set");
     return GetDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: Name, must not be empty");
+    return GetDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1299,6 +1574,12 @@ GetDirectQueryDataSourceOutcome OpenSearchServiceClient::GetDirectQueryDataSourc
     return GetDirectQueryDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataSourceName]", false));
   }
+  if (request.GetDataSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDirectQueryDataSource", "Required field: DataSourceName, must not be empty");
+    return GetDirectQueryDataSourceOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DataSourceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1317,6 +1598,12 @@ GetDomainMaintenanceStatusOutcome OpenSearchServiceClient::GetDomainMaintenanceS
     AWS_LOGSTREAM_ERROR("GetDomainMaintenanceStatus", "Required field: DomainName, is not set");
     return GetDomainMaintenanceStatusOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainMaintenanceStatus", "Required field: DomainName, must not be empty");
+    return GetDomainMaintenanceStatusOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
   if (!request.MaintenanceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDomainMaintenanceStatus", "Required field: MaintenanceId, is not set");
@@ -1342,10 +1629,22 @@ GetIndexOutcome OpenSearchServiceClient::GetIndex(const GetIndexRequest& request
     return GetIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIndex", "Required field: DomainName, must not be empty");
+    return GetIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [DomainName] must not be empty", false));
+  }
   if (!request.IndexNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIndex", "Required field: IndexName, is not set");
     return GetIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [IndexName]", false));
+  }
+  if (request.GetIndexName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIndex", "Required field: IndexName, must not be empty");
+    return GetIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [IndexName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1366,10 +1665,22 @@ GetIngestionJobOutcome OpenSearchServiceClient::GetIngestionJob(const GetIngesti
     return GetIngestionJobOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionJob", "Required field: DomainName, must not be empty");
+    return GetIngestionJobOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [DomainName] must not be empty", false));
+  }
   if (!request.IngestionJobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIngestionJob", "Required field: IngestionJobId, is not set");
     return GetIngestionJobOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IngestionJobId]", false));
+  }
+  if (request.GetIngestionJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionJob", "Required field: IngestionJobId, must not be empty");
+    return GetIngestionJobOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [IngestionJobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1391,10 +1702,22 @@ GetIngestionStreamOutcome OpenSearchServiceClient::GetIngestionStream(const GetI
     return GetIngestionStreamOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionStream", "Required field: DomainName, must not be empty");
+    return GetIngestionStreamOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
+  }
   if (!request.IngestionStreamIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIngestionStream", "Required field: IngestionStreamId, is not set");
     return GetIngestionStreamOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IngestionStreamId]", false));
+  }
+  if (request.GetIngestionStreamId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionStream", "Required field: IngestionStreamId, must not be empty");
+    return GetIngestionStreamOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [IngestionStreamId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1416,6 +1739,12 @@ GetMigrationOutcome OpenSearchServiceClient::GetMigration(const GetMigrationRequ
     return GetMigrationOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MigrationId]", false));
   }
+  if (request.GetMigrationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMigration", "Required field: MigrationId, must not be empty");
+    return GetMigrationOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [MigrationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1432,6 +1761,12 @@ GetPackageVersionHistoryOutcome OpenSearchServiceClient::GetPackageVersionHistor
     AWS_LOGSTREAM_ERROR("GetPackageVersionHistory", "Required field: PackageID, is not set");
     return GetPackageVersionHistoryOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageID]", false));
+  }
+  if (request.GetPackageID().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPackageVersionHistory", "Required field: PackageID, must not be empty");
+    return GetPackageVersionHistoryOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [PackageID] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1452,6 +1787,12 @@ GetUpgradeHistoryOutcome OpenSearchServiceClient::GetUpgradeHistory(const GetUpg
     return GetUpgradeHistoryOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUpgradeHistory", "Required field: DomainName, must not be empty");
+    return GetUpgradeHistoryOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1470,6 +1811,12 @@ GetUpgradeStatusOutcome OpenSearchServiceClient::GetUpgradeStatus(const GetUpgra
     AWS_LOGSTREAM_ERROR("GetUpgradeStatus", "Required field: DomainName, is not set");
     return GetUpgradeStatusOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUpgradeStatus", "Required field: DomainName, must not be empty");
+    return GetUpgradeStatusOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1512,6 +1859,11 @@ ListDataSourceAttachmentsOutcome OpenSearchServiceClient::ListDataSourceAttachme
     return ListDataSourceAttachmentsOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSourceAttachments", "Required field: Id, must not be empty");
+    return ListDataSourceAttachmentsOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1530,6 +1882,12 @@ ListDataSourcesOutcome OpenSearchServiceClient::ListDataSources(const ListDataSo
     AWS_LOGSTREAM_ERROR("ListDataSources", "Required field: DomainName, is not set");
     return ListDataSourcesOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSources", "Required field: DomainName, must not be empty");
+    return ListDataSourcesOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1562,6 +1920,12 @@ ListDomainMaintenancesOutcome OpenSearchServiceClient::ListDomainMaintenances(co
     return ListDomainMaintenancesOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDomainMaintenances", "Required field: DomainName, must not be empty");
+    return ListDomainMaintenancesOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1592,6 +1956,12 @@ ListDomainsForPackageOutcome OpenSearchServiceClient::ListDomainsForPackage(cons
     return ListDomainsForPackageOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageID]", false));
   }
+  if (request.GetPackageID().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDomainsForPackage", "Required field: PackageID, must not be empty");
+    return ListDomainsForPackageOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [PackageID] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1611,6 +1981,12 @@ ListIngestionJobsOutcome OpenSearchServiceClient::ListIngestionJobs(const ListIn
     return ListIngestionJobsOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIngestionJobs", "Required field: DomainName, must not be empty");
+    return ListIngestionJobsOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1629,6 +2005,12 @@ ListIngestionStreamsOutcome OpenSearchServiceClient::ListIngestionStreams(const 
     AWS_LOGSTREAM_ERROR("ListIngestionStreams", "Required field: DomainName, is not set");
     return ListIngestionStreamsOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIngestionStreams", "Required field: DomainName, must not be empty");
+    return ListIngestionStreamsOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1658,6 +2040,12 @@ ListInstanceTypeDetailsOutcome OpenSearchServiceClient::ListInstanceTypeDetails(
     AWS_LOGSTREAM_ERROR("ListInstanceTypeDetails", "Required field: EngineVersion, is not set");
     return ListInstanceTypeDetailsOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EngineVersion]", false));
+  }
+  if (request.GetEngineVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListInstanceTypeDetails", "Required field: EngineVersion, must not be empty");
+    return ListInstanceTypeDetailsOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [EngineVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1693,6 +2081,12 @@ ListPackagesForDomainOutcome OpenSearchServiceClient::ListPackagesForDomain(cons
     return ListPackagesForDomainOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPackagesForDomain", "Required field: DomainName, must not be empty");
+    return ListPackagesForDomainOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1711,6 +2105,12 @@ ListScheduledActionsOutcome OpenSearchServiceClient::ListScheduledActions(const 
     AWS_LOGSTREAM_ERROR("ListScheduledActions", "Required field: DomainName, is not set");
     return ListScheduledActionsOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListScheduledActions", "Required field: DomainName, must not be empty");
+    return ListScheduledActionsOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1757,6 +2157,12 @@ ListVpcEndpointAccessOutcome OpenSearchServiceClient::ListVpcEndpointAccess(cons
     return ListVpcEndpointAccessOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVpcEndpointAccess", "Required field: DomainName, must not be empty");
+    return ListVpcEndpointAccessOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1786,6 +2192,12 @@ ListVpcEndpointsForDomainOutcome OpenSearchServiceClient::ListVpcEndpointsForDom
     AWS_LOGSTREAM_ERROR("ListVpcEndpointsForDomain", "Required field: DomainName, is not set");
     return ListVpcEndpointsForDomainOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVpcEndpointsForDomain", "Required field: DomainName, must not be empty");
+    return ListVpcEndpointsForDomainOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1830,6 +2242,12 @@ RegisterCapabilityOutcome OpenSearchServiceClient::RegisterCapability(const Regi
     return RegisterCapabilityOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterCapability", "Required field: ApplicationId, must not be empty");
+    return RegisterCapabilityOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1849,6 +2267,12 @@ RejectInboundConnectionOutcome OpenSearchServiceClient::RejectInboundConnection(
     return RejectInboundConnectionOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectionId]", false));
   }
+  if (request.GetConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectInboundConnection", "Required field: ConnectionId, must not be empty");
+    return RejectInboundConnectionOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [ConnectionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1867,6 +2291,12 @@ RemoveReplicationPeerOutcome OpenSearchServiceClient::RemoveReplicationPeer(cons
     AWS_LOGSTREAM_ERROR("RemoveReplicationPeer", "Required field: DomainName, is not set");
     return RemoveReplicationPeerOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveReplicationPeer", "Required field: DomainName, must not be empty");
+    return RemoveReplicationPeerOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1896,6 +2326,12 @@ RevokeVpcEndpointAccessOutcome OpenSearchServiceClient::RevokeVpcEndpointAccess(
     AWS_LOGSTREAM_ERROR("RevokeVpcEndpointAccess", "Required field: DomainName, is not set");
     return RevokeVpcEndpointAccessOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeVpcEndpointAccess", "Required field: DomainName, must not be empty");
+    return RevokeVpcEndpointAccessOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1927,6 +2363,12 @@ StartDomainMaintenanceOutcome OpenSearchServiceClient::StartDomainMaintenance(co
     AWS_LOGSTREAM_ERROR("StartDomainMaintenance", "Required field: DomainName, is not set");
     return StartDomainMaintenanceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDomainMaintenance", "Required field: DomainName, must not be empty");
+    return StartDomainMaintenanceOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1969,6 +2411,12 @@ SwitchoverReplicationOutcome OpenSearchServiceClient::SwitchoverReplication(cons
     return SwitchoverReplicationOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("SwitchoverReplication", "Required field: DomainName, must not be empty");
+    return SwitchoverReplicationOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1988,6 +2436,11 @@ UpdateApplicationOutcome OpenSearchServiceClient::UpdateApplication(const Update
     return UpdateApplicationOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApplication", "Required field: Id, must not be empty");
+    return UpdateApplicationOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2005,6 +2458,12 @@ UpdateCloneOutcome OpenSearchServiceClient::UpdateClone(const UpdateCloneRequest
     AWS_LOGSTREAM_ERROR("UpdateClone", "Required field: DomainName, is not set");
     return UpdateCloneOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateClone", "Required field: DomainName, must not be empty");
+    return UpdateCloneOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2024,10 +2483,21 @@ UpdateDataSourceOutcome OpenSearchServiceClient::UpdateDataSource(const UpdateDa
     return UpdateDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: DomainName, must not be empty");
+    return UpdateDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [DomainName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: Name, is not set");
     return UpdateDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: Name, must not be empty");
+    return UpdateDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
+        OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2050,6 +2520,12 @@ UpdateDirectQueryDataSourceOutcome OpenSearchServiceClient::UpdateDirectQueryDat
     return UpdateDirectQueryDataSourceOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataSourceName]", false));
   }
+  if (request.GetDataSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDirectQueryDataSource", "Required field: DataSourceName, must not be empty");
+    return UpdateDirectQueryDataSourceOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DataSourceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2067,6 +2543,12 @@ UpdateDomainConfigOutcome OpenSearchServiceClient::UpdateDomainConfig(const Upda
     AWS_LOGSTREAM_ERROR("UpdateDomainConfig", "Required field: DomainName, is not set");
     return UpdateDomainConfigOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainConfig", "Required field: DomainName, must not be empty");
+    return UpdateDomainConfigOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2087,10 +2569,22 @@ UpdateIndexOutcome OpenSearchServiceClient::UpdateIndex(const UpdateIndexRequest
     return UpdateIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIndex", "Required field: DomainName, must not be empty");
+    return UpdateIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [DomainName] must not be empty", false));
+  }
   if (!request.IndexNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIndex", "Required field: IndexName, is not set");
     return UpdateIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IndexName]", false));
+  }
+  if (request.GetIndexName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIndex", "Required field: IndexName, must not be empty");
+    return UpdateIndexOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [IndexName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2131,6 +2625,12 @@ UpdateScheduledActionOutcome OpenSearchServiceClient::UpdateScheduledAction(cons
     AWS_LOGSTREAM_ERROR("UpdateScheduledAction", "Required field: DomainName, is not set");
     return UpdateScheduledActionOutcome(Aws::Client::AWSError<OpenSearchServiceErrors>(
         OpenSearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateScheduledAction", "Required field: DomainName, must not be empty");
+    return UpdateScheduledActionOutcome(
+        Aws::Client::AWSError<OpenSearchServiceErrors>(OpenSearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                       "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

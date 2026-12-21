@@ -264,10 +264,20 @@ ActivateKeySigningKeyOutcome Route53Client::ActivateKeySigningKey(const Activate
     return ActivateKeySigningKeyOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("ActivateKeySigningKey", "Required field: HostedZoneId, must not be empty");
+    return ActivateKeySigningKeyOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ActivateKeySigningKey", "Required field: Name, is not set");
     return ActivateKeySigningKeyOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("ActivateKeySigningKey", "Required field: Name, must not be empty");
+    return ActivateKeySigningKeyOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -289,6 +299,11 @@ AssociateVPCWithHostedZoneOutcome Route53Client::AssociateVPCWithHostedZone(cons
     return AssociateVPCWithHostedZoneOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateVPCWithHostedZone", "Required field: HostedZoneId, must not be empty");
+    return AssociateVPCWithHostedZoneOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -308,6 +323,11 @@ ChangeCidrCollectionOutcome Route53Client::ChangeCidrCollection(const ChangeCidr
     return ChangeCidrCollectionOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ChangeCidrCollection", "Required field: Id, must not be empty");
+    return ChangeCidrCollectionOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -325,6 +345,11 @@ ChangeResourceRecordSetsOutcome Route53Client::ChangeResourceRecordSets(const Ch
     AWS_LOGSTREAM_ERROR("ChangeResourceRecordSets", "Required field: HostedZoneId, is not set");
     return ChangeResourceRecordSetsOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [HostedZoneId]", false));
+  }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("ChangeResourceRecordSets", "Required field: HostedZoneId, must not be empty");
+    return ChangeResourceRecordSetsOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -349,6 +374,11 @@ ChangeTagsForResourceOutcome Route53Client::ChangeTagsForResource(const ChangeTa
     AWS_LOGSTREAM_ERROR("ChangeTagsForResource", "Required field: ResourceId, is not set");
     return ChangeTagsForResourceOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ChangeTagsForResource", "Required field: ResourceId, must not be empty");
+    return ChangeTagsForResourceOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -436,6 +466,11 @@ CreateResourceRecordSetProtectionsOutcome Route53Client::CreateResourceRecordSet
     return CreateResourceRecordSetProtectionsOutcome(Aws::Client::AWSError<Route53Errors>(
         Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateResourceRecordSetProtections", "Required field: HostedZoneId, must not be empty");
+    return CreateResourceRecordSetProtectionsOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -488,6 +523,11 @@ CreateTrafficPolicyVersionOutcome Route53Client::CreateTrafficPolicyVersion(cons
     return CreateTrafficPolicyVersionOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTrafficPolicyVersion", "Required field: Id, must not be empty");
+    return CreateTrafficPolicyVersionOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -506,6 +546,11 @@ CreateVPCAssociationAuthorizationOutcome Route53Client::CreateVPCAssociationAuth
     AWS_LOGSTREAM_ERROR("CreateVPCAssociationAuthorization", "Required field: HostedZoneId, is not set");
     return CreateVPCAssociationAuthorizationOutcome(Aws::Client::AWSError<Route53Errors>(
         Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HostedZoneId]", false));
+  }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateVPCAssociationAuthorization", "Required field: HostedZoneId, must not be empty");
+    return CreateVPCAssociationAuthorizationOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -526,10 +571,20 @@ DeactivateKeySigningKeyOutcome Route53Client::DeactivateKeySigningKey(const Deac
     return DeactivateKeySigningKeyOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeactivateKeySigningKey", "Required field: HostedZoneId, must not be empty");
+    return DeactivateKeySigningKeyOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeactivateKeySigningKey", "Required field: Name, is not set");
     return DeactivateKeySigningKeyOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeactivateKeySigningKey", "Required field: Name, must not be empty");
+    return DeactivateKeySigningKeyOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -551,6 +606,11 @@ DeleteCidrCollectionOutcome Route53Client::DeleteCidrCollection(const DeleteCidr
     return DeleteCidrCollectionOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCidrCollection", "Required field: Id, must not be empty");
+    return DeleteCidrCollectionOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -568,6 +628,11 @@ DeleteHealthCheckOutcome Route53Client::DeleteHealthCheck(const DeleteHealthChec
     AWS_LOGSTREAM_ERROR("DeleteHealthCheck", "Required field: HealthCheckId, is not set");
     return DeleteHealthCheckOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [HealthCheckId]", false));
+  }
+  if (request.GetHealthCheckId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteHealthCheck", "Required field: HealthCheckId, must not be empty");
+    return DeleteHealthCheckOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [HealthCheckId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -587,6 +652,12 @@ DeleteHealthCheckSourceOutcome Route53Client::DeleteHealthCheckSource(const Dele
     return DeleteHealthCheckSourceOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [HealthCheckSourceId]", false));
   }
+  if (request.GetHealthCheckSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteHealthCheckSource", "Required field: HealthCheckSourceId, must not be empty");
+    return DeleteHealthCheckSourceOutcome(
+        Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [HealthCheckSourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -604,6 +675,11 @@ DeleteHostedZoneOutcome Route53Client::DeleteHostedZone(const DeleteHostedZoneRe
     AWS_LOGSTREAM_ERROR("DeleteHostedZone", "Required field: Id, is not set");
     return DeleteHostedZoneOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteHostedZone", "Required field: Id, must not be empty");
+    return DeleteHostedZoneOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -623,10 +699,20 @@ DeleteKeySigningKeyOutcome Route53Client::DeleteKeySigningKey(const DeleteKeySig
     return DeleteKeySigningKeyOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKeySigningKey", "Required field: HostedZoneId, must not be empty");
+    return DeleteKeySigningKeyOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteKeySigningKey", "Required field: Name, is not set");
     return DeleteKeySigningKeyOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKeySigningKey", "Required field: Name, must not be empty");
+    return DeleteKeySigningKeyOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -647,6 +733,11 @@ DeleteQueryLoggingConfigOutcome Route53Client::DeleteQueryLoggingConfig(const De
     return DeleteQueryLoggingConfigOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQueryLoggingConfig", "Required field: Id, must not be empty");
+    return DeleteQueryLoggingConfigOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -665,6 +756,11 @@ DeleteResourceRecordSetProtectionsOutcome Route53Client::DeleteResourceRecordSet
     AWS_LOGSTREAM_ERROR("DeleteResourceRecordSetProtections", "Required field: HostedZoneId, is not set");
     return DeleteResourceRecordSetProtectionsOutcome(Aws::Client::AWSError<Route53Errors>(
         Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HostedZoneId]", false));
+  }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourceRecordSetProtections", "Required field: HostedZoneId, must not be empty");
+    return DeleteResourceRecordSetProtectionsOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -685,6 +781,11 @@ DeleteReusableDelegationSetOutcome Route53Client::DeleteReusableDelegationSet(co
     return DeleteReusableDelegationSetOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteReusableDelegationSet", "Required field: Id, must not be empty");
+    return DeleteReusableDelegationSetOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -702,6 +803,11 @@ DeleteTrafficPolicyOutcome Route53Client::DeleteTrafficPolicy(const DeleteTraffi
     AWS_LOGSTREAM_ERROR("DeleteTrafficPolicy", "Required field: Id, is not set");
     return DeleteTrafficPolicyOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTrafficPolicy", "Required field: Id, must not be empty");
+    return DeleteTrafficPolicyOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
   if (!request.VersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTrafficPolicy", "Required field: Version, is not set");
@@ -727,6 +833,11 @@ DeleteTrafficPolicyInstanceOutcome Route53Client::DeleteTrafficPolicyInstance(co
     return DeleteTrafficPolicyInstanceOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTrafficPolicyInstance", "Required field: Id, must not be empty");
+    return DeleteTrafficPolicyInstanceOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -746,6 +857,11 @@ DeleteVPCAssociationAuthorizationOutcome Route53Client::DeleteVPCAssociationAuth
     return DeleteVPCAssociationAuthorizationOutcome(Aws::Client::AWSError<Route53Errors>(
         Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVPCAssociationAuthorization", "Required field: HostedZoneId, must not be empty");
+    return DeleteVPCAssociationAuthorizationOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -764,6 +880,11 @@ DisableHostedZoneDNSSECOutcome Route53Client::DisableHostedZoneDNSSEC(const Disa
     AWS_LOGSTREAM_ERROR("DisableHostedZoneDNSSEC", "Required field: HostedZoneId, is not set");
     return DisableHostedZoneDNSSECOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [HostedZoneId]", false));
+  }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisableHostedZoneDNSSEC", "Required field: HostedZoneId, must not be empty");
+    return DisableHostedZoneDNSSECOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -785,6 +906,11 @@ DisassociateVPCFromHostedZoneOutcome Route53Client::DisassociateVPCFromHostedZon
     return DisassociateVPCFromHostedZoneOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateVPCFromHostedZone", "Required field: HostedZoneId, must not be empty");
+    return DisassociateVPCFromHostedZoneOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -803,6 +929,11 @@ EnableHostedZoneDNSSECOutcome Route53Client::EnableHostedZoneDNSSEC(const Enable
     AWS_LOGSTREAM_ERROR("EnableHostedZoneDNSSEC", "Required field: HostedZoneId, is not set");
     return EnableHostedZoneDNSSECOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [HostedZoneId]", false));
+  }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("EnableHostedZoneDNSSEC", "Required field: HostedZoneId, must not be empty");
+    return EnableHostedZoneDNSSECOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -841,6 +972,11 @@ GetChangeOutcome Route53Client::GetChange(const GetChangeRequest& request) const
     return GetChangeOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChange", "Required field: Id, must not be empty");
+    return GetChangeOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -869,6 +1005,11 @@ GetDNSSECOutcome Route53Client::GetDNSSEC(const GetDNSSECRequest& request) const
     return GetDNSSECOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDNSSEC", "Required field: HostedZoneId, must not be empty");
+    return GetDNSSECOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [HostedZoneId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -896,6 +1037,11 @@ GetHealthCheckOutcome Route53Client::GetHealthCheck(const GetHealthCheckRequest&
     AWS_LOGSTREAM_ERROR("GetHealthCheck", "Required field: HealthCheckId, is not set");
     return GetHealthCheckOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [HealthCheckId]", false));
+  }
+  if (request.GetHealthCheckId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHealthCheck", "Required field: HealthCheckId, must not be empty");
+    return GetHealthCheckOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [HealthCheckId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -926,6 +1072,11 @@ GetHealthCheckLastFailureReasonOutcome Route53Client::GetHealthCheckLastFailureR
     return GetHealthCheckLastFailureReasonOutcome(Aws::Client::AWSError<Route53Errors>(
         Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HealthCheckId]", false));
   }
+  if (request.GetHealthCheckId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHealthCheckLastFailureReason", "Required field: HealthCheckId, must not be empty");
+    return GetHealthCheckLastFailureReasonOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HealthCheckId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -945,6 +1096,12 @@ GetHealthCheckSourceOutcome Route53Client::GetHealthCheckSource(const GetHealthC
     return GetHealthCheckSourceOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [HealthCheckSourceId]", false));
   }
+  if (request.GetHealthCheckSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHealthCheckSource", "Required field: HealthCheckSourceId, must not be empty");
+    return GetHealthCheckSourceOutcome(
+        Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [HealthCheckSourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -962,6 +1119,11 @@ GetHealthCheckStatusOutcome Route53Client::GetHealthCheckStatus(const GetHealthC
     AWS_LOGSTREAM_ERROR("GetHealthCheckStatus", "Required field: HealthCheckId, is not set");
     return GetHealthCheckStatusOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [HealthCheckId]", false));
+  }
+  if (request.GetHealthCheckId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHealthCheckStatus", "Required field: HealthCheckId, must not be empty");
+    return GetHealthCheckStatusOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HealthCheckId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -982,6 +1144,11 @@ GetHostedZoneOutcome Route53Client::GetHostedZone(const GetHostedZoneRequest& re
     return GetHostedZoneOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHostedZone", "Required field: Id, must not be empty");
+    return GetHostedZoneOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -999,10 +1166,20 @@ GetHostedZoneChangeBatchOutcome Route53Client::GetHostedZoneChangeBatch(const Ge
     return GetHostedZoneChangeBatchOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHostedZoneChangeBatch", "Required field: HostedZoneId, must not be empty");
+    return GetHostedZoneChangeBatchOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
+  }
   if (!request.ChangeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetHostedZoneChangeBatch", "Required field: ChangeId, is not set");
     return GetHostedZoneChangeBatchOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ChangeId]", false));
+  }
+  if (request.GetChangeId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHostedZoneChangeBatch", "Required field: ChangeId, must not be empty");
+    return GetHostedZoneChangeBatchOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChangeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1040,6 +1217,11 @@ GetHostedZoneLimitOutcome Route53Client::GetHostedZoneLimit(const GetHostedZoneL
     return GetHostedZoneLimitOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHostedZoneLimit", "Required field: HostedZoneId, must not be empty");
+    return GetHostedZoneLimitOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [HostedZoneId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1059,6 +1241,11 @@ GetQueryLoggingConfigOutcome Route53Client::GetQueryLoggingConfig(const GetQuery
     return GetQueryLoggingConfigOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryLoggingConfig", "Required field: Id, must not be empty");
+    return GetQueryLoggingConfigOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1076,6 +1263,11 @@ GetReusableDelegationSetOutcome Route53Client::GetReusableDelegationSet(const Ge
     AWS_LOGSTREAM_ERROR("GetReusableDelegationSet", "Required field: Id, is not set");
     return GetReusableDelegationSetOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReusableDelegationSet", "Required field: Id, must not be empty");
+    return GetReusableDelegationSetOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1101,6 +1293,11 @@ GetReusableDelegationSetLimitOutcome Route53Client::GetReusableDelegationSetLimi
     return GetReusableDelegationSetLimitOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [DelegationSetId]", false));
   }
+  if (request.GetDelegationSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReusableDelegationSetLimit", "Required field: DelegationSetId, must not be empty");
+    return GetReusableDelegationSetLimitOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DelegationSetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1120,6 +1317,11 @@ GetTrafficPolicyOutcome Route53Client::GetTrafficPolicy(const GetTrafficPolicyRe
     AWS_LOGSTREAM_ERROR("GetTrafficPolicy", "Required field: Id, is not set");
     return GetTrafficPolicyOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrafficPolicy", "Required field: Id, must not be empty");
+    return GetTrafficPolicyOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Id] must not be empty", false));
   }
   if (!request.VersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTrafficPolicy", "Required field: Version, is not set");
@@ -1144,6 +1346,11 @@ GetTrafficPolicyInstanceOutcome Route53Client::GetTrafficPolicyInstance(const Ge
     AWS_LOGSTREAM_ERROR("GetTrafficPolicyInstance", "Required field: Id, is not set");
     return GetTrafficPolicyInstanceOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrafficPolicyInstance", "Required field: Id, must not be empty");
+    return GetTrafficPolicyInstanceOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1175,6 +1382,11 @@ ListCidrBlocksOutcome Route53Client::ListCidrBlocks(const ListCidrBlocksRequest&
     return ListCidrBlocksOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [CollectionId]", false));
   }
+  if (request.GetCollectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCidrBlocks", "Required field: CollectionId, must not be empty");
+    return ListCidrBlocksOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [CollectionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1203,6 +1415,11 @@ ListCidrLocationsOutcome Route53Client::ListCidrLocations(const ListCidrLocation
     AWS_LOGSTREAM_ERROR("ListCidrLocations", "Required field: CollectionId, is not set");
     return ListCidrLocationsOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [CollectionId]", false));
+  }
+  if (request.GetCollectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCidrLocations", "Required field: CollectionId, must not be empty");
+    return ListCidrLocationsOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [CollectionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1255,6 +1472,12 @@ ListHealthChecksBySourceOutcome Route53Client::ListHealthChecksBySource(const Li
     return ListHealthChecksBySourceOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [HealthCheckSourceId]", false));
   }
+  if (request.GetHealthCheckSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListHealthChecksBySource", "Required field: HealthCheckSourceId, must not be empty");
+    return ListHealthChecksBySourceOutcome(
+        Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [HealthCheckSourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1272,6 +1495,11 @@ ListHostedZoneChangeBatchesOutcome Route53Client::ListHostedZoneChangeBatches(co
     AWS_LOGSTREAM_ERROR("ListHostedZoneChangeBatches", "Required field: HostedZoneId, is not set");
     return ListHostedZoneChangeBatchesOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [HostedZoneId]", false));
+  }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListHostedZoneChangeBatches", "Required field: HostedZoneId, must not be empty");
+    return ListHostedZoneChangeBatchesOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1347,6 +1575,11 @@ ListResourceRecordSetChangesOutcome Route53Client::ListResourceRecordSetChanges(
     return ListResourceRecordSetChangesOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListResourceRecordSetChanges", "Required field: HostedZoneId, must not be empty");
+    return ListResourceRecordSetChangesOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1367,6 +1600,11 @@ ListResourceRecordSetProtectionsOutcome Route53Client::ListResourceRecordSetProt
     return ListResourceRecordSetProtectionsOutcome(Aws::Client::AWSError<Route53Errors>(
         Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListResourceRecordSetProtections", "Required field: HostedZoneId, must not be empty");
+    return ListResourceRecordSetProtectionsOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1385,6 +1623,11 @@ ListResourceRecordSetsOutcome Route53Client::ListResourceRecordSets(const ListRe
     AWS_LOGSTREAM_ERROR("ListResourceRecordSets", "Required field: HostedZoneId, is not set");
     return ListResourceRecordSetsOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [HostedZoneId]", false));
+  }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListResourceRecordSets", "Required field: HostedZoneId, must not be empty");
+    return ListResourceRecordSetsOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1420,6 +1663,11 @@ ListTagsForResourceOutcome Route53Client::ListTagsForResource(const ListTagsForR
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceId, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceId, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1521,6 +1769,11 @@ ListTrafficPolicyVersionsOutcome Route53Client::ListTrafficPolicyVersions(const 
     return ListTrafficPolicyVersionsOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTrafficPolicyVersions", "Required field: Id, must not be empty");
+    return ListTrafficPolicyVersionsOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1540,6 +1793,11 @@ ListVPCAssociationAuthorizationsOutcome Route53Client::ListVPCAssociationAuthori
     AWS_LOGSTREAM_ERROR("ListVPCAssociationAuthorizations", "Required field: HostedZoneId, is not set");
     return ListVPCAssociationAuthorizationsOutcome(Aws::Client::AWSError<Route53Errors>(
         Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HostedZoneId]", false));
+  }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVPCAssociationAuthorizations", "Required field: HostedZoneId, must not be empty");
+    return ListVPCAssociationAuthorizationsOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1586,6 +1844,11 @@ UpdateHealthCheckOutcome Route53Client::UpdateHealthCheck(const UpdateHealthChec
     return UpdateHealthCheckOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [HealthCheckId]", false));
   }
+  if (request.GetHealthCheckId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateHealthCheck", "Required field: HealthCheckId, must not be empty");
+    return UpdateHealthCheckOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [HealthCheckId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1604,6 +1867,11 @@ UpdateHostedZoneCommentOutcome Route53Client::UpdateHostedZoneComment(const Upda
     return UpdateHostedZoneCommentOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateHostedZoneComment", "Required field: Id, must not be empty");
+    return UpdateHostedZoneCommentOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1621,6 +1889,11 @@ UpdateHostedZoneFeaturesOutcome Route53Client::UpdateHostedZoneFeatures(const Up
     AWS_LOGSTREAM_ERROR("UpdateHostedZoneFeatures", "Required field: HostedZoneId, is not set");
     return UpdateHostedZoneFeaturesOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [HostedZoneId]", false));
+  }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateHostedZoneFeatures", "Required field: HostedZoneId, must not be empty");
+    return UpdateHostedZoneFeaturesOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1641,6 +1914,11 @@ UpdateHostedZoneTierOutcome Route53Client::UpdateHostedZoneTier(const UpdateHost
     return UpdateHostedZoneTierOutcome(Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [HostedZoneId]", false));
   }
+  if (request.GetHostedZoneId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateHostedZoneTier", "Required field: HostedZoneId, must not be empty");
+    return UpdateHostedZoneTierOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HostedZoneId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1659,6 +1937,11 @@ UpdateTrafficPolicyCommentOutcome Route53Client::UpdateTrafficPolicyComment(cons
     AWS_LOGSTREAM_ERROR("UpdateTrafficPolicyComment", "Required field: Id, is not set");
     return UpdateTrafficPolicyCommentOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTrafficPolicyComment", "Required field: Id, must not be empty");
+    return UpdateTrafficPolicyCommentOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
   if (!request.VersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTrafficPolicyComment", "Required field: Version, is not set");
@@ -1683,6 +1966,11 @@ UpdateTrafficPolicyInstanceOutcome Route53Client::UpdateTrafficPolicyInstance(co
     AWS_LOGSTREAM_ERROR("UpdateTrafficPolicyInstance", "Required field: Id, is not set");
     return UpdateTrafficPolicyInstanceOutcome(
         Aws::Client::AWSError<Route53Errors>(Route53Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTrafficPolicyInstance", "Required field: Id, must not be empty");
+    return UpdateTrafficPolicyInstanceOutcome(Aws::Client::AWSError<Route53Errors>(
+        Route53Errors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

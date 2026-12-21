@@ -224,6 +224,11 @@ CreateRuntimeAliasOutcome LambdaCoreClient::CreateRuntimeAlias(const CreateRunti
     return CreateRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [RuntimeName]", false));
   }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRuntimeAlias", "Required field: RuntimeName, must not be empty");
+    return CreateRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuntimeName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -242,6 +247,11 @@ CreateRuntimeVersionOutcome LambdaCoreClient::CreateRuntimeVersion(const CreateR
     AWS_LOGSTREAM_ERROR("CreateRuntimeVersion", "Required field: RuntimeName, is not set");
     return CreateRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RuntimeName]", false));
+  }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRuntimeVersion", "Required field: RuntimeName, must not be empty");
+    return CreateRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuntimeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -262,6 +272,11 @@ DeleteNetworkConnectorOutcome LambdaCoreClient::DeleteNetworkConnector(const Del
     return DeleteNetworkConnectorOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNetworkConnector", "Required field: Identifier, must not be empty");
+    return DeleteNetworkConnectorOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -280,6 +295,11 @@ DeleteRuntimeOutcome LambdaCoreClient::DeleteRuntime(const DeleteRuntimeRequest&
     return DeleteRuntimeOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [RuntimeName]", false));
   }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRuntime", "Required field: RuntimeName, must not be empty");
+    return DeleteRuntimeOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuntimeName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -297,10 +317,20 @@ DeleteRuntimeAliasOutcome LambdaCoreClient::DeleteRuntimeAlias(const DeleteRunti
     return DeleteRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [RuntimeName]", false));
   }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRuntimeAlias", "Required field: RuntimeName, must not be empty");
+    return DeleteRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuntimeName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRuntimeAlias", "Required field: Name, is not set");
     return DeleteRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRuntimeAlias", "Required field: Name, must not be empty");
+    return DeleteRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -322,10 +352,20 @@ DeleteRuntimeVersionOutcome LambdaCoreClient::DeleteRuntimeVersion(const DeleteR
     return DeleteRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RuntimeName]", false));
   }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRuntimeVersion", "Required field: RuntimeName, must not be empty");
+    return DeleteRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuntimeName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRuntimeVersion", "Required field: Name, is not set");
     return DeleteRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRuntimeVersion", "Required field: Name, must not be empty");
+    return DeleteRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -347,6 +387,11 @@ GetNetworkConnectorOutcome LambdaCoreClient::GetNetworkConnector(const GetNetwor
     return GetNetworkConnectorOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNetworkConnector", "Required field: Identifier, must not be empty");
+    return GetNetworkConnectorOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -365,6 +410,11 @@ GetRuntimeOutcome LambdaCoreClient::GetRuntime(const GetRuntimeRequest& request)
     return GetRuntimeOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [RuntimeName]", false));
   }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRuntime", "Required field: RuntimeName, must not be empty");
+    return GetRuntimeOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [RuntimeName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -382,10 +432,20 @@ GetRuntimeAliasOutcome LambdaCoreClient::GetRuntimeAlias(const GetRuntimeAliasRe
     return GetRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [RuntimeName]", false));
   }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRuntimeAlias", "Required field: RuntimeName, must not be empty");
+    return GetRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuntimeName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRuntimeAlias", "Required field: Name, is not set");
     return GetRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRuntimeAlias", "Required field: Name, must not be empty");
+    return GetRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -407,10 +467,20 @@ GetRuntimeVersionOutcome LambdaCoreClient::GetRuntimeVersion(const GetRuntimeVer
     return GetRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [RuntimeName]", false));
   }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRuntimeVersion", "Required field: RuntimeName, must not be empty");
+    return GetRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuntimeName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRuntimeVersion", "Required field: Name, is not set");
     return GetRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRuntimeVersion", "Required field: Name, must not be empty");
+    return GetRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -432,6 +502,11 @@ ListNetworkConnectorVersionsOutcome LambdaCoreClient::ListNetworkConnectorVersio
     AWS_LOGSTREAM_ERROR("ListNetworkConnectorVersions", "Required field: Identifier, is not set");
     return ListNetworkConnectorVersionsOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
         LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNetworkConnectorVersions", "Required field: Identifier, must not be empty");
+    return ListNetworkConnectorVersionsOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -463,6 +538,11 @@ ListRuntimeAliasesOutcome LambdaCoreClient::ListRuntimeAliases(const ListRuntime
     return ListRuntimeAliasesOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [RuntimeName]", false));
   }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRuntimeAliases", "Required field: RuntimeName, must not be empty");
+    return ListRuntimeAliasesOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuntimeName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -481,6 +561,11 @@ ListRuntimeVersionsOutcome LambdaCoreClient::ListRuntimeVersions(const ListRunti
     AWS_LOGSTREAM_ERROR("ListRuntimeVersions", "Required field: RuntimeName, is not set");
     return ListRuntimeVersionsOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [RuntimeName]", false));
+  }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRuntimeVersions", "Required field: RuntimeName, must not be empty");
+    return ListRuntimeVersionsOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuntimeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -511,6 +596,11 @@ RestoreRuntimeOutcome LambdaCoreClient::RestoreRuntime(const RestoreRuntimeReque
     return RestoreRuntimeOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [RuntimeName]", false));
   }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("RestoreRuntime", "Required field: RuntimeName, must not be empty");
+    return RestoreRuntimeOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuntimeName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -528,6 +618,11 @@ UpdateNetworkConnectorOutcome LambdaCoreClient::UpdateNetworkConnector(const Upd
     AWS_LOGSTREAM_ERROR("UpdateNetworkConnector", "Required field: Identifier, is not set");
     return UpdateNetworkConnectorOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNetworkConnector", "Required field: Identifier, must not be empty");
+    return UpdateNetworkConnectorOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -547,6 +642,11 @@ UpdateRuntimeOutcome LambdaCoreClient::UpdateRuntime(const UpdateRuntimeRequest&
     return UpdateRuntimeOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [RuntimeName]", false));
   }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRuntime", "Required field: RuntimeName, must not be empty");
+    return UpdateRuntimeOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuntimeName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -564,10 +664,20 @@ UpdateRuntimeAliasOutcome LambdaCoreClient::UpdateRuntimeAlias(const UpdateRunti
     return UpdateRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [RuntimeName]", false));
   }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRuntimeAlias", "Required field: RuntimeName, must not be empty");
+    return UpdateRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuntimeName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRuntimeAlias", "Required field: Name, is not set");
     return UpdateRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRuntimeAlias", "Required field: Name, must not be empty");
+    return UpdateRuntimeAliasOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -589,10 +699,20 @@ UpdateRuntimeVersionOutcome LambdaCoreClient::UpdateRuntimeVersion(const UpdateR
     return UpdateRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RuntimeName]", false));
   }
+  if (request.GetRuntimeName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRuntimeVersion", "Required field: RuntimeName, must not be empty");
+    return UpdateRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuntimeName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRuntimeVersion", "Required field: Name, is not set");
     return UpdateRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(LambdaCoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRuntimeVersion", "Required field: Name, must not be empty");
+    return UpdateRuntimeVersionOutcome(Aws::Client::AWSError<LambdaCoreErrors>(
+        LambdaCoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

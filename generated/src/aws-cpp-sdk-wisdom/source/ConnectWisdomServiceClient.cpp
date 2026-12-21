@@ -241,6 +241,12 @@ CreateAssistantAssociationOutcome ConnectWisdomServiceClient::CreateAssistantAss
     return CreateAssistantAssociationOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAssistantAssociation", "Required field: AssistantId, must not be empty");
+    return CreateAssistantAssociationOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -259,6 +265,12 @@ CreateContentOutcome ConnectWisdomServiceClient::CreateContent(const CreateConte
     AWS_LOGSTREAM_ERROR("CreateContent", "Required field: KnowledgeBaseId, is not set");
     return CreateContentOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateContent", "Required field: KnowledgeBaseId, must not be empty");
+    return CreateContentOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -289,6 +301,12 @@ CreateQuickResponseOutcome ConnectWisdomServiceClient::CreateQuickResponse(const
     return CreateQuickResponseOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateQuickResponse", "Required field: KnowledgeBaseId, must not be empty");
+    return CreateQuickResponseOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -308,6 +326,12 @@ CreateSessionOutcome ConnectWisdomServiceClient::CreateSession(const CreateSessi
     return CreateSessionOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSession", "Required field: AssistantId, must not be empty");
+    return CreateSessionOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -325,6 +349,12 @@ DeleteAssistantOutcome ConnectWisdomServiceClient::DeleteAssistant(const DeleteA
     AWS_LOGSTREAM_ERROR("DeleteAssistant", "Required field: AssistantId, is not set");
     return DeleteAssistantOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantId]", false));
+  }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssistant", "Required field: AssistantId, must not be empty");
+    return DeleteAssistantOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [AssistantId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -345,10 +375,22 @@ DeleteAssistantAssociationOutcome ConnectWisdomServiceClient::DeleteAssistantAss
     return DeleteAssistantAssociationOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantAssociationId]", false));
   }
+  if (request.GetAssistantAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssistantAssociation", "Required field: AssistantAssociationId, must not be empty");
+    return DeleteAssistantAssociationOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [AssistantAssociationId] must not be empty", false));
+  }
   if (!request.AssistantIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAssistantAssociation", "Required field: AssistantId, is not set");
     return DeleteAssistantAssociationOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantId]", false));
+  }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssistantAssociation", "Required field: AssistantId, must not be empty");
+    return DeleteAssistantAssociationOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [AssistantId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -370,10 +412,22 @@ DeleteContentOutcome ConnectWisdomServiceClient::DeleteContent(const DeleteConte
     return DeleteContentOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContentId]", false));
   }
+  if (request.GetContentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteContent", "Required field: ContentId, must not be empty");
+    return DeleteContentOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [ContentId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteContent", "Required field: KnowledgeBaseId, is not set");
     return DeleteContentOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteContent", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteContentOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -394,10 +448,22 @@ DeleteImportJobOutcome ConnectWisdomServiceClient::DeleteImportJob(const DeleteI
     return DeleteImportJobOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImportJobId]", false));
   }
+  if (request.GetImportJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteImportJob", "Required field: ImportJobId, must not be empty");
+    return DeleteImportJobOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [ImportJobId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteImportJob", "Required field: KnowledgeBaseId, is not set");
     return DeleteImportJobOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteImportJob", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteImportJobOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -419,6 +485,12 @@ DeleteKnowledgeBaseOutcome ConnectWisdomServiceClient::DeleteKnowledgeBase(const
     return DeleteKnowledgeBaseOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKnowledgeBase", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteKnowledgeBaseOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -437,10 +509,22 @@ DeleteQuickResponseOutcome ConnectWisdomServiceClient::DeleteQuickResponse(const
     return DeleteQuickResponseOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQuickResponse", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteQuickResponseOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.QuickResponseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteQuickResponse", "Required field: QuickResponseId, is not set");
     return DeleteQuickResponseOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QuickResponseId]", false));
+  }
+  if (request.GetQuickResponseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQuickResponse", "Required field: QuickResponseId, must not be empty");
+    return DeleteQuickResponseOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [QuickResponseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -462,6 +546,12 @@ GetAssistantOutcome ConnectWisdomServiceClient::GetAssistant(const GetAssistantR
     return GetAssistantOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssistant", "Required field: AssistantId, must not be empty");
+    return GetAssistantOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -479,10 +569,22 @@ GetAssistantAssociationOutcome ConnectWisdomServiceClient::GetAssistantAssociati
     return GetAssistantAssociationOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantAssociationId]", false));
   }
+  if (request.GetAssistantAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssistantAssociation", "Required field: AssistantAssociationId, must not be empty");
+    return GetAssistantAssociationOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [AssistantAssociationId] must not be empty", false));
+  }
   if (!request.AssistantIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAssistantAssociation", "Required field: AssistantId, is not set");
     return GetAssistantAssociationOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantId]", false));
+  }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssistantAssociation", "Required field: AssistantId, must not be empty");
+    return GetAssistantAssociationOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [AssistantId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -504,10 +606,22 @@ GetContentOutcome ConnectWisdomServiceClient::GetContent(const GetContentRequest
     return GetContentOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContentId]", false));
   }
+  if (request.GetContentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContent", "Required field: ContentId, must not be empty");
+    return GetContentOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [ContentId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetContent", "Required field: KnowledgeBaseId, is not set");
     return GetContentOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContent", "Required field: KnowledgeBaseId, must not be empty");
+    return GetContentOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -528,10 +642,22 @@ GetContentSummaryOutcome ConnectWisdomServiceClient::GetContentSummary(const Get
     return GetContentSummaryOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContentId]", false));
   }
+  if (request.GetContentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContentSummary", "Required field: ContentId, must not be empty");
+    return GetContentSummaryOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [ContentId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetContentSummary", "Required field: KnowledgeBaseId, is not set");
     return GetContentSummaryOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContentSummary", "Required field: KnowledgeBaseId, must not be empty");
+    return GetContentSummaryOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -554,10 +680,22 @@ GetImportJobOutcome ConnectWisdomServiceClient::GetImportJob(const GetImportJobR
     return GetImportJobOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImportJobId]", false));
   }
+  if (request.GetImportJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetImportJob", "Required field: ImportJobId, must not be empty");
+    return GetImportJobOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [ImportJobId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetImportJob", "Required field: KnowledgeBaseId, is not set");
     return GetImportJobOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetImportJob", "Required field: KnowledgeBaseId, must not be empty");
+    return GetImportJobOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -578,6 +716,12 @@ GetKnowledgeBaseOutcome ConnectWisdomServiceClient::GetKnowledgeBase(const GetKn
     return GetKnowledgeBaseOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetKnowledgeBase", "Required field: KnowledgeBaseId, must not be empty");
+    return GetKnowledgeBaseOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -596,10 +740,22 @@ GetQuickResponseOutcome ConnectWisdomServiceClient::GetQuickResponse(const GetQu
     return GetQuickResponseOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQuickResponse", "Required field: KnowledgeBaseId, must not be empty");
+    return GetQuickResponseOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.QuickResponseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQuickResponse", "Required field: QuickResponseId, is not set");
     return GetQuickResponseOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QuickResponseId]", false));
+  }
+  if (request.GetQuickResponseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQuickResponse", "Required field: QuickResponseId, must not be empty");
+    return GetQuickResponseOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [QuickResponseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -621,10 +777,22 @@ GetSessionOutcome ConnectWisdomServiceClient::GetSession(const GetSessionRequest
     return GetSessionOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: AssistantId, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSession", "Required field: SessionId, is not set");
     return GetSessionOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: SessionId, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -645,6 +813,12 @@ ListAssistantAssociationsOutcome ConnectWisdomServiceClient::ListAssistantAssoci
     AWS_LOGSTREAM_ERROR("ListAssistantAssociations", "Required field: AssistantId, is not set");
     return ListAssistantAssociationsOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantId]", false));
+  }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssistantAssociations", "Required field: AssistantId, must not be empty");
+    return ListAssistantAssociationsOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [AssistantId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -675,6 +849,12 @@ ListContentsOutcome ConnectWisdomServiceClient::ListContents(const ListContentsR
     return ListContentsOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContents", "Required field: KnowledgeBaseId, must not be empty");
+    return ListContentsOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -692,6 +872,12 @@ ListImportJobsOutcome ConnectWisdomServiceClient::ListImportJobs(const ListImpor
     AWS_LOGSTREAM_ERROR("ListImportJobs", "Required field: KnowledgeBaseId, is not set");
     return ListImportJobsOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListImportJobs", "Required field: KnowledgeBaseId, must not be empty");
+    return ListImportJobsOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -722,6 +908,12 @@ ListQuickResponsesOutcome ConnectWisdomServiceClient::ListQuickResponses(const L
     return ListQuickResponsesOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQuickResponses", "Required field: KnowledgeBaseId, must not be empty");
+    return ListQuickResponsesOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -740,6 +932,12 @@ ListTagsForResourceOutcome ConnectWisdomServiceClient::ListTagsForResource(const
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -760,10 +958,22 @@ NotifyRecommendationsReceivedOutcome ConnectWisdomServiceClient::NotifyRecommend
     return NotifyRecommendationsReceivedOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("NotifyRecommendationsReceived", "Required field: AssistantId, must not be empty");
+    return NotifyRecommendationsReceivedOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("NotifyRecommendationsReceived", "Required field: SessionId, is not set");
     return NotifyRecommendationsReceivedOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("NotifyRecommendationsReceived", "Required field: SessionId, must not be empty");
+    return NotifyRecommendationsReceivedOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -787,6 +997,12 @@ RemoveKnowledgeBaseTemplateUriOutcome ConnectWisdomServiceClient::RemoveKnowledg
     return RemoveKnowledgeBaseTemplateUriOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveKnowledgeBaseTemplateUri", "Required field: KnowledgeBaseId, must not be empty");
+    return RemoveKnowledgeBaseTemplateUriOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -806,6 +1022,12 @@ SearchContentOutcome ConnectWisdomServiceClient::SearchContent(const SearchConte
     return SearchContentOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchContent", "Required field: KnowledgeBaseId, must not be empty");
+    return SearchContentOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -823,6 +1045,12 @@ SearchQuickResponsesOutcome ConnectWisdomServiceClient::SearchQuickResponses(con
     AWS_LOGSTREAM_ERROR("SearchQuickResponses", "Required field: KnowledgeBaseId, is not set");
     return SearchQuickResponsesOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchQuickResponses", "Required field: KnowledgeBaseId, must not be empty");
+    return SearchQuickResponsesOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -843,6 +1071,12 @@ SearchSessionsOutcome ConnectWisdomServiceClient::SearchSessions(const SearchSes
     return SearchSessionsOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchSessions", "Required field: AssistantId, must not be empty");
+    return SearchSessionsOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -860,6 +1094,12 @@ StartContentUploadOutcome ConnectWisdomServiceClient::StartContentUpload(const S
     AWS_LOGSTREAM_ERROR("StartContentUpload", "Required field: KnowledgeBaseId, is not set");
     return StartContentUploadOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartContentUpload", "Required field: KnowledgeBaseId, must not be empty");
+    return StartContentUploadOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -880,6 +1120,12 @@ StartImportJobOutcome ConnectWisdomServiceClient::StartImportJob(const StartImpo
     return StartImportJobOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartImportJob", "Required field: KnowledgeBaseId, must not be empty");
+    return StartImportJobOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -898,6 +1144,12 @@ TagResourceOutcome ConnectWisdomServiceClient::TagResource(const TagResourceRequ
     return TagResourceOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -914,6 +1166,12 @@ UntagResourceOutcome ConnectWisdomServiceClient::UntagResource(const UntagResour
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -937,10 +1195,22 @@ UpdateContentOutcome ConnectWisdomServiceClient::UpdateContent(const UpdateConte
     return UpdateContentOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContentId]", false));
   }
+  if (request.GetContentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateContent", "Required field: ContentId, must not be empty");
+    return UpdateContentOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [ContentId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateContent", "Required field: KnowledgeBaseId, is not set");
     return UpdateContentOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateContent", "Required field: KnowledgeBaseId, must not be empty");
+    return UpdateContentOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -962,6 +1232,12 @@ UpdateKnowledgeBaseTemplateUriOutcome ConnectWisdomServiceClient::UpdateKnowledg
     return UpdateKnowledgeBaseTemplateUriOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateKnowledgeBaseTemplateUri", "Required field: KnowledgeBaseId, must not be empty");
+    return UpdateKnowledgeBaseTemplateUriOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -981,10 +1257,22 @@ UpdateQuickResponseOutcome ConnectWisdomServiceClient::UpdateQuickResponse(const
     return UpdateQuickResponseOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQuickResponse", "Required field: KnowledgeBaseId, must not be empty");
+    return UpdateQuickResponseOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.QuickResponseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateQuickResponse", "Required field: QuickResponseId, is not set");
     return UpdateQuickResponseOutcome(Aws::Client::AWSError<ConnectWisdomServiceErrors>(
         ConnectWisdomServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QuickResponseId]", false));
+  }
+  if (request.GetQuickResponseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQuickResponse", "Required field: QuickResponseId, must not be empty");
+    return UpdateQuickResponseOutcome(
+        Aws::Client::AWSError<ConnectWisdomServiceErrors>(ConnectWisdomServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [QuickResponseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

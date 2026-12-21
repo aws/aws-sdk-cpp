@@ -213,6 +213,11 @@ CopyClusterSnapshotOutcome DocDBElasticClient::CopyClusterSnapshot(const CopyClu
     return CopyClusterSnapshotOutcome(Aws::Client::AWSError<DocDBElasticErrors>(DocDBElasticErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [SnapshotArn]", false));
   }
+  if (request.GetSnapshotArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CopyClusterSnapshot", "Required field: SnapshotArn, must not be empty");
+    return CopyClusterSnapshotOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
+        DocDBElasticErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SnapshotArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -253,6 +258,11 @@ DeleteClusterOutcome DocDBElasticClient::DeleteCluster(const DeleteClusterReques
     return DeleteClusterOutcome(Aws::Client::AWSError<DocDBElasticErrors>(DocDBElasticErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCluster", "Required field: ClusterArn, must not be empty");
+    return DeleteClusterOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
+        DocDBElasticErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -269,6 +279,11 @@ DeleteClusterSnapshotOutcome DocDBElasticClient::DeleteClusterSnapshot(const Del
     AWS_LOGSTREAM_ERROR("DeleteClusterSnapshot", "Required field: SnapshotArn, is not set");
     return DeleteClusterSnapshotOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
         DocDBElasticErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SnapshotArn]", false));
+  }
+  if (request.GetSnapshotArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteClusterSnapshot", "Required field: SnapshotArn, must not be empty");
+    return DeleteClusterSnapshotOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
+        DocDBElasticErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SnapshotArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -288,6 +303,11 @@ GetClusterOutcome DocDBElasticClient::GetCluster(const GetClusterRequest& reques
     return GetClusterOutcome(Aws::Client::AWSError<DocDBElasticErrors>(DocDBElasticErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCluster", "Required field: ClusterArn, must not be empty");
+    return GetClusterOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
+        DocDBElasticErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -304,6 +324,11 @@ GetClusterSnapshotOutcome DocDBElasticClient::GetClusterSnapshot(const GetCluste
     AWS_LOGSTREAM_ERROR("GetClusterSnapshot", "Required field: SnapshotArn, is not set");
     return GetClusterSnapshotOutcome(Aws::Client::AWSError<DocDBElasticErrors>(DocDBElasticErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [SnapshotArn]", false));
+  }
+  if (request.GetSnapshotArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetClusterSnapshot", "Required field: SnapshotArn, must not be empty");
+    return GetClusterSnapshotOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
+        DocDBElasticErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SnapshotArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -323,6 +348,11 @@ GetPendingMaintenanceActionOutcome DocDBElasticClient::GetPendingMaintenanceActi
     AWS_LOGSTREAM_ERROR("GetPendingMaintenanceAction", "Required field: ResourceArn, is not set");
     return GetPendingMaintenanceActionOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
         DocDBElasticErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPendingMaintenanceAction", "Required field: ResourceArn, must not be empty");
+    return GetPendingMaintenanceActionOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
+        DocDBElasticErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -375,6 +405,11 @@ ListTagsForResourceOutcome DocDBElasticClient::ListTagsForResource(const ListTag
     return ListTagsForResourceOutcome(Aws::Client::AWSError<DocDBElasticErrors>(DocDBElasticErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
+        DocDBElasticErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -392,6 +427,11 @@ RestoreClusterFromSnapshotOutcome DocDBElasticClient::RestoreClusterFromSnapshot
     AWS_LOGSTREAM_ERROR("RestoreClusterFromSnapshot", "Required field: SnapshotArn, is not set");
     return RestoreClusterFromSnapshotOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
         DocDBElasticErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SnapshotArn]", false));
+  }
+  if (request.GetSnapshotArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RestoreClusterFromSnapshot", "Required field: SnapshotArn, must not be empty");
+    return RestoreClusterFromSnapshotOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
+        DocDBElasticErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SnapshotArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -412,6 +452,11 @@ StartClusterOutcome DocDBElasticClient::StartCluster(const StartClusterRequest& 
     return StartClusterOutcome(Aws::Client::AWSError<DocDBElasticErrors>(DocDBElasticErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartCluster", "Required field: ClusterArn, must not be empty");
+    return StartClusterOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
+        DocDBElasticErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -429,6 +474,11 @@ StopClusterOutcome DocDBElasticClient::StopCluster(const StopClusterRequest& req
     AWS_LOGSTREAM_ERROR("StopCluster", "Required field: ClusterArn, is not set");
     return StopClusterOutcome(Aws::Client::AWSError<DocDBElasticErrors>(DocDBElasticErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StopCluster", "Required field: ClusterArn, must not be empty");
+    return StopClusterOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
+        DocDBElasticErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -448,6 +498,11 @@ TagResourceOutcome DocDBElasticClient::TagResource(const TagResourceRequest& req
     return TagResourceOutcome(Aws::Client::AWSError<DocDBElasticErrors>(DocDBElasticErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
+        DocDBElasticErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -464,6 +519,11 @@ UntagResourceOutcome DocDBElasticClient::UntagResource(const UntagResourceReques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<DocDBElasticErrors>(DocDBElasticErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
+        DocDBElasticErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -486,6 +546,11 @@ UpdateClusterOutcome DocDBElasticClient::UpdateCluster(const UpdateClusterReques
     AWS_LOGSTREAM_ERROR("UpdateCluster", "Required field: ClusterArn, is not set");
     return UpdateClusterOutcome(Aws::Client::AWSError<DocDBElasticErrors>(DocDBElasticErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCluster", "Required field: ClusterArn, must not be empty");
+    return UpdateClusterOutcome(Aws::Client::AWSError<DocDBElasticErrors>(
+        DocDBElasticErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -196,6 +196,12 @@ DeleteReportDefinitionOutcome ApplicationCostProfilerClient::DeleteReportDefinit
     return DeleteReportDefinitionOutcome(Aws::Client::AWSError<ApplicationCostProfilerErrors>(
         ApplicationCostProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ReportId]", false));
   }
+  if (request.GetReportId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteReportDefinition", "Required field: ReportId, must not be empty");
+    return DeleteReportDefinitionOutcome(Aws::Client::AWSError<ApplicationCostProfilerErrors>(
+        ApplicationCostProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReportId] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -213,6 +219,12 @@ GetReportDefinitionOutcome ApplicationCostProfilerClient::GetReportDefinition(co
     AWS_LOGSTREAM_ERROR("GetReportDefinition", "Required field: ReportId, is not set");
     return GetReportDefinitionOutcome(Aws::Client::AWSError<ApplicationCostProfilerErrors>(
         ApplicationCostProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ReportId]", false));
+  }
+  if (request.GetReportId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReportDefinition", "Required field: ReportId, must not be empty");
+    return GetReportDefinitionOutcome(Aws::Client::AWSError<ApplicationCostProfilerErrors>(
+        ApplicationCostProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReportId] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -264,6 +276,12 @@ UpdateReportDefinitionOutcome ApplicationCostProfilerClient::UpdateReportDefinit
     AWS_LOGSTREAM_ERROR("UpdateReportDefinition", "Required field: ReportId, is not set");
     return UpdateReportDefinitionOutcome(Aws::Client::AWSError<ApplicationCostProfilerErrors>(
         ApplicationCostProfilerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ReportId]", false));
+  }
+  if (request.GetReportId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateReportDefinition", "Required field: ReportId, must not be empty");
+    return UpdateReportDefinitionOutcome(Aws::Client::AWSError<ApplicationCostProfilerErrors>(
+        ApplicationCostProfilerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReportId] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

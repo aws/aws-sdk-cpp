@@ -222,6 +222,11 @@ CancelContactOutcome GroundStationClient::CancelContact(const CancelContactReque
     return CancelContactOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ContactId]", false));
   }
+  if (request.GetContactId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelContact", "Required field: ContactId, must not be empty");
+    return CancelContactOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContactId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -295,6 +300,11 @@ DeleteConfigOutcome GroundStationClient::DeleteConfig(const DeleteConfigRequest&
     return DeleteConfigOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ConfigId]", false));
   }
+  if (request.GetConfigId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfig", "Required field: ConfigId, must not be empty");
+    return DeleteConfigOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConfigId] must not be empty", false));
+  }
   if (!request.ConfigTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteConfig", "Required field: ConfigType, is not set");
     return DeleteConfigOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -320,6 +330,12 @@ DeleteDataflowEndpointGroupOutcome GroundStationClient::DeleteDataflowEndpointGr
     return DeleteDataflowEndpointGroupOutcome(Aws::Client::AWSError<GroundStationErrors>(
         GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataflowEndpointGroupId]", false));
   }
+  if (request.GetDataflowEndpointGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataflowEndpointGroup", "Required field: DataflowEndpointGroupId, must not be empty");
+    return DeleteDataflowEndpointGroupOutcome(
+        Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [DataflowEndpointGroupId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -337,6 +353,11 @@ DeleteEphemerisOutcome GroundStationClient::DeleteEphemeris(const DeleteEphemeri
     AWS_LOGSTREAM_ERROR("DeleteEphemeris", "Required field: EphemerisId, is not set");
     return DeleteEphemerisOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [EphemerisId]", false));
+  }
+  if (request.GetEphemerisId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEphemeris", "Required field: EphemerisId, must not be empty");
+    return DeleteEphemerisOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EphemerisId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -356,6 +377,12 @@ DeleteMissionProfileOutcome GroundStationClient::DeleteMissionProfile(const Dele
     return DeleteMissionProfileOutcome(Aws::Client::AWSError<GroundStationErrors>(
         GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MissionProfileId]", false));
   }
+  if (request.GetMissionProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMissionProfile", "Required field: MissionProfileId, must not be empty");
+    return DeleteMissionProfileOutcome(
+        Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [MissionProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -374,6 +401,11 @@ DescribeContactOutcome GroundStationClient::DescribeContact(const DescribeContac
     return DescribeContactOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ContactId]", false));
   }
+  if (request.GetContactId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeContact", "Required field: ContactId, must not be empty");
+    return DescribeContactOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContactId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -391,6 +423,11 @@ DescribeContactVersionOutcome GroundStationClient::DescribeContactVersion(const 
     AWS_LOGSTREAM_ERROR("DescribeContactVersion", "Required field: ContactId, is not set");
     return DescribeContactVersionOutcome(Aws::Client::AWSError<GroundStationErrors>(
         GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContactId]", false));
+  }
+  if (request.GetContactId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeContactVersion", "Required field: ContactId, must not be empty");
+    return DescribeContactVersionOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContactId] must not be empty", false));
   }
   if (!request.VersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeContactVersion", "Required field: VersionId, is not set");
@@ -417,6 +454,11 @@ DescribeEphemerisOutcome GroundStationClient::DescribeEphemeris(const DescribeEp
     return DescribeEphemerisOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [EphemerisId]", false));
   }
+  if (request.GetEphemerisId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeEphemeris", "Required field: EphemerisId, must not be empty");
+    return DescribeEphemerisOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EphemerisId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -434,6 +476,11 @@ GetAgentConfigurationOutcome GroundStationClient::GetAgentConfiguration(const Ge
     AWS_LOGSTREAM_ERROR("GetAgentConfiguration", "Required field: AgentId, is not set");
     return GetAgentConfigurationOutcome(Aws::Client::AWSError<GroundStationErrors>(
         GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
+  }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentConfiguration", "Required field: AgentId, must not be empty");
+    return GetAgentConfigurationOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -454,10 +501,20 @@ GetAgentTaskResponseUrlOutcome GroundStationClient::GetAgentTaskResponseUrl(cons
     return GetAgentTaskResponseUrlOutcome(Aws::Client::AWSError<GroundStationErrors>(
         GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentTaskResponseUrl", "Required field: AgentId, must not be empty");
+    return GetAgentTaskResponseUrlOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
   if (!request.TaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentTaskResponseUrl", "Required field: TaskId, is not set");
     return GetAgentTaskResponseUrlOutcome(Aws::Client::AWSError<GroundStationErrors>(
         GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TaskId]", false));
+  }
+  if (request.GetTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentTaskResponseUrl", "Required field: TaskId, must not be empty");
+    return GetAgentTaskResponseUrlOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -477,6 +534,11 @@ GetConfigOutcome GroundStationClient::GetConfig(const GetConfigRequest& request)
     AWS_LOGSTREAM_ERROR("GetConfig", "Required field: ConfigId, is not set");
     return GetConfigOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ConfigId]", false));
+  }
+  if (request.GetConfigId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfig", "Required field: ConfigId, must not be empty");
+    return GetConfigOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConfigId] must not be empty", false));
   }
   if (!request.ConfigTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetConfig", "Required field: ConfigType, is not set");
@@ -501,6 +563,12 @@ GetDataflowEndpointGroupOutcome GroundStationClient::GetDataflowEndpointGroup(co
     AWS_LOGSTREAM_ERROR("GetDataflowEndpointGroup", "Required field: DataflowEndpointGroupId, is not set");
     return GetDataflowEndpointGroupOutcome(Aws::Client::AWSError<GroundStationErrors>(
         GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataflowEndpointGroupId]", false));
+  }
+  if (request.GetDataflowEndpointGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataflowEndpointGroup", "Required field: DataflowEndpointGroupId, must not be empty");
+    return GetDataflowEndpointGroupOutcome(
+        Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [DataflowEndpointGroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -530,6 +598,12 @@ GetMissionProfileOutcome GroundStationClient::GetMissionProfile(const GetMission
     return GetMissionProfileOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MissionProfileId]", false));
   }
+  if (request.GetMissionProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMissionProfile", "Required field: MissionProfileId, must not be empty");
+    return GetMissionProfileOutcome(
+        Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [MissionProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -548,6 +622,11 @@ GetSatelliteOutcome GroundStationClient::GetSatellite(const GetSatelliteRequest&
     return GetSatelliteOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SatelliteId]", false));
   }
+  if (request.GetSatelliteId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSatellite", "Required field: SatelliteId, must not be empty");
+    return GetSatelliteOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SatelliteId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -564,6 +643,12 @@ ListAntennasOutcome GroundStationClient::ListAntennas(const ListAntennasRequest&
     AWS_LOGSTREAM_ERROR("ListAntennas", "Required field: GroundStationId, is not set");
     return ListAntennasOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [GroundStationId]", false));
+  }
+  if (request.GetGroundStationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAntennas", "Required field: GroundStationId, must not be empty");
+    return ListAntennasOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [GroundStationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -592,6 +677,11 @@ ListContactVersionsOutcome GroundStationClient::ListContactVersions(const ListCo
     AWS_LOGSTREAM_ERROR("ListContactVersions", "Required field: ContactId, is not set");
     return ListContactVersionsOutcome(Aws::Client::AWSError<GroundStationErrors>(
         GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContactId]", false));
+  }
+  if (request.GetContactId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactVersions", "Required field: ContactId, must not be empty");
+    return ListContactVersionsOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContactId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -644,6 +734,12 @@ ListGroundStationReservationsOutcome GroundStationClient::ListGroundStationReser
     AWS_LOGSTREAM_ERROR("ListGroundStationReservations", "Required field: GroundStationId, is not set");
     return ListGroundStationReservationsOutcome(Aws::Client::AWSError<GroundStationErrors>(
         GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroundStationId]", false));
+  }
+  if (request.GetGroundStationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListGroundStationReservations", "Required field: GroundStationId, must not be empty");
+    return ListGroundStationReservationsOutcome(
+        Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [GroundStationId] must not be empty", false));
   }
   if (!request.StartTimeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListGroundStationReservations", "Required field: StartTime, is not set");
@@ -706,6 +802,11 @@ ListTagsForResourceOutcome GroundStationClient::ListTagsForResource(const ListTa
     return ListTagsForResourceOutcome(Aws::Client::AWSError<GroundStationErrors>(
         GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -744,6 +845,11 @@ TagResourceOutcome GroundStationClient::TagResource(const TagResourceRequest& re
     return TagResourceOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -760,6 +866,11 @@ UntagResourceOutcome GroundStationClient::UntagResource(const UntagResourceReque
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -783,6 +894,11 @@ UpdateAgentStatusOutcome GroundStationClient::UpdateAgentStatus(const UpdateAgen
     return UpdateAgentStatusOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AgentId]", false));
   }
+  if (request.GetAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentStatus", "Required field: AgentId, must not be empty");
+    return UpdateAgentStatusOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -800,6 +916,11 @@ UpdateConfigOutcome GroundStationClient::UpdateConfig(const UpdateConfigRequest&
     AWS_LOGSTREAM_ERROR("UpdateConfig", "Required field: ConfigId, is not set");
     return UpdateConfigOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ConfigId]", false));
+  }
+  if (request.GetConfigId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfig", "Required field: ConfigId, must not be empty");
+    return UpdateConfigOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConfigId] must not be empty", false));
   }
   if (!request.ConfigTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateConfig", "Required field: ConfigType, is not set");
@@ -825,6 +946,11 @@ UpdateContactOutcome GroundStationClient::UpdateContact(const UpdateContactReque
     return UpdateContactOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ContactId]", false));
   }
+  if (request.GetContactId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateContact", "Required field: ContactId, must not be empty");
+    return UpdateContactOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContactId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -843,6 +969,11 @@ UpdateEphemerisOutcome GroundStationClient::UpdateEphemeris(const UpdateEphemeri
     return UpdateEphemerisOutcome(Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [EphemerisId]", false));
   }
+  if (request.GetEphemerisId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEphemeris", "Required field: EphemerisId, must not be empty");
+    return UpdateEphemerisOutcome(Aws::Client::AWSError<GroundStationErrors>(
+        GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EphemerisId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -860,6 +991,12 @@ UpdateMissionProfileOutcome GroundStationClient::UpdateMissionProfile(const Upda
     AWS_LOGSTREAM_ERROR("UpdateMissionProfile", "Required field: MissionProfileId, is not set");
     return UpdateMissionProfileOutcome(Aws::Client::AWSError<GroundStationErrors>(
         GroundStationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MissionProfileId]", false));
+  }
+  if (request.GetMissionProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMissionProfile", "Required field: MissionProfileId, must not be empty");
+    return UpdateMissionProfileOutcome(
+        Aws::Client::AWSError<GroundStationErrors>(GroundStationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [MissionProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

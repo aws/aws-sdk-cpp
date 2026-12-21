@@ -244,6 +244,12 @@ AcceptInboundCrossClusterSearchConnectionOutcome ElasticsearchServiceClient::Acc
         Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                           "Missing required field [CrossClusterSearchConnectionId]", false));
   }
+  if (request.GetCrossClusterSearchConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("AcceptInboundCrossClusterSearchConnection", "Required field: CrossClusterSearchConnectionId, must not be empty");
+    return AcceptInboundCrossClusterSearchConnectionOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [CrossClusterSearchConnectionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -273,10 +279,22 @@ AssociatePackageOutcome ElasticsearchServiceClient::AssociatePackage(const Assoc
     return AssociatePackageOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageID]", false));
   }
+  if (request.GetPackageID().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociatePackage", "Required field: PackageID, must not be empty");
+    return AssociatePackageOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [PackageID] must not be empty", false));
+  }
   if (!request.DomainNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociatePackage", "Required field: DomainName, is not set");
     return AssociatePackageOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociatePackage", "Required field: DomainName, must not be empty");
+    return AssociatePackageOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -298,6 +316,12 @@ AuthorizeVpcEndpointAccessOutcome ElasticsearchServiceClient::AuthorizeVpcEndpoi
     return AuthorizeVpcEndpointAccessOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("AuthorizeVpcEndpointAccess", "Required field: DomainName, must not be empty");
+    return AuthorizeVpcEndpointAccessOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -316,6 +340,12 @@ CancelDomainConfigChangeOutcome ElasticsearchServiceClient::CancelDomainConfigCh
     AWS_LOGSTREAM_ERROR("CancelDomainConfigChange", "Required field: DomainName, is not set");
     return CancelDomainConfigChangeOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelDomainConfigChange", "Required field: DomainName, must not be empty");
+    return CancelDomainConfigChangeOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -394,6 +424,12 @@ DeleteElasticsearchDomainOutcome ElasticsearchServiceClient::DeleteElasticsearch
     return DeleteElasticsearchDomainOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteElasticsearchDomain", "Required field: DomainName, must not be empty");
+    return DeleteElasticsearchDomainOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -426,6 +462,12 @@ DeleteInboundCrossClusterSearchConnectionOutcome ElasticsearchServiceClient::Del
         Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                           "Missing required field [CrossClusterSearchConnectionId]", false));
   }
+  if (request.GetCrossClusterSearchConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInboundCrossClusterSearchConnection", "Required field: CrossClusterSearchConnectionId, must not be empty");
+    return DeleteInboundCrossClusterSearchConnectionOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [CrossClusterSearchConnectionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -446,6 +488,12 @@ DeleteOutboundCrossClusterSearchConnectionOutcome ElasticsearchServiceClient::De
         Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                           "Missing required field [CrossClusterSearchConnectionId]", false));
   }
+  if (request.GetCrossClusterSearchConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOutboundCrossClusterSearchConnection", "Required field: CrossClusterSearchConnectionId, must not be empty");
+    return DeleteOutboundCrossClusterSearchConnectionOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [CrossClusterSearchConnectionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -464,6 +512,12 @@ DeletePackageOutcome ElasticsearchServiceClient::DeletePackage(const DeletePacka
     return DeletePackageOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageID]", false));
   }
+  if (request.GetPackageID().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePackage", "Required field: PackageID, must not be empty");
+    return DeletePackageOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [PackageID] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -480,6 +534,12 @@ DeleteVpcEndpointOutcome ElasticsearchServiceClient::DeleteVpcEndpoint(const Del
     AWS_LOGSTREAM_ERROR("DeleteVpcEndpoint", "Required field: VpcEndpointId, is not set");
     return DeleteVpcEndpointOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VpcEndpointId]", false));
+  }
+  if (request.GetVpcEndpointId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVpcEndpoint", "Required field: VpcEndpointId, must not be empty");
+    return DeleteVpcEndpointOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [VpcEndpointId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -498,6 +558,12 @@ DescribeDomainAutoTunesOutcome ElasticsearchServiceClient::DescribeDomainAutoTun
     AWS_LOGSTREAM_ERROR("DescribeDomainAutoTunes", "Required field: DomainName, is not set");
     return DescribeDomainAutoTunesOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDomainAutoTunes", "Required field: DomainName, must not be empty");
+    return DescribeDomainAutoTunesOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -519,6 +585,12 @@ DescribeDomainChangeProgressOutcome ElasticsearchServiceClient::DescribeDomainCh
     return DescribeDomainChangeProgressOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDomainChangeProgress", "Required field: DomainName, must not be empty");
+    return DescribeDomainChangeProgressOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -539,6 +611,12 @@ DescribeElasticsearchDomainOutcome ElasticsearchServiceClient::DescribeElasticse
     return DescribeElasticsearchDomainOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeElasticsearchDomain", "Required field: DomainName, must not be empty");
+    return DescribeElasticsearchDomainOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -557,6 +635,12 @@ DescribeElasticsearchDomainConfigOutcome ElasticsearchServiceClient::DescribeEla
     AWS_LOGSTREAM_ERROR("DescribeElasticsearchDomainConfig", "Required field: DomainName, is not set");
     return DescribeElasticsearchDomainConfigOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeElasticsearchDomainConfig", "Required field: DomainName, must not be empty");
+    return DescribeElasticsearchDomainConfigOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -594,6 +678,12 @@ DescribeElasticsearchInstanceTypeLimitsOutcome ElasticsearchServiceClient::Descr
     AWS_LOGSTREAM_ERROR("DescribeElasticsearchInstanceTypeLimits", "Required field: ElasticsearchVersion, is not set");
     return DescribeElasticsearchInstanceTypeLimitsOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ElasticsearchVersion]", false));
+  }
+  if (request.GetElasticsearchVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeElasticsearchInstanceTypeLimits", "Required field: ElasticsearchVersion, must not be empty");
+    return DescribeElasticsearchInstanceTypeLimitsOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [ElasticsearchVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -685,10 +775,22 @@ DissociatePackageOutcome ElasticsearchServiceClient::DissociatePackage(const Dis
     return DissociatePackageOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageID]", false));
   }
+  if (request.GetPackageID().empty()) {
+    AWS_LOGSTREAM_ERROR("DissociatePackage", "Required field: PackageID, must not be empty");
+    return DissociatePackageOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [PackageID] must not be empty", false));
+  }
   if (!request.DomainNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DissociatePackage", "Required field: DomainName, is not set");
     return DissociatePackageOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DissociatePackage", "Required field: DomainName, must not be empty");
+    return DissociatePackageOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -721,6 +823,12 @@ GetPackageVersionHistoryOutcome ElasticsearchServiceClient::GetPackageVersionHis
     return GetPackageVersionHistoryOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageID]", false));
   }
+  if (request.GetPackageID().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPackageVersionHistory", "Required field: PackageID, must not be empty");
+    return GetPackageVersionHistoryOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [PackageID] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -740,6 +848,12 @@ GetUpgradeHistoryOutcome ElasticsearchServiceClient::GetUpgradeHistory(const Get
     return GetUpgradeHistoryOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUpgradeHistory", "Required field: DomainName, must not be empty");
+    return GetUpgradeHistoryOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -758,6 +872,12 @@ GetUpgradeStatusOutcome ElasticsearchServiceClient::GetUpgradeStatus(const GetUp
     AWS_LOGSTREAM_ERROR("GetUpgradeStatus", "Required field: DomainName, is not set");
     return GetUpgradeStatusOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUpgradeStatus", "Required field: DomainName, must not be empty");
+    return GetUpgradeStatusOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -789,6 +909,12 @@ ListDomainsForPackageOutcome ElasticsearchServiceClient::ListDomainsForPackage(c
     return ListDomainsForPackageOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageID]", false));
   }
+  if (request.GetPackageID().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDomainsForPackage", "Required field: PackageID, must not be empty");
+    return ListDomainsForPackageOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [PackageID] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -808,6 +934,12 @@ ListElasticsearchInstanceTypesOutcome ElasticsearchServiceClient::ListElasticsea
     AWS_LOGSTREAM_ERROR("ListElasticsearchInstanceTypes", "Required field: ElasticsearchVersion, is not set");
     return ListElasticsearchInstanceTypesOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ElasticsearchVersion]", false));
+  }
+  if (request.GetElasticsearchVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ListElasticsearchInstanceTypes", "Required field: ElasticsearchVersion, must not be empty");
+    return ListElasticsearchInstanceTypesOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [ElasticsearchVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -838,6 +970,12 @@ ListPackagesForDomainOutcome ElasticsearchServiceClient::ListPackagesForDomain(c
     AWS_LOGSTREAM_ERROR("ListPackagesForDomain", "Required field: DomainName, is not set");
     return ListPackagesForDomainOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPackagesForDomain", "Required field: DomainName, must not be empty");
+    return ListPackagesForDomainOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -874,6 +1012,12 @@ ListVpcEndpointAccessOutcome ElasticsearchServiceClient::ListVpcEndpointAccess(c
     return ListVpcEndpointAccessOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVpcEndpointAccess", "Required field: DomainName, must not be empty");
+    return ListVpcEndpointAccessOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -904,6 +1048,12 @@ ListVpcEndpointsForDomainOutcome ElasticsearchServiceClient::ListVpcEndpointsFor
     AWS_LOGSTREAM_ERROR("ListVpcEndpointsForDomain", "Required field: DomainName, is not set");
     return ListVpcEndpointsForDomainOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVpcEndpointsForDomain", "Required field: DomainName, must not be empty");
+    return ListVpcEndpointsForDomainOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -938,6 +1088,12 @@ RejectInboundCrossClusterSearchConnectionOutcome ElasticsearchServiceClient::Rej
         Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                           "Missing required field [CrossClusterSearchConnectionId]", false));
   }
+  if (request.GetCrossClusterSearchConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectInboundCrossClusterSearchConnection", "Required field: CrossClusterSearchConnectionId, must not be empty");
+    return RejectInboundCrossClusterSearchConnectionOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [CrossClusterSearchConnectionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -966,6 +1122,12 @@ RevokeVpcEndpointAccessOutcome ElasticsearchServiceClient::RevokeVpcEndpointAcce
     AWS_LOGSTREAM_ERROR("RevokeVpcEndpointAccess", "Required field: DomainName, is not set");
     return RevokeVpcEndpointAccessOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeVpcEndpointAccess", "Required field: DomainName, must not be empty");
+    return RevokeVpcEndpointAccessOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -998,6 +1160,12 @@ UpdateCloneOutcome ElasticsearchServiceClient::UpdateClone(const UpdateCloneRequ
     return UpdateCloneOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateClone", "Required field: DomainName, must not be empty");
+    return UpdateCloneOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1016,6 +1184,12 @@ UpdateElasticsearchDomainConfigOutcome ElasticsearchServiceClient::UpdateElastic
     AWS_LOGSTREAM_ERROR("UpdateElasticsearchDomainConfig", "Required field: DomainName, is not set");
     return UpdateElasticsearchDomainConfigOutcome(Aws::Client::AWSError<ElasticsearchServiceErrors>(
         ElasticsearchServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateElasticsearchDomainConfig", "Required field: DomainName, must not be empty");
+    return UpdateElasticsearchDomainConfigOutcome(
+        Aws::Client::AWSError<ElasticsearchServiceErrors>(ElasticsearchServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

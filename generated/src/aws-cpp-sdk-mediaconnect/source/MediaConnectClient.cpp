@@ -278,6 +278,11 @@ AddBridgeOutputsOutcome MediaConnectClient::AddBridgeOutputs(const AddBridgeOutp
     return AddBridgeOutputsOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [BridgeArn]", false));
   }
+  if (request.GetBridgeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AddBridgeOutputs", "Required field: BridgeArn, must not be empty");
+    return AddBridgeOutputsOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BridgeArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -296,6 +301,11 @@ AddBridgeSourcesOutcome MediaConnectClient::AddBridgeSources(const AddBridgeSour
     AWS_LOGSTREAM_ERROR("AddBridgeSources", "Required field: BridgeArn, is not set");
     return AddBridgeSourcesOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [BridgeArn]", false));
+  }
+  if (request.GetBridgeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AddBridgeSources", "Required field: BridgeArn, must not be empty");
+    return AddBridgeSourcesOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BridgeArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -316,6 +326,11 @@ AddFlowMediaStreamsOutcome MediaConnectClient::AddFlowMediaStreams(const AddFlow
     return AddFlowMediaStreamsOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AddFlowMediaStreams", "Required field: FlowArn, must not be empty");
+    return AddFlowMediaStreamsOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -335,6 +350,11 @@ AddFlowOutputsOutcome MediaConnectClient::AddFlowOutputs(const AddFlowOutputsReq
     return AddFlowOutputsOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AddFlowOutputs", "Required field: FlowArn, must not be empty");
+    return AddFlowOutputsOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -353,6 +373,11 @@ AddFlowSourcesOutcome MediaConnectClient::AddFlowSources(const AddFlowSourcesReq
     return AddFlowSourcesOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AddFlowSources", "Required field: FlowArn, must not be empty");
+    return AddFlowSourcesOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -370,6 +395,11 @@ AddFlowVpcInterfacesOutcome MediaConnectClient::AddFlowVpcInterfaces(const AddFl
     AWS_LOGSTREAM_ERROR("AddFlowVpcInterfaces", "Required field: FlowArn, is not set");
     return AddFlowVpcInterfacesOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FlowArn]", false));
+  }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AddFlowVpcInterfaces", "Required field: FlowArn, must not be empty");
+    return AddFlowVpcInterfacesOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -477,6 +507,12 @@ ConnectEndpointsOutcome MediaConnectClient::ConnectEndpoints(const ConnectEndpoi
     return ConnectEndpointsOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DestinationEndpointArn]", false));
   }
+  if (request.GetDestinationEndpointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ConnectEndpoints", "Required field: DestinationEndpointArn, must not be empty");
+    return ConnectEndpointsOutcome(
+        Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [DestinationEndpointArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -559,6 +595,11 @@ DeleteBridgeOutcome MediaConnectClient::DeleteBridge(const DeleteBridgeRequest& 
     return DeleteBridgeOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [BridgeArn]", false));
   }
+  if (request.GetBridgeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBridge", "Required field: BridgeArn, must not be empty");
+    return DeleteBridgeOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BridgeArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -575,6 +616,11 @@ DeleteFlowOutcome MediaConnectClient::DeleteFlow(const DeleteFlowRequest& reques
     AWS_LOGSTREAM_ERROR("DeleteFlow", "Required field: FlowArn, is not set");
     return DeleteFlowOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [FlowArn]", false));
+  }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFlow", "Required field: FlowArn, must not be empty");
+    return DeleteFlowOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -593,6 +639,11 @@ DeleteGatewayOutcome MediaConnectClient::DeleteGateway(const DeleteGatewayReques
     return DeleteGatewayOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [GatewayArn]", false));
   }
+  if (request.GetGatewayArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGateway", "Required field: GatewayArn, must not be empty");
+    return DeleteGatewayOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -609,6 +660,11 @@ DeleteRouterInputOutcome MediaConnectClient::DeleteRouterInput(const DeleteRoute
     AWS_LOGSTREAM_ERROR("DeleteRouterInput", "Required field: Arn, is not set");
     return DeleteRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRouterInput", "Required field: Arn, must not be empty");
+    return DeleteRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -629,6 +685,11 @@ DeleteRouterNetworkInterfaceOutcome MediaConnectClient::DeleteRouterNetworkInter
     return DeleteRouterNetworkInterfaceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRouterNetworkInterface", "Required field: Arn, must not be empty");
+    return DeleteRouterNetworkInterfaceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -646,6 +707,11 @@ DeleteRouterOutputOutcome MediaConnectClient::DeleteRouterOutput(const DeleteRou
     AWS_LOGSTREAM_ERROR("DeleteRouterOutput", "Required field: Arn, is not set");
     return DeleteRouterOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRouterOutput", "Required field: Arn, must not be empty");
+    return DeleteRouterOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -666,6 +732,11 @@ DeregisterDestinationEndpointOutcome MediaConnectClient::DeregisterDestinationEn
     return DeregisterDestinationEndpointOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterDestinationEndpoint", "Required field: Arn, must not be empty");
+    return DeregisterDestinationEndpointOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -683,6 +754,12 @@ DeregisterGatewayInstanceOutcome MediaConnectClient::DeregisterGatewayInstance(c
     AWS_LOGSTREAM_ERROR("DeregisterGatewayInstance", "Required field: GatewayInstanceArn, is not set");
     return DeregisterGatewayInstanceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GatewayInstanceArn]", false));
+  }
+  if (request.GetGatewayInstanceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterGatewayInstance", "Required field: GatewayInstanceArn, must not be empty");
+    return DeregisterGatewayInstanceOutcome(
+        Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [GatewayInstanceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -702,6 +779,11 @@ DeregisterSourceEndpointOutcome MediaConnectClient::DeregisterSourceEndpoint(con
     return DeregisterSourceEndpointOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterSourceEndpoint", "Required field: Arn, must not be empty");
+    return DeregisterSourceEndpointOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -720,6 +802,11 @@ DescribeBridgeOutcome MediaConnectClient::DescribeBridge(const DescribeBridgeReq
     return DescribeBridgeOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [BridgeArn]", false));
   }
+  if (request.GetBridgeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBridge", "Required field: BridgeArn, must not be empty");
+    return DescribeBridgeOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BridgeArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -737,6 +824,11 @@ DescribeFlowOutcome MediaConnectClient::DescribeFlow(const DescribeFlowRequest& 
     return DescribeFlowOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeFlow", "Required field: FlowArn, must not be empty");
+    return DescribeFlowOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -753,6 +845,11 @@ DescribeFlowSourceMetadataOutcome MediaConnectClient::DescribeFlowSourceMetadata
     AWS_LOGSTREAM_ERROR("DescribeFlowSourceMetadata", "Required field: FlowArn, is not set");
     return DescribeFlowSourceMetadataOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FlowArn]", false));
+  }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeFlowSourceMetadata", "Required field: FlowArn, must not be empty");
+    return DescribeFlowSourceMetadataOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -774,6 +871,11 @@ DescribeFlowSourceThumbnailOutcome MediaConnectClient::DescribeFlowSourceThumbna
     return DescribeFlowSourceThumbnailOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeFlowSourceThumbnail", "Required field: FlowArn, must not be empty");
+    return DescribeFlowSourceThumbnailOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -793,6 +895,11 @@ DescribeGatewayOutcome MediaConnectClient::DescribeGateway(const DescribeGateway
     return DescribeGatewayOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [GatewayArn]", false));
   }
+  if (request.GetGatewayArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeGateway", "Required field: GatewayArn, must not be empty");
+    return DescribeGatewayOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -810,6 +917,12 @@ DescribeGatewayInstanceOutcome MediaConnectClient::DescribeGatewayInstance(const
     AWS_LOGSTREAM_ERROR("DescribeGatewayInstance", "Required field: GatewayInstanceArn, is not set");
     return DescribeGatewayInstanceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GatewayInstanceArn]", false));
+  }
+  if (request.GetGatewayInstanceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeGatewayInstance", "Required field: GatewayInstanceArn, must not be empty");
+    return DescribeGatewayInstanceOutcome(
+        Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [GatewayInstanceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -829,6 +942,11 @@ DescribeOfferingOutcome MediaConnectClient::DescribeOffering(const DescribeOffer
     return DescribeOfferingOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [OfferingArn]", false));
   }
+  if (request.GetOfferingArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeOffering", "Required field: OfferingArn, must not be empty");
+    return DescribeOfferingOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OfferingArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -846,6 +964,12 @@ DescribeReservationOutcome MediaConnectClient::DescribeReservation(const Describ
     AWS_LOGSTREAM_ERROR("DescribeReservation", "Required field: ReservationArn, is not set");
     return DescribeReservationOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ReservationArn]", false));
+  }
+  if (request.GetReservationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeReservation", "Required field: ReservationArn, must not be empty");
+    return DescribeReservationOutcome(
+        Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ReservationArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -865,6 +989,12 @@ DisconnectEndpointsOutcome MediaConnectClient::DisconnectEndpoints(const Disconn
     return DisconnectEndpointsOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DestinationEndpointArn]", false));
   }
+  if (request.GetDestinationEndpointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisconnectEndpoints", "Required field: DestinationEndpointArn, must not be empty");
+    return DisconnectEndpointsOutcome(
+        Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [DestinationEndpointArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -882,6 +1012,11 @@ GetDestinationEndpointOutcome MediaConnectClient::GetDestinationEndpoint(const G
     AWS_LOGSTREAM_ERROR("GetDestinationEndpoint", "Required field: Arn, is not set");
     return GetDestinationEndpointOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDestinationEndpoint", "Required field: Arn, must not be empty");
+    return GetDestinationEndpointOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -901,6 +1036,11 @@ GetRouterInputOutcome MediaConnectClient::GetRouterInput(const GetRouterInputReq
     return GetRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRouterInput", "Required field: Arn, must not be empty");
+    return GetRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -918,6 +1058,11 @@ GetRouterInputSourceMetadataOutcome MediaConnectClient::GetRouterInputSourceMeta
     AWS_LOGSTREAM_ERROR("GetRouterInputSourceMetadata", "Required field: Arn, is not set");
     return GetRouterInputSourceMetadataOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRouterInputSourceMetadata", "Required field: Arn, must not be empty");
+    return GetRouterInputSourceMetadataOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -938,6 +1083,11 @@ GetRouterInputThumbnailOutcome MediaConnectClient::GetRouterInputThumbnail(const
     return GetRouterInputThumbnailOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRouterInputThumbnail", "Required field: Arn, must not be empty");
+    return GetRouterInputThumbnailOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -957,6 +1107,11 @@ GetRouterNetworkInterfaceOutcome MediaConnectClient::GetRouterNetworkInterface(c
     return GetRouterNetworkInterfaceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRouterNetworkInterface", "Required field: Arn, must not be empty");
+    return GetRouterNetworkInterfaceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -974,6 +1129,11 @@ GetRouterOutputOutcome MediaConnectClient::GetRouterOutput(const GetRouterOutput
     AWS_LOGSTREAM_ERROR("GetRouterOutput", "Required field: Arn, is not set");
     return GetRouterOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRouterOutput", "Required field: Arn, must not be empty");
+    return GetRouterOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -993,6 +1153,11 @@ GetSourceEndpointOutcome MediaConnectClient::GetSourceEndpoint(const GetSourceEn
     return GetSourceEndpointOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSourceEndpoint", "Required field: Arn, must not be empty");
+    return GetSourceEndpointOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1010,6 +1175,11 @@ GrantFlowEntitlementsOutcome MediaConnectClient::GrantFlowEntitlements(const Gra
     AWS_LOGSTREAM_ERROR("GrantFlowEntitlements", "Required field: FlowArn, is not set");
     return GrantFlowEntitlementsOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FlowArn]", false));
+  }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GrantFlowEntitlements", "Required field: FlowArn, must not be empty");
+    return GrantFlowEntitlementsOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1159,6 +1329,11 @@ ListTagsForGlobalResourceOutcome MediaConnectClient::ListTagsForGlobalResource(c
     return ListTagsForGlobalResourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForGlobalResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForGlobalResourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1177,6 +1352,11 @@ ListTagsForResourceOutcome MediaConnectClient::ListTagsForResource(const ListTag
     return ListTagsForResourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1194,6 +1374,11 @@ PurchaseOfferingOutcome MediaConnectClient::PurchaseOffering(const PurchaseOffer
     AWS_LOGSTREAM_ERROR("PurchaseOffering", "Required field: OfferingArn, is not set");
     return PurchaseOfferingOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [OfferingArn]", false));
+  }
+  if (request.GetOfferingArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PurchaseOffering", "Required field: OfferingArn, must not be empty");
+    return PurchaseOfferingOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OfferingArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1236,10 +1421,20 @@ RemoveBridgeOutputOutcome MediaConnectClient::RemoveBridgeOutput(const RemoveBri
     return RemoveBridgeOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [BridgeArn]", false));
   }
+  if (request.GetBridgeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveBridgeOutput", "Required field: BridgeArn, must not be empty");
+    return RemoveBridgeOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BridgeArn] must not be empty", false));
+  }
   if (!request.OutputNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveBridgeOutput", "Required field: OutputName, is not set");
     return RemoveBridgeOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [OutputName]", false));
+  }
+  if (request.GetOutputName().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveBridgeOutput", "Required field: OutputName, must not be empty");
+    return RemoveBridgeOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutputName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1261,10 +1456,20 @@ RemoveBridgeSourceOutcome MediaConnectClient::RemoveBridgeSource(const RemoveBri
     return RemoveBridgeSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [BridgeArn]", false));
   }
+  if (request.GetBridgeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveBridgeSource", "Required field: BridgeArn, must not be empty");
+    return RemoveBridgeSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BridgeArn] must not be empty", false));
+  }
   if (!request.SourceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveBridgeSource", "Required field: SourceName, is not set");
     return RemoveBridgeSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [SourceName]", false));
+  }
+  if (request.GetSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveBridgeSource", "Required field: SourceName, must not be empty");
+    return RemoveBridgeSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SourceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1286,10 +1491,21 @@ RemoveFlowMediaStreamOutcome MediaConnectClient::RemoveFlowMediaStream(const Rem
     return RemoveFlowMediaStreamOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveFlowMediaStream", "Required field: FlowArn, must not be empty");
+    return RemoveFlowMediaStreamOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
   if (!request.MediaStreamNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveFlowMediaStream", "Required field: MediaStreamName, is not set");
     return RemoveFlowMediaStreamOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MediaStreamName]", false));
+  }
+  if (request.GetMediaStreamName().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveFlowMediaStream", "Required field: MediaStreamName, must not be empty");
+    return RemoveFlowMediaStreamOutcome(
+        Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MediaStreamName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1311,10 +1527,20 @@ RemoveFlowOutputOutcome MediaConnectClient::RemoveFlowOutput(const RemoveFlowOut
     return RemoveFlowOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveFlowOutput", "Required field: FlowArn, must not be empty");
+    return RemoveFlowOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
   if (!request.OutputArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveFlowOutput", "Required field: OutputArn, is not set");
     return RemoveFlowOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [OutputArn]", false));
+  }
+  if (request.GetOutputArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveFlowOutput", "Required field: OutputArn, must not be empty");
+    return RemoveFlowOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutputArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1336,10 +1562,20 @@ RemoveFlowSourceOutcome MediaConnectClient::RemoveFlowSource(const RemoveFlowSou
     return RemoveFlowSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveFlowSource", "Required field: FlowArn, must not be empty");
+    return RemoveFlowSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
   if (!request.SourceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveFlowSource", "Required field: SourceArn, is not set");
     return RemoveFlowSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [SourceArn]", false));
+  }
+  if (request.GetSourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveFlowSource", "Required field: SourceArn, must not be empty");
+    return RemoveFlowSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1361,10 +1597,21 @@ RemoveFlowVpcInterfaceOutcome MediaConnectClient::RemoveFlowVpcInterface(const R
     return RemoveFlowVpcInterfaceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveFlowVpcInterface", "Required field: FlowArn, must not be empty");
+    return RemoveFlowVpcInterfaceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
   if (!request.VpcInterfaceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveFlowVpcInterface", "Required field: VpcInterfaceName, is not set");
     return RemoveFlowVpcInterfaceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VpcInterfaceName]", false));
+  }
+  if (request.GetVpcInterfaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveFlowVpcInterface", "Required field: VpcInterfaceName, must not be empty");
+    return RemoveFlowVpcInterfaceOutcome(
+        Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [VpcInterfaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1386,6 +1633,11 @@ RestartRouterInputOutcome MediaConnectClient::RestartRouterInput(const RestartRo
     return RestartRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RestartRouterInput", "Required field: Arn, must not be empty");
+    return RestartRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1403,6 +1655,11 @@ RestartRouterOutputOutcome MediaConnectClient::RestartRouterOutput(const Restart
     AWS_LOGSTREAM_ERROR("RestartRouterOutput", "Required field: Arn, is not set");
     return RestartRouterOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RestartRouterOutput", "Required field: Arn, must not be empty");
+    return RestartRouterOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1422,10 +1679,21 @@ RevokeFlowEntitlementOutcome MediaConnectClient::RevokeFlowEntitlement(const Rev
     return RevokeFlowEntitlementOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EntitlementArn]", false));
   }
+  if (request.GetEntitlementArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeFlowEntitlement", "Required field: EntitlementArn, must not be empty");
+    return RevokeFlowEntitlementOutcome(
+        Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [EntitlementArn] must not be empty", false));
+  }
   if (!request.FlowArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RevokeFlowEntitlement", "Required field: FlowArn, is not set");
     return RevokeFlowEntitlementOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FlowArn]", false));
+  }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeFlowEntitlement", "Required field: FlowArn, must not be empty");
+    return RevokeFlowEntitlementOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1447,6 +1715,11 @@ StartFlowOutcome MediaConnectClient::StartFlow(const StartFlowRequest& request) 
     return StartFlowOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartFlow", "Required field: FlowArn, must not be empty");
+    return StartFlowOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1463,6 +1736,11 @@ StartRouterInputOutcome MediaConnectClient::StartRouterInput(const StartRouterIn
     AWS_LOGSTREAM_ERROR("StartRouterInput", "Required field: Arn, is not set");
     return StartRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartRouterInput", "Required field: Arn, must not be empty");
+    return StartRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1482,6 +1760,11 @@ StartRouterOutputOutcome MediaConnectClient::StartRouterOutput(const StartRouter
     return StartRouterOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartRouterOutput", "Required field: Arn, must not be empty");
+    return StartRouterOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1500,6 +1783,11 @@ StopFlowOutcome MediaConnectClient::StopFlow(const StopFlowRequest& request) con
     return StopFlowOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StopFlow", "Required field: FlowArn, must not be empty");
+    return StopFlowOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FlowArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1516,6 +1804,11 @@ StopRouterInputOutcome MediaConnectClient::StopRouterInput(const StopRouterInput
     AWS_LOGSTREAM_ERROR("StopRouterInput", "Required field: Arn, is not set");
     return StopRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StopRouterInput", "Required field: Arn, must not be empty");
+    return StopRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1535,6 +1828,11 @@ StopRouterOutputOutcome MediaConnectClient::StopRouterOutput(const StopRouterOut
     return StopRouterOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StopRouterOutput", "Required field: Arn, must not be empty");
+    return StopRouterOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1552,6 +1850,11 @@ TagGlobalResourceOutcome MediaConnectClient::TagGlobalResource(const TagGlobalRe
     AWS_LOGSTREAM_ERROR("TagGlobalResource", "Required field: ResourceArn, is not set");
     return TagGlobalResourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagGlobalResource", "Required field: ResourceArn, must not be empty");
+    return TagGlobalResourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1571,6 +1874,11 @@ TagResourceOutcome MediaConnectClient::TagResource(const TagResourceRequest& req
     return TagResourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1587,6 +1895,12 @@ TakeRouterInputOutcome MediaConnectClient::TakeRouterInput(const TakeRouterInput
     AWS_LOGSTREAM_ERROR("TakeRouterInput", "Required field: RouterOutputArn, is not set");
     return TakeRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [RouterOutputArn]", false));
+  }
+  if (request.GetRouterOutputArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TakeRouterInput", "Required field: RouterOutputArn, must not be empty");
+    return TakeRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [RouterOutputArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1605,6 +1919,11 @@ UntagGlobalResourceOutcome MediaConnectClient::UntagGlobalResource(const UntagGl
     AWS_LOGSTREAM_ERROR("UntagGlobalResource", "Required field: ResourceArn, is not set");
     return UntagGlobalResourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagGlobalResource", "Required field: ResourceArn, must not be empty");
+    return UntagGlobalResourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagGlobalResource", "Required field: TagKeys, is not set");
@@ -1629,6 +1948,11 @@ UntagResourceOutcome MediaConnectClient::UntagResource(const UntagResourceReques
     return UntagResourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -1651,6 +1975,11 @@ UpdateBridgeOutcome MediaConnectClient::UpdateBridge(const UpdateBridgeRequest& 
     return UpdateBridgeOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [BridgeArn]", false));
   }
+  if (request.GetBridgeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBridge", "Required field: BridgeArn, must not be empty");
+    return UpdateBridgeOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BridgeArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1668,10 +1997,20 @@ UpdateBridgeOutputOutcome MediaConnectClient::UpdateBridgeOutput(const UpdateBri
     return UpdateBridgeOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [BridgeArn]", false));
   }
+  if (request.GetBridgeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBridgeOutput", "Required field: BridgeArn, must not be empty");
+    return UpdateBridgeOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BridgeArn] must not be empty", false));
+  }
   if (!request.OutputNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBridgeOutput", "Required field: OutputName, is not set");
     return UpdateBridgeOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [OutputName]", false));
+  }
+  if (request.GetOutputName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBridgeOutput", "Required field: OutputName, must not be empty");
+    return UpdateBridgeOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutputName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1693,10 +2032,20 @@ UpdateBridgeSourceOutcome MediaConnectClient::UpdateBridgeSource(const UpdateBri
     return UpdateBridgeSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [BridgeArn]", false));
   }
+  if (request.GetBridgeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBridgeSource", "Required field: BridgeArn, must not be empty");
+    return UpdateBridgeSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BridgeArn] must not be empty", false));
+  }
   if (!request.SourceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBridgeSource", "Required field: SourceName, is not set");
     return UpdateBridgeSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [SourceName]", false));
+  }
+  if (request.GetSourceName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBridgeSource", "Required field: SourceName, must not be empty");
+    return UpdateBridgeSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SourceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1718,6 +2067,11 @@ UpdateBridgeStateOutcome MediaConnectClient::UpdateBridgeState(const UpdateBridg
     return UpdateBridgeStateOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [BridgeArn]", false));
   }
+  if (request.GetBridgeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBridgeState", "Required field: BridgeArn, must not be empty");
+    return UpdateBridgeStateOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BridgeArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1737,6 +2091,11 @@ UpdateDestinationEndpointOutcome MediaConnectClient::UpdateDestinationEndpoint(c
     return UpdateDestinationEndpointOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDestinationEndpoint", "Required field: Arn, must not be empty");
+    return UpdateDestinationEndpointOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1755,6 +2114,11 @@ UpdateFlowOutcome MediaConnectClient::UpdateFlow(const UpdateFlowRequest& reques
     return UpdateFlowOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFlow", "Required field: FlowArn, must not be empty");
+    return UpdateFlowOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1772,10 +2136,21 @@ UpdateFlowEntitlementOutcome MediaConnectClient::UpdateFlowEntitlement(const Upd
     return UpdateFlowEntitlementOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EntitlementArn]", false));
   }
+  if (request.GetEntitlementArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFlowEntitlement", "Required field: EntitlementArn, must not be empty");
+    return UpdateFlowEntitlementOutcome(
+        Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [EntitlementArn] must not be empty", false));
+  }
   if (!request.FlowArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateFlowEntitlement", "Required field: FlowArn, is not set");
     return UpdateFlowEntitlementOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FlowArn]", false));
+  }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFlowEntitlement", "Required field: FlowArn, must not be empty");
+    return UpdateFlowEntitlementOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1797,10 +2172,21 @@ UpdateFlowMediaStreamOutcome MediaConnectClient::UpdateFlowMediaStream(const Upd
     return UpdateFlowMediaStreamOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFlowMediaStream", "Required field: FlowArn, must not be empty");
+    return UpdateFlowMediaStreamOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
   if (!request.MediaStreamNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateFlowMediaStream", "Required field: MediaStreamName, is not set");
     return UpdateFlowMediaStreamOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MediaStreamName]", false));
+  }
+  if (request.GetMediaStreamName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFlowMediaStream", "Required field: MediaStreamName, must not be empty");
+    return UpdateFlowMediaStreamOutcome(
+        Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MediaStreamName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1822,10 +2208,20 @@ UpdateFlowOutputOutcome MediaConnectClient::UpdateFlowOutput(const UpdateFlowOut
     return UpdateFlowOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFlowOutput", "Required field: FlowArn, must not be empty");
+    return UpdateFlowOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
   if (!request.OutputArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateFlowOutput", "Required field: OutputArn, is not set");
     return UpdateFlowOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [OutputArn]", false));
+  }
+  if (request.GetOutputArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFlowOutput", "Required field: OutputArn, must not be empty");
+    return UpdateFlowOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutputArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1847,10 +2243,20 @@ UpdateFlowSourceOutcome MediaConnectClient::UpdateFlowSource(const UpdateFlowSou
     return UpdateFlowSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FlowArn]", false));
   }
+  if (request.GetFlowArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFlowSource", "Required field: FlowArn, must not be empty");
+    return UpdateFlowSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowArn] must not be empty", false));
+  }
   if (!request.SourceArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateFlowSource", "Required field: SourceArn, is not set");
     return UpdateFlowSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [SourceArn]", false));
+  }
+  if (request.GetSourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFlowSource", "Required field: SourceArn, must not be empty");
+    return UpdateFlowSourceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1872,6 +2278,12 @@ UpdateGatewayInstanceOutcome MediaConnectClient::UpdateGatewayInstance(const Upd
     return UpdateGatewayInstanceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GatewayInstanceArn]", false));
   }
+  if (request.GetGatewayInstanceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGatewayInstance", "Required field: GatewayInstanceArn, must not be empty");
+    return UpdateGatewayInstanceOutcome(
+        Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [GatewayInstanceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1889,6 +2301,11 @@ UpdateRouterInputOutcome MediaConnectClient::UpdateRouterInput(const UpdateRoute
     AWS_LOGSTREAM_ERROR("UpdateRouterInput", "Required field: Arn, is not set");
     return UpdateRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRouterInput", "Required field: Arn, must not be empty");
+    return UpdateRouterInputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1909,6 +2326,11 @@ UpdateRouterNetworkInterfaceOutcome MediaConnectClient::UpdateRouterNetworkInter
     return UpdateRouterNetworkInterfaceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
         MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRouterNetworkInterface", "Required field: Arn, must not be empty");
+    return UpdateRouterNetworkInterfaceOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1927,6 +2349,11 @@ UpdateRouterOutputOutcome MediaConnectClient::UpdateRouterOutput(const UpdateRou
     return UpdateRouterOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRouterOutput", "Required field: Arn, must not be empty");
+    return UpdateRouterOutputOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1944,6 +2371,11 @@ UpdateSourceEndpointOutcome MediaConnectClient::UpdateSourceEndpoint(const Updat
     AWS_LOGSTREAM_ERROR("UpdateSourceEndpoint", "Required field: Arn, is not set");
     return UpdateSourceEndpointOutcome(Aws::Client::AWSError<MediaConnectErrors>(MediaConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSourceEndpoint", "Required field: Arn, must not be empty");
+    return UpdateSourceEndpointOutcome(Aws::Client::AWSError<MediaConnectErrors>(
+        MediaConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

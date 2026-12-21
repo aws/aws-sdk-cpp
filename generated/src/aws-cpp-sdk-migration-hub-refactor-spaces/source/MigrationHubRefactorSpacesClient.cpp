@@ -214,6 +214,12 @@ CreateApplicationOutcome MigrationHubRefactorSpacesClient::CreateApplication(con
     return CreateApplicationOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateApplication", "Required field: EnvironmentIdentifier, must not be empty");
+    return CreateApplicationOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -244,10 +250,22 @@ CreateRouteOutcome MigrationHubRefactorSpacesClient::CreateRoute(const CreateRou
     return CreateRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRoute", "Required field: ApplicationIdentifier, must not be empty");
+    return CreateRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateRoute", "Required field: EnvironmentIdentifier, is not set");
     return CreateRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
+  }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRoute", "Required field: EnvironmentIdentifier, must not be empty");
+    return CreateRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -269,10 +287,22 @@ CreateServiceOutcome MigrationHubRefactorSpacesClient::CreateService(const Creat
     return CreateServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateService", "Required field: ApplicationIdentifier, must not be empty");
+    return CreateServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateService", "Required field: EnvironmentIdentifier, is not set");
     return CreateServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
+  }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateService", "Required field: EnvironmentIdentifier, must not be empty");
+    return CreateServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -294,10 +324,22 @@ DeleteApplicationOutcome MigrationHubRefactorSpacesClient::DeleteApplication(con
     return DeleteApplicationOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: ApplicationIdentifier, must not be empty");
+    return DeleteApplicationOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: EnvironmentIdentifier, is not set");
     return DeleteApplicationOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
+  }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: EnvironmentIdentifier, must not be empty");
+    return DeleteApplicationOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -319,6 +361,12 @@ DeleteEnvironmentOutcome MigrationHubRefactorSpacesClient::DeleteEnvironment(con
     return DeleteEnvironmentOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironment", "Required field: EnvironmentIdentifier, must not be empty");
+    return DeleteEnvironmentOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -336,6 +384,12 @@ DeleteResourcePolicyOutcome MigrationHubRefactorSpacesClient::DeleteResourcePoli
     AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: Identifier, is not set");
     return DeleteResourcePolicyOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: Identifier, must not be empty");
+    return DeleteResourcePolicyOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -355,15 +409,33 @@ DeleteRouteOutcome MigrationHubRefactorSpacesClient::DeleteRoute(const DeleteRou
     return DeleteRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoute", "Required field: ApplicationIdentifier, must not be empty");
+    return DeleteRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRoute", "Required field: EnvironmentIdentifier, is not set");
     return DeleteRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoute", "Required field: EnvironmentIdentifier, must not be empty");
+    return DeleteRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
   if (!request.RouteIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRoute", "Required field: RouteIdentifier, is not set");
     return DeleteRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RouteIdentifier]", false));
+  }
+  if (request.GetRouteIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoute", "Required field: RouteIdentifier, must not be empty");
+    return DeleteRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [RouteIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -386,15 +458,33 @@ DeleteServiceOutcome MigrationHubRefactorSpacesClient::DeleteService(const Delet
     return DeleteServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteService", "Required field: ApplicationIdentifier, must not be empty");
+    return DeleteServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteService", "Required field: EnvironmentIdentifier, is not set");
     return DeleteServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteService", "Required field: EnvironmentIdentifier, must not be empty");
+    return DeleteServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
   if (!request.ServiceIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteService", "Required field: ServiceIdentifier, is not set");
     return DeleteServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ServiceIdentifier]", false));
+  }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteService", "Required field: ServiceIdentifier, must not be empty");
+    return DeleteServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ServiceIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -417,10 +507,22 @@ GetApplicationOutcome MigrationHubRefactorSpacesClient::GetApplication(const Get
     return GetApplicationOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplication", "Required field: ApplicationIdentifier, must not be empty");
+    return GetApplicationOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetApplication", "Required field: EnvironmentIdentifier, is not set");
     return GetApplicationOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
+  }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplication", "Required field: EnvironmentIdentifier, must not be empty");
+    return GetApplicationOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -441,6 +543,12 @@ GetEnvironmentOutcome MigrationHubRefactorSpacesClient::GetEnvironment(const Get
     return GetEnvironmentOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironment", "Required field: EnvironmentIdentifier, must not be empty");
+    return GetEnvironmentOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -457,6 +565,12 @@ GetResourcePolicyOutcome MigrationHubRefactorSpacesClient::GetResourcePolicy(con
     AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: Identifier, is not set");
     return GetResourcePolicyOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: Identifier, must not be empty");
+    return GetResourcePolicyOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -476,15 +590,33 @@ GetRouteOutcome MigrationHubRefactorSpacesClient::GetRoute(const GetRouteRequest
     return GetRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRoute", "Required field: ApplicationIdentifier, must not be empty");
+    return GetRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRoute", "Required field: EnvironmentIdentifier, is not set");
     return GetRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRoute", "Required field: EnvironmentIdentifier, must not be empty");
+    return GetRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
   if (!request.RouteIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRoute", "Required field: RouteIdentifier, is not set");
     return GetRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RouteIdentifier]", false));
+  }
+  if (request.GetRouteIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRoute", "Required field: RouteIdentifier, must not be empty");
+    return GetRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [RouteIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -507,15 +639,33 @@ GetServiceOutcome MigrationHubRefactorSpacesClient::GetService(const GetServiceR
     return GetServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetService", "Required field: ApplicationIdentifier, must not be empty");
+    return GetServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetService", "Required field: EnvironmentIdentifier, is not set");
     return GetServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetService", "Required field: EnvironmentIdentifier, must not be empty");
+    return GetServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
   if (!request.ServiceIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetService", "Required field: ServiceIdentifier, is not set");
     return GetServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ServiceIdentifier]", false));
+  }
+  if (request.GetServiceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetService", "Required field: ServiceIdentifier, must not be empty");
+    return GetServiceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ServiceIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -538,6 +688,12 @@ ListApplicationsOutcome MigrationHubRefactorSpacesClient::ListApplications(const
     return ListApplicationsOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListApplications", "Required field: EnvironmentIdentifier, must not be empty");
+    return ListApplicationsOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -556,6 +712,12 @@ ListEnvironmentVpcsOutcome MigrationHubRefactorSpacesClient::ListEnvironmentVpcs
     AWS_LOGSTREAM_ERROR("ListEnvironmentVpcs", "Required field: EnvironmentIdentifier, is not set");
     return ListEnvironmentVpcsOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
+  }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEnvironmentVpcs", "Required field: EnvironmentIdentifier, must not be empty");
+    return ListEnvironmentVpcsOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -587,10 +749,22 @@ ListRoutesOutcome MigrationHubRefactorSpacesClient::ListRoutes(const ListRoutesR
     return ListRoutesOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRoutes", "Required field: ApplicationIdentifier, must not be empty");
+    return ListRoutesOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRoutes", "Required field: EnvironmentIdentifier, is not set");
     return ListRoutesOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
+  }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRoutes", "Required field: EnvironmentIdentifier, must not be empty");
+    return ListRoutesOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -612,10 +786,22 @@ ListServicesOutcome MigrationHubRefactorSpacesClient::ListServices(const ListSer
     return ListServicesOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListServices", "Required field: ApplicationIdentifier, must not be empty");
+    return ListServicesOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListServices", "Required field: EnvironmentIdentifier, is not set");
     return ListServicesOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
+  }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListServices", "Required field: EnvironmentIdentifier, must not be empty");
+    return ListServicesOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -636,6 +822,12 @@ ListTagsForResourceOutcome MigrationHubRefactorSpacesClient::ListTagsForResource
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -666,6 +858,12 @@ TagResourceOutcome MigrationHubRefactorSpacesClient::TagResource(const TagResour
     return TagResourceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -682,6 +880,12 @@ UntagResourceOutcome MigrationHubRefactorSpacesClient::UntagResource(const Untag
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -705,15 +909,33 @@ UpdateRouteOutcome MigrationHubRefactorSpacesClient::UpdateRoute(const UpdateRou
     return UpdateRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationIdentifier]", false));
   }
+  if (request.GetApplicationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRoute", "Required field: ApplicationIdentifier, must not be empty");
+    return UpdateRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationIdentifier] must not be empty", false));
+  }
   if (!request.EnvironmentIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRoute", "Required field: EnvironmentIdentifier, is not set");
     return UpdateRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentIdentifier]", false));
   }
+  if (request.GetEnvironmentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRoute", "Required field: EnvironmentIdentifier, must not be empty");
+    return UpdateRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EnvironmentIdentifier] must not be empty", false));
+  }
   if (!request.RouteIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRoute", "Required field: RouteIdentifier, is not set");
     return UpdateRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
         MigrationHubRefactorSpacesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RouteIdentifier]", false));
+  }
+  if (request.GetRouteIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRoute", "Required field: RouteIdentifier, must not be empty");
+    return UpdateRouteOutcome(Aws::Client::AWSError<MigrationHubRefactorSpacesErrors>(
+        MigrationHubRefactorSpacesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [RouteIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

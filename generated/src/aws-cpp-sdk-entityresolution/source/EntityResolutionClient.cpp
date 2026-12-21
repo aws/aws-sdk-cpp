@@ -224,10 +224,21 @@ AddPolicyStatementOutcome EntityResolutionClient::AddPolicyStatement(const AddPo
     return AddPolicyStatementOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AddPolicyStatement", "Required field: Arn, must not be empty");
+    return AddPolicyStatementOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
+        EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
   if (!request.StatementIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AddPolicyStatement", "Required field: StatementId, is not set");
     return AddPolicyStatementOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StatementId]", false));
+  }
+  if (request.GetStatementId().empty()) {
+    AWS_LOGSTREAM_ERROR("AddPolicyStatement", "Required field: StatementId, must not be empty");
+    return AddPolicyStatementOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [StatementId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -247,6 +258,12 @@ BatchDeleteUniqueIdOutcome EntityResolutionClient::BatchDeleteUniqueId(const Bat
     AWS_LOGSTREAM_ERROR("BatchDeleteUniqueId", "Required field: WorkflowName, is not set");
     return BatchDeleteUniqueIdOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
+  }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteUniqueId", "Required field: WorkflowName, must not be empty");
+    return BatchDeleteUniqueIdOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [WorkflowName] must not be empty", false));
   }
   if (!request.UniqueIdsHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchDeleteUniqueId", "Required field: UniqueIds, is not set");
@@ -316,6 +333,12 @@ DeleteIdMappingWorkflowOutcome EntityResolutionClient::DeleteIdMappingWorkflow(c
     return DeleteIdMappingWorkflowOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
   }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIdMappingWorkflow", "Required field: WorkflowName, must not be empty");
+    return DeleteIdMappingWorkflowOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [WorkflowName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -333,6 +356,12 @@ DeleteIdNamespaceOutcome EntityResolutionClient::DeleteIdNamespace(const DeleteI
     AWS_LOGSTREAM_ERROR("DeleteIdNamespace", "Required field: IdNamespaceName, is not set");
     return DeleteIdNamespaceOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdNamespaceName]", false));
+  }
+  if (request.GetIdNamespaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIdNamespace", "Required field: IdNamespaceName, must not be empty");
+    return DeleteIdNamespaceOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [IdNamespaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -352,6 +381,12 @@ DeleteMatchingWorkflowOutcome EntityResolutionClient::DeleteMatchingWorkflow(con
     return DeleteMatchingWorkflowOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
   }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMatchingWorkflow", "Required field: WorkflowName, must not be empty");
+    return DeleteMatchingWorkflowOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [WorkflowName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -370,10 +405,21 @@ DeletePolicyStatementOutcome EntityResolutionClient::DeletePolicyStatement(const
     return DeletePolicyStatementOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePolicyStatement", "Required field: Arn, must not be empty");
+    return DeletePolicyStatementOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
+        EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
   if (!request.StatementIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeletePolicyStatement", "Required field: StatementId, is not set");
     return DeletePolicyStatementOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StatementId]", false));
+  }
+  if (request.GetStatementId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePolicyStatement", "Required field: StatementId, must not be empty");
+    return DeletePolicyStatementOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [StatementId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -394,6 +440,12 @@ DeleteSchemaMappingOutcome EntityResolutionClient::DeleteSchemaMapping(const Del
     return DeleteSchemaMappingOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SchemaName]", false));
   }
+  if (request.GetSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSchemaMapping", "Required field: SchemaName, must not be empty");
+    return DeleteSchemaMappingOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [SchemaName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -411,6 +463,12 @@ GenerateMatchIdOutcome EntityResolutionClient::GenerateMatchId(const GenerateMat
     AWS_LOGSTREAM_ERROR("GenerateMatchId", "Required field: WorkflowName, is not set");
     return GenerateMatchIdOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
+  }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("GenerateMatchId", "Required field: WorkflowName, must not be empty");
+    return GenerateMatchIdOutcome(Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [WorkflowName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -431,10 +489,21 @@ GetIdMappingJobOutcome EntityResolutionClient::GetIdMappingJob(const GetIdMappin
     return GetIdMappingJobOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
   }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIdMappingJob", "Required field: WorkflowName, must not be empty");
+    return GetIdMappingJobOutcome(Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [WorkflowName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIdMappingJob", "Required field: JobId, is not set");
     return GetIdMappingJobOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIdMappingJob", "Required field: JobId, must not be empty");
+    return GetIdMappingJobOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
+        EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -456,6 +525,12 @@ GetIdMappingWorkflowOutcome EntityResolutionClient::GetIdMappingWorkflow(const G
     return GetIdMappingWorkflowOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
   }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIdMappingWorkflow", "Required field: WorkflowName, must not be empty");
+    return GetIdMappingWorkflowOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [WorkflowName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -474,6 +549,12 @@ GetIdNamespaceOutcome EntityResolutionClient::GetIdNamespace(const GetIdNamespac
     return GetIdNamespaceOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdNamespaceName]", false));
   }
+  if (request.GetIdNamespaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIdNamespace", "Required field: IdNamespaceName, must not be empty");
+    return GetIdNamespaceOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [IdNamespaceName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -490,6 +571,12 @@ GetMatchIdOutcome EntityResolutionClient::GetMatchId(const GetMatchIdRequest& re
     AWS_LOGSTREAM_ERROR("GetMatchId", "Required field: WorkflowName, is not set");
     return GetMatchIdOutcome(Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkflowName]", false));
+  }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMatchId", "Required field: WorkflowName, must not be empty");
+    return GetMatchIdOutcome(Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [WorkflowName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -509,10 +596,21 @@ GetMatchingJobOutcome EntityResolutionClient::GetMatchingJob(const GetMatchingJo
     return GetMatchingJobOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
   }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMatchingJob", "Required field: WorkflowName, must not be empty");
+    return GetMatchingJobOutcome(Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [WorkflowName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMatchingJob", "Required field: JobId, is not set");
     return GetMatchingJobOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMatchingJob", "Required field: JobId, must not be empty");
+    return GetMatchingJobOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
+        EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -533,6 +631,12 @@ GetMatchingWorkflowOutcome EntityResolutionClient::GetMatchingWorkflow(const Get
     return GetMatchingWorkflowOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
   }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMatchingWorkflow", "Required field: WorkflowName, must not be empty");
+    return GetMatchingWorkflowOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [WorkflowName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -551,6 +655,11 @@ GetPolicyOutcome EntityResolutionClient::GetPolicy(const GetPolicyRequest& reque
     return GetPolicyOutcome(Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPolicy", "Required field: Arn, must not be empty");
+    return GetPolicyOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
+        EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -568,10 +677,22 @@ GetProviderServiceOutcome EntityResolutionClient::GetProviderService(const GetPr
     return GetProviderServiceOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProviderName]", false));
   }
+  if (request.GetProviderName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProviderService", "Required field: ProviderName, must not be empty");
+    return GetProviderServiceOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProviderName] must not be empty", false));
+  }
   if (!request.ProviderServiceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProviderService", "Required field: ProviderServiceName, is not set");
     return GetProviderServiceOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProviderServiceName]", false));
+  }
+  if (request.GetProviderServiceName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProviderService", "Required field: ProviderServiceName, must not be empty");
+    return GetProviderServiceOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ProviderServiceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -592,6 +713,12 @@ GetSchemaMappingOutcome EntityResolutionClient::GetSchemaMapping(const GetSchema
     return GetSchemaMappingOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SchemaName]", false));
   }
+  if (request.GetSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSchemaMapping", "Required field: SchemaName, must not be empty");
+    return GetSchemaMappingOutcome(Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [SchemaName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -609,6 +736,12 @@ ListIdMappingJobsOutcome EntityResolutionClient::ListIdMappingJobs(const ListIdM
     AWS_LOGSTREAM_ERROR("ListIdMappingJobs", "Required field: WorkflowName, is not set");
     return ListIdMappingJobsOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
+  }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIdMappingJobs", "Required field: WorkflowName, must not be empty");
+    return ListIdMappingJobsOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [WorkflowName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -650,6 +783,12 @@ ListMatchingJobsOutcome EntityResolutionClient::ListMatchingJobs(const ListMatch
     AWS_LOGSTREAM_ERROR("ListMatchingJobs", "Required field: WorkflowName, is not set");
     return ListMatchingJobsOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
+  }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMatchingJobs", "Required field: WorkflowName, must not be empty");
+    return ListMatchingJobsOutcome(Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [WorkflowName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -703,6 +842,12 @@ ListTagsForResourceOutcome EntityResolutionClient::ListTagsForResource(const Lis
     return ListTagsForResourceOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -721,6 +866,11 @@ PutPolicyOutcome EntityResolutionClient::PutPolicy(const PutPolicyRequest& reque
     return PutPolicyOutcome(Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutPolicy", "Required field: Arn, must not be empty");
+    return PutPolicyOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
+        EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -737,6 +887,12 @@ StartIdMappingJobOutcome EntityResolutionClient::StartIdMappingJob(const StartId
     AWS_LOGSTREAM_ERROR("StartIdMappingJob", "Required field: WorkflowName, is not set");
     return StartIdMappingJobOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
+  }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartIdMappingJob", "Required field: WorkflowName, must not be empty");
+    return StartIdMappingJobOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [WorkflowName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -757,6 +913,12 @@ StartMatchingJobOutcome EntityResolutionClient::StartMatchingJob(const StartMatc
     return StartMatchingJobOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
   }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartMatchingJob", "Required field: WorkflowName, must not be empty");
+    return StartMatchingJobOutcome(Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [WorkflowName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -776,6 +938,12 @@ TagResourceOutcome EntityResolutionClient::TagResource(const TagResourceRequest&
     return TagResourceOutcome(Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -792,6 +960,12 @@ UntagResourceOutcome EntityResolutionClient::UntagResource(const UntagResourceRe
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -815,6 +989,12 @@ UpdateIdMappingWorkflowOutcome EntityResolutionClient::UpdateIdMappingWorkflow(c
     return UpdateIdMappingWorkflowOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
   }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIdMappingWorkflow", "Required field: WorkflowName, must not be empty");
+    return UpdateIdMappingWorkflowOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [WorkflowName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -832,6 +1012,12 @@ UpdateIdNamespaceOutcome EntityResolutionClient::UpdateIdNamespace(const UpdateI
     AWS_LOGSTREAM_ERROR("UpdateIdNamespace", "Required field: IdNamespaceName, is not set");
     return UpdateIdNamespaceOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdNamespaceName]", false));
+  }
+  if (request.GetIdNamespaceName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIdNamespace", "Required field: IdNamespaceName, must not be empty");
+    return UpdateIdNamespaceOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [IdNamespaceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -851,6 +1037,12 @@ UpdateMatchingWorkflowOutcome EntityResolutionClient::UpdateMatchingWorkflow(con
     return UpdateMatchingWorkflowOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowName]", false));
   }
+  if (request.GetWorkflowName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMatchingWorkflow", "Required field: WorkflowName, must not be empty");
+    return UpdateMatchingWorkflowOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [WorkflowName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -868,6 +1060,12 @@ UpdateSchemaMappingOutcome EntityResolutionClient::UpdateSchemaMapping(const Upd
     AWS_LOGSTREAM_ERROR("UpdateSchemaMapping", "Required field: SchemaName, is not set");
     return UpdateSchemaMappingOutcome(Aws::Client::AWSError<EntityResolutionErrors>(
         EntityResolutionErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SchemaName]", false));
+  }
+  if (request.GetSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSchemaMapping", "Required field: SchemaName, must not be empty");
+    return UpdateSchemaMappingOutcome(
+        Aws::Client::AWSError<EntityResolutionErrors>(EntityResolutionErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [SchemaName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

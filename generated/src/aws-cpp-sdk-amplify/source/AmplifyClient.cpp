@@ -228,6 +228,11 @@ CreateBackendEnvironmentOutcome AmplifyClient::CreateBackendEnvironment(const Cr
     return CreateBackendEnvironmentOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBackendEnvironment", "Required field: AppId, must not be empty");
+    return CreateBackendEnvironmentOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -247,6 +252,11 @@ CreateBranchOutcome AmplifyClient::CreateBranch(const CreateBranchRequest& reque
     return CreateBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBranch", "Required field: AppId, must not be empty");
+    return CreateBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -265,10 +275,20 @@ CreateDeploymentOutcome AmplifyClient::CreateDeployment(const CreateDeploymentRe
     return CreateDeploymentOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDeployment", "Required field: AppId, must not be empty");
+    return CreateDeploymentOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [AppId] must not be empty", false));
+  }
   if (!request.BranchNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateDeployment", "Required field: BranchName, is not set");
     return CreateDeploymentOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [BranchName]", false));
+  }
+  if (request.GetBranchName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDeployment", "Required field: BranchName, must not be empty");
+    return CreateDeploymentOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [BranchName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -291,6 +311,11 @@ CreateDomainAssociationOutcome AmplifyClient::CreateDomainAssociation(const Crea
     return CreateDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDomainAssociation", "Required field: AppId, must not be empty");
+    return CreateDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -310,6 +335,11 @@ CreateWebhookOutcome AmplifyClient::CreateWebhook(const CreateWebhookRequest& re
     return CreateWebhookOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateWebhook", "Required field: AppId, must not be empty");
+    return CreateWebhookOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -328,6 +358,11 @@ DeleteAppOutcome AmplifyClient::DeleteApp(const DeleteAppRequest& request) const
     return DeleteAppOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApp", "Required field: AppId, must not be empty");
+    return DeleteAppOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -345,10 +380,20 @@ DeleteBackendEnvironmentOutcome AmplifyClient::DeleteBackendEnvironment(const De
     return DeleteBackendEnvironmentOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackendEnvironment", "Required field: AppId, must not be empty");
+    return DeleteBackendEnvironmentOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBackendEnvironment", "Required field: EnvironmentName, is not set");
     return DeleteBackendEnvironmentOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBackendEnvironment", "Required field: EnvironmentName, must not be empty");
+    return DeleteBackendEnvironmentOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -370,10 +415,20 @@ DeleteBranchOutcome AmplifyClient::DeleteBranch(const DeleteBranchRequest& reque
     return DeleteBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBranch", "Required field: AppId, must not be empty");
+    return DeleteBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AppId] must not be empty", false));
+  }
   if (!request.BranchNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBranch", "Required field: BranchName, is not set");
     return DeleteBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [BranchName]", false));
+  }
+  if (request.GetBranchName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBranch", "Required field: BranchName, must not be empty");
+    return DeleteBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [BranchName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -394,10 +449,20 @@ DeleteDomainAssociationOutcome AmplifyClient::DeleteDomainAssociation(const Dele
     return DeleteDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomainAssociation", "Required field: AppId, must not be empty");
+    return DeleteDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.DomainNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDomainAssociation", "Required field: DomainName, is not set");
     return DeleteDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomainAssociation", "Required field: DomainName, must not be empty");
+    return DeleteDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -419,15 +484,30 @@ DeleteJobOutcome AmplifyClient::DeleteJob(const DeleteJobRequest& request) const
     return DeleteJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteJob", "Required field: AppId, must not be empty");
+    return DeleteJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [AppId] must not be empty", false));
+  }
   if (!request.BranchNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteJob", "Required field: BranchName, is not set");
     return DeleteJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [BranchName]", false));
   }
+  if (request.GetBranchName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteJob", "Required field: BranchName, must not be empty");
+    return DeleteJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [BranchName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteJob", "Required field: JobId, is not set");
     return DeleteJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteJob", "Required field: JobId, must not be empty");
+    return DeleteJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -450,6 +530,11 @@ DeleteWebhookOutcome AmplifyClient::DeleteWebhook(const DeleteWebhookRequest& re
     return DeleteWebhookOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [WebhookId]", false));
   }
+  if (request.GetWebhookId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWebhook", "Required field: WebhookId, must not be empty");
+    return DeleteWebhookOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [WebhookId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -466,6 +551,11 @@ GenerateAccessLogsOutcome AmplifyClient::GenerateAccessLogs(const GenerateAccess
     AWS_LOGSTREAM_ERROR("GenerateAccessLogs", "Required field: AppId, is not set");
     return GenerateAccessLogsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GenerateAccessLogs", "Required field: AppId, must not be empty");
+    return GenerateAccessLogsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [AppId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -486,6 +576,11 @@ GetAppOutcome AmplifyClient::GetApp(const GetAppRequest& request) const {
     return GetAppOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                               "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApp", "Required field: AppId, must not be empty");
+    return GetAppOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -502,6 +597,11 @@ GetArtifactUrlOutcome AmplifyClient::GetArtifactUrl(const GetArtifactUrlRequest&
     AWS_LOGSTREAM_ERROR("GetArtifactUrl", "Required field: ArtifactId, is not set");
     return GetArtifactUrlOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ArtifactId]", false));
+  }
+  if (request.GetArtifactId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetArtifactUrl", "Required field: ArtifactId, must not be empty");
+    return GetArtifactUrlOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ArtifactId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -520,10 +620,20 @@ GetBackendEnvironmentOutcome AmplifyClient::GetBackendEnvironment(const GetBacke
     return GetBackendEnvironmentOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackendEnvironment", "Required field: AppId, must not be empty");
+    return GetBackendEnvironmentOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBackendEnvironment", "Required field: EnvironmentName, is not set");
     return GetBackendEnvironmentOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBackendEnvironment", "Required field: EnvironmentName, must not be empty");
+    return GetBackendEnvironmentOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -545,10 +655,20 @@ GetBranchOutcome AmplifyClient::GetBranch(const GetBranchRequest& request) const
     return GetBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBranch", "Required field: AppId, must not be empty");
+    return GetBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [AppId] must not be empty", false));
+  }
   if (!request.BranchNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBranch", "Required field: BranchName, is not set");
     return GetBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [BranchName]", false));
+  }
+  if (request.GetBranchName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBranch", "Required field: BranchName, must not be empty");
+    return GetBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [BranchName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -569,10 +689,20 @@ GetDomainAssociationOutcome AmplifyClient::GetDomainAssociation(const GetDomainA
     return GetDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainAssociation", "Required field: AppId, must not be empty");
+    return GetDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.DomainNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDomainAssociation", "Required field: DomainName, is not set");
     return GetDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainAssociation", "Required field: DomainName, must not be empty");
+    return GetDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -594,15 +724,30 @@ GetJobOutcome AmplifyClient::GetJob(const GetJobRequest& request) const {
     return GetJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                               "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJob", "Required field: AppId, must not be empty");
+    return GetJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [AppId] must not be empty", false));
+  }
   if (!request.BranchNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetJob", "Required field: BranchName, is not set");
     return GetJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                               "Missing required field [BranchName]", false));
   }
+  if (request.GetBranchName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJob", "Required field: BranchName, must not be empty");
+    return GetJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [BranchName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetJob", "Required field: JobId, is not set");
     return GetJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                               "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJob", "Required field: JobId, must not be empty");
+    return GetJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -624,6 +769,11 @@ GetWebhookOutcome AmplifyClient::GetWebhook(const GetWebhookRequest& request) co
     AWS_LOGSTREAM_ERROR("GetWebhook", "Required field: WebhookId, is not set");
     return GetWebhookOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [WebhookId]", false));
+  }
+  if (request.GetWebhookId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWebhook", "Required field: WebhookId, must not be empty");
+    return GetWebhookOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [WebhookId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -652,15 +802,30 @@ ListArtifactsOutcome AmplifyClient::ListArtifacts(const ListArtifactsRequest& re
     return ListArtifactsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListArtifacts", "Required field: AppId, must not be empty");
+    return ListArtifactsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AppId] must not be empty", false));
+  }
   if (!request.BranchNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListArtifacts", "Required field: BranchName, is not set");
     return ListArtifactsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [BranchName]", false));
   }
+  if (request.GetBranchName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListArtifacts", "Required field: BranchName, must not be empty");
+    return ListArtifactsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [BranchName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListArtifacts", "Required field: JobId, is not set");
     return ListArtifactsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListArtifacts", "Required field: JobId, must not be empty");
+    return ListArtifactsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -684,6 +849,11 @@ ListBackendEnvironmentsOutcome AmplifyClient::ListBackendEnvironments(const List
     return ListBackendEnvironmentsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBackendEnvironments", "Required field: AppId, must not be empty");
+    return ListBackendEnvironmentsOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -703,6 +873,11 @@ ListBranchesOutcome AmplifyClient::ListBranches(const ListBranchesRequest& reque
     return ListBranchesOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBranches", "Required field: AppId, must not be empty");
+    return ListBranchesOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -720,6 +895,11 @@ ListDomainAssociationsOutcome AmplifyClient::ListDomainAssociations(const ListDo
     AWS_LOGSTREAM_ERROR("ListDomainAssociations", "Required field: AppId, is not set");
     return ListDomainAssociationsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDomainAssociations", "Required field: AppId, must not be empty");
+    return ListDomainAssociationsOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -740,10 +920,20 @@ ListJobsOutcome AmplifyClient::ListJobs(const ListJobsRequest& request) const {
     return ListJobsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobs", "Required field: AppId, must not be empty");
+    return ListJobsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [AppId] must not be empty", false));
+  }
   if (!request.BranchNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListJobs", "Required field: BranchName, is not set");
     return ListJobsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [BranchName]", false));
+  }
+  if (request.GetBranchName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobs", "Required field: BranchName, must not be empty");
+    return ListJobsOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [BranchName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -765,6 +955,11 @@ ListTagsForResourceOutcome AmplifyClient::ListTagsForResource(const ListTagsForR
     return ListTagsForResourceOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -782,6 +977,11 @@ ListWebhooksOutcome AmplifyClient::ListWebhooks(const ListWebhooksRequest& reque
     AWS_LOGSTREAM_ERROR("ListWebhooks", "Required field: AppId, is not set");
     return ListWebhooksOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWebhooks", "Required field: AppId, must not be empty");
+    return ListWebhooksOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AppId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -801,10 +1001,20 @@ StartDeploymentOutcome AmplifyClient::StartDeployment(const StartDeploymentReque
     return StartDeploymentOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDeployment", "Required field: AppId, must not be empty");
+    return StartDeploymentOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AppId] must not be empty", false));
+  }
   if (!request.BranchNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartDeployment", "Required field: BranchName, is not set");
     return StartDeploymentOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [BranchName]", false));
+  }
+  if (request.GetBranchName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDeployment", "Required field: BranchName, must not be empty");
+    return StartDeploymentOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [BranchName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -827,10 +1037,20 @@ StartJobOutcome AmplifyClient::StartJob(const StartJobRequest& request) const {
     return StartJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartJob", "Required field: AppId, must not be empty");
+    return StartJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [AppId] must not be empty", false));
+  }
   if (!request.BranchNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartJob", "Required field: BranchName, is not set");
     return StartJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [BranchName]", false));
+  }
+  if (request.GetBranchName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartJob", "Required field: BranchName, must not be empty");
+    return StartJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [BranchName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -852,15 +1072,30 @@ StopJobOutcome AmplifyClient::StopJob(const StopJobRequest& request) const {
     return StopJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopJob", "Required field: AppId, must not be empty");
+    return StopJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [AppId] must not be empty", false));
+  }
   if (!request.BranchNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopJob", "Required field: BranchName, is not set");
     return StopJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [BranchName]", false));
   }
+  if (request.GetBranchName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopJob", "Required field: BranchName, must not be empty");
+    return StopJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [BranchName] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopJob", "Required field: JobId, is not set");
     return StopJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopJob", "Required field: JobId, must not be empty");
+    return StopJobOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -884,6 +1119,11 @@ TagResourceOutcome AmplifyClient::TagResource(const TagResourceRequest& request)
     return TagResourceOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -900,6 +1140,11 @@ UntagResourceOutcome AmplifyClient::UntagResource(const UntagResourceRequest& re
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -923,6 +1168,11 @@ UpdateAppOutcome AmplifyClient::UpdateApp(const UpdateAppRequest& request) const
     return UpdateAppOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApp", "Required field: AppId, must not be empty");
+    return UpdateAppOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -940,10 +1190,20 @@ UpdateBranchOutcome AmplifyClient::UpdateBranch(const UpdateBranchRequest& reque
     return UpdateBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBranch", "Required field: AppId, must not be empty");
+    return UpdateBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AppId] must not be empty", false));
+  }
   if (!request.BranchNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBranch", "Required field: BranchName, is not set");
     return UpdateBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [BranchName]", false));
+  }
+  if (request.GetBranchName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBranch", "Required field: BranchName, must not be empty");
+    return UpdateBranchOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [BranchName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -964,10 +1224,20 @@ UpdateDomainAssociationOutcome AmplifyClient::UpdateDomainAssociation(const Upda
     return UpdateDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainAssociation", "Required field: AppId, must not be empty");
+    return UpdateDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.DomainNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDomainAssociation", "Required field: DomainName, is not set");
     return UpdateDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainAssociation", "Required field: DomainName, must not be empty");
+    return UpdateDomainAssociationOutcome(Aws::Client::AWSError<AmplifyErrors>(
+        AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -988,6 +1258,11 @@ UpdateWebhookOutcome AmplifyClient::UpdateWebhook(const UpdateWebhookRequest& re
     AWS_LOGSTREAM_ERROR("UpdateWebhook", "Required field: WebhookId, is not set");
     return UpdateWebhookOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [WebhookId]", false));
+  }
+  if (request.GetWebhookId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWebhook", "Required field: WebhookId, must not be empty");
+    return UpdateWebhookOutcome(Aws::Client::AWSError<AmplifyErrors>(AmplifyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [WebhookId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

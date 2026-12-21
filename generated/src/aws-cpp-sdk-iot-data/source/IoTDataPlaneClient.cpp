@@ -197,6 +197,11 @@ DeleteConnectionOutcome IoTDataPlaneClient::DeleteConnection(const DeleteConnect
     return DeleteConnectionOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(IoTDataPlaneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ClientId]", false));
   }
+  if (request.GetClientId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConnection", "Required field: ClientId, must not be empty");
+    return DeleteConnectionOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(
+        IoTDataPlaneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClientId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -216,6 +221,11 @@ DeleteThingShadowOutcome IoTDataPlaneClient::DeleteThingShadow(const DeleteThing
     AWS_LOGSTREAM_ERROR("DeleteThingShadow", "Required field: ThingName, is not set");
     return DeleteThingShadowOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(IoTDataPlaneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ThingName]", false));
+  }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteThingShadow", "Required field: ThingName, must not be empty");
+    return DeleteThingShadowOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(
+        IoTDataPlaneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThingName] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, DeleteThingShadow, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -254,6 +264,11 @@ GetConnectionOutcome IoTDataPlaneClient::GetConnection(const GetConnectionReques
     return GetConnectionOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(IoTDataPlaneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ClientId]", false));
   }
+  if (request.GetClientId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnection", "Required field: ClientId, must not be empty");
+    return GetConnectionOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(
+        IoTDataPlaneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClientId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -270,6 +285,11 @@ GetRetainedMessageOutcome IoTDataPlaneClient::GetRetainedMessage(const GetRetain
     AWS_LOGSTREAM_ERROR("GetRetainedMessage", "Required field: Topic, is not set");
     return GetRetainedMessageOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(IoTDataPlaneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Topic]", false));
+  }
+  if (request.GetTopic().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRetainedMessage", "Required field: Topic, must not be empty");
+    return GetRetainedMessageOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(
+        IoTDataPlaneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Topic] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -290,6 +310,11 @@ GetThingShadowOutcome IoTDataPlaneClient::GetThingShadow(const GetThingShadowReq
     AWS_LOGSTREAM_ERROR("GetThingShadow", "Required field: ThingName, is not set");
     return GetThingShadowOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(IoTDataPlaneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ThingName]", false));
+  }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetThingShadow", "Required field: ThingName, must not be empty");
+    return GetThingShadowOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(
+        IoTDataPlaneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThingName] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetThingShadow, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -328,6 +353,11 @@ ListNamedShadowsForThingOutcome IoTDataPlaneClient::ListNamedShadowsForThing(con
     return ListNamedShadowsForThingOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(
         IoTDataPlaneErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ThingName]", false));
   }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNamedShadowsForThing", "Required field: ThingName, must not be empty");
+    return ListNamedShadowsForThingOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(
+        IoTDataPlaneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -357,6 +387,11 @@ ListSubscriptionsOutcome IoTDataPlaneClient::ListSubscriptions(const ListSubscri
     return ListSubscriptionsOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(IoTDataPlaneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ClientId]", false));
   }
+  if (request.GetClientId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSubscriptions", "Required field: ClientId, must not be empty");
+    return ListSubscriptionsOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(
+        IoTDataPlaneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClientId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -376,6 +411,11 @@ PublishOutcome IoTDataPlaneClient::Publish(const PublishRequest& request) const 
     return PublishOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(IoTDataPlaneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [Topic]", false));
   }
+  if (request.GetTopic().empty()) {
+    AWS_LOGSTREAM_ERROR("Publish", "Required field: Topic, must not be empty");
+    return PublishOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(IoTDataPlaneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Topic] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -392,6 +432,11 @@ SendDirectMessageOutcome IoTDataPlaneClient::SendDirectMessage(const SendDirectM
     AWS_LOGSTREAM_ERROR("SendDirectMessage", "Required field: ClientId, is not set");
     return SendDirectMessageOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(IoTDataPlaneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ClientId]", false));
+  }
+  if (request.GetClientId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendDirectMessage", "Required field: ClientId, must not be empty");
+    return SendDirectMessageOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(
+        IoTDataPlaneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClientId] must not be empty", false));
   }
   if (!request.TopicHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SendDirectMessage", "Required field: Topic, is not set");
@@ -418,6 +463,11 @@ UpdateThingShadowOutcome IoTDataPlaneClient::UpdateThingShadow(const UpdateThing
     AWS_LOGSTREAM_ERROR("UpdateThingShadow", "Required field: ThingName, is not set");
     return UpdateThingShadowOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(IoTDataPlaneErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ThingName]", false));
+  }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateThingShadow", "Required field: ThingName, must not be empty");
+    return UpdateThingShadowOutcome(Aws::Client::AWSError<IoTDataPlaneErrors>(
+        IoTDataPlaneErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThingName] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, UpdateThingShadow, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
