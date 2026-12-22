@@ -122,6 +122,10 @@ ${className}& ${className}::operator=(${className} &&rhs) noexcept {
 }
 
 #if($hasEventStreamInputOperation || $multiRegionAccessPointSupported)
+${className}::${className}(const ${clientConfigurationNamespace}::ClientConfiguration& clientConfiguration${signPayloads}${virtualAddressing}${USEast1RegionalEndpointArgString}) :
+    ${className}(clientConfiguration, signPayloads, useVirtualAddressing, USEast1RegionalEndPointOption,
+        Aws::Auth::DefaultAWSCredentialsProviderChain(clientConfiguration.ResolveCredentialProviderConfig())) {}
+
 ${className}::${className}(const ${clientConfigurationNamespace}::ClientConfiguration& clientConfiguration${signPayloads}${virtualAddressing}${USEast1RegionalEndpointArgString}${credentialProviderArg}) :
     BASECLASS(clientConfiguration,
         Aws::MakeShared<Aws::Auth::S3ExpressSignerProvider>(ALLOCATION_TAG,
@@ -519,6 +523,7 @@ void ${className}::init(const ${clientConfigurationNamespace}::ClientConfigurati
 
   s3CrtConfig.tls_mode = config.scheme == Aws::Http::Scheme::HTTPS ? AWS_MR_TLS_ENABLED : AWS_MR_TLS_DISABLED;
   s3CrtConfig.throughput_target_gbps = config.throughputTargetGbps;
+  s3CrtConfig.max_active_connections_override = config.maxActiveConnectionsOverride;
   m_clientShutdownSem = Aws::MakeShared<Threading::Semaphore>(ALLOCATION_TAG, 0, 1);
   m_wrappedData.data = config.shutdownCallbackUserData;
   m_wrappedData.fn = config.clientShutdownCallback;
