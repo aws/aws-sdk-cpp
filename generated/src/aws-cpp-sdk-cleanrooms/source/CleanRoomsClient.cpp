@@ -285,6 +285,12 @@ BatchGetCollaborationAnalysisTemplateOutcome CleanRoomsClient::BatchGetCollabora
     return BatchGetCollaborationAnalysisTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetCollaborationAnalysisTemplate", "Required field: CollaborationIdentifier, must not be empty");
+    return BatchGetCollaborationAnalysisTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -304,6 +310,12 @@ BatchGetSchemaOutcome CleanRoomsClient::BatchGetSchema(const BatchGetSchemaReque
     return BatchGetSchemaOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetSchema", "Required field: CollaborationIdentifier, must not be empty");
+    return BatchGetSchemaOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -321,6 +333,12 @@ BatchGetSchemaAnalysisRuleOutcome CleanRoomsClient::BatchGetSchemaAnalysisRule(c
     AWS_LOGSTREAM_ERROR("BatchGetSchemaAnalysisRule", "Required field: CollaborationIdentifier, is not set");
     return BatchGetSchemaAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
+  }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetSchemaAnalysisRule", "Required field: CollaborationIdentifier, must not be empty");
+    return BatchGetSchemaAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -340,6 +358,12 @@ CreateAnalysisTemplateOutcome CleanRoomsClient::CreateAnalysisTemplate(const Cre
     AWS_LOGSTREAM_ERROR("CreateAnalysisTemplate", "Required field: MembershipIdentifier, is not set");
     return CreateAnalysisTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAnalysisTemplate", "Required field: MembershipIdentifier, must not be empty");
+    return CreateAnalysisTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -372,6 +396,12 @@ CreateCollaborationChangeRequestOutcome CleanRoomsClient::CreateCollaborationCha
     return CreateCollaborationChangeRequestOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCollaborationChangeRequest", "Required field: CollaborationIdentifier, must not be empty");
+    return CreateCollaborationChangeRequestOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -391,6 +421,12 @@ CreateConfiguredAudienceModelAssociationOutcome CleanRoomsClient::CreateConfigur
     AWS_LOGSTREAM_ERROR("CreateConfiguredAudienceModelAssociation", "Required field: MembershipIdentifier, is not set");
     return CreateConfiguredAudienceModelAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateConfiguredAudienceModelAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return CreateConfiguredAudienceModelAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -423,6 +459,12 @@ CreateConfiguredTableAnalysisRuleOutcome CleanRoomsClient::CreateConfiguredTable
     return CreateConfiguredTableAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredTableIdentifier]", false));
   }
+  if (request.GetConfiguredTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateConfiguredTableAnalysisRule", "Required field: ConfiguredTableIdentifier, must not be empty");
+    return CreateConfiguredTableAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -442,6 +484,12 @@ CreateConfiguredTableAssociationOutcome CleanRoomsClient::CreateConfiguredTableA
     AWS_LOGSTREAM_ERROR("CreateConfiguredTableAssociation", "Required field: MembershipIdentifier, is not set");
     return CreateConfiguredTableAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateConfiguredTableAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return CreateConfiguredTableAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -463,10 +511,23 @@ CreateConfiguredTableAssociationAnalysisRuleOutcome CleanRoomsClient::CreateConf
     return CreateConfiguredTableAssociationAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateConfiguredTableAssociationAnalysisRule", "Required field: MembershipIdentifier, must not be empty");
+    return CreateConfiguredTableAssociationAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.ConfiguredTableAssociationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateConfiguredTableAssociationAnalysisRule", "Required field: ConfiguredTableAssociationIdentifier, is not set");
     return CreateConfiguredTableAssociationAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredTableAssociationIdentifier]", false));
+  }
+  if (request.GetConfiguredTableAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateConfiguredTableAssociationAnalysisRule",
+                        "Required field: ConfiguredTableAssociationIdentifier, must not be empty");
+    return CreateConfiguredTableAssociationAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableAssociationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -489,6 +550,12 @@ CreateIdMappingTableOutcome CleanRoomsClient::CreateIdMappingTable(const CreateI
     return CreateIdMappingTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIdMappingTable", "Required field: MembershipIdentifier, must not be empty");
+    return CreateIdMappingTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -509,6 +576,12 @@ CreateIdNamespaceAssociationOutcome CleanRoomsClient::CreateIdNamespaceAssociati
     return CreateIdNamespaceAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIdNamespaceAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return CreateIdNamespaceAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -527,6 +600,12 @@ CreateIntermediateTableOutcome CleanRoomsClient::CreateIntermediateTable(const C
     AWS_LOGSTREAM_ERROR("CreateIntermediateTable", "Required field: MembershipIdentifier, is not set");
     return CreateIntermediateTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIntermediateTable", "Required field: MembershipIdentifier, must not be empty");
+    return CreateIntermediateTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -548,10 +627,22 @@ CreateIntermediateTableAnalysisRuleOutcome CleanRoomsClient::CreateIntermediateT
     return CreateIntermediateTableAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIntermediateTableAnalysisRule", "Required field: MembershipIdentifier, must not be empty");
+    return CreateIntermediateTableAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.IntermediateTableIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateIntermediateTableAnalysisRule", "Required field: IntermediateTableIdentifier, is not set");
     return CreateIntermediateTableAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntermediateTableIdentifier]", false));
+  }
+  if (request.GetIntermediateTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIntermediateTableAnalysisRule", "Required field: IntermediateTableIdentifier, must not be empty");
+    return CreateIntermediateTableAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IntermediateTableIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -585,6 +676,12 @@ CreatePrivacyBudgetTemplateOutcome CleanRoomsClient::CreatePrivacyBudgetTemplate
     return CreatePrivacyBudgetTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePrivacyBudgetTemplate", "Required field: MembershipIdentifier, must not be empty");
+    return CreatePrivacyBudgetTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -604,10 +701,22 @@ DeleteAnalysisTemplateOutcome CleanRoomsClient::DeleteAnalysisTemplate(const Del
     return DeleteAnalysisTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnalysisTemplate", "Required field: MembershipIdentifier, must not be empty");
+    return DeleteAnalysisTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.AnalysisTemplateIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAnalysisTemplate", "Required field: AnalysisTemplateIdentifier, is not set");
     return DeleteAnalysisTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AnalysisTemplateIdentifier]", false));
+  }
+  if (request.GetAnalysisTemplateIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnalysisTemplate", "Required field: AnalysisTemplateIdentifier, must not be empty");
+    return DeleteAnalysisTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [AnalysisTemplateIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -628,6 +737,12 @@ DeleteCollaborationOutcome CleanRoomsClient::DeleteCollaboration(const DeleteCol
     AWS_LOGSTREAM_ERROR("DeleteCollaboration", "Required field: CollaborationIdentifier, is not set");
     return DeleteCollaborationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [CollaborationIdentifier]", false));
+  }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCollaboration", "Required field: CollaborationIdentifier, must not be empty");
+    return DeleteCollaborationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -650,10 +765,23 @@ DeleteConfiguredAudienceModelAssociationOutcome CleanRoomsClient::DeleteConfigur
         Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                 "Missing required field [ConfiguredAudienceModelAssociationIdentifier]", false));
   }
+  if (request.GetConfiguredAudienceModelAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguredAudienceModelAssociation",
+                        "Required field: ConfiguredAudienceModelAssociationIdentifier, must not be empty");
+    return DeleteConfiguredAudienceModelAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredAudienceModelAssociationIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteConfiguredAudienceModelAssociation", "Required field: MembershipIdentifier, is not set");
     return DeleteConfiguredAudienceModelAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguredAudienceModelAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return DeleteConfiguredAudienceModelAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -675,6 +803,12 @@ DeleteConfiguredTableOutcome CleanRoomsClient::DeleteConfiguredTable(const Delet
     return DeleteConfiguredTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredTableIdentifier]", false));
   }
+  if (request.GetConfiguredTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguredTable", "Required field: ConfiguredTableIdentifier, must not be empty");
+    return DeleteConfiguredTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -693,6 +827,12 @@ DeleteConfiguredTableAnalysisRuleOutcome CleanRoomsClient::DeleteConfiguredTable
     AWS_LOGSTREAM_ERROR("DeleteConfiguredTableAnalysisRule", "Required field: ConfiguredTableIdentifier, is not set");
     return DeleteConfiguredTableAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredTableIdentifier]", false));
+  }
+  if (request.GetConfiguredTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguredTableAnalysisRule", "Required field: ConfiguredTableIdentifier, must not be empty");
+    return DeleteConfiguredTableAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableIdentifier] must not be empty", false));
   }
   if (!request.AnalysisRuleTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteConfiguredTableAnalysisRule", "Required field: AnalysisRuleType, is not set");
@@ -721,10 +861,22 @@ DeleteConfiguredTableAssociationOutcome CleanRoomsClient::DeleteConfiguredTableA
     return DeleteConfiguredTableAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredTableAssociationIdentifier]", false));
   }
+  if (request.GetConfiguredTableAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguredTableAssociation", "Required field: ConfiguredTableAssociationIdentifier, must not be empty");
+    return DeleteConfiguredTableAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableAssociationIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteConfiguredTableAssociation", "Required field: MembershipIdentifier, is not set");
     return DeleteConfiguredTableAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguredTableAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return DeleteConfiguredTableAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -747,10 +899,23 @@ DeleteConfiguredTableAssociationAnalysisRuleOutcome CleanRoomsClient::DeleteConf
     return DeleteConfiguredTableAssociationAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguredTableAssociationAnalysisRule", "Required field: MembershipIdentifier, must not be empty");
+    return DeleteConfiguredTableAssociationAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.ConfiguredTableAssociationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteConfiguredTableAssociationAnalysisRule", "Required field: ConfiguredTableAssociationIdentifier, is not set");
     return DeleteConfiguredTableAssociationAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredTableAssociationIdentifier]", false));
+  }
+  if (request.GetConfiguredTableAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguredTableAssociationAnalysisRule",
+                        "Required field: ConfiguredTableAssociationIdentifier, must not be empty");
+    return DeleteConfiguredTableAssociationAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableAssociationIdentifier] must not be empty", false));
   }
   if (!request.AnalysisRuleTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteConfiguredTableAssociationAnalysisRule", "Required field: AnalysisRuleType, is not set");
@@ -781,10 +946,22 @@ DeleteIdMappingTableOutcome CleanRoomsClient::DeleteIdMappingTable(const DeleteI
     return DeleteIdMappingTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [IdMappingTableIdentifier]", false));
   }
+  if (request.GetIdMappingTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIdMappingTable", "Required field: IdMappingTableIdentifier, must not be empty");
+    return DeleteIdMappingTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IdMappingTableIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIdMappingTable", "Required field: MembershipIdentifier, is not set");
     return DeleteIdMappingTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIdMappingTable", "Required field: MembershipIdentifier, must not be empty");
+    return DeleteIdMappingTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -807,10 +984,22 @@ DeleteIdNamespaceAssociationOutcome CleanRoomsClient::DeleteIdNamespaceAssociati
     return DeleteIdNamespaceAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdNamespaceAssociationIdentifier]", false));
   }
+  if (request.GetIdNamespaceAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIdNamespaceAssociation", "Required field: IdNamespaceAssociationIdentifier, must not be empty");
+    return DeleteIdNamespaceAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IdNamespaceAssociationIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIdNamespaceAssociation", "Required field: MembershipIdentifier, is not set");
     return DeleteIdNamespaceAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIdNamespaceAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return DeleteIdNamespaceAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -832,10 +1021,22 @@ DeleteIntermediateTableOutcome CleanRoomsClient::DeleteIntermediateTable(const D
     return DeleteIntermediateTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntermediateTable", "Required field: MembershipIdentifier, must not be empty");
+    return DeleteIntermediateTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.IntermediateTableIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntermediateTable", "Required field: IntermediateTableIdentifier, is not set");
     return DeleteIntermediateTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntermediateTableIdentifier]", false));
+  }
+  if (request.GetIntermediateTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntermediateTable", "Required field: IntermediateTableIdentifier, must not be empty");
+    return DeleteIntermediateTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IntermediateTableIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -858,10 +1059,22 @@ DeleteIntermediateTableAnalysisRuleOutcome CleanRoomsClient::DeleteIntermediateT
     return DeleteIntermediateTableAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntermediateTableAnalysisRule", "Required field: MembershipIdentifier, must not be empty");
+    return DeleteIntermediateTableAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.IntermediateTableIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntermediateTableAnalysisRule", "Required field: IntermediateTableIdentifier, is not set");
     return DeleteIntermediateTableAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntermediateTableIdentifier]", false));
+  }
+  if (request.GetIntermediateTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntermediateTableAnalysisRule", "Required field: IntermediateTableIdentifier, must not be empty");
+    return DeleteIntermediateTableAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IntermediateTableIdentifier] must not be empty", false));
   }
   if (!request.AnalysisRuleTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntermediateTableAnalysisRule", "Required field: AnalysisRuleType, is not set");
@@ -891,10 +1104,21 @@ DeleteMemberOutcome CleanRoomsClient::DeleteMember(const DeleteMemberRequest& re
     return DeleteMemberOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMember", "Required field: CollaborationIdentifier, must not be empty");
+    return DeleteMemberOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [CollaborationIdentifier] must not be empty",
+                                                                       false));
+  }
   if (!request.AccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMember", "Required field: AccountId, is not set");
     return DeleteMemberOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMember", "Required field: AccountId, must not be empty");
+    return DeleteMemberOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -915,6 +1139,12 @@ DeleteMembershipOutcome CleanRoomsClient::DeleteMembership(const DeleteMembershi
     return DeleteMembershipOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMembership", "Required field: MembershipIdentifier, must not be empty");
+    return DeleteMembershipOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -933,10 +1163,22 @@ DeletePrivacyBudgetTemplateOutcome CleanRoomsClient::DeletePrivacyBudgetTemplate
     return DeletePrivacyBudgetTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePrivacyBudgetTemplate", "Required field: MembershipIdentifier, must not be empty");
+    return DeletePrivacyBudgetTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.PrivacyBudgetTemplateIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeletePrivacyBudgetTemplate", "Required field: PrivacyBudgetTemplateIdentifier, is not set");
     return DeletePrivacyBudgetTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PrivacyBudgetTemplateIdentifier]", false));
+  }
+  if (request.GetPrivacyBudgetTemplateIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePrivacyBudgetTemplate", "Required field: PrivacyBudgetTemplateIdentifier, must not be empty");
+    return DeletePrivacyBudgetTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [PrivacyBudgetTemplateIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -958,6 +1200,12 @@ DisallowIntermediateTableOutcome CleanRoomsClient::DisallowIntermediateTable(con
     return DisallowIntermediateTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DisallowIntermediateTable", "Required field: MembershipIdentifier, must not be empty");
+    return DisallowIntermediateTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -977,10 +1225,22 @@ GetAnalysisLogExportOutcome CleanRoomsClient::GetAnalysisLogExport(const GetAnal
     return GetAnalysisLogExportOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAnalysisLogExport", "Required field: MembershipIdentifier, must not be empty");
+    return GetAnalysisLogExportOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.AnalysisLogExportIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAnalysisLogExport", "Required field: AnalysisLogExportIdentifier, is not set");
     return GetAnalysisLogExportOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AnalysisLogExportIdentifier]", false));
+  }
+  if (request.GetAnalysisLogExportIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAnalysisLogExport", "Required field: AnalysisLogExportIdentifier, must not be empty");
+    return GetAnalysisLogExportOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [AnalysisLogExportIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1002,10 +1262,22 @@ GetAnalysisTemplateOutcome CleanRoomsClient::GetAnalysisTemplate(const GetAnalys
     return GetAnalysisTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAnalysisTemplate", "Required field: MembershipIdentifier, must not be empty");
+    return GetAnalysisTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.AnalysisTemplateIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAnalysisTemplate", "Required field: AnalysisTemplateIdentifier, is not set");
     return GetAnalysisTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AnalysisTemplateIdentifier]", false));
+  }
+  if (request.GetAnalysisTemplateIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAnalysisTemplate", "Required field: AnalysisTemplateIdentifier, must not be empty");
+    return GetAnalysisTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [AnalysisTemplateIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1027,6 +1299,12 @@ GetCollaborationOutcome CleanRoomsClient::GetCollaboration(const GetCollaboratio
     return GetCollaborationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaboration", "Required field: CollaborationIdentifier, must not be empty");
+    return GetCollaborationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1046,10 +1324,22 @@ GetCollaborationAnalysisTemplateOutcome CleanRoomsClient::GetCollaborationAnalys
     return GetCollaborationAnalysisTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationAnalysisTemplate", "Required field: CollaborationIdentifier, must not be empty");
+    return GetCollaborationAnalysisTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
   if (!request.AnalysisTemplateArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCollaborationAnalysisTemplate", "Required field: AnalysisTemplateArn, is not set");
     return GetCollaborationAnalysisTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AnalysisTemplateArn]", false));
+  }
+  if (request.GetAnalysisTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationAnalysisTemplate", "Required field: AnalysisTemplateArn, must not be empty");
+    return GetCollaborationAnalysisTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [AnalysisTemplateArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1072,10 +1362,22 @@ GetCollaborationChangeRequestOutcome CleanRoomsClient::GetCollaborationChangeReq
     return GetCollaborationChangeRequestOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationChangeRequest", "Required field: CollaborationIdentifier, must not be empty");
+    return GetCollaborationChangeRequestOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
   if (!request.ChangeRequestIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCollaborationChangeRequest", "Required field: ChangeRequestIdentifier, is not set");
     return GetCollaborationChangeRequestOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChangeRequestIdentifier]", false));
+  }
+  if (request.GetChangeRequestIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationChangeRequest", "Required field: ChangeRequestIdentifier, must not be empty");
+    return GetCollaborationChangeRequestOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ChangeRequestIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1098,12 +1400,25 @@ GetCollaborationConfiguredAudienceModelAssociationOutcome CleanRoomsClient::GetC
     return GetCollaborationConfiguredAudienceModelAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationConfiguredAudienceModelAssociation", "Required field: CollaborationIdentifier, must not be empty");
+    return GetCollaborationConfiguredAudienceModelAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
   if (!request.ConfiguredAudienceModelAssociationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCollaborationConfiguredAudienceModelAssociation",
                         "Required field: ConfiguredAudienceModelAssociationIdentifier, is not set");
     return GetCollaborationConfiguredAudienceModelAssociationOutcome(
         Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                 "Missing required field [ConfiguredAudienceModelAssociationIdentifier]", false));
+  }
+  if (request.GetConfiguredAudienceModelAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationConfiguredAudienceModelAssociation",
+                        "Required field: ConfiguredAudienceModelAssociationIdentifier, must not be empty");
+    return GetCollaborationConfiguredAudienceModelAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredAudienceModelAssociationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1126,10 +1441,22 @@ GetCollaborationIdNamespaceAssociationOutcome CleanRoomsClient::GetCollaboration
     return GetCollaborationIdNamespaceAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationIdNamespaceAssociation", "Required field: CollaborationIdentifier, must not be empty");
+    return GetCollaborationIdNamespaceAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
   if (!request.IdNamespaceAssociationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCollaborationIdNamespaceAssociation", "Required field: IdNamespaceAssociationIdentifier, is not set");
     return GetCollaborationIdNamespaceAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdNamespaceAssociationIdentifier]", false));
+  }
+  if (request.GetIdNamespaceAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationIdNamespaceAssociation", "Required field: IdNamespaceAssociationIdentifier, must not be empty");
+    return GetCollaborationIdNamespaceAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IdNamespaceAssociationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1152,10 +1479,22 @@ GetCollaborationPrivacyBudgetTemplateOutcome CleanRoomsClient::GetCollaborationP
     return GetCollaborationPrivacyBudgetTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationPrivacyBudgetTemplate", "Required field: CollaborationIdentifier, must not be empty");
+    return GetCollaborationPrivacyBudgetTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
   if (!request.PrivacyBudgetTemplateIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCollaborationPrivacyBudgetTemplate", "Required field: PrivacyBudgetTemplateIdentifier, is not set");
     return GetCollaborationPrivacyBudgetTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PrivacyBudgetTemplateIdentifier]", false));
+  }
+  if (request.GetPrivacyBudgetTemplateIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationPrivacyBudgetTemplate", "Required field: PrivacyBudgetTemplateIdentifier, must not be empty");
+    return GetCollaborationPrivacyBudgetTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [PrivacyBudgetTemplateIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1180,10 +1519,23 @@ GetConfiguredAudienceModelAssociationOutcome CleanRoomsClient::GetConfiguredAudi
         Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                 "Missing required field [ConfiguredAudienceModelAssociationIdentifier]", false));
   }
+  if (request.GetConfiguredAudienceModelAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguredAudienceModelAssociation",
+                        "Required field: ConfiguredAudienceModelAssociationIdentifier, must not be empty");
+    return GetConfiguredAudienceModelAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredAudienceModelAssociationIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetConfiguredAudienceModelAssociation", "Required field: MembershipIdentifier, is not set");
     return GetConfiguredAudienceModelAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguredAudienceModelAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return GetConfiguredAudienceModelAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1205,6 +1557,12 @@ GetConfiguredTableOutcome CleanRoomsClient::GetConfiguredTable(const GetConfigur
     return GetConfiguredTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ConfiguredTableIdentifier]", false));
   }
+  if (request.GetConfiguredTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguredTable", "Required field: ConfiguredTableIdentifier, must not be empty");
+    return GetConfiguredTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1223,6 +1581,12 @@ GetConfiguredTableAnalysisRuleOutcome CleanRoomsClient::GetConfiguredTableAnalys
     AWS_LOGSTREAM_ERROR("GetConfiguredTableAnalysisRule", "Required field: ConfiguredTableIdentifier, is not set");
     return GetConfiguredTableAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredTableIdentifier]", false));
+  }
+  if (request.GetConfiguredTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguredTableAnalysisRule", "Required field: ConfiguredTableIdentifier, must not be empty");
+    return GetConfiguredTableAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableIdentifier] must not be empty", false));
   }
   if (!request.AnalysisRuleTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetConfiguredTableAnalysisRule", "Required field: AnalysisRuleType, is not set");
@@ -1251,10 +1615,22 @@ GetConfiguredTableAssociationOutcome CleanRoomsClient::GetConfiguredTableAssocia
     return GetConfiguredTableAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredTableAssociationIdentifier]", false));
   }
+  if (request.GetConfiguredTableAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguredTableAssociation", "Required field: ConfiguredTableAssociationIdentifier, must not be empty");
+    return GetConfiguredTableAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableAssociationIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetConfiguredTableAssociation", "Required field: MembershipIdentifier, is not set");
     return GetConfiguredTableAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguredTableAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return GetConfiguredTableAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1277,10 +1653,23 @@ GetConfiguredTableAssociationAnalysisRuleOutcome CleanRoomsClient::GetConfigured
     return GetConfiguredTableAssociationAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguredTableAssociationAnalysisRule", "Required field: MembershipIdentifier, must not be empty");
+    return GetConfiguredTableAssociationAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.ConfiguredTableAssociationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetConfiguredTableAssociationAnalysisRule", "Required field: ConfiguredTableAssociationIdentifier, is not set");
     return GetConfiguredTableAssociationAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredTableAssociationIdentifier]", false));
+  }
+  if (request.GetConfiguredTableAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguredTableAssociationAnalysisRule",
+                        "Required field: ConfiguredTableAssociationIdentifier, must not be empty");
+    return GetConfiguredTableAssociationAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableAssociationIdentifier] must not be empty", false));
   }
   if (!request.AnalysisRuleTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetConfiguredTableAssociationAnalysisRule", "Required field: AnalysisRuleType, is not set");
@@ -1311,10 +1700,22 @@ GetIdMappingTableOutcome CleanRoomsClient::GetIdMappingTable(const GetIdMappingT
     return GetIdMappingTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [IdMappingTableIdentifier]", false));
   }
+  if (request.GetIdMappingTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIdMappingTable", "Required field: IdMappingTableIdentifier, must not be empty");
+    return GetIdMappingTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IdMappingTableIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIdMappingTable", "Required field: MembershipIdentifier, is not set");
     return GetIdMappingTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIdMappingTable", "Required field: MembershipIdentifier, must not be empty");
+    return GetIdMappingTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1336,10 +1737,22 @@ GetIdNamespaceAssociationOutcome CleanRoomsClient::GetIdNamespaceAssociation(con
     return GetIdNamespaceAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdNamespaceAssociationIdentifier]", false));
   }
+  if (request.GetIdNamespaceAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIdNamespaceAssociation", "Required field: IdNamespaceAssociationIdentifier, must not be empty");
+    return GetIdNamespaceAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IdNamespaceAssociationIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIdNamespaceAssociation", "Required field: MembershipIdentifier, is not set");
     return GetIdNamespaceAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIdNamespaceAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return GetIdNamespaceAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1361,10 +1774,22 @@ GetIntermediateTableOutcome CleanRoomsClient::GetIntermediateTable(const GetInte
     return GetIntermediateTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntermediateTableIdentifier]", false));
   }
+  if (request.GetIntermediateTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntermediateTable", "Required field: IntermediateTableIdentifier, must not be empty");
+    return GetIntermediateTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IntermediateTableIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntermediateTable", "Required field: MembershipIdentifier, is not set");
     return GetIntermediateTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntermediateTable", "Required field: MembershipIdentifier, must not be empty");
+    return GetIntermediateTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1387,10 +1812,22 @@ GetIntermediateTableAnalysisRuleOutcome CleanRoomsClient::GetIntermediateTableAn
     return GetIntermediateTableAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntermediateTableAnalysisRule", "Required field: MembershipIdentifier, must not be empty");
+    return GetIntermediateTableAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.IntermediateTableIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntermediateTableAnalysisRule", "Required field: IntermediateTableIdentifier, is not set");
     return GetIntermediateTableAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntermediateTableIdentifier]", false));
+  }
+  if (request.GetIntermediateTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntermediateTableAnalysisRule", "Required field: IntermediateTableIdentifier, must not be empty");
+    return GetIntermediateTableAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IntermediateTableIdentifier] must not be empty", false));
   }
   if (!request.AnalysisRuleTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntermediateTableAnalysisRule", "Required field: AnalysisRuleType, is not set");
@@ -1420,6 +1857,12 @@ GetMembershipOutcome CleanRoomsClient::GetMembership(const GetMembershipRequest&
     return GetMembershipOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMembership", "Required field: MembershipIdentifier, must not be empty");
+    return GetMembershipOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE,
+                                                                        "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1437,10 +1880,22 @@ GetPrivacyBudgetTemplateOutcome CleanRoomsClient::GetPrivacyBudgetTemplate(const
     return GetPrivacyBudgetTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPrivacyBudgetTemplate", "Required field: MembershipIdentifier, must not be empty");
+    return GetPrivacyBudgetTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.PrivacyBudgetTemplateIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPrivacyBudgetTemplate", "Required field: PrivacyBudgetTemplateIdentifier, is not set");
     return GetPrivacyBudgetTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PrivacyBudgetTemplateIdentifier]", false));
+  }
+  if (request.GetPrivacyBudgetTemplateIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPrivacyBudgetTemplate", "Required field: PrivacyBudgetTemplateIdentifier, must not be empty");
+    return GetPrivacyBudgetTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [PrivacyBudgetTemplateIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1462,10 +1917,22 @@ GetProtectedJobOutcome CleanRoomsClient::GetProtectedJob(const GetProtectedJobRe
     return GetProtectedJobOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProtectedJob", "Required field: MembershipIdentifier, must not be empty");
+    return GetProtectedJobOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.ProtectedJobIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProtectedJob", "Required field: ProtectedJobIdentifier, is not set");
     return GetProtectedJobOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ProtectedJobIdentifier]", false));
+  }
+  if (request.GetProtectedJobIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProtectedJob", "Required field: ProtectedJobIdentifier, must not be empty");
+    return GetProtectedJobOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ProtectedJobIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1487,10 +1954,22 @@ GetProtectedQueryOutcome CleanRoomsClient::GetProtectedQuery(const GetProtectedQ
     return GetProtectedQueryOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProtectedQuery", "Required field: MembershipIdentifier, must not be empty");
+    return GetProtectedQueryOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.ProtectedQueryIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProtectedQuery", "Required field: ProtectedQueryIdentifier, is not set");
     return GetProtectedQueryOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ProtectedQueryIdentifier]", false));
+  }
+  if (request.GetProtectedQueryIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProtectedQuery", "Required field: ProtectedQueryIdentifier, must not be empty");
+    return GetProtectedQueryOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ProtectedQueryIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1512,10 +1991,20 @@ GetSchemaOutcome CleanRoomsClient::GetSchema(const GetSchemaRequest& request) co
     return GetSchemaOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSchema", "Required field: CollaborationIdentifier, must not be empty");
+    return GetSchemaOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [CollaborationIdentifier] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSchema", "Required field: Name, is not set");
     return GetSchemaOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSchema", "Required field: Name, must not be empty");
+    return GetSchemaOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1536,10 +2025,21 @@ GetSchemaAnalysisRuleOutcome CleanRoomsClient::GetSchemaAnalysisRule(const GetSc
     return GetSchemaAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSchemaAnalysisRule", "Required field: CollaborationIdentifier, must not be empty");
+    return GetSchemaAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSchemaAnalysisRule", "Required field: Name, is not set");
     return GetSchemaAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSchemaAnalysisRule", "Required field: Name, must not be empty");
+    return GetSchemaAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
+        CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
   if (!request.TypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSchemaAnalysisRule", "Required field: Type, is not set");
@@ -1568,6 +2068,12 @@ ListAnalysisLogExportsOutcome CleanRoomsClient::ListAnalysisLogExports(const Lis
     return ListAnalysisLogExportsOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAnalysisLogExports", "Required field: MembershipIdentifier, must not be empty");
+    return ListAnalysisLogExportsOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1586,6 +2092,12 @@ ListAnalysisTemplatesOutcome CleanRoomsClient::ListAnalysisTemplates(const ListA
     AWS_LOGSTREAM_ERROR("ListAnalysisTemplates", "Required field: MembershipIdentifier, is not set");
     return ListAnalysisTemplatesOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAnalysisTemplates", "Required field: MembershipIdentifier, must not be empty");
+    return ListAnalysisTemplatesOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1607,6 +2119,12 @@ ListCollaborationAnalysisTemplatesOutcome CleanRoomsClient::ListCollaborationAna
     return ListCollaborationAnalysisTemplatesOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCollaborationAnalysisTemplates", "Required field: CollaborationIdentifier, must not be empty");
+    return ListCollaborationAnalysisTemplatesOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1626,6 +2144,12 @@ ListCollaborationChangeRequestsOutcome CleanRoomsClient::ListCollaborationChange
     AWS_LOGSTREAM_ERROR("ListCollaborationChangeRequests", "Required field: CollaborationIdentifier, is not set");
     return ListCollaborationChangeRequestsOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
+  }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCollaborationChangeRequests", "Required field: CollaborationIdentifier, must not be empty");
+    return ListCollaborationChangeRequestsOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1647,6 +2171,13 @@ ListCollaborationConfiguredAudienceModelAssociationsOutcome CleanRoomsClient::Li
     return ListCollaborationConfiguredAudienceModelAssociationsOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCollaborationConfiguredAudienceModelAssociations",
+                        "Required field: CollaborationIdentifier, must not be empty");
+    return ListCollaborationConfiguredAudienceModelAssociationsOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1666,6 +2197,12 @@ ListCollaborationIdNamespaceAssociationsOutcome CleanRoomsClient::ListCollaborat
     AWS_LOGSTREAM_ERROR("ListCollaborationIdNamespaceAssociations", "Required field: CollaborationIdentifier, is not set");
     return ListCollaborationIdNamespaceAssociationsOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
+  }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCollaborationIdNamespaceAssociations", "Required field: CollaborationIdentifier, must not be empty");
+    return ListCollaborationIdNamespaceAssociationsOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1687,6 +2224,12 @@ ListCollaborationPrivacyBudgetTemplatesOutcome CleanRoomsClient::ListCollaborati
     return ListCollaborationPrivacyBudgetTemplatesOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCollaborationPrivacyBudgetTemplates", "Required field: CollaborationIdentifier, must not be empty");
+    return ListCollaborationPrivacyBudgetTemplatesOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1706,6 +2249,12 @@ ListCollaborationPrivacyBudgetsOutcome CleanRoomsClient::ListCollaborationPrivac
     AWS_LOGSTREAM_ERROR("ListCollaborationPrivacyBudgets", "Required field: CollaborationIdentifier, is not set");
     return ListCollaborationPrivacyBudgetsOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
+  }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCollaborationPrivacyBudgets", "Required field: CollaborationIdentifier, must not be empty");
+    return ListCollaborationPrivacyBudgetsOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
   }
   if (!request.PrivacyBudgetTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListCollaborationPrivacyBudgets", "Required field: PrivacyBudgetType, is not set");
@@ -1743,6 +2292,12 @@ ListConfiguredAudienceModelAssociationsOutcome CleanRoomsClient::ListConfiguredA
     return ListConfiguredAudienceModelAssociationsOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListConfiguredAudienceModelAssociations", "Required field: MembershipIdentifier, must not be empty");
+    return ListConfiguredAudienceModelAssociationsOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1762,6 +2317,12 @@ ListConfiguredTableAssociationsOutcome CleanRoomsClient::ListConfiguredTableAsso
     AWS_LOGSTREAM_ERROR("ListConfiguredTableAssociations", "Required field: MembershipIdentifier, is not set");
     return ListConfiguredTableAssociationsOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListConfiguredTableAssociations", "Required field: MembershipIdentifier, must not be empty");
+    return ListConfiguredTableAssociationsOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1793,6 +2354,12 @@ ListIdMappingTablesOutcome CleanRoomsClient::ListIdMappingTables(const ListIdMap
     return ListIdMappingTablesOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIdMappingTables", "Required field: MembershipIdentifier, must not be empty");
+    return ListIdMappingTablesOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1811,6 +2378,12 @@ ListIdNamespaceAssociationsOutcome CleanRoomsClient::ListIdNamespaceAssociations
     AWS_LOGSTREAM_ERROR("ListIdNamespaceAssociations", "Required field: MembershipIdentifier, is not set");
     return ListIdNamespaceAssociationsOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIdNamespaceAssociations", "Required field: MembershipIdentifier, must not be empty");
+    return ListIdNamespaceAssociationsOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1832,10 +2405,22 @@ ListIntermediateTableVersionsOutcome CleanRoomsClient::ListIntermediateTableVers
     return ListIntermediateTableVersionsOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIntermediateTableVersions", "Required field: MembershipIdentifier, must not be empty");
+    return ListIntermediateTableVersionsOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.IntermediateTableIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListIntermediateTableVersions", "Required field: IntermediateTableIdentifier, is not set");
     return ListIntermediateTableVersionsOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntermediateTableIdentifier]", false));
+  }
+  if (request.GetIntermediateTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIntermediateTableVersions", "Required field: IntermediateTableIdentifier, must not be empty");
+    return ListIntermediateTableVersionsOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IntermediateTableIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1858,6 +2443,12 @@ ListIntermediateTablesOutcome CleanRoomsClient::ListIntermediateTables(const Lis
     return ListIntermediateTablesOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIntermediateTables", "Required field: MembershipIdentifier, must not be empty");
+    return ListIntermediateTablesOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1876,6 +2467,11 @@ ListMembersOutcome CleanRoomsClient::ListMembers(const ListMembersRequest& reque
     AWS_LOGSTREAM_ERROR("ListMembers", "Required field: CollaborationIdentifier, is not set");
     return ListMembersOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [CollaborationIdentifier]", false));
+  }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMembers", "Required field: CollaborationIdentifier, must not be empty");
+    return ListMembersOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [CollaborationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1906,6 +2502,12 @@ ListPrivacyBudgetTemplatesOutcome CleanRoomsClient::ListPrivacyBudgetTemplates(c
     return ListPrivacyBudgetTemplatesOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPrivacyBudgetTemplates", "Required field: MembershipIdentifier, must not be empty");
+    return ListPrivacyBudgetTemplatesOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1924,6 +2526,12 @@ ListPrivacyBudgetsOutcome CleanRoomsClient::ListPrivacyBudgets(const ListPrivacy
     AWS_LOGSTREAM_ERROR("ListPrivacyBudgets", "Required field: MembershipIdentifier, is not set");
     return ListPrivacyBudgetsOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPrivacyBudgets", "Required field: MembershipIdentifier, must not be empty");
+    return ListPrivacyBudgetsOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
   if (!request.PrivacyBudgetTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListPrivacyBudgets", "Required field: PrivacyBudgetType, is not set");
@@ -1949,6 +2557,12 @@ ListProtectedJobsOutcome CleanRoomsClient::ListProtectedJobs(const ListProtected
     return ListProtectedJobsOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProtectedJobs", "Required field: MembershipIdentifier, must not be empty");
+    return ListProtectedJobsOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1967,6 +2581,12 @@ ListProtectedQueriesOutcome CleanRoomsClient::ListProtectedQueries(const ListPro
     AWS_LOGSTREAM_ERROR("ListProtectedQueries", "Required field: MembershipIdentifier, is not set");
     return ListProtectedQueriesOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProtectedQueries", "Required field: MembershipIdentifier, must not be empty");
+    return ListProtectedQueriesOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1987,6 +2607,11 @@ ListSchemasOutcome CleanRoomsClient::ListSchemas(const ListSchemasRequest& reque
     return ListSchemasOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSchemas", "Required field: CollaborationIdentifier, must not be empty");
+    return ListSchemasOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [CollaborationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2004,6 +2629,11 @@ ListTagsForResourceOutcome CleanRoomsClient::ListTagsForResource(const ListTagsF
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
+        CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2023,10 +2653,22 @@ PopulateIdMappingTableOutcome CleanRoomsClient::PopulateIdMappingTable(const Pop
     return PopulateIdMappingTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdMappingTableIdentifier]", false));
   }
+  if (request.GetIdMappingTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PopulateIdMappingTable", "Required field: IdMappingTableIdentifier, must not be empty");
+    return PopulateIdMappingTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IdMappingTableIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PopulateIdMappingTable", "Required field: MembershipIdentifier, is not set");
     return PopulateIdMappingTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PopulateIdMappingTable", "Required field: MembershipIdentifier, must not be empty");
+    return PopulateIdMappingTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2049,10 +2691,22 @@ PopulateIntermediateTableOutcome CleanRoomsClient::PopulateIntermediateTable(con
     return PopulateIntermediateTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntermediateTableIdentifier]", false));
   }
+  if (request.GetIntermediateTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PopulateIntermediateTable", "Required field: IntermediateTableIdentifier, must not be empty");
+    return PopulateIntermediateTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IntermediateTableIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PopulateIntermediateTable", "Required field: MembershipIdentifier, is not set");
     return PopulateIntermediateTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PopulateIntermediateTable", "Required field: MembershipIdentifier, must not be empty");
+    return PopulateIntermediateTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2075,6 +2729,12 @@ PreviewPrivacyImpactOutcome CleanRoomsClient::PreviewPrivacyImpact(const Preview
     return PreviewPrivacyImpactOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PreviewPrivacyImpact", "Required field: MembershipIdentifier, must not be empty");
+    return PreviewPrivacyImpactOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2093,6 +2753,12 @@ StartAnalysisLogExportOutcome CleanRoomsClient::StartAnalysisLogExport(const Sta
     AWS_LOGSTREAM_ERROR("StartAnalysisLogExport", "Required field: MembershipIdentifier, is not set");
     return StartAnalysisLogExportOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartAnalysisLogExport", "Required field: MembershipIdentifier, must not be empty");
+    return StartAnalysisLogExportOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2113,6 +2779,12 @@ StartProtectedJobOutcome CleanRoomsClient::StartProtectedJob(const StartProtecte
     return StartProtectedJobOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartProtectedJob", "Required field: MembershipIdentifier, must not be empty");
+    return StartProtectedJobOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2131,6 +2803,12 @@ StartProtectedQueryOutcome CleanRoomsClient::StartProtectedQuery(const StartProt
     AWS_LOGSTREAM_ERROR("StartProtectedQuery", "Required field: MembershipIdentifier, is not set");
     return StartProtectedQueryOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartProtectedQuery", "Required field: MembershipIdentifier, must not be empty");
+    return StartProtectedQueryOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2151,6 +2829,11 @@ TagResourceOutcome CleanRoomsClient::TagResource(const TagResourceRequest& reque
     return TagResourceOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2167,6 +2850,11 @@ UntagResourceOutcome CleanRoomsClient::UntagResource(const UntagResourceRequest&
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
+        CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -2190,10 +2878,22 @@ UpdateAnalysisTemplateOutcome CleanRoomsClient::UpdateAnalysisTemplate(const Upd
     return UpdateAnalysisTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalysisTemplate", "Required field: MembershipIdentifier, must not be empty");
+    return UpdateAnalysisTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.AnalysisTemplateIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAnalysisTemplate", "Required field: AnalysisTemplateIdentifier, is not set");
     return UpdateAnalysisTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AnalysisTemplateIdentifier]", false));
+  }
+  if (request.GetAnalysisTemplateIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalysisTemplate", "Required field: AnalysisTemplateIdentifier, must not be empty");
+    return UpdateAnalysisTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [AnalysisTemplateIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2215,6 +2915,12 @@ UpdateCollaborationOutcome CleanRoomsClient::UpdateCollaboration(const UpdateCol
     return UpdateCollaborationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCollaboration", "Required field: CollaborationIdentifier, must not be empty");
+    return UpdateCollaborationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2234,10 +2940,22 @@ UpdateCollaborationChangeRequestOutcome CleanRoomsClient::UpdateCollaborationCha
     return UpdateCollaborationChangeRequestOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCollaborationChangeRequest", "Required field: CollaborationIdentifier, must not be empty");
+    return UpdateCollaborationChangeRequestOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [CollaborationIdentifier] must not be empty", false));
+  }
   if (!request.ChangeRequestIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateCollaborationChangeRequest", "Required field: ChangeRequestIdentifier, is not set");
     return UpdateCollaborationChangeRequestOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChangeRequestIdentifier]", false));
+  }
+  if (request.GetChangeRequestIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCollaborationChangeRequest", "Required field: ChangeRequestIdentifier, must not be empty");
+    return UpdateCollaborationChangeRequestOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ChangeRequestIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2262,10 +2980,23 @@ UpdateConfiguredAudienceModelAssociationOutcome CleanRoomsClient::UpdateConfigur
         Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                 "Missing required field [ConfiguredAudienceModelAssociationIdentifier]", false));
   }
+  if (request.GetConfiguredAudienceModelAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfiguredAudienceModelAssociation",
+                        "Required field: ConfiguredAudienceModelAssociationIdentifier, must not be empty");
+    return UpdateConfiguredAudienceModelAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredAudienceModelAssociationIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateConfiguredAudienceModelAssociation", "Required field: MembershipIdentifier, is not set");
     return UpdateConfiguredAudienceModelAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfiguredAudienceModelAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return UpdateConfiguredAudienceModelAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2287,6 +3018,12 @@ UpdateConfiguredTableOutcome CleanRoomsClient::UpdateConfiguredTable(const Updat
     return UpdateConfiguredTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredTableIdentifier]", false));
   }
+  if (request.GetConfiguredTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfiguredTable", "Required field: ConfiguredTableIdentifier, must not be empty");
+    return UpdateConfiguredTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2305,6 +3042,12 @@ UpdateConfiguredTableAnalysisRuleOutcome CleanRoomsClient::UpdateConfiguredTable
     AWS_LOGSTREAM_ERROR("UpdateConfiguredTableAnalysisRule", "Required field: ConfiguredTableIdentifier, is not set");
     return UpdateConfiguredTableAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredTableIdentifier]", false));
+  }
+  if (request.GetConfiguredTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfiguredTableAnalysisRule", "Required field: ConfiguredTableIdentifier, must not be empty");
+    return UpdateConfiguredTableAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableIdentifier] must not be empty", false));
   }
   if (!request.AnalysisRuleTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateConfiguredTableAnalysisRule", "Required field: AnalysisRuleType, is not set");
@@ -2333,10 +3076,22 @@ UpdateConfiguredTableAssociationOutcome CleanRoomsClient::UpdateConfiguredTableA
     return UpdateConfiguredTableAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredTableAssociationIdentifier]", false));
   }
+  if (request.GetConfiguredTableAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfiguredTableAssociation", "Required field: ConfiguredTableAssociationIdentifier, must not be empty");
+    return UpdateConfiguredTableAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableAssociationIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateConfiguredTableAssociation", "Required field: MembershipIdentifier, is not set");
     return UpdateConfiguredTableAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfiguredTableAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return UpdateConfiguredTableAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2359,10 +3114,23 @@ UpdateConfiguredTableAssociationAnalysisRuleOutcome CleanRoomsClient::UpdateConf
     return UpdateConfiguredTableAssociationAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfiguredTableAssociationAnalysisRule", "Required field: MembershipIdentifier, must not be empty");
+    return UpdateConfiguredTableAssociationAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.ConfiguredTableAssociationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateConfiguredTableAssociationAnalysisRule", "Required field: ConfiguredTableAssociationIdentifier, is not set");
     return UpdateConfiguredTableAssociationAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredTableAssociationIdentifier]", false));
+  }
+  if (request.GetConfiguredTableAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfiguredTableAssociationAnalysisRule",
+                        "Required field: ConfiguredTableAssociationIdentifier, must not be empty");
+    return UpdateConfiguredTableAssociationAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ConfiguredTableAssociationIdentifier] must not be empty", false));
   }
   if (!request.AnalysisRuleTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateConfiguredTableAssociationAnalysisRule", "Required field: AnalysisRuleType, is not set");
@@ -2393,10 +3161,22 @@ UpdateIdMappingTableOutcome CleanRoomsClient::UpdateIdMappingTable(const UpdateI
     return UpdateIdMappingTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [IdMappingTableIdentifier]", false));
   }
+  if (request.GetIdMappingTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIdMappingTable", "Required field: IdMappingTableIdentifier, must not be empty");
+    return UpdateIdMappingTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IdMappingTableIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIdMappingTable", "Required field: MembershipIdentifier, is not set");
     return UpdateIdMappingTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIdMappingTable", "Required field: MembershipIdentifier, must not be empty");
+    return UpdateIdMappingTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2419,10 +3199,22 @@ UpdateIdNamespaceAssociationOutcome CleanRoomsClient::UpdateIdNamespaceAssociati
     return UpdateIdNamespaceAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdNamespaceAssociationIdentifier]", false));
   }
+  if (request.GetIdNamespaceAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIdNamespaceAssociation", "Required field: IdNamespaceAssociationIdentifier, must not be empty");
+    return UpdateIdNamespaceAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IdNamespaceAssociationIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIdNamespaceAssociation", "Required field: MembershipIdentifier, is not set");
     return UpdateIdNamespaceAssociationOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIdNamespaceAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return UpdateIdNamespaceAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2444,10 +3236,22 @@ UpdateIntermediateTableOutcome CleanRoomsClient::UpdateIntermediateTable(const U
     return UpdateIntermediateTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntermediateTableIdentifier]", false));
   }
+  if (request.GetIntermediateTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntermediateTable", "Required field: IntermediateTableIdentifier, must not be empty");
+    return UpdateIntermediateTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IntermediateTableIdentifier] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntermediateTable", "Required field: MembershipIdentifier, is not set");
     return UpdateIntermediateTableOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntermediateTable", "Required field: MembershipIdentifier, must not be empty");
+    return UpdateIntermediateTableOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2470,10 +3274,22 @@ UpdateIntermediateTableAnalysisRuleOutcome CleanRoomsClient::UpdateIntermediateT
     return UpdateIntermediateTableAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntermediateTableAnalysisRule", "Required field: MembershipIdentifier, must not be empty");
+    return UpdateIntermediateTableAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.IntermediateTableIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntermediateTableAnalysisRule", "Required field: IntermediateTableIdentifier, is not set");
     return UpdateIntermediateTableAnalysisRuleOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IntermediateTableIdentifier]", false));
+  }
+  if (request.GetIntermediateTableIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntermediateTableAnalysisRule", "Required field: IntermediateTableIdentifier, must not be empty");
+    return UpdateIntermediateTableAnalysisRuleOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [IntermediateTableIdentifier] must not be empty", false));
   }
   if (!request.AnalysisRuleTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntermediateTableAnalysisRule", "Required field: AnalysisRuleType, is not set");
@@ -2503,6 +3319,12 @@ UpdateMembershipOutcome CleanRoomsClient::UpdateMembership(const UpdateMembershi
     return UpdateMembershipOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMembership", "Required field: MembershipIdentifier, must not be empty");
+    return UpdateMembershipOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2521,10 +3343,22 @@ UpdatePrivacyBudgetTemplateOutcome CleanRoomsClient::UpdatePrivacyBudgetTemplate
     return UpdatePrivacyBudgetTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePrivacyBudgetTemplate", "Required field: MembershipIdentifier, must not be empty");
+    return UpdatePrivacyBudgetTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.PrivacyBudgetTemplateIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdatePrivacyBudgetTemplate", "Required field: PrivacyBudgetTemplateIdentifier, is not set");
     return UpdatePrivacyBudgetTemplateOutcome(Aws::Client::AWSError<CleanRoomsErrors>(
         CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PrivacyBudgetTemplateIdentifier]", false));
+  }
+  if (request.GetPrivacyBudgetTemplateIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePrivacyBudgetTemplate", "Required field: PrivacyBudgetTemplateIdentifier, must not be empty");
+    return UpdatePrivacyBudgetTemplateOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [PrivacyBudgetTemplateIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2546,10 +3380,22 @@ UpdateProtectedJobOutcome CleanRoomsClient::UpdateProtectedJob(const UpdateProte
     return UpdateProtectedJobOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProtectedJob", "Required field: MembershipIdentifier, must not be empty");
+    return UpdateProtectedJobOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.ProtectedJobIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateProtectedJob", "Required field: ProtectedJobIdentifier, is not set");
     return UpdateProtectedJobOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ProtectedJobIdentifier]", false));
+  }
+  if (request.GetProtectedJobIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProtectedJob", "Required field: ProtectedJobIdentifier, must not be empty");
+    return UpdateProtectedJobOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ProtectedJobIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2571,10 +3417,22 @@ UpdateProtectedQueryOutcome CleanRoomsClient::UpdateProtectedQuery(const UpdateP
     return UpdateProtectedQueryOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProtectedQuery", "Required field: MembershipIdentifier, must not be empty");
+    return UpdateProtectedQueryOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.ProtectedQueryIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateProtectedQuery", "Required field: ProtectedQueryIdentifier, is not set");
     return UpdateProtectedQueryOutcome(Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ProtectedQueryIdentifier]", false));
+  }
+  if (request.GetProtectedQueryIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProtectedQuery", "Required field: ProtectedQueryIdentifier, must not be empty");
+    return UpdateProtectedQueryOutcome(
+        Aws::Client::AWSError<CleanRoomsErrors>(CleanRoomsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ProtectedQueryIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

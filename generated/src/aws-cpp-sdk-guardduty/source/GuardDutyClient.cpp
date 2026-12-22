@@ -282,6 +282,11 @@ AcceptAdministratorInvitationOutcome GuardDutyClient::AcceptAdministratorInvitat
     return AcceptAdministratorInvitationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("AcceptAdministratorInvitation", "Required field: DetectorId, must not be empty");
+    return AcceptAdministratorInvitationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -300,6 +305,11 @@ ArchiveFindingsOutcome GuardDutyClient::ArchiveFindings(const ArchiveFindingsReq
     AWS_LOGSTREAM_ERROR("ArchiveFindings", "Required field: DetectorId, is not set");
     return ArchiveFindingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ArchiveFindings", "Required field: DetectorId, must not be empty");
+    return ArchiveFindingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -354,6 +364,11 @@ CreateFilterOutcome GuardDutyClient::CreateFilter(const CreateFilterRequest& req
     return CreateFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFilter", "Required field: DetectorId, must not be empty");
+    return CreateFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -372,6 +387,11 @@ CreateIPSetOutcome GuardDutyClient::CreateIPSet(const CreateIPSetRequest& reques
     return CreateIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIPSet", "Required field: DetectorId, must not be empty");
+    return CreateIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -389,6 +409,11 @@ CreateInvestigationOutcome GuardDutyClient::CreateInvestigation(const CreateInve
     AWS_LOGSTREAM_ERROR("CreateInvestigation", "Required field: DetectorId, is not set");
     return CreateInvestigationOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateInvestigation", "Required field: DetectorId, must not be empty");
+    return CreateInvestigationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -420,6 +445,11 @@ CreateMembersOutcome GuardDutyClient::CreateMembers(const CreateMembersRequest& 
     return CreateMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMembers", "Required field: DetectorId, must not be empty");
+    return CreateMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -437,6 +467,11 @@ CreatePublishingDestinationOutcome GuardDutyClient::CreatePublishingDestination(
     AWS_LOGSTREAM_ERROR("CreatePublishingDestination", "Required field: DetectorId, is not set");
     return CreatePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePublishingDestination", "Required field: DetectorId, must not be empty");
+    return CreatePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -457,6 +492,11 @@ CreateSampleFindingsOutcome GuardDutyClient::CreateSampleFindings(const CreateSa
     return CreateSampleFindingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSampleFindings", "Required field: DetectorId, must not be empty");
+    return CreateSampleFindingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -475,6 +515,11 @@ CreateThreatEntitySetOutcome GuardDutyClient::CreateThreatEntitySet(const Create
     AWS_LOGSTREAM_ERROR("CreateThreatEntitySet", "Required field: DetectorId, is not set");
     return CreateThreatEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateThreatEntitySet", "Required field: DetectorId, must not be empty");
+    return CreateThreatEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -495,6 +540,11 @@ CreateThreatIntelSetOutcome GuardDutyClient::CreateThreatIntelSet(const CreateTh
     return CreateThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateThreatIntelSet", "Required field: DetectorId, must not be empty");
+    return CreateThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -513,6 +563,11 @@ CreateTrustedEntitySetOutcome GuardDutyClient::CreateTrustedEntitySet(const Crea
     AWS_LOGSTREAM_ERROR("CreateTrustedEntitySet", "Required field: DetectorId, is not set");
     return CreateTrustedEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTrustedEntitySet", "Required field: DetectorId, must not be empty");
+    return CreateTrustedEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -545,10 +600,20 @@ DeleteCustomDetectionRuleAssociationOutcome GuardDutyClient::DeleteCustomDetecti
     return DeleteCustomDetectionRuleAssociationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleId]", false));
   }
+  if (request.GetRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCustomDetectionRuleAssociation", "Required field: RuleId, must not be empty");
+    return DeleteCustomDetectionRuleAssociationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuleId] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteCustomDetectionRuleAssociation", "Required field: AssociationId, is not set");
     return DeleteCustomDetectionRuleAssociationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCustomDetectionRuleAssociation", "Required field: AssociationId, must not be empty");
+    return DeleteCustomDetectionRuleAssociationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -570,6 +635,11 @@ DeleteCustomDetectionRuleOrgConfigurationOutcome GuardDutyClient::DeleteCustomDe
     AWS_LOGSTREAM_ERROR("DeleteCustomDetectionRuleOrgConfiguration", "Required field: RuleId, is not set");
     return DeleteCustomDetectionRuleOrgConfigurationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleId]", false));
+  }
+  if (request.GetRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCustomDetectionRuleOrgConfiguration", "Required field: RuleId, must not be empty");
+    return DeleteCustomDetectionRuleOrgConfigurationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuleId] must not be empty", false));
   }
   if (!request.ModeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteCustomDetectionRuleOrgConfiguration", "Required field: Mode, is not set");
@@ -594,6 +664,11 @@ DeleteDetectorOutcome GuardDutyClient::DeleteDetector(const DeleteDetectorReques
     return DeleteDetectorOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDetector", "Required field: DetectorId, must not be empty");
+    return DeleteDetectorOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -611,10 +686,20 @@ DeleteFilterOutcome GuardDutyClient::DeleteFilter(const DeleteFilterRequest& req
     return DeleteFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFilter", "Required field: DetectorId, must not be empty");
+    return DeleteFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.FilterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteFilter", "Required field: FilterName, is not set");
     return DeleteFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [FilterName]", false));
+  }
+  if (request.GetFilterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFilter", "Required field: FilterName, must not be empty");
+    return DeleteFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [FilterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -635,10 +720,20 @@ DeleteIPSetOutcome GuardDutyClient::DeleteIPSet(const DeleteIPSetRequest& reques
     return DeleteIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIPSet", "Required field: DetectorId, must not be empty");
+    return DeleteIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.IpSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIPSet", "Required field: IpSetId, is not set");
     return DeleteIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [IpSetId]", false));
+  }
+  if (request.GetIpSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIPSet", "Required field: IpSetId, must not be empty");
+    return DeleteIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [IpSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -670,6 +765,12 @@ DeleteMalwareProtectionPlanOutcome GuardDutyClient::DeleteMalwareProtectionPlan(
     return DeleteMalwareProtectionPlanOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MalwareProtectionPlanId]", false));
   }
+  if (request.GetMalwareProtectionPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMalwareProtectionPlan", "Required field: MalwareProtectionPlanId, must not be empty");
+    return DeleteMalwareProtectionPlanOutcome(
+        Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [MalwareProtectionPlanId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -687,6 +788,11 @@ DeleteMembersOutcome GuardDutyClient::DeleteMembers(const DeleteMembersRequest& 
     AWS_LOGSTREAM_ERROR("DeleteMembers", "Required field: DetectorId, is not set");
     return DeleteMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMembers", "Required field: DetectorId, must not be empty");
+    return DeleteMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -706,10 +812,20 @@ DeletePublishingDestinationOutcome GuardDutyClient::DeletePublishingDestination(
     return DeletePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePublishingDestination", "Required field: DetectorId, must not be empty");
+    return DeletePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.DestinationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeletePublishingDestination", "Required field: DestinationId, is not set");
     return DeletePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DestinationId]", false));
+  }
+  if (request.GetDestinationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePublishingDestination", "Required field: DestinationId, must not be empty");
+    return DeletePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DestinationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -731,10 +847,21 @@ DeleteThreatEntitySetOutcome GuardDutyClient::DeleteThreatEntitySet(const Delete
     return DeleteThreatEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteThreatEntitySet", "Required field: DetectorId, must not be empty");
+    return DeleteThreatEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.ThreatEntitySetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteThreatEntitySet", "Required field: ThreatEntitySetId, is not set");
     return DeleteThreatEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ThreatEntitySetId]", false));
+  }
+  if (request.GetThreatEntitySetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteThreatEntitySet", "Required field: ThreatEntitySetId, must not be empty");
+    return DeleteThreatEntitySetOutcome(
+        Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ThreatEntitySetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -756,10 +883,20 @@ DeleteThreatIntelSetOutcome GuardDutyClient::DeleteThreatIntelSet(const DeleteTh
     return DeleteThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteThreatIntelSet", "Required field: DetectorId, must not be empty");
+    return DeleteThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.ThreatIntelSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteThreatIntelSet", "Required field: ThreatIntelSetId, is not set");
     return DeleteThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ThreatIntelSetId]", false));
+  }
+  if (request.GetThreatIntelSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteThreatIntelSet", "Required field: ThreatIntelSetId, must not be empty");
+    return DeleteThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThreatIntelSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -781,10 +918,21 @@ DeleteTrustedEntitySetOutcome GuardDutyClient::DeleteTrustedEntitySet(const Dele
     return DeleteTrustedEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTrustedEntitySet", "Required field: DetectorId, must not be empty");
+    return DeleteTrustedEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.TrustedEntitySetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTrustedEntitySet", "Required field: TrustedEntitySetId, is not set");
     return DeleteTrustedEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [TrustedEntitySetId]", false));
+  }
+  if (request.GetTrustedEntitySetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTrustedEntitySet", "Required field: TrustedEntitySetId, must not be empty");
+    return DeleteTrustedEntitySetOutcome(
+        Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [TrustedEntitySetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -806,6 +954,11 @@ DescribeMalwareScansOutcome GuardDutyClient::DescribeMalwareScans(const Describe
     return DescribeMalwareScansOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeMalwareScans", "Required field: DetectorId, must not be empty");
+    return DescribeMalwareScansOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -825,6 +978,11 @@ DescribeOrganizationConfigurationOutcome GuardDutyClient::DescribeOrganizationCo
     AWS_LOGSTREAM_ERROR("DescribeOrganizationConfiguration", "Required field: DetectorId, is not set");
     return DescribeOrganizationConfigurationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeOrganizationConfiguration", "Required field: DetectorId, must not be empty");
+    return DescribeOrganizationConfigurationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -846,10 +1004,20 @@ DescribePublishingDestinationOutcome GuardDutyClient::DescribePublishingDestinat
     return DescribePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePublishingDestination", "Required field: DetectorId, must not be empty");
+    return DescribePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.DestinationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribePublishingDestination", "Required field: DestinationId, is not set");
     return DescribePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DestinationId]", false));
+  }
+  if (request.GetDestinationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePublishingDestination", "Required field: DestinationId, must not be empty");
+    return DescribePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DestinationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -884,6 +1052,11 @@ DisassociateFromAdministratorAccountOutcome GuardDutyClient::DisassociateFromAdm
     return DisassociateFromAdministratorAccountOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateFromAdministratorAccount", "Required field: DetectorId, must not be empty");
+    return DisassociateFromAdministratorAccountOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -902,6 +1075,11 @@ DisassociateMembersOutcome GuardDutyClient::DisassociateMembers(const Disassocia
     AWS_LOGSTREAM_ERROR("DisassociateMembers", "Required field: DetectorId, is not set");
     return DisassociateMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMembers", "Required field: DetectorId, must not be empty");
+    return DisassociateMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -934,6 +1112,11 @@ GetAdministratorAccountOutcome GuardDutyClient::GetAdministratorAccount(const Ge
     return GetAdministratorAccountOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAdministratorAccount", "Required field: DetectorId, must not be empty");
+    return GetAdministratorAccountOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -952,6 +1135,11 @@ GetCoverageStatisticsOutcome GuardDutyClient::GetCoverageStatistics(const GetCov
     AWS_LOGSTREAM_ERROR("GetCoverageStatistics", "Required field: DetectorId, is not set");
     return GetCoverageStatisticsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCoverageStatistics", "Required field: DetectorId, must not be empty");
+    return GetCoverageStatisticsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -972,6 +1160,11 @@ GetCustomDetectionRuleOutcome GuardDutyClient::GetCustomDetectionRule(const GetC
     return GetCustomDetectionRuleOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RuleId]", false));
   }
+  if (request.GetRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCustomDetectionRule", "Required field: RuleId, must not be empty");
+    return GetCustomDetectionRuleOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuleId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -991,10 +1184,20 @@ GetCustomDetectionRuleAssociationOutcome GuardDutyClient::GetCustomDetectionRule
     return GetCustomDetectionRuleAssociationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleId]", false));
   }
+  if (request.GetRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCustomDetectionRuleAssociation", "Required field: RuleId, must not be empty");
+    return GetCustomDetectionRuleAssociationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuleId] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCustomDetectionRuleAssociation", "Required field: AssociationId, is not set");
     return GetCustomDetectionRuleAssociationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCustomDetectionRuleAssociation", "Required field: AssociationId, must not be empty");
+    return GetCustomDetectionRuleAssociationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1016,6 +1219,11 @@ GetCustomDetectionRuleOrgConfigurationOutcome GuardDutyClient::GetCustomDetectio
     AWS_LOGSTREAM_ERROR("GetCustomDetectionRuleOrgConfiguration", "Required field: RuleId, is not set");
     return GetCustomDetectionRuleOrgConfigurationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleId]", false));
+  }
+  if (request.GetRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCustomDetectionRuleOrgConfiguration", "Required field: RuleId, must not be empty");
+    return GetCustomDetectionRuleOrgConfigurationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuleId] must not be empty", false));
   }
   if (!request.ModeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCustomDetectionRuleOrgConfiguration", "Required field: Mode, is not set");
@@ -1040,6 +1248,11 @@ GetDetectorOutcome GuardDutyClient::GetDetector(const GetDetectorRequest& reques
     return GetDetectorOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDetector", "Required field: DetectorId, must not be empty");
+    return GetDetectorOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1057,10 +1270,20 @@ GetFilterOutcome GuardDutyClient::GetFilter(const GetFilterRequest& request) con
     return GetFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFilter", "Required field: DetectorId, must not be empty");
+    return GetFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.FilterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetFilter", "Required field: FilterName, is not set");
     return GetFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [FilterName]", false));
+  }
+  if (request.GetFilterName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFilter", "Required field: FilterName, must not be empty");
+    return GetFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [FilterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1081,6 +1304,11 @@ GetFindingsOutcome GuardDutyClient::GetFindings(const GetFindingsRequest& reques
     return GetFindingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFindings", "Required field: DetectorId, must not be empty");
+    return GetFindingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1098,6 +1326,11 @@ GetFindingsStatisticsOutcome GuardDutyClient::GetFindingsStatistics(const GetFin
     AWS_LOGSTREAM_ERROR("GetFindingsStatistics", "Required field: DetectorId, is not set");
     return GetFindingsStatisticsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFindingsStatistics", "Required field: DetectorId, must not be empty");
+    return GetFindingsStatisticsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1118,10 +1351,20 @@ GetIPSetOutcome GuardDutyClient::GetIPSet(const GetIPSetRequest& request) const 
     return GetIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIPSet", "Required field: DetectorId, must not be empty");
+    return GetIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.IpSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIPSet", "Required field: IpSetId, is not set");
     return GetIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [IpSetId]", false));
+  }
+  if (request.GetIpSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIPSet", "Required field: IpSetId, must not be empty");
+    return GetIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [IpSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1142,10 +1385,20 @@ GetInvestigationOutcome GuardDutyClient::GetInvestigation(const GetInvestigation
     return GetInvestigationOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetInvestigation", "Required field: DetectorId, must not be empty");
+    return GetInvestigationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.InvestigationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetInvestigation", "Required field: InvestigationId, is not set");
     return GetInvestigationOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [InvestigationId]", false));
+  }
+  if (request.GetInvestigationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetInvestigation", "Required field: InvestigationId, must not be empty");
+    return GetInvestigationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InvestigationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1178,6 +1431,12 @@ GetMalwareProtectionPlanOutcome GuardDutyClient::GetMalwareProtectionPlan(const 
     return GetMalwareProtectionPlanOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MalwareProtectionPlanId]", false));
   }
+  if (request.GetMalwareProtectionPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMalwareProtectionPlan", "Required field: MalwareProtectionPlanId, must not be empty");
+    return GetMalwareProtectionPlanOutcome(
+        Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [MalwareProtectionPlanId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1196,6 +1455,11 @@ GetMalwareScanOutcome GuardDutyClient::GetMalwareScan(const GetMalwareScanReques
     return GetMalwareScanOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ScanId]", false));
   }
+  if (request.GetScanId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMalwareScan", "Required field: ScanId, must not be empty");
+    return GetMalwareScanOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ScanId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1212,6 +1476,11 @@ GetMalwareScanSettingsOutcome GuardDutyClient::GetMalwareScanSettings(const GetM
     AWS_LOGSTREAM_ERROR("GetMalwareScanSettings", "Required field: DetectorId, is not set");
     return GetMalwareScanSettingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMalwareScanSettings", "Required field: DetectorId, must not be empty");
+    return GetMalwareScanSettingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1232,6 +1501,11 @@ GetMemberDetectorsOutcome GuardDutyClient::GetMemberDetectors(const GetMemberDet
     return GetMemberDetectorsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMemberDetectors", "Required field: DetectorId, must not be empty");
+    return GetMemberDetectorsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1250,6 +1524,11 @@ GetMembersOutcome GuardDutyClient::GetMembers(const GetMembersRequest& request) 
     AWS_LOGSTREAM_ERROR("GetMembers", "Required field: DetectorId, is not set");
     return GetMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMembers", "Required field: DetectorId, must not be empty");
+    return GetMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1280,6 +1559,11 @@ GetRemainingFreeTrialDaysOutcome GuardDutyClient::GetRemainingFreeTrialDays(cons
     return GetRemainingFreeTrialDaysOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRemainingFreeTrialDays", "Required field: DetectorId, must not be empty");
+    return GetRemainingFreeTrialDaysOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1299,10 +1583,21 @@ GetThreatEntitySetOutcome GuardDutyClient::GetThreatEntitySet(const GetThreatEnt
     return GetThreatEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetThreatEntitySet", "Required field: DetectorId, must not be empty");
+    return GetThreatEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.ThreatEntitySetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetThreatEntitySet", "Required field: ThreatEntitySetId, is not set");
     return GetThreatEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ThreatEntitySetId]", false));
+  }
+  if (request.GetThreatEntitySetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetThreatEntitySet", "Required field: ThreatEntitySetId, must not be empty");
+    return GetThreatEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ThreatEntitySetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1324,10 +1619,20 @@ GetThreatIntelSetOutcome GuardDutyClient::GetThreatIntelSet(const GetThreatIntel
     return GetThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetThreatIntelSet", "Required field: DetectorId, must not be empty");
+    return GetThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.ThreatIntelSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetThreatIntelSet", "Required field: ThreatIntelSetId, is not set");
     return GetThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ThreatIntelSetId]", false));
+  }
+  if (request.GetThreatIntelSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetThreatIntelSet", "Required field: ThreatIntelSetId, must not be empty");
+    return GetThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThreatIntelSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1349,10 +1654,21 @@ GetTrustedEntitySetOutcome GuardDutyClient::GetTrustedEntitySet(const GetTrusted
     return GetTrustedEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrustedEntitySet", "Required field: DetectorId, must not be empty");
+    return GetTrustedEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.TrustedEntitySetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTrustedEntitySet", "Required field: TrustedEntitySetId, is not set");
     return GetTrustedEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [TrustedEntitySetId]", false));
+  }
+  if (request.GetTrustedEntitySetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrustedEntitySet", "Required field: TrustedEntitySetId, must not be empty");
+    return GetTrustedEntitySetOutcome(
+        Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [TrustedEntitySetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1374,6 +1690,11 @@ GetUsageStatisticsOutcome GuardDutyClient::GetUsageStatistics(const GetUsageStat
     return GetUsageStatisticsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUsageStatistics", "Required field: DetectorId, must not be empty");
+    return GetUsageStatisticsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1393,6 +1714,11 @@ InviteMembersOutcome GuardDutyClient::InviteMembers(const InviteMembersRequest& 
     return InviteMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("InviteMembers", "Required field: DetectorId, must not be empty");
+    return InviteMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1410,6 +1736,11 @@ ListCoverageOutcome GuardDutyClient::ListCoverage(const ListCoverageRequest& req
     AWS_LOGSTREAM_ERROR("ListCoverage", "Required field: DetectorId, is not set");
     return ListCoverageOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCoverage", "Required field: DetectorId, must not be empty");
+    return ListCoverageOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1474,6 +1805,11 @@ ListFiltersOutcome GuardDutyClient::ListFilters(const ListFiltersRequest& reques
     return ListFiltersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFilters", "Required field: DetectorId, must not be empty");
+    return ListFiltersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1491,6 +1827,11 @@ ListFindingsOutcome GuardDutyClient::ListFindings(const ListFindingsRequest& req
     AWS_LOGSTREAM_ERROR("ListFindings", "Required field: DetectorId, is not set");
     return ListFindingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFindings", "Required field: DetectorId, must not be empty");
+    return ListFindingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1510,6 +1851,11 @@ ListIPSetsOutcome GuardDutyClient::ListIPSets(const ListIPSetsRequest& request) 
     return ListIPSetsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIPSets", "Required field: DetectorId, must not be empty");
+    return ListIPSetsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1527,6 +1873,11 @@ ListInvestigationRecordsOutcome GuardDutyClient::ListInvestigationRecords(const 
     AWS_LOGSTREAM_ERROR("ListInvestigationRecords", "Required field: DetectorId, is not set");
     return ListInvestigationRecordsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListInvestigationRecords", "Required field: DetectorId, must not be empty");
+    return ListInvestigationRecordsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1546,6 +1897,11 @@ ListInvestigationsOutcome GuardDutyClient::ListInvestigations(const ListInvestig
     AWS_LOGSTREAM_ERROR("ListInvestigations", "Required field: DetectorId, is not set");
     return ListInvestigationsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListInvestigations", "Required field: DetectorId, must not be empty");
+    return ListInvestigationsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1599,6 +1955,11 @@ ListMembersOutcome GuardDutyClient::ListMembers(const ListMembersRequest& reques
     return ListMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMembers", "Required field: DetectorId, must not be empty");
+    return ListMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1629,6 +1990,11 @@ ListPublishingDestinationsOutcome GuardDutyClient::ListPublishingDestinations(co
     return ListPublishingDestinationsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPublishingDestinations", "Required field: DetectorId, must not be empty");
+    return ListPublishingDestinationsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1648,6 +2014,11 @@ ListTagsForResourceOutcome GuardDutyClient::ListTagsForResource(const ListTagsFo
     return ListTagsForResourceOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1665,6 +2036,11 @@ ListThreatEntitySetsOutcome GuardDutyClient::ListThreatEntitySets(const ListThre
     AWS_LOGSTREAM_ERROR("ListThreatEntitySets", "Required field: DetectorId, is not set");
     return ListThreatEntitySetsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListThreatEntitySets", "Required field: DetectorId, must not be empty");
+    return ListThreatEntitySetsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1685,6 +2061,11 @@ ListThreatIntelSetsOutcome GuardDutyClient::ListThreatIntelSets(const ListThreat
     return ListThreatIntelSetsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListThreatIntelSets", "Required field: DetectorId, must not be empty");
+    return ListThreatIntelSetsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1703,6 +2084,11 @@ ListTrustedEntitySetsOutcome GuardDutyClient::ListTrustedEntitySets(const ListTr
     AWS_LOGSTREAM_ERROR("ListTrustedEntitySets", "Required field: DetectorId, is not set");
     return ListTrustedEntitySetsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTrustedEntitySets", "Required field: DetectorId, must not be empty");
+    return ListTrustedEntitySetsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1745,6 +2131,11 @@ StartMonitoringMembersOutcome GuardDutyClient::StartMonitoringMembers(const Star
     return StartMonitoringMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartMonitoringMembers", "Required field: DetectorId, must not be empty");
+    return StartMonitoringMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1763,6 +2154,11 @@ StopMonitoringMembersOutcome GuardDutyClient::StopMonitoringMembers(const StopMo
     AWS_LOGSTREAM_ERROR("StopMonitoringMembers", "Required field: DetectorId, is not set");
     return StopMonitoringMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopMonitoringMembers", "Required field: DetectorId, must not be empty");
+    return StopMonitoringMembersOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1783,6 +2179,11 @@ TagResourceOutcome GuardDutyClient::TagResource(const TagResourceRequest& reques
     return TagResourceOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1799,6 +2200,11 @@ UnarchiveFindingsOutcome GuardDutyClient::UnarchiveFindings(const UnarchiveFindi
     AWS_LOGSTREAM_ERROR("UnarchiveFindings", "Required field: DetectorId, is not set");
     return UnarchiveFindingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UnarchiveFindings", "Required field: DetectorId, must not be empty");
+    return UnarchiveFindingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1818,6 +2224,11 @@ UntagResourceOutcome GuardDutyClient::UntagResource(const UntagResourceRequest& 
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1842,10 +2253,20 @@ UpdateCustomDetectionRuleAssociationOutcome GuardDutyClient::UpdateCustomDetecti
     return UpdateCustomDetectionRuleAssociationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleId]", false));
   }
+  if (request.GetRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCustomDetectionRuleAssociation", "Required field: RuleId, must not be empty");
+    return UpdateCustomDetectionRuleAssociationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuleId] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateCustomDetectionRuleAssociation", "Required field: AssociationId, is not set");
     return UpdateCustomDetectionRuleAssociationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCustomDetectionRuleAssociation", "Required field: AssociationId, must not be empty");
+    return UpdateCustomDetectionRuleAssociationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1868,6 +2289,11 @@ UpdateCustomDetectionRuleOrgConfigurationOutcome GuardDutyClient::UpdateCustomDe
     return UpdateCustomDetectionRuleOrgConfigurationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleId]", false));
   }
+  if (request.GetRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCustomDetectionRuleOrgConfiguration", "Required field: RuleId, must not be empty");
+    return UpdateCustomDetectionRuleOrgConfigurationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuleId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1886,6 +2312,11 @@ UpdateDetectorOutcome GuardDutyClient::UpdateDetector(const UpdateDetectorReques
     return UpdateDetectorOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDetector", "Required field: DetectorId, must not be empty");
+    return UpdateDetectorOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1903,10 +2334,20 @@ UpdateFilterOutcome GuardDutyClient::UpdateFilter(const UpdateFilterRequest& req
     return UpdateFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFilter", "Required field: DetectorId, must not be empty");
+    return UpdateFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.FilterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateFilter", "Required field: FilterName, is not set");
     return UpdateFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [FilterName]", false));
+  }
+  if (request.GetFilterName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFilter", "Required field: FilterName, must not be empty");
+    return UpdateFilterOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [FilterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1927,6 +2368,11 @@ UpdateFindingsFeedbackOutcome GuardDutyClient::UpdateFindingsFeedback(const Upda
     return UpdateFindingsFeedbackOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFindingsFeedback", "Required field: DetectorId, must not be empty");
+    return UpdateFindingsFeedbackOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1946,10 +2392,20 @@ UpdateIPSetOutcome GuardDutyClient::UpdateIPSet(const UpdateIPSetRequest& reques
     return UpdateIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIPSet", "Required field: DetectorId, must not be empty");
+    return UpdateIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.IpSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIPSet", "Required field: IpSetId, is not set");
     return UpdateIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [IpSetId]", false));
+  }
+  if (request.GetIpSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIPSet", "Required field: IpSetId, must not be empty");
+    return UpdateIPSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [IpSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1970,6 +2426,12 @@ UpdateMalwareProtectionPlanOutcome GuardDutyClient::UpdateMalwareProtectionPlan(
     return UpdateMalwareProtectionPlanOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MalwareProtectionPlanId]", false));
   }
+  if (request.GetMalwareProtectionPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMalwareProtectionPlan", "Required field: MalwareProtectionPlanId, must not be empty");
+    return UpdateMalwareProtectionPlanOutcome(
+        Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [MalwareProtectionPlanId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1987,6 +2449,11 @@ UpdateMalwareScanSettingsOutcome GuardDutyClient::UpdateMalwareScanSettings(cons
     AWS_LOGSTREAM_ERROR("UpdateMalwareScanSettings", "Required field: DetectorId, is not set");
     return UpdateMalwareScanSettingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMalwareScanSettings", "Required field: DetectorId, must not be empty");
+    return UpdateMalwareScanSettingsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2006,6 +2473,11 @@ UpdateMemberDetectorsOutcome GuardDutyClient::UpdateMemberDetectors(const Update
     AWS_LOGSTREAM_ERROR("UpdateMemberDetectors", "Required field: DetectorId, is not set");
     return UpdateMemberDetectorsOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DetectorId]", false));
+  }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMemberDetectors", "Required field: DetectorId, must not be empty");
+    return UpdateMemberDetectorsOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2027,6 +2499,11 @@ UpdateOrganizationConfigurationOutcome GuardDutyClient::UpdateOrganizationConfig
     return UpdateOrganizationConfigurationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateOrganizationConfiguration", "Required field: DetectorId, must not be empty");
+    return UpdateOrganizationConfigurationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2046,10 +2523,20 @@ UpdatePublishingDestinationOutcome GuardDutyClient::UpdatePublishingDestination(
     return UpdatePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePublishingDestination", "Required field: DetectorId, must not be empty");
+    return UpdatePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.DestinationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdatePublishingDestination", "Required field: DestinationId, is not set");
     return UpdatePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
         GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DestinationId]", false));
+  }
+  if (request.GetDestinationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePublishingDestination", "Required field: DestinationId, must not be empty");
+    return UpdatePublishingDestinationOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DestinationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2071,10 +2558,21 @@ UpdateThreatEntitySetOutcome GuardDutyClient::UpdateThreatEntitySet(const Update
     return UpdateThreatEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateThreatEntitySet", "Required field: DetectorId, must not be empty");
+    return UpdateThreatEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.ThreatEntitySetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateThreatEntitySet", "Required field: ThreatEntitySetId, is not set");
     return UpdateThreatEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ThreatEntitySetId]", false));
+  }
+  if (request.GetThreatEntitySetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateThreatEntitySet", "Required field: ThreatEntitySetId, must not be empty");
+    return UpdateThreatEntitySetOutcome(
+        Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ThreatEntitySetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2096,10 +2594,20 @@ UpdateThreatIntelSetOutcome GuardDutyClient::UpdateThreatIntelSet(const UpdateTh
     return UpdateThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateThreatIntelSet", "Required field: DetectorId, must not be empty");
+    return UpdateThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.ThreatIntelSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateThreatIntelSet", "Required field: ThreatIntelSetId, is not set");
     return UpdateThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ThreatIntelSetId]", false));
+  }
+  if (request.GetThreatIntelSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateThreatIntelSet", "Required field: ThreatIntelSetId, must not be empty");
+    return UpdateThreatIntelSetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ThreatIntelSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2121,10 +2629,21 @@ UpdateTrustedEntitySetOutcome GuardDutyClient::UpdateTrustedEntitySet(const Upda
     return UpdateTrustedEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DetectorId]", false));
   }
+  if (request.GetDetectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTrustedEntitySet", "Required field: DetectorId, must not be empty");
+    return UpdateTrustedEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(
+        GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DetectorId] must not be empty", false));
+  }
   if (!request.TrustedEntitySetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTrustedEntitySet", "Required field: TrustedEntitySetId, is not set");
     return UpdateTrustedEntitySetOutcome(Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [TrustedEntitySetId]", false));
+  }
+  if (request.GetTrustedEntitySetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTrustedEntitySet", "Required field: TrustedEntitySetId, must not be empty");
+    return UpdateTrustedEntitySetOutcome(
+        Aws::Client::AWSError<GuardDutyErrors>(GuardDutyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [TrustedEntitySetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

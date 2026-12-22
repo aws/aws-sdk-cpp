@@ -211,6 +211,12 @@ DeleteMonitorOutcome InternetMonitorClient::DeleteMonitor(const DeleteMonitorReq
     return DeleteMonitorOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMonitor", "Required field: MonitorName, must not be empty");
+    return DeleteMonitorOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [MonitorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -228,10 +234,21 @@ GetHealthEventOutcome InternetMonitorClient::GetHealthEvent(const GetHealthEvent
     return GetHealthEventOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHealthEvent", "Required field: MonitorName, must not be empty");
+    return GetHealthEventOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [MonitorName] must not be empty", false));
+  }
   if (!request.EventIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetHealthEvent", "Required field: EventId, is not set");
     return GetHealthEventOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [EventId]", false));
+  }
+  if (request.GetEventId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetHealthEvent", "Required field: EventId, must not be empty");
+    return GetHealthEventOutcome(Aws::Client::AWSError<InternetMonitorErrors>(
+        InternetMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EventId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -252,6 +269,11 @@ GetInternetEventOutcome InternetMonitorClient::GetInternetEvent(const GetInterne
     return GetInternetEventOutcome(Aws::Client::AWSError<InternetMonitorErrors>(
         InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EventId]", false));
   }
+  if (request.GetEventId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetInternetEvent", "Required field: EventId, must not be empty");
+    return GetInternetEventOutcome(Aws::Client::AWSError<InternetMonitorErrors>(
+        InternetMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EventId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -270,6 +292,12 @@ GetMonitorOutcome InternetMonitorClient::GetMonitor(const GetMonitorRequest& req
     return GetMonitorOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMonitor", "Required field: MonitorName, must not be empty");
+    return GetMonitorOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [MonitorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -287,10 +315,21 @@ GetQueryResultsOutcome InternetMonitorClient::GetQueryResults(const GetQueryResu
     return GetQueryResultsOutcome(Aws::Client::AWSError<InternetMonitorErrors>(
         InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResults", "Required field: MonitorName, must not be empty");
+    return GetQueryResultsOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [MonitorName] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueryResults", "Required field: QueryId, is not set");
     return GetQueryResultsOutcome(Aws::Client::AWSError<InternetMonitorErrors>(
         InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResults", "Required field: QueryId, must not be empty");
+    return GetQueryResultsOutcome(Aws::Client::AWSError<InternetMonitorErrors>(
+        InternetMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -313,10 +352,21 @@ GetQueryStatusOutcome InternetMonitorClient::GetQueryStatus(const GetQueryStatus
     return GetQueryStatusOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryStatus", "Required field: MonitorName, must not be empty");
+    return GetQueryStatusOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [MonitorName] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueryStatus", "Required field: QueryId, is not set");
     return GetQueryStatusOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryStatus", "Required field: QueryId, must not be empty");
+    return GetQueryStatusOutcome(Aws::Client::AWSError<InternetMonitorErrors>(
+        InternetMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -337,6 +387,12 @@ ListHealthEventsOutcome InternetMonitorClient::ListHealthEvents(const ListHealth
     AWS_LOGSTREAM_ERROR("ListHealthEvents", "Required field: MonitorName, is not set");
     return ListHealthEventsOutcome(Aws::Client::AWSError<InternetMonitorErrors>(
         InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
+  }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListHealthEvents", "Required field: MonitorName, must not be empty");
+    return ListHealthEventsOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [MonitorName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -378,6 +434,12 @@ ListTagsForResourceOutcome InternetMonitorClient::ListTagsForResource(const List
     return ListTagsForResourceOutcome(Aws::Client::AWSError<InternetMonitorErrors>(
         InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -395,6 +457,12 @@ StartQueryOutcome InternetMonitorClient::StartQuery(const StartQueryRequest& req
     AWS_LOGSTREAM_ERROR("StartQuery", "Required field: MonitorName, is not set");
     return StartQueryOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MonitorName]", false));
+  }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartQuery", "Required field: MonitorName, must not be empty");
+    return StartQueryOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [MonitorName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -414,10 +482,21 @@ StopQueryOutcome InternetMonitorClient::StopQuery(const StopQueryRequest& reques
     return StopQueryOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopQuery", "Required field: MonitorName, must not be empty");
+    return StopQueryOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [MonitorName] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopQuery", "Required field: QueryId, is not set");
     return StopQueryOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopQuery", "Required field: QueryId, must not be empty");
+    return StopQueryOutcome(Aws::Client::AWSError<InternetMonitorErrors>(
+        InternetMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -438,6 +517,12 @@ TagResourceOutcome InternetMonitorClient::TagResource(const TagResourceRequest& 
     return TagResourceOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -454,6 +539,12 @@ UntagResourceOutcome InternetMonitorClient::UntagResource(const UntagResourceReq
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -476,6 +567,12 @@ UpdateMonitorOutcome InternetMonitorClient::UpdateMonitor(const UpdateMonitorReq
     AWS_LOGSTREAM_ERROR("UpdateMonitor", "Required field: MonitorName, is not set");
     return UpdateMonitorOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [MonitorName]", false));
+  }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMonitor", "Required field: MonitorName, must not be empty");
+    return UpdateMonitorOutcome(Aws::Client::AWSError<InternetMonitorErrors>(InternetMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [MonitorName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

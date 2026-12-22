@@ -236,6 +236,12 @@ CreateDataIntegrationAssociationOutcome AppIntegrationsServiceClient::CreateData
     return CreateDataIntegrationAssociationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataIntegrationIdentifier]", false));
   }
+  if (request.GetDataIntegrationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataIntegrationAssociation", "Required field: DataIntegrationIdentifier, must not be empty");
+    return CreateDataIntegrationAssociationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [DataIntegrationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -266,6 +272,11 @@ DeleteApplicationOutcome AppIntegrationsServiceClient::DeleteApplication(const D
     return DeleteApplicationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: Arn, must not be empty");
+    return DeleteApplicationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -283,6 +294,12 @@ DeleteDataIntegrationOutcome AppIntegrationsServiceClient::DeleteDataIntegration
     AWS_LOGSTREAM_ERROR("DeleteDataIntegration", "Required field: DataIntegrationIdentifier, is not set");
     return DeleteDataIntegrationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataIntegrationIdentifier]", false));
+  }
+  if (request.GetDataIntegrationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataIntegration", "Required field: DataIntegrationIdentifier, must not be empty");
+    return DeleteDataIntegrationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [DataIntegrationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -302,6 +319,12 @@ DeleteEventIntegrationOutcome AppIntegrationsServiceClient::DeleteEventIntegrati
     return DeleteEventIntegrationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEventIntegration", "Required field: Name, must not be empty");
+    return DeleteEventIntegrationOutcome(
+        Aws::Client::AWSError<AppIntegrationsServiceErrors>(AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE,
+                                                            "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -320,6 +343,11 @@ GetApplicationOutcome AppIntegrationsServiceClient::GetApplication(const GetAppl
     return GetApplicationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplication", "Required field: Arn, must not be empty");
+    return GetApplicationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -336,6 +364,12 @@ GetDataIntegrationOutcome AppIntegrationsServiceClient::GetDataIntegration(const
     AWS_LOGSTREAM_ERROR("GetDataIntegration", "Required field: Identifier, is not set");
     return GetDataIntegrationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataIntegration", "Required field: Identifier, must not be empty");
+    return GetDataIntegrationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -355,6 +389,12 @@ GetEventIntegrationOutcome AppIntegrationsServiceClient::GetEventIntegration(con
     return GetEventIntegrationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEventIntegration", "Required field: Name, must not be empty");
+    return GetEventIntegrationOutcome(
+        Aws::Client::AWSError<AppIntegrationsServiceErrors>(AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE,
+                                                            "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -373,6 +413,12 @@ ListApplicationAssociationsOutcome AppIntegrationsServiceClient::ListApplication
     AWS_LOGSTREAM_ERROR("ListApplicationAssociations", "Required field: ApplicationId, is not set");
     return ListApplicationAssociationsOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListApplicationAssociations", "Required field: ApplicationId, must not be empty");
+    return ListApplicationAssociationsOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -405,6 +451,12 @@ ListDataIntegrationAssociationsOutcome AppIntegrationsServiceClient::ListDataInt
     return ListDataIntegrationAssociationsOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataIntegrationIdentifier]", false));
   }
+  if (request.GetDataIntegrationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataIntegrationAssociations", "Required field: DataIntegrationIdentifier, must not be empty");
+    return ListDataIntegrationAssociationsOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [DataIntegrationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -436,6 +488,12 @@ ListEventIntegrationAssociationsOutcome AppIntegrationsServiceClient::ListEventI
     return ListEventIntegrationAssociationsOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EventIntegrationName]", false));
   }
+  if (request.GetEventIntegrationName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEventIntegrationAssociations", "Required field: EventIntegrationName, must not be empty");
+    return ListEventIntegrationAssociationsOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [EventIntegrationName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -466,6 +524,12 @@ ListTagsForResourceOutcome AppIntegrationsServiceClient::ListTagsForResource(con
     return ListTagsForResourceOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -484,6 +548,12 @@ TagResourceOutcome AppIntegrationsServiceClient::TagResource(const TagResourceRe
     return TagResourceOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -500,6 +570,12 @@ UntagResourceOutcome AppIntegrationsServiceClient::UntagResource(const UntagReso
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty",
+        false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -523,6 +599,11 @@ UpdateApplicationOutcome AppIntegrationsServiceClient::UpdateApplication(const U
     return UpdateApplicationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApplication", "Required field: Arn, must not be empty");
+    return UpdateApplicationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -540,6 +621,12 @@ UpdateDataIntegrationOutcome AppIntegrationsServiceClient::UpdateDataIntegration
     AWS_LOGSTREAM_ERROR("UpdateDataIntegration", "Required field: Identifier, is not set");
     return UpdateDataIntegrationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataIntegration", "Required field: Identifier, must not be empty");
+    return UpdateDataIntegrationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -560,11 +647,23 @@ UpdateDataIntegrationAssociationOutcome AppIntegrationsServiceClient::UpdateData
     return UpdateDataIntegrationAssociationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataIntegrationIdentifier]", false));
   }
+  if (request.GetDataIntegrationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataIntegrationAssociation", "Required field: DataIntegrationIdentifier, must not be empty");
+    return UpdateDataIntegrationAssociationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [DataIntegrationIdentifier] must not be empty", false));
+  }
   if (!request.DataIntegrationAssociationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDataIntegrationAssociation", "Required field: DataIntegrationAssociationIdentifier, is not set");
     return UpdateDataIntegrationAssociationOutcome(
         Aws::Client::AWSError<AppIntegrationsServiceErrors>(AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                             "Missing required field [DataIntegrationAssociationIdentifier]", false));
+  }
+  if (request.GetDataIntegrationAssociationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataIntegrationAssociation", "Required field: DataIntegrationAssociationIdentifier, must not be empty");
+    return UpdateDataIntegrationAssociationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
+        AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [DataIntegrationAssociationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -585,6 +684,12 @@ UpdateEventIntegrationOutcome AppIntegrationsServiceClient::UpdateEventIntegrati
     AWS_LOGSTREAM_ERROR("UpdateEventIntegration", "Required field: Name, is not set");
     return UpdateEventIntegrationOutcome(Aws::Client::AWSError<AppIntegrationsServiceErrors>(
         AppIntegrationsServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEventIntegration", "Required field: Name, must not be empty");
+    return UpdateEventIntegrationOutcome(
+        Aws::Client::AWSError<AppIntegrationsServiceErrors>(AppIntegrationsServiceErrors::INVALID_PARAMETER_VALUE,
+                                                            "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

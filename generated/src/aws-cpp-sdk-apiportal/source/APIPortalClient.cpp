@@ -227,6 +227,11 @@ AssociateManagedApisOutcome APIPortalClient::AssociateManagedApis(const Associat
     return AssociateManagedApisOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ProductId]", false));
   }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateManagedApis", "Required field: ProductId, must not be empty");
+    return AssociateManagedApisOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -267,6 +272,11 @@ CreatePortalPreviewOutcome APIPortalClient::CreatePortalPreview(const CreatePort
     return CreatePortalPreviewOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePortalPreview", "Required field: PortalId, must not be empty");
+    return CreatePortalPreviewOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -296,6 +306,11 @@ CreateProductApiPageOutcome APIPortalClient::CreateProductApiPage(const CreatePr
     return CreateProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ProductId]", false));
   }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProductApiPage", "Required field: ProductId, must not be empty");
+    return CreateProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -314,6 +329,11 @@ CreateProductPageOutcome APIPortalClient::CreateProductPage(const CreateProductP
     AWS_LOGSTREAM_ERROR("CreateProductPage", "Required field: ProductId, is not set");
     return CreateProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProductPage", "Required field: ProductId, must not be empty");
+    return CreateProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -346,6 +366,11 @@ DeleteManagedApiOutcome APIPortalClient::DeleteManagedApi(const DeleteManagedApi
     return DeleteManagedApiOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ManagedApiId]", false));
   }
+  if (request.GetManagedApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteManagedApi", "Required field: ManagedApiId, must not be empty");
+    return DeleteManagedApiOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ManagedApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -376,6 +401,11 @@ DeletePortalOutcome APIPortalClient::DeletePortal(const DeletePortalRequest& req
     return DeletePortalOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePortal", "Required field: PortalId, must not be empty");
+    return DeletePortalOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [PortalId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -392,6 +422,11 @@ DeleteProductOutcome APIPortalClient::DeleteProduct(const DeleteProductRequest& 
     AWS_LOGSTREAM_ERROR("DeleteProduct", "Required field: ProductId, is not set");
     return DeleteProductOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProduct", "Required field: ProductId, must not be empty");
+    return DeleteProductOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ProductId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -410,10 +445,20 @@ DeleteProductApiPageOutcome APIPortalClient::DeleteProductApiPage(const DeletePr
     return DeleteProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ProductId]", false));
   }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProductApiPage", "Required field: ProductId, must not be empty");
+    return DeleteProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
+  }
   if (!request.ProductApiPageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProductApiPage", "Required field: ProductApiPageId, is not set");
     return DeleteProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ProductApiPageId]", false));
+  }
+  if (request.GetProductApiPageId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProductApiPage", "Required field: ProductApiPageId, must not be empty");
+    return DeleteProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductApiPageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -435,10 +480,20 @@ DeleteProductPageOutcome APIPortalClient::DeleteProductPage(const DeleteProductP
     return DeleteProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProductId]", false));
   }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProductPage", "Required field: ProductId, must not be empty");
+    return DeleteProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
+  }
   if (!request.ProductPageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProductPage", "Required field: ProductPageId, is not set");
     return DeleteProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProductPageId]", false));
+  }
+  if (request.GetProductPageId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProductPage", "Required field: ProductPageId, must not be empty");
+    return DeleteProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductPageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -460,6 +515,11 @@ DeleteProductSharingPolicyOutcome APIPortalClient::DeleteProductSharingPolicy(co
     return DeleteProductSharingPolicyOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [ProductId]", false));
   }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProductSharingPolicy", "Required field: ProductId, must not be empty");
+    return DeleteProductSharingPolicyOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -478,6 +538,11 @@ DisassociateManagedApisOutcome APIPortalClient::DisassociateManagedApis(const Di
     AWS_LOGSTREAM_ERROR("DisassociateManagedApis", "Required field: ProductId, is not set");
     return DisassociateManagedApisOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateManagedApis", "Required field: ProductId, must not be empty");
+    return DisassociateManagedApisOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -546,6 +611,11 @@ GetManagedApiOutcome APIPortalClient::GetManagedApi(const GetManagedApiRequest& 
     return GetManagedApiOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ManagedApiId]", false));
   }
+  if (request.GetManagedApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedApi", "Required field: ManagedApiId, must not be empty");
+    return GetManagedApiOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ManagedApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -575,6 +645,11 @@ GetPortalOutcome APIPortalClient::GetPortal(const GetPortalRequest& request) con
     return GetPortalOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPortal", "Required field: PortalId, must not be empty");
+    return GetPortalOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [PortalId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -591,6 +666,11 @@ GetProductOutcome APIPortalClient::GetProduct(const GetProductRequest& request) 
     AWS_LOGSTREAM_ERROR("GetProduct", "Required field: ProductId, is not set");
     return GetProductOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProduct", "Required field: ProductId, must not be empty");
+    return GetProductOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ProductId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -609,10 +689,20 @@ GetProductApiPageOutcome APIPortalClient::GetProductApiPage(const GetProductApiP
     return GetProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProductId]", false));
   }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProductApiPage", "Required field: ProductId, must not be empty");
+    return GetProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
+  }
   if (!request.ProductApiPageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProductApiPage", "Required field: ProductApiPageId, is not set");
     return GetProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProductApiPageId]", false));
+  }
+  if (request.GetProductApiPageId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProductApiPage", "Required field: ProductApiPageId, must not be empty");
+    return GetProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductApiPageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -634,10 +724,20 @@ GetProductPageOutcome APIPortalClient::GetProductPage(const GetProductPageReques
     return GetProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ProductId]", false));
   }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProductPage", "Required field: ProductId, must not be empty");
+    return GetProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ProductId] must not be empty", false));
+  }
   if (!request.ProductPageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProductPage", "Required field: ProductPageId, is not set");
     return GetProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ProductPageId]", false));
+  }
+  if (request.GetProductPageId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProductPage", "Required field: ProductPageId, must not be empty");
+    return GetProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ProductPageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -657,6 +757,11 @@ GetProductSharingPolicyOutcome APIPortalClient::GetProductSharingPolicy(const Ge
     AWS_LOGSTREAM_ERROR("GetProductSharingPolicy", "Required field: ProductId, is not set");
     return GetProductSharingPolicyOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProductSharingPolicy", "Required field: ProductId, must not be empty");
+    return GetProductSharingPolicyOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -699,6 +804,11 @@ ListManagedApiEventsOutcome APIPortalClient::ListManagedApiEvents(const ListMana
     return ListManagedApiEventsOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ManagedApiId]", false));
   }
+  if (request.GetManagedApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListManagedApiEvents", "Required field: ManagedApiId, must not be empty");
+    return ListManagedApiEventsOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ManagedApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -739,6 +849,11 @@ ListProductApiPagesOutcome APIPortalClient::ListProductApiPages(const ListProduc
     return ListProductApiPagesOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ProductId]", false));
   }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProductApiPages", "Required field: ProductId, must not be empty");
+    return ListProductApiPagesOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -757,6 +872,11 @@ ListProductPagesOutcome APIPortalClient::ListProductPages(const ListProductPages
     AWS_LOGSTREAM_ERROR("ListProductPages", "Required field: ProductId, is not set");
     return ListProductPagesOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProductPages", "Required field: ProductId, must not be empty");
+    return ListProductPagesOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -786,6 +906,11 @@ ListTagsForResourceOutcome APIPortalClient::ListTagsForResource(const ListTagsFo
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -827,6 +952,11 @@ PutProductSharingPolicyOutcome APIPortalClient::PutProductSharingPolicy(const Pu
     AWS_LOGSTREAM_ERROR("PutProductSharingPolicy", "Required field: ProductId, is not set");
     return PutProductSharingPolicyOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutProductSharingPolicy", "Required field: ProductId, must not be empty");
+    return PutProductSharingPolicyOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -879,6 +1009,11 @@ TagResourceOutcome APIPortalClient::TagResource(const TagResourceRequest& reques
     return TagResourceOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -895,6 +1030,11 @@ UntagResourceOutcome APIPortalClient::UntagResource(const UntagResourceRequest& 
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -918,6 +1058,11 @@ UpdatePortalOutcome APIPortalClient::UpdatePortal(const UpdatePortalRequest& req
     return UpdatePortalOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePortal", "Required field: PortalId, must not be empty");
+    return UpdatePortalOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [PortalId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -934,6 +1079,11 @@ UpdatePortalPublishStatusOutcome APIPortalClient::UpdatePortalPublishStatus(cons
     AWS_LOGSTREAM_ERROR("UpdatePortalPublishStatus", "Required field: PortalId, is not set");
     return UpdatePortalPublishStatusOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [PortalId]", false));
+  }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePortalPublishStatus", "Required field: PortalId, must not be empty");
+    return UpdatePortalPublishStatusOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -954,6 +1104,11 @@ UpdateProductOutcome APIPortalClient::UpdateProduct(const UpdateProductRequest& 
     return UpdateProductOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ProductId]", false));
   }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProduct", "Required field: ProductId, must not be empty");
+    return UpdateProductOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ProductId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -971,10 +1126,20 @@ UpdateProductApiPageOutcome APIPortalClient::UpdateProductApiPage(const UpdatePr
     return UpdateProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ProductId]", false));
   }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProductApiPage", "Required field: ProductId, must not be empty");
+    return UpdateProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
+  }
   if (!request.ProductApiPageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateProductApiPage", "Required field: ProductApiPageId, is not set");
     return UpdateProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ProductApiPageId]", false));
+  }
+  if (request.GetProductApiPageId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProductApiPage", "Required field: ProductApiPageId, must not be empty");
+    return UpdateProductApiPageOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductApiPageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -996,10 +1161,20 @@ UpdateProductPageOutcome APIPortalClient::UpdateProductPage(const UpdateProductP
     return UpdateProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProductId]", false));
   }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProductPage", "Required field: ProductId, must not be empty");
+    return UpdateProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
+  }
   if (!request.ProductPageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateProductPage", "Required field: ProductPageId, is not set");
     return UpdateProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(APIPortalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProductPageId]", false));
+  }
+  if (request.GetProductPageId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProductPage", "Required field: ProductPageId, must not be empty");
+    return UpdateProductPageOutcome(Aws::Client::AWSError<APIPortalErrors>(
+        APIPortalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductPageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -182,6 +182,11 @@ AssumeRoleForPodIdentityOutcome EKSAuthClient::AssumeRoleForPodIdentity(const As
     return AssumeRoleForPodIdentityOutcome(Aws::Client::AWSError<EKSAuthErrors>(EKSAuthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("AssumeRoleForPodIdentity", "Required field: ClusterName, must not be empty");
+    return AssumeRoleForPodIdentityOutcome(Aws::Client::AWSError<EKSAuthErrors>(
+        EKSAuthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;

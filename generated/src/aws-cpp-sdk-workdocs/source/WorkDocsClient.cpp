@@ -225,10 +225,20 @@ AbortDocumentVersionUploadOutcome WorkDocsClient::AbortDocumentVersionUpload(con
     return AbortDocumentVersionUploadOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [DocumentId]", false));
   }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("AbortDocumentVersionUpload", "Required field: DocumentId, must not be empty");
+    return AbortDocumentVersionUploadOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DocumentId] must not be empty", false));
+  }
   if (!request.VersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AbortDocumentVersionUpload", "Required field: VersionId, is not set");
     return AbortDocumentVersionUploadOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [VersionId]", false));
+  }
+  if (request.GetVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("AbortDocumentVersionUpload", "Required field: VersionId, must not be empty");
+    return AbortDocumentVersionUploadOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -250,6 +260,11 @@ ActivateUserOutcome WorkDocsClient::ActivateUser(const ActivateUserRequest& requ
     return ActivateUserOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [UserId]", false));
   }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("ActivateUser", "Required field: UserId, must not be empty");
+    return ActivateUserOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [UserId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -267,6 +282,11 @@ AddResourcePermissionsOutcome WorkDocsClient::AddResourcePermissions(const AddRe
     AWS_LOGSTREAM_ERROR("AddResourcePermissions", "Required field: ResourceId, is not set");
     return AddResourcePermissionsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("AddResourcePermissions", "Required field: ResourceId, must not be empty");
+    return AddResourcePermissionsOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -287,10 +307,20 @@ CreateCommentOutcome WorkDocsClient::CreateComment(const CreateCommentRequest& r
     return CreateCommentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DocumentId]", false));
   }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateComment", "Required field: DocumentId, must not be empty");
+    return CreateCommentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DocumentId] must not be empty", false));
+  }
   if (!request.VersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateComment", "Required field: VersionId, is not set");
     return CreateCommentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [VersionId]", false));
+  }
+  if (request.GetVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateComment", "Required field: VersionId, must not be empty");
+    return CreateCommentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [VersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -311,6 +341,11 @@ CreateCustomMetadataOutcome WorkDocsClient::CreateCustomMetadata(const CreateCus
     AWS_LOGSTREAM_ERROR("CreateCustomMetadata", "Required field: ResourceId, is not set");
     return CreateCustomMetadataOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCustomMetadata", "Required field: ResourceId, must not be empty");
+    return CreateCustomMetadataOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -341,6 +376,11 @@ CreateLabelsOutcome WorkDocsClient::CreateLabels(const CreateLabelsRequest& requ
     return CreateLabelsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLabels", "Required field: ResourceId, must not be empty");
+    return CreateLabelsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ResourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -359,6 +399,11 @@ CreateNotificationSubscriptionOutcome WorkDocsClient::CreateNotificationSubscrip
     AWS_LOGSTREAM_ERROR("CreateNotificationSubscription", "Required field: OrganizationId, is not set");
     return CreateNotificationSubscriptionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
         WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OrganizationId]", false));
+  }
+  if (request.GetOrganizationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateNotificationSubscription", "Required field: OrganizationId, must not be empty");
+    return CreateNotificationSubscriptionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OrganizationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -389,6 +434,11 @@ DeactivateUserOutcome WorkDocsClient::DeactivateUser(const DeactivateUserRequest
     return DeactivateUserOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [UserId]", false));
   }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeactivateUser", "Required field: UserId, must not be empty");
+    return DeactivateUserOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [UserId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -407,15 +457,30 @@ DeleteCommentOutcome WorkDocsClient::DeleteComment(const DeleteCommentRequest& r
     return DeleteCommentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DocumentId]", false));
   }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteComment", "Required field: DocumentId, must not be empty");
+    return DeleteCommentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DocumentId] must not be empty", false));
+  }
   if (!request.VersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteComment", "Required field: VersionId, is not set");
     return DeleteCommentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [VersionId]", false));
   }
+  if (request.GetVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteComment", "Required field: VersionId, must not be empty");
+    return DeleteCommentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [VersionId] must not be empty", false));
+  }
   if (!request.CommentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteComment", "Required field: CommentId, is not set");
     return DeleteCommentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [CommentId]", false));
+  }
+  if (request.GetCommentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteComment", "Required field: CommentId, must not be empty");
+    return DeleteCommentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [CommentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -438,6 +503,11 @@ DeleteCustomMetadataOutcome WorkDocsClient::DeleteCustomMetadata(const DeleteCus
     return DeleteCustomMetadataOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCustomMetadata", "Required field: ResourceId, must not be empty");
+    return DeleteCustomMetadataOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -457,6 +527,11 @@ DeleteDocumentOutcome WorkDocsClient::DeleteDocument(const DeleteDocumentRequest
     return DeleteDocumentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DocumentId]", false));
   }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDocument", "Required field: DocumentId, must not be empty");
+    return DeleteDocumentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DocumentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -474,10 +549,20 @@ DeleteDocumentVersionOutcome WorkDocsClient::DeleteDocumentVersion(const DeleteD
     return DeleteDocumentVersionOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DocumentId]", false));
   }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDocumentVersion", "Required field: DocumentId, must not be empty");
+    return DeleteDocumentVersionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DocumentId] must not be empty", false));
+  }
   if (!request.VersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDocumentVersion", "Required field: VersionId, is not set");
     return DeleteDocumentVersionOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [VersionId]", false));
+  }
+  if (request.GetVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDocumentVersion", "Required field: VersionId, must not be empty");
+    return DeleteDocumentVersionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VersionId] must not be empty", false));
   }
   if (!request.DeletePriorVersionsHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDocumentVersion", "Required field: DeletePriorVersions, is not set");
@@ -504,6 +589,11 @@ DeleteFolderOutcome WorkDocsClient::DeleteFolder(const DeleteFolderRequest& requ
     return DeleteFolderOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FolderId]", false));
   }
+  if (request.GetFolderId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFolder", "Required field: FolderId, must not be empty");
+    return DeleteFolderOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FolderId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -520,6 +610,11 @@ DeleteFolderContentsOutcome WorkDocsClient::DeleteFolderContents(const DeleteFol
     AWS_LOGSTREAM_ERROR("DeleteFolderContents", "Required field: FolderId, is not set");
     return DeleteFolderContentsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FolderId]", false));
+  }
+  if (request.GetFolderId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFolderContents", "Required field: FolderId, must not be empty");
+    return DeleteFolderContentsOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FolderId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -540,6 +635,11 @@ DeleteLabelsOutcome WorkDocsClient::DeleteLabels(const DeleteLabelsRequest& requ
     return DeleteLabelsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLabels", "Required field: ResourceId, must not be empty");
+    return DeleteLabelsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ResourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -559,10 +659,20 @@ DeleteNotificationSubscriptionOutcome WorkDocsClient::DeleteNotificationSubscrip
     return DeleteNotificationSubscriptionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
         WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriptionId]", false));
   }
+  if (request.GetSubscriptionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNotificationSubscription", "Required field: SubscriptionId, must not be empty");
+    return DeleteNotificationSubscriptionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SubscriptionId] must not be empty", false));
+  }
   if (!request.OrganizationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteNotificationSubscription", "Required field: OrganizationId, is not set");
     return DeleteNotificationSubscriptionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
         WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OrganizationId]", false));
+  }
+  if (request.GetOrganizationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNotificationSubscription", "Required field: OrganizationId, must not be empty");
+    return DeleteNotificationSubscriptionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OrganizationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -583,6 +693,11 @@ DeleteUserOutcome WorkDocsClient::DeleteUser(const DeleteUserRequest& request) c
     AWS_LOGSTREAM_ERROR("DeleteUser", "Required field: UserId, is not set");
     return DeleteUserOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUser", "Required field: UserId, must not be empty");
+    return DeleteUserOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -612,10 +727,20 @@ DescribeCommentsOutcome WorkDocsClient::DescribeComments(const DescribeCommentsR
     return DescribeCommentsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DocumentId]", false));
   }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeComments", "Required field: DocumentId, must not be empty");
+    return DescribeCommentsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [DocumentId] must not be empty", false));
+  }
   if (!request.VersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeComments", "Required field: VersionId, is not set");
     return DescribeCommentsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [VersionId]", false));
+  }
+  if (request.GetVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeComments", "Required field: VersionId, must not be empty");
+    return DescribeCommentsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [VersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -638,6 +763,11 @@ DescribeDocumentVersionsOutcome WorkDocsClient::DescribeDocumentVersions(const D
     return DescribeDocumentVersionsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DocumentId]", false));
   }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDocumentVersions", "Required field: DocumentId, must not be empty");
+    return DescribeDocumentVersionsOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DocumentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -656,6 +786,11 @@ DescribeFolderContentsOutcome WorkDocsClient::DescribeFolderContents(const Descr
     AWS_LOGSTREAM_ERROR("DescribeFolderContents", "Required field: FolderId, is not set");
     return DescribeFolderContentsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FolderId]", false));
+  }
+  if (request.GetFolderId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeFolderContents", "Required field: FolderId, must not be empty");
+    return DescribeFolderContentsOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FolderId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -693,6 +828,11 @@ DescribeNotificationSubscriptionsOutcome WorkDocsClient::DescribeNotificationSub
     return DescribeNotificationSubscriptionsOutcome(Aws::Client::AWSError<WorkDocsErrors>(
         WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OrganizationId]", false));
   }
+  if (request.GetOrganizationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeNotificationSubscriptions", "Required field: OrganizationId, must not be empty");
+    return DescribeNotificationSubscriptionsOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OrganizationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -711,6 +851,11 @@ DescribeResourcePermissionsOutcome WorkDocsClient::DescribeResourcePermissions(c
     AWS_LOGSTREAM_ERROR("DescribeResourcePermissions", "Required field: ResourceId, is not set");
     return DescribeResourcePermissionsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeResourcePermissions", "Required field: ResourceId, must not be empty");
+    return DescribeResourcePermissionsOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -774,6 +919,11 @@ GetDocumentOutcome WorkDocsClient::GetDocument(const GetDocumentRequest& request
     return GetDocumentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [DocumentId]", false));
   }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDocument", "Required field: DocumentId, must not be empty");
+    return GetDocumentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [DocumentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -790,6 +940,11 @@ GetDocumentPathOutcome WorkDocsClient::GetDocumentPath(const GetDocumentPathRequ
     AWS_LOGSTREAM_ERROR("GetDocumentPath", "Required field: DocumentId, is not set");
     return GetDocumentPathOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DocumentId]", false));
+  }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDocumentPath", "Required field: DocumentId, must not be empty");
+    return GetDocumentPathOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DocumentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -810,10 +965,20 @@ GetDocumentVersionOutcome WorkDocsClient::GetDocumentVersion(const GetDocumentVe
     return GetDocumentVersionOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DocumentId]", false));
   }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDocumentVersion", "Required field: DocumentId, must not be empty");
+    return GetDocumentVersionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DocumentId] must not be empty", false));
+  }
   if (!request.VersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDocumentVersion", "Required field: VersionId, is not set");
     return GetDocumentVersionOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [VersionId]", false));
+  }
+  if (request.GetVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDocumentVersion", "Required field: VersionId, must not be empty");
+    return GetDocumentVersionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -835,6 +1000,11 @@ GetFolderOutcome WorkDocsClient::GetFolder(const GetFolderRequest& request) cons
     return GetFolderOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FolderId]", false));
   }
+  if (request.GetFolderId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFolder", "Required field: FolderId, must not be empty");
+    return GetFolderOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FolderId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -851,6 +1021,11 @@ GetFolderPathOutcome WorkDocsClient::GetFolderPath(const GetFolderPathRequest& r
     AWS_LOGSTREAM_ERROR("GetFolderPath", "Required field: FolderId, is not set");
     return GetFolderPathOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [FolderId]", false));
+  }
+  if (request.GetFolderId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFolderPath", "Required field: FolderId, must not be empty");
+    return GetFolderPathOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [FolderId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -892,6 +1067,11 @@ RemoveAllResourcePermissionsOutcome WorkDocsClient::RemoveAllResourcePermissions
     return RemoveAllResourcePermissionsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveAllResourcePermissions", "Required field: ResourceId, must not be empty");
+    return RemoveAllResourcePermissionsOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -911,10 +1091,20 @@ RemoveResourcePermissionOutcome WorkDocsClient::RemoveResourcePermission(const R
     return RemoveResourcePermissionOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveResourcePermission", "Required field: ResourceId, must not be empty");
+    return RemoveResourcePermissionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
+  }
   if (!request.PrincipalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveResourcePermission", "Required field: PrincipalId, is not set");
     return RemoveResourcePermissionOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [PrincipalId]", false));
+  }
+  if (request.GetPrincipalId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveResourcePermission", "Required field: PrincipalId, must not be empty");
+    return RemoveResourcePermissionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PrincipalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -935,6 +1125,11 @@ RestoreDocumentVersionsOutcome WorkDocsClient::RestoreDocumentVersions(const Res
     AWS_LOGSTREAM_ERROR("RestoreDocumentVersions", "Required field: DocumentId, is not set");
     return RestoreDocumentVersionsOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DocumentId]", false));
+  }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("RestoreDocumentVersions", "Required field: DocumentId, must not be empty");
+    return RestoreDocumentVersionsOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DocumentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -965,6 +1160,11 @@ UpdateDocumentOutcome WorkDocsClient::UpdateDocument(const UpdateDocumentRequest
     return UpdateDocumentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DocumentId]", false));
   }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDocument", "Required field: DocumentId, must not be empty");
+    return UpdateDocumentOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DocumentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -982,10 +1182,20 @@ UpdateDocumentVersionOutcome WorkDocsClient::UpdateDocumentVersion(const UpdateD
     return UpdateDocumentVersionOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DocumentId]", false));
   }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDocumentVersion", "Required field: DocumentId, must not be empty");
+    return UpdateDocumentVersionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DocumentId] must not be empty", false));
+  }
   if (!request.VersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDocumentVersion", "Required field: VersionId, is not set");
     return UpdateDocumentVersionOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [VersionId]", false));
+  }
+  if (request.GetVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDocumentVersion", "Required field: VersionId, must not be empty");
+    return UpdateDocumentVersionOutcome(Aws::Client::AWSError<WorkDocsErrors>(
+        WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1007,6 +1217,11 @@ UpdateFolderOutcome WorkDocsClient::UpdateFolder(const UpdateFolderRequest& requ
     return UpdateFolderOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FolderId]", false));
   }
+  if (request.GetFolderId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFolder", "Required field: FolderId, must not be empty");
+    return UpdateFolderOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FolderId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1023,6 +1238,11 @@ UpdateUserOutcome WorkDocsClient::UpdateUser(const UpdateUserRequest& request) c
     AWS_LOGSTREAM_ERROR("UpdateUser", "Required field: UserId, is not set");
     return UpdateUserOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUser", "Required field: UserId, must not be empty");
+    return UpdateUserOutcome(Aws::Client::AWSError<WorkDocsErrors>(WorkDocsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

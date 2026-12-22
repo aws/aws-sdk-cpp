@@ -222,10 +222,22 @@ ApplyGuardrailOutcome BedrockRuntimeClient::ApplyGuardrail(const ApplyGuardrailR
     return ApplyGuardrailOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(BedrockRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [GuardrailIdentifier]", false));
   }
+  if (request.GetGuardrailIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ApplyGuardrail", "Required field: GuardrailIdentifier, must not be empty");
+    return ApplyGuardrailOutcome(
+        Aws::Client::AWSError<BedrockRuntimeErrors>(BedrockRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GuardrailIdentifier] must not be empty", false));
+  }
   if (!request.GuardrailVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ApplyGuardrail", "Required field: GuardrailVersion, is not set");
     return ApplyGuardrailOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(BedrockRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [GuardrailVersion]", false));
+  }
+  if (request.GetGuardrailVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("ApplyGuardrail", "Required field: GuardrailVersion, must not be empty");
+    return ApplyGuardrailOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(BedrockRuntimeErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [GuardrailVersion] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -246,6 +258,11 @@ ConverseOutcome BedrockRuntimeClient::Converse(const ConverseRequest& request) c
     return ConverseOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(BedrockRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ModelId]", false));
   }
+  if (request.GetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("Converse", "Required field: ModelId, must not be empty");
+    return ConverseOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(
+        BedrockRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModelId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -264,6 +281,11 @@ ConverseStreamOutcome BedrockRuntimeClient::ConverseStream(ConverseStreamRequest
     AWS_LOGSTREAM_ERROR("ConverseStream", "Required field: ModelId, is not set");
     return ConverseStreamOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(BedrockRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ModelId]", false));
+  }
+  if (request.GetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("ConverseStream", "Required field: ModelId, must not be empty");
+    return ConverseStreamOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(
+        BedrockRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModelId] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_clientConfiguration.telemetryProvider, ConverseStream, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_clientConfiguration.telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -308,6 +330,11 @@ CountTokensOutcome BedrockRuntimeClient::CountTokens(const CountTokensRequest& r
     return CountTokensOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(BedrockRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ModelId]", false));
   }
+  if (request.GetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("CountTokens", "Required field: ModelId, must not be empty");
+    return CountTokensOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(
+        BedrockRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModelId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -324,6 +351,12 @@ GetAsyncInvokeOutcome BedrockRuntimeClient::GetAsyncInvoke(const GetAsyncInvokeR
     AWS_LOGSTREAM_ERROR("GetAsyncInvoke", "Required field: InvocationArn, is not set");
     return GetAsyncInvokeOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(BedrockRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [InvocationArn]", false));
+  }
+  if (request.GetInvocationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAsyncInvoke", "Required field: InvocationArn, must not be empty");
+    return GetAsyncInvokeOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(BedrockRuntimeErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [InvocationArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -349,6 +382,11 @@ InvokeModelOutcome BedrockRuntimeClient::InvokeModel(const InvokeModelRequest& r
     AWS_LOGSTREAM_ERROR("InvokeModel", "Required field: ModelId, is not set");
     return InvokeModelOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(BedrockRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ModelId]", false));
+  }
+  if (request.GetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeModel", "Required field: ModelId, must not be empty");
+    return InvokeModelOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(
+        BedrockRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModelId] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_clientConfiguration.telemetryProvider, InvokeModel, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_clientConfiguration.telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -393,6 +431,15 @@ void BedrockRuntimeClient::InvokeModelWithBidirectionalStreamAsync(
             InvokeModelWithBidirectionalStreamOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(
                 BedrockRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ModelId]", false)),
             handlerContext);
+    return;
+  }
+  if (request.GetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeModelWithBidirectionalStream", "Required field: ModelId, must not be empty");
+    handler(
+        this, request,
+        InvokeModelWithBidirectionalStreamOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(
+            BedrockRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModelId] must not be empty", false)),
+        handlerContext);
     return;
   }
   auto endpointCallback = [&](Aws::Endpoint::AWSEndpoint& resolvedEndpoint) -> void {
@@ -463,6 +510,11 @@ InvokeModelWithResponseStreamOutcome BedrockRuntimeClient::InvokeModelWithRespon
     AWS_LOGSTREAM_ERROR("InvokeModelWithResponseStream", "Required field: ModelId, is not set");
     return InvokeModelWithResponseStreamOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(
         BedrockRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ModelId]", false));
+  }
+  if (request.GetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeModelWithResponseStream", "Required field: ModelId, must not be empty");
+    return InvokeModelWithResponseStreamOutcome(Aws::Client::AWSError<BedrockRuntimeErrors>(
+        BedrockRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModelId] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_clientConfiguration.telemetryProvider, InvokeModelWithResponseStream, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_clientConfiguration.telemetryProvider->getTracer(this->GetServiceClientName(), {});

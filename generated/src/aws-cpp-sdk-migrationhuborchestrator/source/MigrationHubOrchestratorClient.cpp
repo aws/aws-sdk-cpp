@@ -264,6 +264,12 @@ DeleteTemplateOutcome MigrationHubOrchestratorClient::DeleteTemplate(const Delet
     return DeleteTemplateOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplate", "Required field: Id, must not be empty");
+    return DeleteTemplateOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -281,6 +287,12 @@ DeleteWorkflowOutcome MigrationHubOrchestratorClient::DeleteWorkflow(const Delet
     return DeleteWorkflowOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkflow", "Required field: Id, must not be empty");
+    return DeleteWorkflowOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -297,6 +309,12 @@ DeleteWorkflowStepOutcome MigrationHubOrchestratorClient::DeleteWorkflowStep(con
     AWS_LOGSTREAM_ERROR("DeleteWorkflowStep", "Required field: Id, is not set");
     return DeleteWorkflowStepOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkflowStep", "Required field: Id, must not be empty");
+    return DeleteWorkflowStepOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
   if (!request.StepGroupIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteWorkflowStep", "Required field: StepGroupId, is not set");
@@ -332,6 +350,12 @@ DeleteWorkflowStepGroupOutcome MigrationHubOrchestratorClient::DeleteWorkflowSte
     return DeleteWorkflowStepGroupOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkflowStepGroup", "Required field: Id, must not be empty");
+    return DeleteWorkflowStepGroupOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -350,6 +374,12 @@ GetTemplateOutcome MigrationHubOrchestratorClient::GetTemplate(const GetTemplate
     return GetTemplateOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTemplate", "Required field: Id, must not be empty");
+    return GetTemplateOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                                                    "INVALID_PARAMETER_VALUE",
+                                                                                    "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -366,6 +396,12 @@ GetTemplateStepOutcome MigrationHubOrchestratorClient::GetTemplateStep(const Get
     AWS_LOGSTREAM_ERROR("GetTemplateStep", "Required field: Id, is not set");
     return GetTemplateStepOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTemplateStep", "Required field: Id, must not be empty");
+    return GetTemplateStepOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
   if (!request.TemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTemplateStep", "Required field: TemplateId, is not set");
@@ -395,10 +431,22 @@ GetTemplateStepGroupOutcome MigrationHubOrchestratorClient::GetTemplateStepGroup
     return GetTemplateStepGroupOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateId]", false));
   }
+  if (request.GetTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTemplateStepGroup", "Required field: TemplateId, must not be empty");
+    return GetTemplateStepGroupOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
+        MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateId] must not be empty",
+        false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTemplateStepGroup", "Required field: Id, is not set");
     return GetTemplateStepGroupOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTemplateStepGroup", "Required field: Id, must not be empty");
+    return GetTemplateStepGroupOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -419,6 +467,12 @@ GetWorkflowOutcome MigrationHubOrchestratorClient::GetWorkflow(const GetWorkflow
     AWS_LOGSTREAM_ERROR("GetWorkflow", "Required field: Id, is not set");
     return GetWorkflowOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflow", "Required field: Id, must not be empty");
+    return GetWorkflowOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                                                    "INVALID_PARAMETER_VALUE",
+                                                                                    "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -447,6 +501,12 @@ GetWorkflowStepOutcome MigrationHubOrchestratorClient::GetWorkflowStep(const Get
     return GetWorkflowStepOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflowStep", "Required field: Id, must not be empty");
+    return GetWorkflowStepOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -464,6 +524,12 @@ GetWorkflowStepGroupOutcome MigrationHubOrchestratorClient::GetWorkflowStepGroup
     AWS_LOGSTREAM_ERROR("GetWorkflowStepGroup", "Required field: Id, is not set");
     return GetWorkflowStepGroupOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflowStepGroup", "Required field: Id, must not be empty");
+    return GetWorkflowStepGroupOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
   if (!request.WorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWorkflowStepGroup", "Required field: WorkflowId, is not set");
@@ -498,6 +564,12 @@ ListTagsForResourceOutcome MigrationHubOrchestratorClient::ListTagsForResource(c
     return ListTagsForResourceOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
+        MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -515,6 +587,12 @@ ListTemplateStepGroupsOutcome MigrationHubOrchestratorClient::ListTemplateStepGr
     AWS_LOGSTREAM_ERROR("ListTemplateStepGroups", "Required field: TemplateId, is not set");
     return ListTemplateStepGroupsOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateId]", false));
+  }
+  if (request.GetTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTemplateStepGroups", "Required field: TemplateId, must not be empty");
+    return ListTemplateStepGroupsOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
+        MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateId] must not be empty",
+        false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -583,10 +661,22 @@ ListWorkflowStepsOutcome MigrationHubOrchestratorClient::ListWorkflowSteps(const
     return ListWorkflowStepsOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WorkflowId]", false));
   }
+  if (request.GetWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkflowSteps", "Required field: WorkflowId, must not be empty");
+    return ListWorkflowStepsOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
+        MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkflowId] must not be empty",
+        false));
+  }
   if (!request.StepGroupIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListWorkflowSteps", "Required field: StepGroupId, is not set");
     return ListWorkflowStepsOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StepGroupId]", false));
+  }
+  if (request.GetStepGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkflowSteps", "Required field: StepGroupId, must not be empty");
+    return ListWorkflowStepsOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
+        MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [StepGroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -629,6 +719,12 @@ RetryWorkflowStepOutcome MigrationHubOrchestratorClient::RetryWorkflowStep(const
     return RetryWorkflowStepOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("RetryWorkflowStep", "Required field: Id, must not be empty");
+    return RetryWorkflowStepOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -646,6 +742,12 @@ StartWorkflowOutcome MigrationHubOrchestratorClient::StartWorkflow(const StartWo
     AWS_LOGSTREAM_ERROR("StartWorkflow", "Required field: Id, is not set");
     return StartWorkflowOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartWorkflow", "Required field: Id, must not be empty");
+    return StartWorkflowOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -665,6 +767,12 @@ StopWorkflowOutcome MigrationHubOrchestratorClient::StopWorkflow(const StopWorkf
     return StopWorkflowOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopWorkflow", "Required field: Id, must not be empty");
+    return StopWorkflowOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -683,6 +791,12 @@ TagResourceOutcome MigrationHubOrchestratorClient::TagResource(const TagResource
     return TagResourceOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
+        MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -699,6 +813,12 @@ UntagResourceOutcome MigrationHubOrchestratorClient::UntagResource(const UntagRe
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
+        MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -722,6 +842,12 @@ UpdateTemplateOutcome MigrationHubOrchestratorClient::UpdateTemplate(const Updat
     return UpdateTemplateOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTemplate", "Required field: Id, must not be empty");
+    return UpdateTemplateOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -739,6 +865,12 @@ UpdateWorkflowOutcome MigrationHubOrchestratorClient::UpdateWorkflow(const Updat
     return UpdateWorkflowOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkflow", "Required field: Id, must not be empty");
+    return UpdateWorkflowOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -755,6 +887,12 @@ UpdateWorkflowStepOutcome MigrationHubOrchestratorClient::UpdateWorkflowStep(con
     AWS_LOGSTREAM_ERROR("UpdateWorkflowStep", "Required field: Id, is not set");
     return UpdateWorkflowStepOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkflowStep", "Required field: Id, must not be empty");
+    return UpdateWorkflowStepOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -779,6 +917,12 @@ UpdateWorkflowStepGroupOutcome MigrationHubOrchestratorClient::UpdateWorkflowSte
     AWS_LOGSTREAM_ERROR("UpdateWorkflowStepGroup", "Required field: Id, is not set");
     return UpdateWorkflowStepGroupOutcome(Aws::Client::AWSError<MigrationHubOrchestratorErrors>(
         MigrationHubOrchestratorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkflowStepGroup", "Required field: Id, must not be empty");
+    return UpdateWorkflowStepGroupOutcome(
+        Aws::Client::AWSError<MigrationHubOrchestratorErrors>(MigrationHubOrchestratorErrors::INVALID_PARAMETER_VALUE,
+                                                              "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

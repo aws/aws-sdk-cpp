@@ -224,10 +224,20 @@ AcceptLinkOutcome RTBFabricClient::AcceptLink(const AcceptLinkRequest& request) 
     return AcceptLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("AcceptLink", "Required field: GatewayId, must not be empty");
+    return AcceptLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AcceptLink", "Required field: LinkId, is not set");
     return AcceptLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("AcceptLink", "Required field: LinkId, must not be empty");
+    return AcceptLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -249,6 +259,11 @@ AssociateCertificateOutcome RTBFabricClient::AssociateCertificate(const Associat
     return AssociateCertificateOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateCertificate", "Required field: GatewayId, must not be empty");
+    return AssociateCertificateOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -267,6 +282,11 @@ CreateInboundExternalLinkOutcome RTBFabricClient::CreateInboundExternalLink(cons
     AWS_LOGSTREAM_ERROR("CreateInboundExternalLink", "Required field: GatewayId, is not set");
     return CreateInboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [GatewayId]", false));
+  }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateInboundExternalLink", "Required field: GatewayId, must not be empty");
+    return CreateInboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -287,6 +307,11 @@ CreateLinkOutcome RTBFabricClient::CreateLink(const CreateLinkRequest& request) 
     return CreateLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLink", "Required field: GatewayId, must not be empty");
+    return CreateLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [GatewayId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -305,10 +330,20 @@ CreateLinkRoutingRuleOutcome RTBFabricClient::CreateLinkRoutingRule(const Create
     return CreateLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLinkRoutingRule", "Required field: GatewayId, must not be empty");
+    return CreateLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateLinkRoutingRule", "Required field: LinkId, is not set");
     return CreateLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLinkRoutingRule", "Required field: LinkId, must not be empty");
+    return CreateLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -330,6 +365,11 @@ CreateOutboundExternalLinkOutcome RTBFabricClient::CreateOutboundExternalLink(co
     AWS_LOGSTREAM_ERROR("CreateOutboundExternalLink", "Required field: GatewayId, is not set");
     return CreateOutboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [GatewayId]", false));
+  }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateOutboundExternalLink", "Required field: GatewayId, must not be empty");
+    return CreateOutboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -372,10 +412,20 @@ DeleteInboundExternalLinkOutcome RTBFabricClient::DeleteInboundExternalLink(cons
     return DeleteInboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInboundExternalLink", "Required field: GatewayId, must not be empty");
+    return DeleteInboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteInboundExternalLink", "Required field: LinkId, is not set");
     return DeleteInboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInboundExternalLink", "Required field: LinkId, must not be empty");
+    return DeleteInboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -397,10 +447,20 @@ DeleteLinkOutcome RTBFabricClient::DeleteLink(const DeleteLinkRequest& request) 
     return DeleteLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLink", "Required field: GatewayId, must not be empty");
+    return DeleteLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLink", "Required field: LinkId, is not set");
     return DeleteLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLink", "Required field: LinkId, must not be empty");
+    return DeleteLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -421,15 +481,30 @@ DeleteLinkRoutingRuleOutcome RTBFabricClient::DeleteLinkRoutingRule(const Delete
     return DeleteLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLinkRoutingRule", "Required field: GatewayId, must not be empty");
+    return DeleteLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLinkRoutingRule", "Required field: LinkId, is not set");
     return DeleteLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [LinkId]", false));
   }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLinkRoutingRule", "Required field: LinkId, must not be empty");
+    return DeleteLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LinkId] must not be empty", false));
+  }
   if (!request.RuleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLinkRoutingRule", "Required field: RuleId, is not set");
     return DeleteLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RuleId]", false));
+  }
+  if (request.GetRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLinkRoutingRule", "Required field: RuleId, must not be empty");
+    return DeleteLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -453,10 +528,20 @@ DeleteOutboundExternalLinkOutcome RTBFabricClient::DeleteOutboundExternalLink(co
     return DeleteOutboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOutboundExternalLink", "Required field: GatewayId, must not be empty");
+    return DeleteOutboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteOutboundExternalLink", "Required field: LinkId, is not set");
     return DeleteOutboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOutboundExternalLink", "Required field: LinkId, must not be empty");
+    return DeleteOutboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -478,6 +563,11 @@ DeleteRequesterGatewayOutcome RTBFabricClient::DeleteRequesterGateway(const Dele
     return DeleteRequesterGatewayOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRequesterGateway", "Required field: GatewayId, must not be empty");
+    return DeleteRequesterGatewayOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -496,6 +586,11 @@ DeleteResponderGatewayOutcome RTBFabricClient::DeleteResponderGateway(const Dele
     return DeleteResponderGatewayOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResponderGateway", "Required field: GatewayId, must not be empty");
+    return DeleteResponderGatewayOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -513,6 +608,11 @@ DisassociateCertificateOutcome RTBFabricClient::DisassociateCertificate(const Di
     AWS_LOGSTREAM_ERROR("DisassociateCertificate", "Required field: GatewayId, is not set");
     return DisassociateCertificateOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [GatewayId]", false));
+  }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateCertificate", "Required field: GatewayId, must not be empty");
+    return DisassociateCertificateOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
   }
   if (!request.AcmCertificateArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateCertificate", "Required field: AcmCertificateArn, is not set");
@@ -538,6 +638,11 @@ GetAvailableModuleOutcome RTBFabricClient::GetAvailableModule(const GetAvailable
     return GetAvailableModuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ModuleId]", false));
   }
+  if (request.GetModuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAvailableModule", "Required field: ModuleId, must not be empty");
+    return GetAvailableModuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModuleId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -556,10 +661,20 @@ GetAvailableModuleVersionOutcome RTBFabricClient::GetAvailableModuleVersion(cons
     return GetAvailableModuleVersionOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [ModuleId]", false));
   }
+  if (request.GetModuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAvailableModuleVersion", "Required field: ModuleId, must not be empty");
+    return GetAvailableModuleVersionOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModuleId] must not be empty", false));
+  }
   if (!request.VersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAvailableModuleVersion", "Required field: Version, is not set");
     return GetAvailableModuleVersionOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [Version]", false));
+  }
+  if (request.GetVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAvailableModuleVersion", "Required field: Version, must not be empty");
+    return GetAvailableModuleVersionOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Version] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -580,6 +695,11 @@ GetCertificateAssociationOutcome RTBFabricClient::GetCertificateAssociation(cons
     AWS_LOGSTREAM_ERROR("GetCertificateAssociation", "Required field: GatewayId, is not set");
     return GetCertificateAssociationOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [GatewayId]", false));
+  }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCertificateAssociation", "Required field: GatewayId, must not be empty");
+    return GetCertificateAssociationOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
   }
   if (!request.AcmCertificateArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCertificateAssociation", "Required field: AcmCertificateArn, is not set");
@@ -605,10 +725,20 @@ GetInboundExternalLinkOutcome RTBFabricClient::GetInboundExternalLink(const GetI
     return GetInboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetInboundExternalLink", "Required field: GatewayId, must not be empty");
+    return GetInboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetInboundExternalLink", "Required field: LinkId, is not set");
     return GetInboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetInboundExternalLink", "Required field: LinkId, must not be empty");
+    return GetInboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -630,10 +760,20 @@ GetLinkOutcome RTBFabricClient::GetLink(const GetLinkRequest& request) const {
     return GetLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLink", "Required field: GatewayId, must not be empty");
+    return GetLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetLink", "Required field: LinkId, is not set");
     return GetLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLink", "Required field: LinkId, must not be empty");
+    return GetLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -654,15 +794,30 @@ GetLinkRoutingRuleOutcome RTBFabricClient::GetLinkRoutingRule(const GetLinkRouti
     return GetLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLinkRoutingRule", "Required field: GatewayId, must not be empty");
+    return GetLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetLinkRoutingRule", "Required field: LinkId, is not set");
     return GetLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [LinkId]", false));
   }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLinkRoutingRule", "Required field: LinkId, must not be empty");
+    return GetLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LinkId] must not be empty", false));
+  }
   if (!request.RuleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetLinkRoutingRule", "Required field: RuleId, is not set");
     return GetLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [RuleId]", false));
+  }
+  if (request.GetRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLinkRoutingRule", "Required field: RuleId, must not be empty");
+    return GetLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -686,10 +841,20 @@ GetOutboundExternalLinkOutcome RTBFabricClient::GetOutboundExternalLink(const Ge
     return GetOutboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOutboundExternalLink", "Required field: GatewayId, must not be empty");
+    return GetOutboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetOutboundExternalLink", "Required field: LinkId, is not set");
     return GetOutboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOutboundExternalLink", "Required field: LinkId, must not be empty");
+    return GetOutboundExternalLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -711,6 +876,11 @@ GetRequesterGatewayOutcome RTBFabricClient::GetRequesterGateway(const GetRequest
     return GetRequesterGatewayOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRequesterGateway", "Required field: GatewayId, must not be empty");
+    return GetRequesterGatewayOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -728,6 +898,11 @@ GetResponderGatewayOutcome RTBFabricClient::GetResponderGateway(const GetRespond
     AWS_LOGSTREAM_ERROR("GetResponderGateway", "Required field: GatewayId, is not set");
     return GetResponderGatewayOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [GatewayId]", false));
+  }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResponderGateway", "Required field: GatewayId, must not be empty");
+    return GetResponderGatewayOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -747,10 +922,20 @@ GetUpdateOutcome RTBFabricClient::GetUpdate(const GetUpdateRequest& request) con
     return GetUpdateOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUpdate", "Required field: GatewayId, must not be empty");
+    return GetUpdateOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.UpdateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetUpdate", "Required field: UpdateId, is not set");
     return GetUpdateOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [UpdateId]", false));
+  }
+  if (request.GetUpdateId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUpdate", "Required field: UpdateId, must not be empty");
+    return GetUpdateOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [UpdateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -770,6 +955,11 @@ ListAvailableModuleVersionsOutcome RTBFabricClient::ListAvailableModuleVersions(
     AWS_LOGSTREAM_ERROR("ListAvailableModuleVersions", "Required field: ModuleId, is not set");
     return ListAvailableModuleVersionsOutcome(Aws::Client::AWSError<RTBFabricErrors>(
         RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ModuleId]", false));
+  }
+  if (request.GetModuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAvailableModuleVersions", "Required field: ModuleId, must not be empty");
+    return ListAvailableModuleVersionsOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModuleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -801,6 +991,11 @@ ListCertificateAssociationsOutcome RTBFabricClient::ListCertificateAssociations(
     return ListCertificateAssociationsOutcome(Aws::Client::AWSError<RTBFabricErrors>(
         RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCertificateAssociations", "Required field: GatewayId, must not be empty");
+    return ListCertificateAssociationsOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -820,10 +1015,20 @@ ListLinkRoutingRulesOutcome RTBFabricClient::ListLinkRoutingRules(const ListLink
     return ListLinkRoutingRulesOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLinkRoutingRules", "Required field: GatewayId, must not be empty");
+    return ListLinkRoutingRulesOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListLinkRoutingRules", "Required field: LinkId, is not set");
     return ListLinkRoutingRulesOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLinkRoutingRules", "Required field: LinkId, must not be empty");
+    return ListLinkRoutingRulesOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -845,6 +1050,11 @@ ListLinksOutcome RTBFabricClient::ListLinks(const ListLinksRequest& request) con
     AWS_LOGSTREAM_ERROR("ListLinks", "Required field: GatewayId, is not set");
     return ListLinksOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [GatewayId]", false));
+  }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLinks", "Required field: GatewayId, must not be empty");
+    return ListLinksOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [GatewayId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -886,6 +1096,11 @@ ListTagsForResourceOutcome RTBFabricClient::ListTagsForResource(const ListTagsFo
     return ListTagsForResourceOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -903,6 +1118,11 @@ ListUpdatesOutcome RTBFabricClient::ListUpdates(const ListUpdatesRequest& reques
     AWS_LOGSTREAM_ERROR("ListUpdates", "Required field: GatewayId, is not set");
     return ListUpdatesOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [GatewayId]", false));
+  }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUpdates", "Required field: GatewayId, must not be empty");
+    return ListUpdatesOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [GatewayId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -922,10 +1142,20 @@ PutLinkFlowsOutcome RTBFabricClient::PutLinkFlows(const PutLinkFlowsRequest& req
     return PutLinkFlowsOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutLinkFlows", "Required field: GatewayId, must not be empty");
+    return PutLinkFlowsOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutLinkFlows", "Required field: LinkId, is not set");
     return PutLinkFlowsOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutLinkFlows", "Required field: LinkId, must not be empty");
+    return PutLinkFlowsOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -947,10 +1177,20 @@ RejectLinkOutcome RTBFabricClient::RejectLink(const RejectLinkRequest& request) 
     return RejectLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectLink", "Required field: GatewayId, must not be empty");
+    return RejectLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RejectLink", "Required field: LinkId, is not set");
     return RejectLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectLink", "Required field: LinkId, must not be empty");
+    return RejectLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -972,6 +1212,11 @@ TagResourceOutcome RTBFabricClient::TagResource(const TagResourceRequest& reques
     return TagResourceOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -988,6 +1233,11 @@ UntagResourceOutcome RTBFabricClient::UntagResource(const UntagResourceRequest& 
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1011,10 +1261,20 @@ UpdateLinkOutcome RTBFabricClient::UpdateLink(const UpdateLinkRequest& request) 
     return UpdateLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLink", "Required field: GatewayId, must not be empty");
+    return UpdateLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateLink", "Required field: LinkId, is not set");
     return UpdateLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLink", "Required field: LinkId, must not be empty");
+    return UpdateLinkOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1035,10 +1295,20 @@ UpdateLinkModuleFlowOutcome RTBFabricClient::UpdateLinkModuleFlow(const UpdateLi
     return UpdateLinkModuleFlowOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLinkModuleFlow", "Required field: GatewayId, must not be empty");
+    return UpdateLinkModuleFlowOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateLinkModuleFlow", "Required field: LinkId, is not set");
     return UpdateLinkModuleFlowOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [LinkId]", false));
+  }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLinkModuleFlow", "Required field: LinkId, must not be empty");
+    return UpdateLinkModuleFlowOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1061,15 +1331,30 @@ UpdateLinkRoutingRuleOutcome RTBFabricClient::UpdateLinkRoutingRule(const Update
     return UpdateLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLinkRoutingRule", "Required field: GatewayId, must not be empty");
+    return UpdateLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
   if (!request.LinkIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateLinkRoutingRule", "Required field: LinkId, is not set");
     return UpdateLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [LinkId]", false));
   }
+  if (request.GetLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLinkRoutingRule", "Required field: LinkId, must not be empty");
+    return UpdateLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LinkId] must not be empty", false));
+  }
   if (!request.RuleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateLinkRoutingRule", "Required field: RuleId, is not set");
     return UpdateLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RuleId]", false));
+  }
+  if (request.GetRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLinkRoutingRule", "Required field: RuleId, must not be empty");
+    return UpdateLinkRoutingRuleOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1093,6 +1378,11 @@ UpdateRequesterGatewayOutcome RTBFabricClient::UpdateRequesterGateway(const Upda
     return UpdateRequesterGatewayOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [GatewayId]", false));
   }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRequesterGateway", "Required field: GatewayId, must not be empty");
+    return UpdateRequesterGatewayOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1111,6 +1401,11 @@ UpdateResponderGatewayOutcome RTBFabricClient::UpdateResponderGateway(const Upda
     AWS_LOGSTREAM_ERROR("UpdateResponderGateway", "Required field: GatewayId, is not set");
     return UpdateResponderGatewayOutcome(Aws::Client::AWSError<RTBFabricErrors>(RTBFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [GatewayId]", false));
+  }
+  if (request.GetGatewayId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateResponderGateway", "Required field: GatewayId, must not be empty");
+    return UpdateResponderGatewayOutcome(Aws::Client::AWSError<RTBFabricErrors>(
+        RTBFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

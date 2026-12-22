@@ -218,6 +218,11 @@ DeleteCampaignOutcome ConnectCampaignsClient::DeleteCampaign(const DeleteCampaig
     return DeleteCampaignOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(ConnectCampaignsErrors::MISSING_PARAMETER,
                                                                                "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCampaign", "Required field: Id, must not be empty");
+    return DeleteCampaignOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -235,6 +240,12 @@ DeleteConnectInstanceConfigOutcome ConnectCampaignsClient::DeleteConnectInstance
     AWS_LOGSTREAM_ERROR("DeleteConnectInstanceConfig", "Required field: ConnectInstanceId, is not set");
     return DeleteConnectInstanceConfigOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
         ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectInstanceId]", false));
+  }
+  if (request.GetConnectInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConnectInstanceConfig", "Required field: ConnectInstanceId, must not be empty");
+    return DeleteConnectInstanceConfigOutcome(
+        Aws::Client::AWSError<ConnectCampaignsErrors>(ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ConnectInstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -256,6 +267,12 @@ DeleteInstanceOnboardingJobOutcome ConnectCampaignsClient::DeleteInstanceOnboard
     return DeleteInstanceOnboardingJobOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
         ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectInstanceId]", false));
   }
+  if (request.GetConnectInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInstanceOnboardingJob", "Required field: ConnectInstanceId, must not be empty");
+    return DeleteInstanceOnboardingJobOutcome(
+        Aws::Client::AWSError<ConnectCampaignsErrors>(ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ConnectInstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -275,6 +292,11 @@ DescribeCampaignOutcome ConnectCampaignsClient::DescribeCampaign(const DescribeC
     return DescribeCampaignOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
         ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCampaign", "Required field: Id, must not be empty");
+    return DescribeCampaignOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -292,6 +314,11 @@ GetCampaignStateOutcome ConnectCampaignsClient::GetCampaignState(const GetCampai
     AWS_LOGSTREAM_ERROR("GetCampaignState", "Required field: Id, is not set");
     return GetCampaignStateOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
         ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCampaignState", "Required field: Id, must not be empty");
+    return GetCampaignStateOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -323,6 +350,12 @@ GetConnectInstanceConfigOutcome ConnectCampaignsClient::GetConnectInstanceConfig
     return GetConnectInstanceConfigOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
         ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectInstanceId]", false));
   }
+  if (request.GetConnectInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnectInstanceConfig", "Required field: ConnectInstanceId, must not be empty");
+    return GetConnectInstanceConfigOutcome(
+        Aws::Client::AWSError<ConnectCampaignsErrors>(ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ConnectInstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -342,6 +375,12 @@ GetInstanceOnboardingJobStatusOutcome ConnectCampaignsClient::GetInstanceOnboard
     AWS_LOGSTREAM_ERROR("GetInstanceOnboardingJobStatus", "Required field: ConnectInstanceId, is not set");
     return GetInstanceOnboardingJobStatusOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
         ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectInstanceId]", false));
+  }
+  if (request.GetConnectInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetInstanceOnboardingJobStatus", "Required field: ConnectInstanceId, must not be empty");
+    return GetInstanceOnboardingJobStatusOutcome(
+        Aws::Client::AWSError<ConnectCampaignsErrors>(ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ConnectInstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -372,6 +411,11 @@ ListTagsForResourceOutcome ConnectCampaignsClient::ListTagsForResource(const Lis
     return ListTagsForResourceOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
         ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: Arn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -390,6 +434,11 @@ PauseCampaignOutcome ConnectCampaignsClient::PauseCampaign(const PauseCampaignRe
     return PauseCampaignOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(ConnectCampaignsErrors::MISSING_PARAMETER,
                                                                               "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("PauseCampaign", "Required field: Id, must not be empty");
+    return PauseCampaignOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -407,6 +456,11 @@ PutDialRequestBatchOutcome ConnectCampaignsClient::PutDialRequestBatch(const Put
     AWS_LOGSTREAM_ERROR("PutDialRequestBatch", "Required field: Id, is not set");
     return PutDialRequestBatchOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
         ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutDialRequestBatch", "Required field: Id, must not be empty");
+    return PutDialRequestBatchOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -427,6 +481,11 @@ ResumeCampaignOutcome ConnectCampaignsClient::ResumeCampaign(const ResumeCampaig
     return ResumeCampaignOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(ConnectCampaignsErrors::MISSING_PARAMETER,
                                                                                "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ResumeCampaign", "Required field: Id, must not be empty");
+    return ResumeCampaignOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -444,6 +503,11 @@ StartCampaignOutcome ConnectCampaignsClient::StartCampaign(const StartCampaignRe
     AWS_LOGSTREAM_ERROR("StartCampaign", "Required field: Id, is not set");
     return StartCampaignOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(ConnectCampaignsErrors::MISSING_PARAMETER,
                                                                               "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartCampaign", "Required field: Id, must not be empty");
+    return StartCampaignOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -464,6 +528,12 @@ StartInstanceOnboardingJobOutcome ConnectCampaignsClient::StartInstanceOnboardin
     return StartInstanceOnboardingJobOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
         ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectInstanceId]", false));
   }
+  if (request.GetConnectInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartInstanceOnboardingJob", "Required field: ConnectInstanceId, must not be empty");
+    return StartInstanceOnboardingJobOutcome(
+        Aws::Client::AWSError<ConnectCampaignsErrors>(ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ConnectInstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -483,6 +553,11 @@ StopCampaignOutcome ConnectCampaignsClient::StopCampaign(const StopCampaignReque
     return StopCampaignOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopCampaign", "Required field: Id, must not be empty");
+    return StopCampaignOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -501,6 +576,11 @@ TagResourceOutcome ConnectCampaignsClient::TagResource(const TagResourceRequest&
     return TagResourceOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: Arn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -517,6 +597,11 @@ UntagResourceOutcome ConnectCampaignsClient::UntagResource(const UntagResourceRe
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Arn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(ConnectCampaignsErrors::MISSING_PARAMETER,
                                                                               "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Arn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -541,6 +626,11 @@ UpdateCampaignDialerConfigOutcome ConnectCampaignsClient::UpdateCampaignDialerCo
     return UpdateCampaignDialerConfigOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
         ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCampaignDialerConfig", "Required field: Id, must not be empty");
+    return UpdateCampaignDialerConfigOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -559,6 +649,11 @@ UpdateCampaignNameOutcome ConnectCampaignsClient::UpdateCampaignName(const Updat
     AWS_LOGSTREAM_ERROR("UpdateCampaignName", "Required field: Id, is not set");
     return UpdateCampaignNameOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
         ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCampaignName", "Required field: Id, must not be empty");
+    return UpdateCampaignNameOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -579,6 +674,11 @@ UpdateCampaignOutboundCallConfigOutcome ConnectCampaignsClient::UpdateCampaignOu
     AWS_LOGSTREAM_ERROR("UpdateCampaignOutboundCallConfig", "Required field: Id, is not set");
     return UpdateCampaignOutboundCallConfigOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
         ConnectCampaignsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCampaignOutboundCallConfig", "Required field: Id, must not be empty");
+    return UpdateCampaignOutboundCallConfigOutcome(Aws::Client::AWSError<ConnectCampaignsErrors>(
+        ConnectCampaignsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

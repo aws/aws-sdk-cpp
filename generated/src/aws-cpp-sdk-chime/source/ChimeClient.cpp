@@ -243,10 +243,20 @@ AssociatePhoneNumberWithUserOutcome ChimeClient::AssociatePhoneNumberWithUser(co
     return AssociatePhoneNumberWithUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociatePhoneNumberWithUser", "Required field: AccountId, must not be empty");
+    return AssociatePhoneNumberWithUserOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociatePhoneNumberWithUser", "Required field: UserId, is not set");
     return AssociatePhoneNumberWithUserOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociatePhoneNumberWithUser", "Required field: UserId, must not be empty");
+    return AssociatePhoneNumberWithUserOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -272,6 +282,11 @@ AssociateSigninDelegateGroupsWithAccountOutcome ChimeClient::AssociateSigninDele
     return AssociateSigninDelegateGroupsWithAccountOutcome(Aws::Client::AWSError<ChimeErrors>(
         ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateSigninDelegateGroupsWithAccount", "Required field: AccountId, must not be empty");
+    return AssociateSigninDelegateGroupsWithAccountOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -293,10 +308,20 @@ BatchCreateRoomMembershipOutcome ChimeClient::BatchCreateRoomMembership(const Ba
     return BatchCreateRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchCreateRoomMembership", "Required field: AccountId, must not be empty");
+    return BatchCreateRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.RoomIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchCreateRoomMembership", "Required field: RoomId, is not set");
     return BatchCreateRoomMembershipOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RoomId]", false));
+  }
+  if (request.GetRoomId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchCreateRoomMembership", "Required field: RoomId, must not be empty");
+    return BatchCreateRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RoomId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -336,6 +361,11 @@ BatchSuspendUserOutcome ChimeClient::BatchSuspendUser(const BatchSuspendUserRequ
     return BatchSuspendUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchSuspendUser", "Required field: AccountId, must not be empty");
+    return BatchSuspendUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -357,6 +387,11 @@ BatchUnsuspendUserOutcome ChimeClient::BatchUnsuspendUser(const BatchUnsuspendUs
     AWS_LOGSTREAM_ERROR("BatchUnsuspendUser", "Required field: AccountId, is not set");
     return BatchUnsuspendUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchUnsuspendUser", "Required field: AccountId, must not be empty");
+    return BatchUnsuspendUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -394,6 +429,11 @@ BatchUpdateUserOutcome ChimeClient::BatchUpdateUser(const BatchUpdateUserRequest
     return BatchUpdateUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchUpdateUser", "Required field: AccountId, must not be empty");
+    return BatchUpdateUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -423,6 +463,11 @@ CreateBotOutcome ChimeClient::CreateBot(const CreateBotRequest& request) const {
     return CreateBotOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBot", "Required field: AccountId, must not be empty");
+    return CreateBotOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -440,6 +485,11 @@ CreateMeetingDialOutOutcome ChimeClient::CreateMeetingDialOut(const CreateMeetin
     AWS_LOGSTREAM_ERROR("CreateMeetingDialOut", "Required field: MeetingId, is not set");
     return CreateMeetingDialOutOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MeetingId]", false));
+  }
+  if (request.GetMeetingId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMeetingDialOut", "Required field: MeetingId, must not be empty");
+    return CreateMeetingDialOutOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [MeetingId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -471,6 +521,11 @@ CreateRoomOutcome ChimeClient::CreateRoom(const CreateRoomRequest& request) cons
     return CreateRoomOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRoom", "Required field: AccountId, must not be empty");
+    return CreateRoomOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -489,10 +544,20 @@ CreateRoomMembershipOutcome ChimeClient::CreateRoomMembership(const CreateRoomMe
     return CreateRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRoomMembership", "Required field: AccountId, must not be empty");
+    return CreateRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [AccountId] must not be empty", false));
+  }
   if (!request.RoomIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateRoomMembership", "Required field: RoomId, is not set");
     return CreateRoomMembershipOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RoomId]", false));
+  }
+  if (request.GetRoomId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRoomMembership", "Required field: RoomId, must not be empty");
+    return CreateRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [RoomId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -515,6 +580,11 @@ CreateUserOutcome ChimeClient::CreateUser(const CreateUserRequest& request) cons
     return CreateUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateUser", "Required field: AccountId, must not be empty");
+    return CreateUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -536,6 +606,11 @@ DeleteAccountOutcome ChimeClient::DeleteAccount(const DeleteAccountRequest& requ
     return DeleteAccountOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccount", "Required field: AccountId, must not be empty");
+    return DeleteAccountOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -553,10 +628,20 @@ DeleteEventsConfigurationOutcome ChimeClient::DeleteEventsConfiguration(const De
     return DeleteEventsConfigurationOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEventsConfiguration", "Required field: AccountId, must not be empty");
+    return DeleteEventsConfigurationOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteEventsConfiguration", "Required field: BotId, is not set");
     return DeleteEventsConfigurationOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEventsConfiguration", "Required field: BotId, must not be empty");
+    return DeleteEventsConfigurationOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -579,6 +664,11 @@ DeletePhoneNumberOutcome ChimeClient::DeletePhoneNumber(const DeletePhoneNumberR
     return DeletePhoneNumberOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [PhoneNumberId]", false));
   }
+  if (request.GetPhoneNumberId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePhoneNumber", "Required field: PhoneNumberId, must not be empty");
+    return DeletePhoneNumberOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [PhoneNumberId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -597,10 +687,20 @@ DeleteRoomOutcome ChimeClient::DeleteRoom(const DeleteRoomRequest& request) cons
     return DeleteRoomOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoom", "Required field: AccountId, must not be empty");
+    return DeleteRoomOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [AccountId] must not be empty", false));
+  }
   if (!request.RoomIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRoom", "Required field: RoomId, is not set");
     return DeleteRoomOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RoomId]", false));
+  }
+  if (request.GetRoomId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoom", "Required field: RoomId, must not be empty");
+    return DeleteRoomOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [RoomId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -621,15 +721,30 @@ DeleteRoomMembershipOutcome ChimeClient::DeleteRoomMembership(const DeleteRoomMe
     return DeleteRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoomMembership", "Required field: AccountId, must not be empty");
+    return DeleteRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [AccountId] must not be empty", false));
+  }
   if (!request.RoomIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRoomMembership", "Required field: RoomId, is not set");
     return DeleteRoomMembershipOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RoomId]", false));
   }
+  if (request.GetRoomId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoomMembership", "Required field: RoomId, must not be empty");
+    return DeleteRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [RoomId] must not be empty", false));
+  }
   if (!request.MemberIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRoomMembership", "Required field: MemberId, is not set");
     return DeleteRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MemberId]", false));
+  }
+  if (request.GetMemberId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoomMembership", "Required field: MemberId, must not be empty");
+    return DeleteRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [MemberId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -654,10 +769,20 @@ DisassociatePhoneNumberFromUserOutcome ChimeClient::DisassociatePhoneNumberFromU
     return DisassociatePhoneNumberFromUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociatePhoneNumberFromUser", "Required field: AccountId, must not be empty");
+    return DisassociatePhoneNumberFromUserOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociatePhoneNumberFromUser", "Required field: UserId, is not set");
     return DisassociatePhoneNumberFromUserOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociatePhoneNumberFromUser", "Required field: UserId, must not be empty");
+    return DisassociatePhoneNumberFromUserOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -683,6 +808,11 @@ DisassociateSigninDelegateGroupsFromAccountOutcome ChimeClient::DisassociateSign
     return DisassociateSigninDelegateGroupsFromAccountOutcome(Aws::Client::AWSError<ChimeErrors>(
         ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateSigninDelegateGroupsFromAccount", "Required field: AccountId, must not be empty");
+    return DisassociateSigninDelegateGroupsFromAccountOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -704,6 +834,11 @@ GetAccountOutcome ChimeClient::GetAccount(const GetAccountRequest& request) cons
     return GetAccountOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAccount", "Required field: AccountId, must not be empty");
+    return GetAccountOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -720,6 +855,11 @@ GetAccountSettingsOutcome ChimeClient::GetAccountSettings(const GetAccountSettin
     AWS_LOGSTREAM_ERROR("GetAccountSettings", "Required field: AccountId, is not set");
     return GetAccountSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAccountSettings", "Required field: AccountId, must not be empty");
+    return GetAccountSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -740,10 +880,20 @@ GetBotOutcome ChimeClient::GetBot(const GetBotRequest& request) const {
     return GetBotOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                             "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBot", "Required field: AccountId, must not be empty");
+    return GetBotOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                            "Required field [AccountId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBot", "Required field: BotId, is not set");
     return GetBotOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBot", "Required field: BotId, must not be empty");
+    return GetBotOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                            "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -764,10 +914,20 @@ GetEventsConfigurationOutcome ChimeClient::GetEventsConfiguration(const GetEvent
     return GetEventsConfigurationOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEventsConfiguration", "Required field: AccountId, must not be empty");
+    return GetEventsConfigurationOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [AccountId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEventsConfiguration", "Required field: BotId, is not set");
     return GetEventsConfigurationOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEventsConfiguration", "Required field: BotId, must not be empty");
+    return GetEventsConfigurationOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -801,6 +961,11 @@ GetPhoneNumberOutcome ChimeClient::GetPhoneNumber(const GetPhoneNumberRequest& r
     return GetPhoneNumberOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [PhoneNumberId]", false));
   }
+  if (request.GetPhoneNumberId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPhoneNumber", "Required field: PhoneNumberId, must not be empty");
+    return GetPhoneNumberOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [PhoneNumberId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -817,6 +982,11 @@ GetPhoneNumberOrderOutcome ChimeClient::GetPhoneNumberOrder(const GetPhoneNumber
     AWS_LOGSTREAM_ERROR("GetPhoneNumberOrder", "Required field: PhoneNumberOrderId, is not set");
     return GetPhoneNumberOrderOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [PhoneNumberOrderId]", false));
+  }
+  if (request.GetPhoneNumberOrderId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPhoneNumberOrder", "Required field: PhoneNumberOrderId, must not be empty");
+    return GetPhoneNumberOrderOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [PhoneNumberOrderId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -847,6 +1017,11 @@ GetRetentionSettingsOutcome ChimeClient::GetRetentionSettings(const GetRetention
     return GetRetentionSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRetentionSettings", "Required field: AccountId, must not be empty");
+    return GetRetentionSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -866,10 +1041,20 @@ GetRoomOutcome ChimeClient::GetRoom(const GetRoomRequest& request) const {
     return GetRoomOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                              "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRoom", "Required field: AccountId, must not be empty");
+    return GetRoomOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [AccountId] must not be empty", false));
+  }
   if (!request.RoomIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRoom", "Required field: RoomId, is not set");
     return GetRoomOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RoomId]", false));
+  }
+  if (request.GetRoomId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRoom", "Required field: RoomId, must not be empty");
+    return GetRoomOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [RoomId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -890,10 +1075,20 @@ GetUserOutcome ChimeClient::GetUser(const GetUserRequest& request) const {
     return GetUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                              "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUser", "Required field: AccountId, must not be empty");
+    return GetUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [AccountId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetUser", "Required field: UserId, is not set");
     return GetUserOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUser", "Required field: UserId, must not be empty");
+    return GetUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -914,10 +1109,20 @@ GetUserSettingsOutcome ChimeClient::GetUserSettings(const GetUserSettingsRequest
     return GetUserSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUserSettings", "Required field: AccountId, must not be empty");
+    return GetUserSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AccountId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetUserSettings", "Required field: UserId, is not set");
     return GetUserSettingsOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUserSettings", "Required field: UserId, must not be empty");
+    return GetUserSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -939,6 +1144,11 @@ InviteUsersOutcome ChimeClient::InviteUsers(const InviteUsersRequest& request) c
     AWS_LOGSTREAM_ERROR("InviteUsers", "Required field: AccountId, is not set");
     return InviteUsersOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("InviteUsers", "Required field: AccountId, must not be empty");
+    return InviteUsersOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -970,6 +1180,11 @@ ListBotsOutcome ChimeClient::ListBots(const ListBotsRequest& request) const {
     AWS_LOGSTREAM_ERROR("ListBots", "Required field: AccountId, is not set");
     return ListBotsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                               "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBots", "Required field: AccountId, must not be empty");
+    return ListBotsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1011,10 +1226,20 @@ ListRoomMembershipsOutcome ChimeClient::ListRoomMemberships(const ListRoomMember
     return ListRoomMembershipsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRoomMemberships", "Required field: AccountId, must not be empty");
+    return ListRoomMembershipsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [AccountId] must not be empty", false));
+  }
   if (!request.RoomIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRoomMemberships", "Required field: RoomId, is not set");
     return ListRoomMembershipsOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RoomId]", false));
+  }
+  if (request.GetRoomId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRoomMemberships", "Required field: RoomId, must not be empty");
+    return ListRoomMembershipsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [RoomId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1036,6 +1261,11 @@ ListRoomsOutcome ChimeClient::ListRooms(const ListRoomsRequest& request) const {
     AWS_LOGSTREAM_ERROR("ListRooms", "Required field: AccountId, is not set");
     return ListRoomsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRooms", "Required field: AccountId, must not be empty");
+    return ListRoomsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1073,6 +1303,11 @@ ListUsersOutcome ChimeClient::ListUsers(const ListUsersRequest& request) const {
     return ListUsersOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUsers", "Required field: AccountId, must not be empty");
+    return ListUsersOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1091,10 +1326,20 @@ LogoutUserOutcome ChimeClient::LogoutUser(const LogoutUserRequest& request) cons
     return LogoutUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("LogoutUser", "Required field: AccountId, must not be empty");
+    return LogoutUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [AccountId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("LogoutUser", "Required field: UserId, is not set");
     return LogoutUserOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("LogoutUser", "Required field: UserId, must not be empty");
+    return LogoutUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1118,10 +1363,20 @@ PutEventsConfigurationOutcome ChimeClient::PutEventsConfiguration(const PutEvent
     return PutEventsConfigurationOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutEventsConfiguration", "Required field: AccountId, must not be empty");
+    return PutEventsConfigurationOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [AccountId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutEventsConfiguration", "Required field: BotId, is not set");
     return PutEventsConfigurationOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutEventsConfiguration", "Required field: BotId, must not be empty");
+    return PutEventsConfigurationOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1144,6 +1399,11 @@ PutRetentionSettingsOutcome ChimeClient::PutRetentionSettings(const PutRetention
     return PutRetentionSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutRetentionSettings", "Required field: AccountId, must not be empty");
+    return PutRetentionSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1163,15 +1423,30 @@ RedactConversationMessageOutcome ChimeClient::RedactConversationMessage(const Re
     return RedactConversationMessageOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("RedactConversationMessage", "Required field: AccountId, must not be empty");
+    return RedactConversationMessageOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.ConversationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RedactConversationMessage", "Required field: ConversationId, is not set");
     return RedactConversationMessageOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ConversationId]", false));
   }
+  if (request.GetConversationId().empty()) {
+    AWS_LOGSTREAM_ERROR("RedactConversationMessage", "Required field: ConversationId, must not be empty");
+    return RedactConversationMessageOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConversationId] must not be empty", false));
+  }
   if (!request.MessageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RedactConversationMessage", "Required field: MessageId, is not set");
     return RedactConversationMessageOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MessageId]", false));
+  }
+  if (request.GetMessageId().empty()) {
+    AWS_LOGSTREAM_ERROR("RedactConversationMessage", "Required field: MessageId, must not be empty");
+    return RedactConversationMessageOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MessageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1198,15 +1473,30 @@ RedactRoomMessageOutcome ChimeClient::RedactRoomMessage(const RedactRoomMessageR
     return RedactRoomMessageOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("RedactRoomMessage", "Required field: AccountId, must not be empty");
+    return RedactRoomMessageOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AccountId] must not be empty", false));
+  }
   if (!request.RoomIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RedactRoomMessage", "Required field: RoomId, is not set");
     return RedactRoomMessageOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RoomId]", false));
   }
+  if (request.GetRoomId().empty()) {
+    AWS_LOGSTREAM_ERROR("RedactRoomMessage", "Required field: RoomId, must not be empty");
+    return RedactRoomMessageOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [RoomId] must not be empty", false));
+  }
   if (!request.MessageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RedactRoomMessage", "Required field: MessageId, is not set");
     return RedactRoomMessageOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [MessageId]", false));
+  }
+  if (request.GetMessageId().empty()) {
+    AWS_LOGSTREAM_ERROR("RedactRoomMessage", "Required field: MessageId, must not be empty");
+    return RedactRoomMessageOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [MessageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1233,10 +1523,20 @@ RegenerateSecurityTokenOutcome ChimeClient::RegenerateSecurityToken(const Regene
     return RegenerateSecurityTokenOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegenerateSecurityToken", "Required field: AccountId, must not be empty");
+    return RegenerateSecurityTokenOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RegenerateSecurityToken", "Required field: BotId, is not set");
     return RegenerateSecurityTokenOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegenerateSecurityToken", "Required field: BotId, must not be empty");
+    return RegenerateSecurityTokenOutcome(Aws::Client::AWSError<ChimeErrors>(
+        ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1261,10 +1561,20 @@ ResetPersonalPINOutcome ChimeClient::ResetPersonalPIN(const ResetPersonalPINRequ
     return ResetPersonalPINOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("ResetPersonalPIN", "Required field: AccountId, must not be empty");
+    return ResetPersonalPINOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AccountId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ResetPersonalPIN", "Required field: UserId, is not set");
     return ResetPersonalPINOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("ResetPersonalPIN", "Required field: UserId, must not be empty");
+    return ResetPersonalPINOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1288,6 +1598,11 @@ RestorePhoneNumberOutcome ChimeClient::RestorePhoneNumber(const RestorePhoneNumb
     AWS_LOGSTREAM_ERROR("RestorePhoneNumber", "Required field: PhoneNumberId, is not set");
     return RestorePhoneNumberOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [PhoneNumberId]", false));
+  }
+  if (request.GetPhoneNumberId().empty()) {
+    AWS_LOGSTREAM_ERROR("RestorePhoneNumber", "Required field: PhoneNumberId, must not be empty");
+    return RestorePhoneNumberOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [PhoneNumberId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1324,6 +1639,11 @@ UpdateAccountOutcome ChimeClient::UpdateAccount(const UpdateAccountRequest& requ
     return UpdateAccountOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAccount", "Required field: AccountId, must not be empty");
+    return UpdateAccountOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [AccountId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1340,6 +1660,11 @@ UpdateAccountSettingsOutcome ChimeClient::UpdateAccountSettings(const UpdateAcco
     AWS_LOGSTREAM_ERROR("UpdateAccountSettings", "Required field: AccountId, is not set");
     return UpdateAccountSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAccountSettings", "Required field: AccountId, must not be empty");
+    return UpdateAccountSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1360,10 +1685,20 @@ UpdateBotOutcome ChimeClient::UpdateBot(const UpdateBotRequest& request) const {
     return UpdateBotOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBot", "Required field: AccountId, must not be empty");
+    return UpdateBotOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [AccountId] must not be empty", false));
+  }
   if (!request.BotIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBot", "Required field: BotId, is not set");
     return UpdateBotOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BotId]", false));
+  }
+  if (request.GetBotId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBot", "Required field: BotId, must not be empty");
+    return UpdateBotOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [BotId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1395,6 +1730,11 @@ UpdatePhoneNumberOutcome ChimeClient::UpdatePhoneNumber(const UpdatePhoneNumberR
     return UpdatePhoneNumberOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [PhoneNumberId]", false));
   }
+  if (request.GetPhoneNumberId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePhoneNumber", "Required field: PhoneNumberId, must not be empty");
+    return UpdatePhoneNumberOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [PhoneNumberId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1424,10 +1764,20 @@ UpdateRoomOutcome ChimeClient::UpdateRoom(const UpdateRoomRequest& request) cons
     return UpdateRoomOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRoom", "Required field: AccountId, must not be empty");
+    return UpdateRoomOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [AccountId] must not be empty", false));
+  }
   if (!request.RoomIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRoom", "Required field: RoomId, is not set");
     return UpdateRoomOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RoomId]", false));
+  }
+  if (request.GetRoomId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRoom", "Required field: RoomId, must not be empty");
+    return UpdateRoomOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [RoomId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1448,15 +1798,30 @@ UpdateRoomMembershipOutcome ChimeClient::UpdateRoomMembership(const UpdateRoomMe
     return UpdateRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRoomMembership", "Required field: AccountId, must not be empty");
+    return UpdateRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [AccountId] must not be empty", false));
+  }
   if (!request.RoomIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRoomMembership", "Required field: RoomId, is not set");
     return UpdateRoomMembershipOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RoomId]", false));
   }
+  if (request.GetRoomId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRoomMembership", "Required field: RoomId, must not be empty");
+    return UpdateRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [RoomId] must not be empty", false));
+  }
   if (!request.MemberIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRoomMembership", "Required field: MemberId, is not set");
     return UpdateRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MemberId]", false));
+  }
+  if (request.GetMemberId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRoomMembership", "Required field: MemberId, must not be empty");
+    return UpdateRoomMembershipOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [MemberId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1480,10 +1845,20 @@ UpdateUserOutcome ChimeClient::UpdateUser(const UpdateUserRequest& request) cons
     return UpdateUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUser", "Required field: AccountId, must not be empty");
+    return UpdateUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [AccountId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateUser", "Required field: UserId, is not set");
     return UpdateUserOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUser", "Required field: UserId, must not be empty");
+    return UpdateUserOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1504,10 +1879,20 @@ UpdateUserSettingsOutcome ChimeClient::UpdateUserSettings(const UpdateUserSettin
     return UpdateUserSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUserSettings", "Required field: AccountId, must not be empty");
+    return UpdateUserSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [AccountId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateUserSettings", "Required field: UserId, is not set");
     return UpdateUserSettingsOutcome(
         Aws::Client::AWSError<ChimeErrors>(ChimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUserSettings", "Required field: UserId, must not be empty");
+    return UpdateUserSettingsOutcome(Aws::Client::AWSError<ChimeErrors>(ChimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -211,6 +211,12 @@ CreateProfileEntryOutcome CloudExtensionsClient::CreateProfileEntry(const Create
     return CreateProfileEntryOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
         CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileIdentifier]", false));
   }
+  if (request.GetProfileIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProfileEntry", "Required field: ProfileIdentifier, must not be empty");
+    return CreateProfileEntryOutcome(
+        Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ProfileIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -230,6 +236,11 @@ DeleteProfileOutcome CloudExtensionsClient::DeleteProfile(const DeleteProfileReq
     return DeleteProfileOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfile", "Required field: Identifier, must not be empty");
+    return DeleteProfileOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
+        CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -247,10 +258,21 @@ DeleteProfileEntryOutcome CloudExtensionsClient::DeleteProfileEntry(const Delete
     return DeleteProfileEntryOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
         CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfileEntry", "Required field: Identifier, must not be empty");
+    return DeleteProfileEntryOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
+        CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
   if (!request.ProfileIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProfileEntry", "Required field: ProfileIdentifier, is not set");
     return DeleteProfileEntryOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
         CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileIdentifier]", false));
+  }
+  if (request.GetProfileIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfileEntry", "Required field: ProfileIdentifier, must not be empty");
+    return DeleteProfileEntryOutcome(
+        Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ProfileIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -272,6 +294,11 @@ GetExtensionOutcome CloudExtensionsClient::GetExtension(const GetExtensionReques
     return GetExtensionOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExtension", "Required field: Identifier, must not be empty");
+    return GetExtensionOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
+        CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -288,6 +315,11 @@ GetProfileOutcome CloudExtensionsClient::GetProfile(const GetProfileRequest& req
     AWS_LOGSTREAM_ERROR("GetProfile", "Required field: Identifier, is not set");
     return GetProfileOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfile", "Required field: Identifier, must not be empty");
+    return GetProfileOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
+        CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -306,10 +338,21 @@ GetProfileEntryOutcome CloudExtensionsClient::GetProfileEntry(const GetProfileEn
     return GetProfileEntryOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
         CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfileEntry", "Required field: Identifier, must not be empty");
+    return GetProfileEntryOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
+        CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
   if (!request.ProfileIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProfileEntry", "Required field: ProfileIdentifier, is not set");
     return GetProfileEntryOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
         CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileIdentifier]", false));
+  }
+  if (request.GetProfileIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfileEntry", "Required field: ProfileIdentifier, must not be empty");
+    return GetProfileEntryOutcome(
+        Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ProfileIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -330,6 +373,11 @@ ListExtensionVersionsOutcome CloudExtensionsClient::ListExtensionVersions(const 
     AWS_LOGSTREAM_ERROR("ListExtensionVersions", "Required field: Identifier, is not set");
     return ListExtensionVersionsOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
         CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListExtensionVersions", "Required field: Identifier, must not be empty");
+    return ListExtensionVersionsOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
+        CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -360,6 +408,12 @@ ListProfileEntriesOutcome CloudExtensionsClient::ListProfileEntries(const ListPr
     return ListProfileEntriesOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
         CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileIdentifier]", false));
   }
+  if (request.GetProfileIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProfileEntries", "Required field: ProfileIdentifier, must not be empty");
+    return ListProfileEntriesOutcome(
+        Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ProfileIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -389,6 +443,12 @@ ListTagsForResourceOutcome CloudExtensionsClient::ListTagsForResource(const List
     return ListTagsForResourceOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
         CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -407,6 +467,12 @@ TagResourceOutcome CloudExtensionsClient::TagResource(const TagResourceRequest& 
     return TagResourceOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -423,6 +489,12 @@ UntagResourceOutcome CloudExtensionsClient::UntagResource(const UntagResourceReq
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -446,6 +518,11 @@ UpdateProfileOutcome CloudExtensionsClient::UpdateProfile(const UpdateProfileReq
     return UpdateProfileOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProfile", "Required field: Identifier, must not be empty");
+    return UpdateProfileOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
+        CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -463,10 +540,21 @@ UpdateProfileEntryOutcome CloudExtensionsClient::UpdateProfileEntry(const Update
     return UpdateProfileEntryOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
         CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProfileEntry", "Required field: Identifier, must not be empty");
+    return UpdateProfileEntryOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
+        CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
   if (!request.ProfileIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateProfileEntry", "Required field: ProfileIdentifier, is not set");
     return UpdateProfileEntryOutcome(Aws::Client::AWSError<CloudExtensionsErrors>(
         CloudExtensionsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileIdentifier]", false));
+  }
+  if (request.GetProfileIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProfileEntry", "Required field: ProfileIdentifier, must not be empty");
+    return UpdateProfileEntryOutcome(
+        Aws::Client::AWSError<CloudExtensionsErrors>(CloudExtensionsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ProfileIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -220,6 +220,12 @@ DeleteChallengeOutcome PcaConnectorScepClient::DeleteChallenge(const DeleteChall
     return DeleteChallengeOutcome(Aws::Client::AWSError<PcaConnectorScepErrors>(
         PcaConnectorScepErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChallengeArn]", false));
   }
+  if (request.GetChallengeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChallenge", "Required field: ChallengeArn, must not be empty");
+    return DeleteChallengeOutcome(Aws::Client::AWSError<PcaConnectorScepErrors>(PcaConnectorScepErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [ChallengeArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -237,6 +243,12 @@ DeleteConnectorOutcome PcaConnectorScepClient::DeleteConnector(const DeleteConne
     AWS_LOGSTREAM_ERROR("DeleteConnector", "Required field: ConnectorArn, is not set");
     return DeleteConnectorOutcome(Aws::Client::AWSError<PcaConnectorScepErrors>(
         PcaConnectorScepErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectorArn]", false));
+  }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConnector", "Required field: ConnectorArn, must not be empty");
+    return DeleteConnectorOutcome(Aws::Client::AWSError<PcaConnectorScepErrors>(PcaConnectorScepErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [ConnectorArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -256,6 +268,12 @@ GetChallengeMetadataOutcome PcaConnectorScepClient::GetChallengeMetadata(const G
     return GetChallengeMetadataOutcome(Aws::Client::AWSError<PcaConnectorScepErrors>(
         PcaConnectorScepErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChallengeArn]", false));
   }
+  if (request.GetChallengeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChallengeMetadata", "Required field: ChallengeArn, must not be empty");
+    return GetChallengeMetadataOutcome(
+        Aws::Client::AWSError<PcaConnectorScepErrors>(PcaConnectorScepErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ChallengeArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -274,6 +292,12 @@ GetChallengePasswordOutcome PcaConnectorScepClient::GetChallengePassword(const G
     return GetChallengePasswordOutcome(Aws::Client::AWSError<PcaConnectorScepErrors>(
         PcaConnectorScepErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChallengeArn]", false));
   }
+  if (request.GetChallengeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChallengePassword", "Required field: ChallengeArn, must not be empty");
+    return GetChallengePasswordOutcome(
+        Aws::Client::AWSError<PcaConnectorScepErrors>(PcaConnectorScepErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ChallengeArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -291,6 +315,12 @@ GetConnectorOutcome PcaConnectorScepClient::GetConnector(const GetConnectorReque
     AWS_LOGSTREAM_ERROR("GetConnector", "Required field: ConnectorArn, is not set");
     return GetConnectorOutcome(Aws::Client::AWSError<PcaConnectorScepErrors>(PcaConnectorScepErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ConnectorArn]", false));
+  }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnector", "Required field: ConnectorArn, must not be empty");
+    return GetConnectorOutcome(Aws::Client::AWSError<PcaConnectorScepErrors>(PcaConnectorScepErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ConnectorArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -336,6 +366,12 @@ ListTagsForResourceOutcome PcaConnectorScepClient::ListTagsForResource(const Lis
     return ListTagsForResourceOutcome(Aws::Client::AWSError<PcaConnectorScepErrors>(
         PcaConnectorScepErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<PcaConnectorScepErrors>(PcaConnectorScepErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -354,6 +390,12 @@ TagResourceOutcome PcaConnectorScepClient::TagResource(const TagResourceRequest&
     return TagResourceOutcome(Aws::Client::AWSError<PcaConnectorScepErrors>(PcaConnectorScepErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<PcaConnectorScepErrors>(PcaConnectorScepErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -370,6 +412,12 @@ UntagResourceOutcome PcaConnectorScepClient::UntagResource(const UntagResourceRe
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<PcaConnectorScepErrors>(
         PcaConnectorScepErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<PcaConnectorScepErrors>(PcaConnectorScepErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");

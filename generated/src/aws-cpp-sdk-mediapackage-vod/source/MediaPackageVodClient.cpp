@@ -202,6 +202,11 @@ ConfigureLogsOutcome MediaPackageVodClient::ConfigureLogs(const ConfigureLogsReq
     return ConfigureLogsOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(MediaPackageVodErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ConfigureLogs", "Required field: Id, must not be empty");
+    return ConfigureLogsOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
+        MediaPackageVodErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -253,6 +258,11 @@ DeleteAssetOutcome MediaPackageVodClient::DeleteAsset(const DeleteAssetRequest& 
     return DeleteAssetOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(MediaPackageVodErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAsset", "Required field: Id, must not be empty");
+    return DeleteAssetOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
+        MediaPackageVodErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -270,6 +280,11 @@ DeletePackagingConfigurationOutcome MediaPackageVodClient::DeletePackagingConfig
     AWS_LOGSTREAM_ERROR("DeletePackagingConfiguration", "Required field: Id, is not set");
     return DeletePackagingConfigurationOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
         MediaPackageVodErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePackagingConfiguration", "Required field: Id, must not be empty");
+    return DeletePackagingConfigurationOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
+        MediaPackageVodErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -289,6 +304,11 @@ DeletePackagingGroupOutcome MediaPackageVodClient::DeletePackagingGroup(const De
     return DeletePackagingGroupOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
         MediaPackageVodErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePackagingGroup", "Required field: Id, must not be empty");
+    return DeletePackagingGroupOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
+        MediaPackageVodErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -306,6 +326,11 @@ DescribeAssetOutcome MediaPackageVodClient::DescribeAsset(const DescribeAssetReq
     AWS_LOGSTREAM_ERROR("DescribeAsset", "Required field: Id, is not set");
     return DescribeAssetOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(MediaPackageVodErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAsset", "Required field: Id, must not be empty");
+    return DescribeAssetOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
+        MediaPackageVodErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -325,6 +350,11 @@ DescribePackagingConfigurationOutcome MediaPackageVodClient::DescribePackagingCo
     return DescribePackagingConfigurationOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
         MediaPackageVodErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePackagingConfiguration", "Required field: Id, must not be empty");
+    return DescribePackagingConfigurationOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
+        MediaPackageVodErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -342,6 +372,11 @@ DescribePackagingGroupOutcome MediaPackageVodClient::DescribePackagingGroup(cons
     AWS_LOGSTREAM_ERROR("DescribePackagingGroup", "Required field: Id, is not set");
     return DescribePackagingGroupOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
         MediaPackageVodErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePackagingGroup", "Required field: Id, must not be empty");
+    return DescribePackagingGroupOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
+        MediaPackageVodErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -394,6 +429,12 @@ ListTagsForResourceOutcome MediaPackageVodClient::ListTagsForResource(const List
     return ListTagsForResourceOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
         MediaPackageVodErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<MediaPackageVodErrors>(MediaPackageVodErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -412,6 +453,12 @@ TagResourceOutcome MediaPackageVodClient::TagResource(const TagResourceRequest& 
     return TagResourceOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(MediaPackageVodErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(MediaPackageVodErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -428,6 +475,12 @@ UntagResourceOutcome MediaPackageVodClient::UntagResource(const UntagResourceReq
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(MediaPackageVodErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(MediaPackageVodErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -450,6 +503,11 @@ UpdatePackagingGroupOutcome MediaPackageVodClient::UpdatePackagingGroup(const Up
     AWS_LOGSTREAM_ERROR("UpdatePackagingGroup", "Required field: Id, is not set");
     return UpdatePackagingGroupOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
         MediaPackageVodErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePackagingGroup", "Required field: Id, must not be empty");
+    return UpdatePackagingGroupOutcome(Aws::Client::AWSError<MediaPackageVodErrors>(
+        MediaPackageVodErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

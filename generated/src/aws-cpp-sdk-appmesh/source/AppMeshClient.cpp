@@ -219,10 +219,20 @@ CreateGatewayRouteOutcome AppMeshClient::CreateGatewayRoute(const CreateGatewayR
     return CreateGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGatewayRoute", "Required field: MeshName, must not be empty");
+    return CreateGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualGatewayNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateGatewayRoute", "Required field: VirtualGatewayName, is not set");
     return CreateGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [VirtualGatewayName]", false));
+  }
+  if (request.GetVirtualGatewayName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGatewayRoute", "Required field: VirtualGatewayName, must not be empty");
+    return CreateGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [VirtualGatewayName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -255,10 +265,20 @@ CreateRouteOutcome AppMeshClient::CreateRoute(const CreateRouteRequest& request)
     return CreateRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRoute", "Required field: MeshName, must not be empty");
+    return CreateRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualRouterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateRoute", "Required field: VirtualRouterName, is not set");
     return CreateRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [VirtualRouterName]", false));
+  }
+  if (request.GetVirtualRouterName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRoute", "Required field: VirtualRouterName, must not be empty");
+    return CreateRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [VirtualRouterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -280,6 +300,11 @@ CreateVirtualGatewayOutcome AppMeshClient::CreateVirtualGateway(const CreateVirt
     return CreateVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateVirtualGateway", "Required field: MeshName, must not be empty");
+    return CreateVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -298,6 +323,11 @@ CreateVirtualNodeOutcome AppMeshClient::CreateVirtualNode(const CreateVirtualNod
     AWS_LOGSTREAM_ERROR("CreateVirtualNode", "Required field: MeshName, is not set");
     return CreateVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MeshName]", false));
+  }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateVirtualNode", "Required field: MeshName, must not be empty");
+    return CreateVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [MeshName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -318,6 +348,11 @@ CreateVirtualRouterOutcome AppMeshClient::CreateVirtualRouter(const CreateVirtua
     return CreateVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateVirtualRouter", "Required field: MeshName, must not be empty");
+    return CreateVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -336,6 +371,11 @@ CreateVirtualServiceOutcome AppMeshClient::CreateVirtualService(const CreateVirt
     AWS_LOGSTREAM_ERROR("CreateVirtualService", "Required field: MeshName, is not set");
     return CreateVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MeshName]", false));
+  }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateVirtualService", "Required field: MeshName, must not be empty");
+    return CreateVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -356,15 +396,30 @@ DeleteGatewayRouteOutcome AppMeshClient::DeleteGatewayRoute(const DeleteGatewayR
     return DeleteGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [GatewayRouteName]", false));
   }
+  if (request.GetGatewayRouteName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGatewayRoute", "Required field: GatewayRouteName, must not be empty");
+    return DeleteGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [GatewayRouteName] must not be empty", false));
+  }
   if (!request.MeshNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteGatewayRoute", "Required field: MeshName, is not set");
     return DeleteGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGatewayRoute", "Required field: MeshName, must not be empty");
+    return DeleteGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualGatewayNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteGatewayRoute", "Required field: VirtualGatewayName, is not set");
     return DeleteGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [VirtualGatewayName]", false));
+  }
+  if (request.GetVirtualGatewayName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGatewayRoute", "Required field: VirtualGatewayName, must not be empty");
+    return DeleteGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [VirtualGatewayName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -388,6 +443,11 @@ DeleteMeshOutcome AppMeshClient::DeleteMesh(const DeleteMeshRequest& request) co
     return DeleteMeshOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMesh", "Required field: MeshName, must not be empty");
+    return DeleteMeshOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [MeshName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -405,15 +465,30 @@ DeleteRouteOutcome AppMeshClient::DeleteRoute(const DeleteRouteRequest& request)
     return DeleteRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoute", "Required field: MeshName, must not be empty");
+    return DeleteRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [MeshName] must not be empty", false));
+  }
   if (!request.RouteNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRoute", "Required field: RouteName, is not set");
     return DeleteRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [RouteName]", false));
   }
+  if (request.GetRouteName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoute", "Required field: RouteName, must not be empty");
+    return DeleteRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [RouteName] must not be empty", false));
+  }
   if (!request.VirtualRouterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRoute", "Required field: VirtualRouterName, is not set");
     return DeleteRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [VirtualRouterName]", false));
+  }
+  if (request.GetVirtualRouterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRoute", "Required field: VirtualRouterName, must not be empty");
+    return DeleteRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [VirtualRouterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -436,10 +511,20 @@ DeleteVirtualGatewayOutcome AppMeshClient::DeleteVirtualGateway(const DeleteVirt
     return DeleteVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVirtualGateway", "Required field: MeshName, must not be empty");
+    return DeleteVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualGatewayNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteVirtualGateway", "Required field: VirtualGatewayName, is not set");
     return DeleteVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [VirtualGatewayName]", false));
+  }
+  if (request.GetVirtualGatewayName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVirtualGateway", "Required field: VirtualGatewayName, must not be empty");
+    return DeleteVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VirtualGatewayName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -461,10 +546,20 @@ DeleteVirtualNodeOutcome AppMeshClient::DeleteVirtualNode(const DeleteVirtualNod
     return DeleteVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVirtualNode", "Required field: MeshName, must not be empty");
+    return DeleteVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualNodeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteVirtualNode", "Required field: VirtualNodeName, is not set");
     return DeleteVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [VirtualNodeName]", false));
+  }
+  if (request.GetVirtualNodeName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVirtualNode", "Required field: VirtualNodeName, must not be empty");
+    return DeleteVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [VirtualNodeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -486,10 +581,20 @@ DeleteVirtualRouterOutcome AppMeshClient::DeleteVirtualRouter(const DeleteVirtua
     return DeleteVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVirtualRouter", "Required field: MeshName, must not be empty");
+    return DeleteVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualRouterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteVirtualRouter", "Required field: VirtualRouterName, is not set");
     return DeleteVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [VirtualRouterName]", false));
+  }
+  if (request.GetVirtualRouterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVirtualRouter", "Required field: VirtualRouterName, must not be empty");
+    return DeleteVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VirtualRouterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -511,10 +616,20 @@ DeleteVirtualServiceOutcome AppMeshClient::DeleteVirtualService(const DeleteVirt
     return DeleteVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVirtualService", "Required field: MeshName, must not be empty");
+    return DeleteVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualServiceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteVirtualService", "Required field: VirtualServiceName, is not set");
     return DeleteVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [VirtualServiceName]", false));
+  }
+  if (request.GetVirtualServiceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVirtualService", "Required field: VirtualServiceName, must not be empty");
+    return DeleteVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VirtualServiceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -536,15 +651,30 @@ DescribeGatewayRouteOutcome AppMeshClient::DescribeGatewayRoute(const DescribeGa
     return DescribeGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [GatewayRouteName]", false));
   }
+  if (request.GetGatewayRouteName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeGatewayRoute", "Required field: GatewayRouteName, must not be empty");
+    return DescribeGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GatewayRouteName] must not be empty", false));
+  }
   if (!request.MeshNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeGatewayRoute", "Required field: MeshName, is not set");
     return DescribeGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeGatewayRoute", "Required field: MeshName, must not be empty");
+    return DescribeGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualGatewayNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeGatewayRoute", "Required field: VirtualGatewayName, is not set");
     return DescribeGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [VirtualGatewayName]", false));
+  }
+  if (request.GetVirtualGatewayName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeGatewayRoute", "Required field: VirtualGatewayName, must not be empty");
+    return DescribeGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VirtualGatewayName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -568,6 +698,11 @@ DescribeMeshOutcome AppMeshClient::DescribeMesh(const DescribeMeshRequest& reque
     return DescribeMeshOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeMesh", "Required field: MeshName, must not be empty");
+    return DescribeMeshOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [MeshName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -585,15 +720,30 @@ DescribeRouteOutcome AppMeshClient::DescribeRoute(const DescribeRouteRequest& re
     return DescribeRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeRoute", "Required field: MeshName, must not be empty");
+    return DescribeRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [MeshName] must not be empty", false));
+  }
   if (!request.RouteNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeRoute", "Required field: RouteName, is not set");
     return DescribeRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [RouteName]", false));
   }
+  if (request.GetRouteName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeRoute", "Required field: RouteName, must not be empty");
+    return DescribeRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [RouteName] must not be empty", false));
+  }
   if (!request.VirtualRouterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeRoute", "Required field: VirtualRouterName, is not set");
     return DescribeRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [VirtualRouterName]", false));
+  }
+  if (request.GetVirtualRouterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeRoute", "Required field: VirtualRouterName, must not be empty");
+    return DescribeRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [VirtualRouterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -616,10 +766,20 @@ DescribeVirtualGatewayOutcome AppMeshClient::DescribeVirtualGateway(const Descri
     return DescribeVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVirtualGateway", "Required field: MeshName, must not be empty");
+    return DescribeVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualGatewayNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeVirtualGateway", "Required field: VirtualGatewayName, is not set");
     return DescribeVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [VirtualGatewayName]", false));
+  }
+  if (request.GetVirtualGatewayName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVirtualGateway", "Required field: VirtualGatewayName, must not be empty");
+    return DescribeVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VirtualGatewayName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -641,10 +801,20 @@ DescribeVirtualNodeOutcome AppMeshClient::DescribeVirtualNode(const DescribeVirt
     return DescribeVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVirtualNode", "Required field: MeshName, must not be empty");
+    return DescribeVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualNodeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeVirtualNode", "Required field: VirtualNodeName, is not set");
     return DescribeVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [VirtualNodeName]", false));
+  }
+  if (request.GetVirtualNodeName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVirtualNode", "Required field: VirtualNodeName, must not be empty");
+    return DescribeVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VirtualNodeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -666,10 +836,20 @@ DescribeVirtualRouterOutcome AppMeshClient::DescribeVirtualRouter(const Describe
     return DescribeVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVirtualRouter", "Required field: MeshName, must not be empty");
+    return DescribeVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualRouterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeVirtualRouter", "Required field: VirtualRouterName, is not set");
     return DescribeVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [VirtualRouterName]", false));
+  }
+  if (request.GetVirtualRouterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVirtualRouter", "Required field: VirtualRouterName, must not be empty");
+    return DescribeVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VirtualRouterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -691,10 +871,20 @@ DescribeVirtualServiceOutcome AppMeshClient::DescribeVirtualService(const Descri
     return DescribeVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVirtualService", "Required field: MeshName, must not be empty");
+    return DescribeVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualServiceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeVirtualService", "Required field: VirtualServiceName, is not set");
     return DescribeVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [VirtualServiceName]", false));
+  }
+  if (request.GetVirtualServiceName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVirtualService", "Required field: VirtualServiceName, must not be empty");
+    return DescribeVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VirtualServiceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -716,10 +906,20 @@ ListGatewayRoutesOutcome AppMeshClient::ListGatewayRoutes(const ListGatewayRoute
     return ListGatewayRoutesOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListGatewayRoutes", "Required field: MeshName, must not be empty");
+    return ListGatewayRoutesOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualGatewayNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListGatewayRoutes", "Required field: VirtualGatewayName, is not set");
     return ListGatewayRoutesOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [VirtualGatewayName]", false));
+  }
+  if (request.GetVirtualGatewayName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListGatewayRoutes", "Required field: VirtualGatewayName, must not be empty");
+    return ListGatewayRoutesOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [VirtualGatewayName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -752,10 +952,20 @@ ListRoutesOutcome AppMeshClient::ListRoutes(const ListRoutesRequest& request) co
     return ListRoutesOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRoutes", "Required field: MeshName, must not be empty");
+    return ListRoutesOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualRouterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRoutes", "Required field: VirtualRouterName, is not set");
     return ListRoutesOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [VirtualRouterName]", false));
+  }
+  if (request.GetVirtualRouterName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRoutes", "Required field: VirtualRouterName, must not be empty");
+    return ListRoutesOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [VirtualRouterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -794,6 +1004,11 @@ ListVirtualGatewaysOutcome AppMeshClient::ListVirtualGateways(const ListVirtualG
     return ListVirtualGatewaysOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVirtualGateways", "Required field: MeshName, must not be empty");
+    return ListVirtualGatewaysOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -812,6 +1027,11 @@ ListVirtualNodesOutcome AppMeshClient::ListVirtualNodes(const ListVirtualNodesRe
     AWS_LOGSTREAM_ERROR("ListVirtualNodes", "Required field: MeshName, is not set");
     return ListVirtualNodesOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [MeshName]", false));
+  }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVirtualNodes", "Required field: MeshName, must not be empty");
+    return ListVirtualNodesOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [MeshName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -832,6 +1052,11 @@ ListVirtualRoutersOutcome AppMeshClient::ListVirtualRouters(const ListVirtualRou
     return ListVirtualRoutersOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVirtualRouters", "Required field: MeshName, must not be empty");
+    return ListVirtualRoutersOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [MeshName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -850,6 +1075,11 @@ ListVirtualServicesOutcome AppMeshClient::ListVirtualServices(const ListVirtualS
     AWS_LOGSTREAM_ERROR("ListVirtualServices", "Required field: MeshName, is not set");
     return ListVirtualServicesOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MeshName]", false));
+  }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVirtualServices", "Required field: MeshName, must not be empty");
+    return ListVirtualServicesOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -902,15 +1132,30 @@ UpdateGatewayRouteOutcome AppMeshClient::UpdateGatewayRoute(const UpdateGatewayR
     return UpdateGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [GatewayRouteName]", false));
   }
+  if (request.GetGatewayRouteName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGatewayRoute", "Required field: GatewayRouteName, must not be empty");
+    return UpdateGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [GatewayRouteName] must not be empty", false));
+  }
   if (!request.MeshNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateGatewayRoute", "Required field: MeshName, is not set");
     return UpdateGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGatewayRoute", "Required field: MeshName, must not be empty");
+    return UpdateGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualGatewayNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateGatewayRoute", "Required field: VirtualGatewayName, is not set");
     return UpdateGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [VirtualGatewayName]", false));
+  }
+  if (request.GetVirtualGatewayName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGatewayRoute", "Required field: VirtualGatewayName, must not be empty");
+    return UpdateGatewayRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [VirtualGatewayName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -934,6 +1179,11 @@ UpdateMeshOutcome AppMeshClient::UpdateMesh(const UpdateMeshRequest& request) co
     return UpdateMeshOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMesh", "Required field: MeshName, must not be empty");
+    return UpdateMeshOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [MeshName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -951,15 +1201,30 @@ UpdateRouteOutcome AppMeshClient::UpdateRoute(const UpdateRouteRequest& request)
     return UpdateRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRoute", "Required field: MeshName, must not be empty");
+    return UpdateRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [MeshName] must not be empty", false));
+  }
   if (!request.RouteNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRoute", "Required field: RouteName, is not set");
     return UpdateRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [RouteName]", false));
   }
+  if (request.GetRouteName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRoute", "Required field: RouteName, must not be empty");
+    return UpdateRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [RouteName] must not be empty", false));
+  }
   if (!request.VirtualRouterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRoute", "Required field: VirtualRouterName, is not set");
     return UpdateRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [VirtualRouterName]", false));
+  }
+  if (request.GetVirtualRouterName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRoute", "Required field: VirtualRouterName, must not be empty");
+    return UpdateRouteOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [VirtualRouterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -982,10 +1247,20 @@ UpdateVirtualGatewayOutcome AppMeshClient::UpdateVirtualGateway(const UpdateVirt
     return UpdateVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVirtualGateway", "Required field: MeshName, must not be empty");
+    return UpdateVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualGatewayNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateVirtualGateway", "Required field: VirtualGatewayName, is not set");
     return UpdateVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [VirtualGatewayName]", false));
+  }
+  if (request.GetVirtualGatewayName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVirtualGateway", "Required field: VirtualGatewayName, must not be empty");
+    return UpdateVirtualGatewayOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VirtualGatewayName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1007,10 +1282,20 @@ UpdateVirtualNodeOutcome AppMeshClient::UpdateVirtualNode(const UpdateVirtualNod
     return UpdateVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVirtualNode", "Required field: MeshName, must not be empty");
+    return UpdateVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualNodeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateVirtualNode", "Required field: VirtualNodeName, is not set");
     return UpdateVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [VirtualNodeName]", false));
+  }
+  if (request.GetVirtualNodeName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVirtualNode", "Required field: VirtualNodeName, must not be empty");
+    return UpdateVirtualNodeOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [VirtualNodeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1032,10 +1317,20 @@ UpdateVirtualRouterOutcome AppMeshClient::UpdateVirtualRouter(const UpdateVirtua
     return UpdateVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVirtualRouter", "Required field: MeshName, must not be empty");
+    return UpdateVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualRouterNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateVirtualRouter", "Required field: VirtualRouterName, is not set");
     return UpdateVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [VirtualRouterName]", false));
+  }
+  if (request.GetVirtualRouterName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVirtualRouter", "Required field: VirtualRouterName, must not be empty");
+    return UpdateVirtualRouterOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VirtualRouterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1057,10 +1352,20 @@ UpdateVirtualServiceOutcome AppMeshClient::UpdateVirtualService(const UpdateVirt
     return UpdateVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MeshName]", false));
   }
+  if (request.GetMeshName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVirtualService", "Required field: MeshName, must not be empty");
+    return UpdateVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MeshName] must not be empty", false));
+  }
   if (!request.VirtualServiceNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateVirtualService", "Required field: VirtualServiceName, is not set");
     return UpdateVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(AppMeshErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [VirtualServiceName]", false));
+  }
+  if (request.GetVirtualServiceName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVirtualService", "Required field: VirtualServiceName, must not be empty");
+    return UpdateVirtualServiceOutcome(Aws::Client::AWSError<AppMeshErrors>(
+        AppMeshErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VirtualServiceName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

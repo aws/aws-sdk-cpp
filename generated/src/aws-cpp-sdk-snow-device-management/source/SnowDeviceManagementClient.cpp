@@ -203,6 +203,12 @@ CancelTaskOutcome SnowDeviceManagementClient::CancelTask(const CancelTaskRequest
     return CancelTaskOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(
         SnowDeviceManagementErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TaskId]", false));
   }
+  if (request.GetTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelTask", "Required field: TaskId, must not be empty");
+    return CancelTaskOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(SnowDeviceManagementErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [TaskId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -231,6 +237,12 @@ DescribeDeviceOutcome SnowDeviceManagementClient::DescribeDevice(const DescribeD
     return DescribeDeviceOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(
         SnowDeviceManagementErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ManagedDeviceId]", false));
   }
+  if (request.GetManagedDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDevice", "Required field: ManagedDeviceId, must not be empty");
+    return DescribeDeviceOutcome(
+        Aws::Client::AWSError<SnowDeviceManagementErrors>(SnowDeviceManagementErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [ManagedDeviceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -249,6 +261,12 @@ DescribeDeviceEc2InstancesOutcome SnowDeviceManagementClient::DescribeDeviceEc2I
     AWS_LOGSTREAM_ERROR("DescribeDeviceEc2Instances", "Required field: ManagedDeviceId, is not set");
     return DescribeDeviceEc2InstancesOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(
         SnowDeviceManagementErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ManagedDeviceId]", false));
+  }
+  if (request.GetManagedDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDeviceEc2Instances", "Required field: ManagedDeviceId, must not be empty");
+    return DescribeDeviceEc2InstancesOutcome(
+        Aws::Client::AWSError<SnowDeviceManagementErrors>(SnowDeviceManagementErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [ManagedDeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -269,10 +287,22 @@ DescribeExecutionOutcome SnowDeviceManagementClient::DescribeExecution(const Des
     return DescribeExecutionOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(
         SnowDeviceManagementErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ManagedDeviceId]", false));
   }
+  if (request.GetManagedDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeExecution", "Required field: ManagedDeviceId, must not be empty");
+    return DescribeExecutionOutcome(
+        Aws::Client::AWSError<SnowDeviceManagementErrors>(SnowDeviceManagementErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [ManagedDeviceId] must not be empty", false));
+  }
   if (!request.TaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeExecution", "Required field: TaskId, is not set");
     return DescribeExecutionOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(
         SnowDeviceManagementErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TaskId]", false));
+  }
+  if (request.GetTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeExecution", "Required field: TaskId, must not be empty");
+    return DescribeExecutionOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(SnowDeviceManagementErrors::INVALID_PARAMETER_VALUE,
+                                                                                      "INVALID_PARAMETER_VALUE",
+                                                                                      "Required field [TaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -294,6 +324,12 @@ DescribeTaskOutcome SnowDeviceManagementClient::DescribeTask(const DescribeTaskR
     return DescribeTaskOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(
         SnowDeviceManagementErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TaskId]", false));
   }
+  if (request.GetTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTask", "Required field: TaskId, must not be empty");
+    return DescribeTaskOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(SnowDeviceManagementErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [TaskId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -310,6 +346,12 @@ ListDeviceResourcesOutcome SnowDeviceManagementClient::ListDeviceResources(const
     AWS_LOGSTREAM_ERROR("ListDeviceResources", "Required field: ManagedDeviceId, is not set");
     return ListDeviceResourcesOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(
         SnowDeviceManagementErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ManagedDeviceId]", false));
+  }
+  if (request.GetManagedDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDeviceResources", "Required field: ManagedDeviceId, must not be empty");
+    return ListDeviceResourcesOutcome(
+        Aws::Client::AWSError<SnowDeviceManagementErrors>(SnowDeviceManagementErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [ManagedDeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -356,6 +398,12 @@ ListTagsForResourceOutcome SnowDeviceManagementClient::ListTagsForResource(const
     return ListTagsForResourceOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(
         SnowDeviceManagementErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<SnowDeviceManagementErrors>(SnowDeviceManagementErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -384,6 +432,12 @@ TagResourceOutcome SnowDeviceManagementClient::TagResource(const TagResourceRequ
     return TagResourceOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(
         SnowDeviceManagementErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(SnowDeviceManagementErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -400,6 +454,12 @@ UntagResourceOutcome SnowDeviceManagementClient::UntagResource(const UntagResour
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(
         SnowDeviceManagementErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<SnowDeviceManagementErrors>(SnowDeviceManagementErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");

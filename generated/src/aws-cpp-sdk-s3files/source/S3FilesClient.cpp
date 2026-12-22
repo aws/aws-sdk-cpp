@@ -225,6 +225,11 @@ CreateMountSessionOutcome S3FilesClient::CreateMountSession(const CreateMountSes
     return CreateMountSessionOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [FileSystemId]", false));
   }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMountSession", "Required field: FileSystemId, must not be empty");
+    return CreateMountSessionOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [FileSystemId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -255,6 +260,11 @@ DeleteAccessPointOutcome S3FilesClient::DeleteAccessPoint(const DeleteAccessPoin
     return DeleteAccessPointOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AccessPointId]", false));
   }
+  if (request.GetAccessPointId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessPoint", "Required field: AccessPointId, must not be empty");
+    return DeleteAccessPointOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [AccessPointId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -273,6 +283,11 @@ DeleteFileSystemOutcome S3FilesClient::DeleteFileSystem(const DeleteFileSystemRe
     return DeleteFileSystemOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [FileSystemId]", false));
   }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFileSystem", "Required field: FileSystemId, must not be empty");
+    return DeleteFileSystemOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [FileSystemId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -290,6 +305,11 @@ DeleteFileSystemPolicyOutcome S3FilesClient::DeleteFileSystemPolicy(const Delete
     AWS_LOGSTREAM_ERROR("DeleteFileSystemPolicy", "Required field: FileSystemId, is not set");
     return DeleteFileSystemPolicyOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [FileSystemId]", false));
+  }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFileSystemPolicy", "Required field: FileSystemId, must not be empty");
+    return DeleteFileSystemPolicyOutcome(Aws::Client::AWSError<S3FilesErrors>(
+        S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FileSystemId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -310,6 +330,11 @@ DeleteMountTargetOutcome S3FilesClient::DeleteMountTarget(const DeleteMountTarge
     return DeleteMountTargetOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MountTargetId]", false));
   }
+  if (request.GetMountTargetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMountTarget", "Required field: MountTargetId, must not be empty");
+    return DeleteMountTargetOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [MountTargetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -328,6 +353,11 @@ GetAccessPointOutcome S3FilesClient::GetAccessPoint(const GetAccessPointRequest&
     return GetAccessPointOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AccessPointId]", false));
   }
+  if (request.GetAccessPointId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAccessPoint", "Required field: AccessPointId, must not be empty");
+    return GetAccessPointOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AccessPointId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -345,6 +375,11 @@ GetFileSystemOutcome S3FilesClient::GetFileSystem(const GetFileSystemRequest& re
     return GetFileSystemOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FileSystemId]", false));
   }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFileSystem", "Required field: FileSystemId, must not be empty");
+    return GetFileSystemOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FileSystemId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -361,6 +396,11 @@ GetFileSystemPolicyOutcome S3FilesClient::GetFileSystemPolicy(const GetFileSyste
     AWS_LOGSTREAM_ERROR("GetFileSystemPolicy", "Required field: FileSystemId, is not set");
     return GetFileSystemPolicyOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [FileSystemId]", false));
+  }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFileSystemPolicy", "Required field: FileSystemId, must not be empty");
+    return GetFileSystemPolicyOutcome(Aws::Client::AWSError<S3FilesErrors>(
+        S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FileSystemId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -381,6 +421,11 @@ GetMountTargetOutcome S3FilesClient::GetMountTarget(const GetMountTargetRequest&
     return GetMountTargetOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [MountTargetId]", false));
   }
+  if (request.GetMountTargetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMountTarget", "Required field: MountTargetId, must not be empty");
+    return GetMountTargetOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [MountTargetId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -398,6 +443,11 @@ GetSynchronizationConfigurationOutcome S3FilesClient::GetSynchronizationConfigur
     AWS_LOGSTREAM_ERROR("GetSynchronizationConfiguration", "Required field: FileSystemId, is not set");
     return GetSynchronizationConfigurationOutcome(Aws::Client::AWSError<S3FilesErrors>(
         S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FileSystemId]", false));
+  }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSynchronizationConfiguration", "Required field: FileSystemId, must not be empty");
+    return GetSynchronizationConfigurationOutcome(Aws::Client::AWSError<S3FilesErrors>(
+        S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FileSystemId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -457,6 +507,11 @@ ListTagsForResourceOutcome S3FilesClient::ListTagsForResource(const ListTagsForR
     return ListTagsForResourceOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceId, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<S3FilesErrors>(
+        S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -474,6 +529,11 @@ PutFileSystemPolicyOutcome S3FilesClient::PutFileSystemPolicy(const PutFileSyste
     AWS_LOGSTREAM_ERROR("PutFileSystemPolicy", "Required field: FileSystemId, is not set");
     return PutFileSystemPolicyOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [FileSystemId]", false));
+  }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutFileSystemPolicy", "Required field: FileSystemId, must not be empty");
+    return PutFileSystemPolicyOutcome(Aws::Client::AWSError<S3FilesErrors>(
+        S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FileSystemId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -495,6 +555,11 @@ PutSynchronizationConfigurationOutcome S3FilesClient::PutSynchronizationConfigur
     return PutSynchronizationConfigurationOutcome(Aws::Client::AWSError<S3FilesErrors>(
         S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FileSystemId]", false));
   }
+  if (request.GetFileSystemId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutSynchronizationConfiguration", "Required field: FileSystemId, must not be empty");
+    return PutSynchronizationConfigurationOutcome(Aws::Client::AWSError<S3FilesErrors>(
+        S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FileSystemId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -514,6 +579,11 @@ TagResourceOutcome S3FilesClient::TagResource(const TagResourceRequest& request)
     return TagResourceOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceId, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ResourceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -530,6 +600,11 @@ UntagResourceOutcome S3FilesClient::UntagResource(const UntagResourceRequest& re
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceId, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceId, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ResourceId] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -552,6 +627,11 @@ UpdateMountTargetOutcome S3FilesClient::UpdateMountTarget(const UpdateMountTarge
     AWS_LOGSTREAM_ERROR("UpdateMountTarget", "Required field: MountTargetId, is not set");
     return UpdateMountTargetOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MountTargetId]", false));
+  }
+  if (request.GetMountTargetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMountTarget", "Required field: MountTargetId, must not be empty");
+    return UpdateMountTargetOutcome(Aws::Client::AWSError<S3FilesErrors>(S3FilesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [MountTargetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

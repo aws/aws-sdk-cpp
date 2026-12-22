@@ -196,6 +196,12 @@ InvokeEndpointOutcome SageMakerRuntimeClient::InvokeEndpoint(const InvokeEndpoin
     return InvokeEndpointOutcome(Aws::Client::AWSError<SageMakerRuntimeErrors>(
         SageMakerRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EndpointName]", false));
   }
+  if (request.GetEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeEndpoint", "Required field: EndpointName, must not be empty");
+    return InvokeEndpointOutcome(Aws::Client::AWSError<SageMakerRuntimeErrors>(SageMakerRuntimeErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [EndpointName] must not be empty", false));
+  }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, InvokeEndpoint, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
   auto meter = m_telemetryProvider->getMeter(this->GetServiceClientName(), {});
@@ -233,6 +239,12 @@ InvokeEndpointAsyncOutcome SageMakerRuntimeClient::InvokeEndpointAsync(const Inv
     return InvokeEndpointAsyncOutcome(Aws::Client::AWSError<SageMakerRuntimeErrors>(
         SageMakerRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EndpointName]", false));
   }
+  if (request.GetEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeEndpointAsync", "Required field: EndpointName, must not be empty");
+    return InvokeEndpointAsyncOutcome(
+        Aws::Client::AWSError<SageMakerRuntimeErrors>(SageMakerRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EndpointName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -254,6 +266,12 @@ InvokeEndpointWithResponseStreamOutcome SageMakerRuntimeClient::InvokeEndpointWi
     AWS_LOGSTREAM_ERROR("InvokeEndpointWithResponseStream", "Required field: EndpointName, is not set");
     return InvokeEndpointWithResponseStreamOutcome(Aws::Client::AWSError<SageMakerRuntimeErrors>(
         SageMakerRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EndpointName]", false));
+  }
+  if (request.GetEndpointName().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeEndpointWithResponseStream", "Required field: EndpointName, must not be empty");
+    return InvokeEndpointWithResponseStreamOutcome(
+        Aws::Client::AWSError<SageMakerRuntimeErrors>(SageMakerRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EndpointName] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, InvokeEndpointWithResponseStream, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});

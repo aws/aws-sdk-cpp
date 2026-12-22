@@ -138,10 +138,20 @@ ListChildHoursOfOperationsOutcome ConnectClient::ListChildHoursOfOperations(cons
     return ListChildHoursOfOperationsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChildHoursOfOperations", "Required field: InstanceId, must not be empty");
+    return ListChildHoursOfOperationsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.HoursOfOperationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListChildHoursOfOperations", "Required field: HoursOfOperationId, is not set");
     return ListChildHoursOfOperationsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [HoursOfOperationId]", false));
+  }
+  if (request.GetHoursOfOperationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChildHoursOfOperations", "Required field: HoursOfOperationId, must not be empty");
+    return ListChildHoursOfOperationsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HoursOfOperationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -162,6 +172,11 @@ ListContactEvaluationsOutcome ConnectClient::ListContactEvaluations(const ListCo
     AWS_LOGSTREAM_ERROR("ListContactEvaluations", "Required field: InstanceId, is not set");
     return ListContactEvaluationsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactEvaluations", "Required field: InstanceId, must not be empty");
+    return ListContactEvaluationsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
   if (!request.ContactIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListContactEvaluations", "Required field: ContactId, is not set");
@@ -186,10 +201,20 @@ ListContactFlowAliasesOutcome ConnectClient::ListContactFlowAliases(const ListCo
     return ListContactFlowAliasesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactFlowAliases", "Required field: InstanceId, must not be empty");
+    return ListContactFlowAliasesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.ContactFlowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListContactFlowAliases", "Required field: ContactFlowId, is not set");
     return ListContactFlowAliasesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ContactFlowId]", false));
+  }
+  if (request.GetContactFlowId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactFlowAliases", "Required field: ContactFlowId, must not be empty");
+    return ListContactFlowAliasesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContactFlowId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -211,10 +236,21 @@ ListContactFlowModuleAliasesOutcome ConnectClient::ListContactFlowModuleAliases(
     return ListContactFlowModuleAliasesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactFlowModuleAliases", "Required field: InstanceId, must not be empty");
+    return ListContactFlowModuleAliasesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.ContactFlowModuleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListContactFlowModuleAliases", "Required field: ContactFlowModuleId, is not set");
     return ListContactFlowModuleAliasesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [ContactFlowModuleId]", false));
+  }
+  if (request.GetContactFlowModuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactFlowModuleAliases", "Required field: ContactFlowModuleId, must not be empty");
+    return ListContactFlowModuleAliasesOutcome(
+        Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [ContactFlowModuleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -237,10 +273,21 @@ ListContactFlowModuleVersionsOutcome ConnectClient::ListContactFlowModuleVersion
     return ListContactFlowModuleVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactFlowModuleVersions", "Required field: InstanceId, must not be empty");
+    return ListContactFlowModuleVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.ContactFlowModuleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListContactFlowModuleVersions", "Required field: ContactFlowModuleId, is not set");
     return ListContactFlowModuleVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(
         ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContactFlowModuleId]", false));
+  }
+  if (request.GetContactFlowModuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactFlowModuleVersions", "Required field: ContactFlowModuleId, must not be empty");
+    return ListContactFlowModuleVersionsOutcome(
+        Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [ContactFlowModuleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -262,6 +309,11 @@ ListContactFlowModulesOutcome ConnectClient::ListContactFlowModules(const ListCo
     return ListContactFlowModulesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactFlowModules", "Required field: InstanceId, must not be empty");
+    return ListContactFlowModulesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -280,10 +332,20 @@ ListContactFlowVersionsOutcome ConnectClient::ListContactFlowVersions(const List
     return ListContactFlowVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactFlowVersions", "Required field: InstanceId, must not be empty");
+    return ListContactFlowVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.ContactFlowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListContactFlowVersions", "Required field: ContactFlowId, is not set");
     return ListContactFlowVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ContactFlowId]", false));
+  }
+  if (request.GetContactFlowId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactFlowVersions", "Required field: ContactFlowId, must not be empty");
+    return ListContactFlowVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContactFlowId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -305,6 +367,11 @@ ListContactFlowsOutcome ConnectClient::ListContactFlows(const ListContactFlowsRe
     return ListContactFlowsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactFlows", "Required field: InstanceId, must not be empty");
+    return ListContactFlowsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -323,10 +390,20 @@ ListContactReferencesOutcome ConnectClient::ListContactReferences(const ListCont
     return ListContactReferencesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactReferences", "Required field: InstanceId, must not be empty");
+    return ListContactReferencesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.ContactIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListContactReferences", "Required field: ContactId, is not set");
     return ListContactReferencesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ContactId]", false));
+  }
+  if (request.GetContactId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContactReferences", "Required field: ContactId, must not be empty");
+    return ListContactReferencesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContactId] must not be empty", false));
   }
   if (!request.ReferenceTypesHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListContactReferences", "Required field: ReferenceTypes, is not set");
@@ -352,10 +429,20 @@ ListDataTableAttributesOutcome ConnectClient::ListDataTableAttributes(const List
     return ListDataTableAttributesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataTableAttributes", "Required field: InstanceId, must not be empty");
+    return ListDataTableAttributesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.DataTableIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDataTableAttributes", "Required field: DataTableId, is not set");
     return ListDataTableAttributesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DataTableId]", false));
+  }
+  if (request.GetDataTableId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataTableAttributes", "Required field: DataTableId, must not be empty");
+    return ListDataTableAttributesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataTableId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -377,10 +464,20 @@ ListDataTablePrimaryValuesOutcome ConnectClient::ListDataTablePrimaryValues(cons
     return ListDataTablePrimaryValuesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataTablePrimaryValues", "Required field: InstanceId, must not be empty");
+    return ListDataTablePrimaryValuesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.DataTableIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDataTablePrimaryValues", "Required field: DataTableId, is not set");
     return ListDataTablePrimaryValuesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DataTableId]", false));
+  }
+  if (request.GetDataTableId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataTablePrimaryValues", "Required field: DataTableId, must not be empty");
+    return ListDataTablePrimaryValuesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataTableId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -402,10 +499,20 @@ ListDataTableValuesOutcome ConnectClient::ListDataTableValues(const ListDataTabl
     return ListDataTableValuesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataTableValues", "Required field: InstanceId, must not be empty");
+    return ListDataTableValuesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.DataTableIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDataTableValues", "Required field: DataTableId, is not set");
     return ListDataTableValuesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DataTableId]", false));
+  }
+  if (request.GetDataTableId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataTableValues", "Required field: DataTableId, must not be empty");
+    return ListDataTableValuesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataTableId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -427,6 +534,11 @@ ListDataTablesOutcome ConnectClient::ListDataTables(const ListDataTablesRequest&
     return ListDataTablesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataTables", "Required field: InstanceId, must not be empty");
+    return ListDataTablesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -443,6 +555,11 @@ ListDefaultVocabulariesOutcome ConnectClient::ListDefaultVocabularies(const List
     AWS_LOGSTREAM_ERROR("ListDefaultVocabularies", "Required field: InstanceId, is not set");
     return ListDefaultVocabulariesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDefaultVocabularies", "Required field: InstanceId, must not be empty");
+    return ListDefaultVocabulariesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -462,6 +579,11 @@ ListEntitySecurityProfilesOutcome ConnectClient::ListEntitySecurityProfiles(cons
     return ListEntitySecurityProfilesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEntitySecurityProfiles", "Required field: InstanceId, must not be empty");
+    return ListEntitySecurityProfilesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -479,6 +601,11 @@ ListEvaluationFormAIVersionsOutcome ConnectClient::ListEvaluationFormAIVersions(
     AWS_LOGSTREAM_ERROR("ListEvaluationFormAIVersions", "Required field: InstanceId, is not set");
     return ListEvaluationFormAIVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEvaluationFormAIVersions", "Required field: InstanceId, must not be empty");
+    return ListEvaluationFormAIVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
   if (!request.ContactInteractionTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListEvaluationFormAIVersions", "Required field: ContactInteractionType, is not set");
@@ -504,10 +631,20 @@ ListEvaluationFormVersionsOutcome ConnectClient::ListEvaluationFormVersions(cons
     return ListEvaluationFormVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEvaluationFormVersions", "Required field: InstanceId, must not be empty");
+    return ListEvaluationFormVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.EvaluationFormIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListEvaluationFormVersions", "Required field: EvaluationFormId, is not set");
     return ListEvaluationFormVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [EvaluationFormId]", false));
+  }
+  if (request.GetEvaluationFormId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEvaluationFormVersions", "Required field: EvaluationFormId, must not be empty");
+    return ListEvaluationFormVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EvaluationFormId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -529,6 +666,11 @@ ListEvaluationFormsOutcome ConnectClient::ListEvaluationForms(const ListEvaluati
     return ListEvaluationFormsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListEvaluationForms", "Required field: InstanceId, must not be empty");
+    return ListEvaluationFormsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -547,6 +689,11 @@ ListExtractionDefinitionsOutcome ConnectClient::ListExtractionDefinitions(const 
     return ListExtractionDefinitionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListExtractionDefinitions", "Required field: InstanceId, must not be empty");
+    return ListExtractionDefinitionsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -564,6 +711,11 @@ ListFlowAssociationsOutcome ConnectClient::ListFlowAssociations(const ListFlowAs
     AWS_LOGSTREAM_ERROR("ListFlowAssociations", "Required field: InstanceId, is not set");
     return ListFlowAssociationsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFlowAssociations", "Required field: InstanceId, must not be empty");
+    return ListFlowAssociationsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -584,10 +736,20 @@ ListHoursOfOperationOverridesOutcome ConnectClient::ListHoursOfOperationOverride
     return ListHoursOfOperationOverridesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListHoursOfOperationOverrides", "Required field: InstanceId, must not be empty");
+    return ListHoursOfOperationOverridesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.HoursOfOperationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListHoursOfOperationOverrides", "Required field: HoursOfOperationId, is not set");
     return ListHoursOfOperationOverridesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [HoursOfOperationId]", false));
+  }
+  if (request.GetHoursOfOperationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListHoursOfOperationOverrides", "Required field: HoursOfOperationId, must not be empty");
+    return ListHoursOfOperationOverridesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HoursOfOperationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -609,6 +771,11 @@ ListHoursOfOperationsOutcome ConnectClient::ListHoursOfOperations(const ListHour
     return ListHoursOfOperationsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListHoursOfOperations", "Required field: InstanceId, must not be empty");
+    return ListHoursOfOperationsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -626,6 +793,11 @@ ListInstanceAttributesOutcome ConnectClient::ListInstanceAttributes(const ListIn
     AWS_LOGSTREAM_ERROR("ListInstanceAttributes", "Required field: InstanceId, is not set");
     return ListInstanceAttributesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListInstanceAttributes", "Required field: InstanceId, must not be empty");
+    return ListInstanceAttributesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -645,6 +817,11 @@ ListInstanceStorageConfigsOutcome ConnectClient::ListInstanceStorageConfigs(cons
     AWS_LOGSTREAM_ERROR("ListInstanceStorageConfigs", "Required field: InstanceId, is not set");
     return ListInstanceStorageConfigsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListInstanceStorageConfigs", "Required field: InstanceId, must not be empty");
+    return ListInstanceStorageConfigsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
   if (!request.ResourceTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListInstanceStorageConfigs", "Required field: ResourceType, is not set");
@@ -680,6 +857,11 @@ ListIntegrationAssociationsOutcome ConnectClient::ListIntegrationAssociations(co
     return ListIntegrationAssociationsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIntegrationAssociations", "Required field: InstanceId, must not be empty");
+    return ListIntegrationAssociationsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -698,6 +880,11 @@ ListLambdaFunctionsOutcome ConnectClient::ListLambdaFunctions(const ListLambdaFu
     AWS_LOGSTREAM_ERROR("ListLambdaFunctions", "Required field: InstanceId, is not set");
     return ListLambdaFunctionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLambdaFunctions", "Required field: InstanceId, must not be empty");
+    return ListLambdaFunctionsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -718,6 +905,11 @@ ListLexBotsOutcome ConnectClient::ListLexBots(const ListLexBotsRequest& request)
     return ListLexBotsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLexBots", "Required field: InstanceId, must not be empty");
+    return ListLexBotsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -736,6 +928,11 @@ ListMetricsOutcome ConnectClient::ListMetrics(const ListMetricsRequest& request)
     return ListMetricsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMetrics", "Required field: InstanceId, must not be empty");
+    return ListMetricsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -752,6 +949,11 @@ ListNotificationsOutcome ConnectClient::ListNotifications(const ListNotification
     AWS_LOGSTREAM_ERROR("ListNotifications", "Required field: InstanceId, is not set");
     return ListNotificationsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNotifications", "Required field: InstanceId, must not be empty");
+    return ListNotificationsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -770,6 +972,11 @@ ListPhoneNumbersOutcome ConnectClient::ListPhoneNumbers(const ListPhoneNumbersRe
     AWS_LOGSTREAM_ERROR("ListPhoneNumbers", "Required field: InstanceId, is not set");
     return ListPhoneNumbersOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPhoneNumbers", "Required field: InstanceId, must not be empty");
+    return ListPhoneNumbersOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -800,6 +1007,11 @@ ListPredefinedAttributesOutcome ConnectClient::ListPredefinedAttributes(const Li
     return ListPredefinedAttributesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPredefinedAttributes", "Required field: InstanceId, must not be empty");
+    return ListPredefinedAttributesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -818,6 +1030,11 @@ ListPromptsOutcome ConnectClient::ListPrompts(const ListPromptsRequest& request)
     return ListPromptsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPrompts", "Required field: InstanceId, must not be empty");
+    return ListPromptsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -835,10 +1052,20 @@ ListQueueEmailAddressesOutcome ConnectClient::ListQueueEmailAddresses(const List
     return ListQueueEmailAddressesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQueueEmailAddresses", "Required field: InstanceId, must not be empty");
+    return ListQueueEmailAddressesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListQueueEmailAddresses", "Required field: QueueId, is not set");
     return ListQueueEmailAddressesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQueueEmailAddresses", "Required field: QueueId, must not be empty");
+    return ListQueueEmailAddressesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -860,10 +1087,20 @@ ListQueueQuickConnectsOutcome ConnectClient::ListQueueQuickConnects(const ListQu
     return ListQueueQuickConnectsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQueueQuickConnects", "Required field: InstanceId, must not be empty");
+    return ListQueueQuickConnectsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListQueueQuickConnects", "Required field: QueueId, is not set");
     return ListQueueQuickConnectsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQueueQuickConnects", "Required field: QueueId, must not be empty");
+    return ListQueueQuickConnectsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -885,6 +1122,11 @@ ListQueuesOutcome ConnectClient::ListQueues(const ListQueuesRequest& request) co
     return ListQueuesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQueues", "Required field: InstanceId, must not be empty");
+    return ListQueuesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -901,6 +1143,11 @@ ListQuickConnectsOutcome ConnectClient::ListQuickConnects(const ListQuickConnect
     AWS_LOGSTREAM_ERROR("ListQuickConnects", "Required field: InstanceId, is not set");
     return ListQuickConnectsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQuickConnects", "Required field: InstanceId, must not be empty");
+    return ListQuickConnectsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -921,10 +1168,20 @@ ListRealtimeContactAnalysisSegmentsV2Outcome ConnectClient::ListRealtimeContactA
     return ListRealtimeContactAnalysisSegmentsV2Outcome(Aws::Client::AWSError<ConnectErrors>(
         ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRealtimeContactAnalysisSegmentsV2", "Required field: InstanceId, must not be empty");
+    return ListRealtimeContactAnalysisSegmentsV2Outcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.ContactIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRealtimeContactAnalysisSegmentsV2", "Required field: ContactId, is not set");
     return ListRealtimeContactAnalysisSegmentsV2Outcome(Aws::Client::AWSError<ConnectErrors>(
         ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContactId]", false));
+  }
+  if (request.GetContactId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRealtimeContactAnalysisSegmentsV2", "Required field: ContactId, must not be empty");
+    return ListRealtimeContactAnalysisSegmentsV2Outcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContactId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -944,6 +1201,11 @@ ListReplicationFindingsOutcome ConnectClient::ListReplicationFindings(const List
     AWS_LOGSTREAM_ERROR("ListReplicationFindings", "Required field: InstanceId, is not set");
     return ListReplicationFindingsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListReplicationFindings", "Required field: InstanceId, must not be empty");
+    return ListReplicationFindingsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
   if (!request.ResourceTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListReplicationFindings", "Required field: ResourceType, is not set");
@@ -969,10 +1231,20 @@ ListRoutingProfileManualAssignmentQueuesOutcome ConnectClient::ListRoutingProfil
     return ListRoutingProfileManualAssignmentQueuesOutcome(Aws::Client::AWSError<ConnectErrors>(
         ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRoutingProfileManualAssignmentQueues", "Required field: InstanceId, must not be empty");
+    return ListRoutingProfileManualAssignmentQueuesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.RoutingProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRoutingProfileManualAssignmentQueues", "Required field: RoutingProfileId, is not set");
     return ListRoutingProfileManualAssignmentQueuesOutcome(Aws::Client::AWSError<ConnectErrors>(
         ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RoutingProfileId]", false));
+  }
+  if (request.GetRoutingProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRoutingProfileManualAssignmentQueues", "Required field: RoutingProfileId, must not be empty");
+    return ListRoutingProfileManualAssignmentQueuesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RoutingProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -994,10 +1266,20 @@ ListRoutingProfileQueuesOutcome ConnectClient::ListRoutingProfileQueues(const Li
     return ListRoutingProfileQueuesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRoutingProfileQueues", "Required field: InstanceId, must not be empty");
+    return ListRoutingProfileQueuesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.RoutingProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListRoutingProfileQueues", "Required field: RoutingProfileId, is not set");
     return ListRoutingProfileQueuesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RoutingProfileId]", false));
+  }
+  if (request.GetRoutingProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRoutingProfileQueues", "Required field: RoutingProfileId, must not be empty");
+    return ListRoutingProfileQueuesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RoutingProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1019,6 +1301,11 @@ ListRoutingProfilesOutcome ConnectClient::ListRoutingProfiles(const ListRoutingP
     return ListRoutingProfilesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRoutingProfiles", "Required field: InstanceId, must not be empty");
+    return ListRoutingProfilesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1037,6 +1324,11 @@ ListRulesOutcome ConnectClient::ListRules(const ListRulesRequest& request) const
     return ListRulesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRules", "Required field: InstanceId, must not be empty");
+    return ListRulesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1053,6 +1345,11 @@ ListSecurityKeysOutcome ConnectClient::ListSecurityKeys(const ListSecurityKeysRe
     AWS_LOGSTREAM_ERROR("ListSecurityKeys", "Required field: InstanceId, is not set");
     return ListSecurityKeysOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSecurityKeys", "Required field: InstanceId, must not be empty");
+    return ListSecurityKeysOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1073,10 +1370,20 @@ ListSecurityProfileAIAgentsOutcome ConnectClient::ListSecurityProfileAIAgents(co
     return ListSecurityProfileAIAgentsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [SecurityProfileId]", false));
   }
+  if (request.GetSecurityProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSecurityProfileAIAgents", "Required field: SecurityProfileId, must not be empty");
+    return ListSecurityProfileAIAgentsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SecurityProfileId] must not be empty", false));
+  }
   if (!request.InstanceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSecurityProfileAIAgents", "Required field: InstanceId, is not set");
     return ListSecurityProfileAIAgentsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSecurityProfileAIAgents", "Required field: InstanceId, must not be empty");
+    return ListSecurityProfileAIAgentsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1098,10 +1405,20 @@ ListSecurityProfileApplicationsOutcome ConnectClient::ListSecurityProfileApplica
     return ListSecurityProfileApplicationsOutcome(Aws::Client::AWSError<ConnectErrors>(
         ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SecurityProfileId]", false));
   }
+  if (request.GetSecurityProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSecurityProfileApplications", "Required field: SecurityProfileId, must not be empty");
+    return ListSecurityProfileApplicationsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SecurityProfileId] must not be empty", false));
+  }
   if (!request.InstanceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSecurityProfileApplications", "Required field: InstanceId, is not set");
     return ListSecurityProfileApplicationsOutcome(Aws::Client::AWSError<ConnectErrors>(
         ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSecurityProfileApplications", "Required field: InstanceId, must not be empty");
+    return ListSecurityProfileApplicationsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1123,10 +1440,20 @@ ListSecurityProfileFlowModulesOutcome ConnectClient::ListSecurityProfileFlowModu
     return ListSecurityProfileFlowModulesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [SecurityProfileId]", false));
   }
+  if (request.GetSecurityProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSecurityProfileFlowModules", "Required field: SecurityProfileId, must not be empty");
+    return ListSecurityProfileFlowModulesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SecurityProfileId] must not be empty", false));
+  }
   if (!request.InstanceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSecurityProfileFlowModules", "Required field: InstanceId, is not set");
     return ListSecurityProfileFlowModulesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSecurityProfileFlowModules", "Required field: InstanceId, must not be empty");
+    return ListSecurityProfileFlowModulesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1148,10 +1475,20 @@ ListSecurityProfilePermissionsOutcome ConnectClient::ListSecurityProfilePermissi
     return ListSecurityProfilePermissionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [SecurityProfileId]", false));
   }
+  if (request.GetSecurityProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSecurityProfilePermissions", "Required field: SecurityProfileId, must not be empty");
+    return ListSecurityProfilePermissionsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SecurityProfileId] must not be empty", false));
+  }
   if (!request.InstanceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSecurityProfilePermissions", "Required field: InstanceId, is not set");
     return ListSecurityProfilePermissionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSecurityProfilePermissions", "Required field: InstanceId, must not be empty");
+    return ListSecurityProfilePermissionsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1172,6 +1509,11 @@ ListSecurityProfilesOutcome ConnectClient::ListSecurityProfiles(const ListSecuri
     return ListSecurityProfilesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSecurityProfiles", "Required field: InstanceId, must not be empty");
+    return ListSecurityProfilesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1190,6 +1532,11 @@ ListTagsForResourceOutcome ConnectClient::ListTagsForResource(const ListTagsForR
     return ListTagsForResourceOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1207,6 +1554,11 @@ ListTaskTemplatesOutcome ConnectClient::ListTaskTemplates(const ListTaskTemplate
     AWS_LOGSTREAM_ERROR("ListTaskTemplates", "Required field: InstanceId, is not set");
     return ListTaskTemplatesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTaskTemplates", "Required field: InstanceId, must not be empty");
+    return ListTaskTemplatesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1227,15 +1579,31 @@ ListTestCaseExecutionRecordsOutcome ConnectClient::ListTestCaseExecutionRecords(
     return ListTestCaseExecutionRecordsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTestCaseExecutionRecords", "Required field: InstanceId, must not be empty");
+    return ListTestCaseExecutionRecordsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.TestCaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTestCaseExecutionRecords", "Required field: TestCaseId, is not set");
     return ListTestCaseExecutionRecordsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [TestCaseId]", false));
   }
+  if (request.GetTestCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTestCaseExecutionRecords", "Required field: TestCaseId, must not be empty");
+    return ListTestCaseExecutionRecordsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestCaseId] must not be empty", false));
+  }
   if (!request.TestCaseExecutionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTestCaseExecutionRecords", "Required field: TestCaseExecutionId, is not set");
     return ListTestCaseExecutionRecordsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [TestCaseExecutionId]", false));
+  }
+  if (request.GetTestCaseExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTestCaseExecutionRecords", "Required field: TestCaseExecutionId, must not be empty");
+    return ListTestCaseExecutionRecordsOutcome(
+        Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [TestCaseExecutionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1258,6 +1626,11 @@ ListTestCaseExecutionsOutcome ConnectClient::ListTestCaseExecutions(const ListTe
     return ListTestCaseExecutionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTestCaseExecutions", "Required field: InstanceId, must not be empty");
+    return ListTestCaseExecutionsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1276,6 +1649,11 @@ ListTestCasesOutcome ConnectClient::ListTestCases(const ListTestCasesRequest& re
     return ListTestCasesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTestCases", "Required field: InstanceId, must not be empty");
+    return ListTestCasesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1293,6 +1671,12 @@ ListTrafficDistributionGroupUsersOutcome ConnectClient::ListTrafficDistributionG
     AWS_LOGSTREAM_ERROR("ListTrafficDistributionGroupUsers", "Required field: TrafficDistributionGroupId, is not set");
     return ListTrafficDistributionGroupUsersOutcome(Aws::Client::AWSError<ConnectErrors>(
         ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrafficDistributionGroupId]", false));
+  }
+  if (request.GetTrafficDistributionGroupId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTrafficDistributionGroupUsers", "Required field: TrafficDistributionGroupId, must not be empty");
+    return ListTrafficDistributionGroupUsersOutcome(
+        Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [TrafficDistributionGroupId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1325,10 +1709,20 @@ ListUseCasesOutcome ConnectClient::ListUseCases(const ListUseCasesRequest& reque
     return ListUseCasesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUseCases", "Required field: InstanceId, must not be empty");
+    return ListUseCasesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.IntegrationAssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListUseCases", "Required field: IntegrationAssociationId, is not set");
     return ListUseCasesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [IntegrationAssociationId]", false));
+  }
+  if (request.GetIntegrationAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUseCases", "Required field: IntegrationAssociationId, must not be empty");
+    return ListUseCasesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [IntegrationAssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1350,6 +1744,11 @@ ListUserHierarchyGroupsOutcome ConnectClient::ListUserHierarchyGroups(const List
     return ListUserHierarchyGroupsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUserHierarchyGroups", "Required field: InstanceId, must not be empty");
+    return ListUserHierarchyGroupsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1368,10 +1767,20 @@ ListUserNotificationsOutcome ConnectClient::ListUserNotifications(const ListUser
     return ListUserNotificationsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUserNotifications", "Required field: InstanceId, must not be empty");
+    return ListUserNotificationsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListUserNotifications", "Required field: UserId, is not set");
     return ListUserNotificationsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUserNotifications", "Required field: UserId, must not be empty");
+    return ListUserNotificationsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1393,10 +1802,20 @@ ListUserProficienciesOutcome ConnectClient::ListUserProficiencies(const ListUser
     return ListUserProficienciesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUserProficiencies", "Required field: InstanceId, must not be empty");
+    return ListUserProficienciesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListUserProficiencies", "Required field: UserId, is not set");
     return ListUserProficienciesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUserProficiencies", "Required field: UserId, must not be empty");
+    return ListUserProficienciesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1418,6 +1837,11 @@ ListUsersOutcome ConnectClient::ListUsers(const ListUsersRequest& request) const
     return ListUsersOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUsers", "Required field: InstanceId, must not be empty");
+    return ListUsersOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1435,10 +1859,20 @@ ListViewVersionsOutcome ConnectClient::ListViewVersions(const ListViewVersionsRe
     return ListViewVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListViewVersions", "Required field: InstanceId, must not be empty");
+    return ListViewVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.ViewIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListViewVersions", "Required field: ViewId, is not set");
     return ListViewVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ViewId]", false));
+  }
+  if (request.GetViewId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListViewVersions", "Required field: ViewId, must not be empty");
+    return ListViewVersionsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ViewId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1460,6 +1894,11 @@ ListViewsOutcome ConnectClient::ListViews(const ListViewsRequest& request) const
     return ListViewsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListViews", "Required field: InstanceId, must not be empty");
+    return ListViewsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1477,10 +1916,20 @@ ListWorkspaceMediaOutcome ConnectClient::ListWorkspaceMedia(const ListWorkspaceM
     return ListWorkspaceMediaOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkspaceMedia", "Required field: InstanceId, must not be empty");
+    return ListWorkspaceMediaOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.WorkspaceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListWorkspaceMedia", "Required field: WorkspaceId, is not set");
     return ListWorkspaceMediaOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkspaceMedia", "Required field: WorkspaceId, must not be empty");
+    return ListWorkspaceMediaOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1502,10 +1951,20 @@ ListWorkspacePagesOutcome ConnectClient::ListWorkspacePages(const ListWorkspaceP
     return ListWorkspacePagesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkspacePages", "Required field: InstanceId, must not be empty");
+    return ListWorkspacePagesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.WorkspaceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListWorkspacePages", "Required field: WorkspaceId, is not set");
     return ListWorkspacePagesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkspacePages", "Required field: WorkspaceId, must not be empty");
+    return ListWorkspacePagesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1526,6 +1985,11 @@ ListWorkspacesOutcome ConnectClient::ListWorkspaces(const ListWorkspacesRequest&
     AWS_LOGSTREAM_ERROR("ListWorkspaces", "Required field: InstanceId, is not set");
     return ListWorkspacesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkspaces", "Required field: InstanceId, must not be empty");
+    return ListWorkspacesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1564,10 +2028,20 @@ PutUserStatusOutcome ConnectClient::PutUserStatus(const PutUserStatusRequest& re
     return PutUserStatusOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [UserId]", false));
   }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutUserStatus", "Required field: UserId, must not be empty");
+    return PutUserStatusOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [UserId] must not be empty", false));
+  }
   if (!request.InstanceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutUserStatus", "Required field: InstanceId, is not set");
     return PutUserStatusOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutUserStatus", "Required field: InstanceId, must not be empty");
+    return PutUserStatusOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1588,6 +2062,11 @@ ReleasePhoneNumberOutcome ConnectClient::ReleasePhoneNumber(const ReleasePhoneNu
     return ReleasePhoneNumberOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [PhoneNumberId]", false));
   }
+  if (request.GetPhoneNumberId().empty()) {
+    AWS_LOGSTREAM_ERROR("ReleasePhoneNumber", "Required field: PhoneNumberId, must not be empty");
+    return ReleasePhoneNumberOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [PhoneNumberId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1605,6 +2084,11 @@ ReplicateInstanceOutcome ConnectClient::ReplicateInstance(const ReplicateInstanc
     AWS_LOGSTREAM_ERROR("ReplicateInstance", "Required field: InstanceId, is not set");
     return ReplicateInstanceOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ReplicateInstance", "Required field: InstanceId, must not be empty");
+    return ReplicateInstanceOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1914,6 +2398,11 @@ SearchVocabulariesOutcome ConnectClient::SearchVocabularies(const SearchVocabula
     AWS_LOGSTREAM_ERROR("SearchVocabularies", "Required field: InstanceId, is not set");
     return SearchVocabulariesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchVocabularies", "Required field: InstanceId, must not be empty");
+    return SearchVocabulariesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

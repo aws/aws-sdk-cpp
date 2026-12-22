@@ -222,6 +222,12 @@ DescribeCodeReviewOutcome CodeGuruReviewerClient::DescribeCodeReview(const Descr
     return DescribeCodeReviewOutcome(Aws::Client::AWSError<CodeGuruReviewerErrors>(
         CodeGuruReviewerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CodeReviewArn]", false));
   }
+  if (request.GetCodeReviewArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCodeReview", "Required field: CodeReviewArn, must not be empty");
+    return DescribeCodeReviewOutcome(
+        Aws::Client::AWSError<CodeGuruReviewerErrors>(CodeGuruReviewerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [CodeReviewArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -240,6 +246,12 @@ DescribeRecommendationFeedbackOutcome CodeGuruReviewerClient::DescribeRecommenda
     AWS_LOGSTREAM_ERROR("DescribeRecommendationFeedback", "Required field: CodeReviewArn, is not set");
     return DescribeRecommendationFeedbackOutcome(Aws::Client::AWSError<CodeGuruReviewerErrors>(
         CodeGuruReviewerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CodeReviewArn]", false));
+  }
+  if (request.GetCodeReviewArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeRecommendationFeedback", "Required field: CodeReviewArn, must not be empty");
+    return DescribeRecommendationFeedbackOutcome(
+        Aws::Client::AWSError<CodeGuruReviewerErrors>(CodeGuruReviewerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [CodeReviewArn] must not be empty", false));
   }
   if (!request.RecommendationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeRecommendationFeedback", "Required field: RecommendationId, is not set");
@@ -265,6 +277,12 @@ DescribeRepositoryAssociationOutcome CodeGuruReviewerClient::DescribeRepositoryA
     return DescribeRepositoryAssociationOutcome(Aws::Client::AWSError<CodeGuruReviewerErrors>(
         CodeGuruReviewerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssociationArn]", false));
   }
+  if (request.GetAssociationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeRepositoryAssociation", "Required field: AssociationArn, must not be empty");
+    return DescribeRepositoryAssociationOutcome(
+        Aws::Client::AWSError<CodeGuruReviewerErrors>(CodeGuruReviewerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [AssociationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -282,6 +300,12 @@ DisassociateRepositoryOutcome CodeGuruReviewerClient::DisassociateRepository(con
     AWS_LOGSTREAM_ERROR("DisassociateRepository", "Required field: AssociationArn, is not set");
     return DisassociateRepositoryOutcome(Aws::Client::AWSError<CodeGuruReviewerErrors>(
         CodeGuruReviewerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssociationArn]", false));
+  }
+  if (request.GetAssociationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateRepository", "Required field: AssociationArn, must not be empty");
+    return DisassociateRepositoryOutcome(
+        Aws::Client::AWSError<CodeGuruReviewerErrors>(CodeGuruReviewerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [AssociationArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -319,6 +343,12 @@ ListRecommendationFeedbackOutcome CodeGuruReviewerClient::ListRecommendationFeed
     return ListRecommendationFeedbackOutcome(Aws::Client::AWSError<CodeGuruReviewerErrors>(
         CodeGuruReviewerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CodeReviewArn]", false));
   }
+  if (request.GetCodeReviewArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecommendationFeedback", "Required field: CodeReviewArn, must not be empty");
+    return ListRecommendationFeedbackOutcome(
+        Aws::Client::AWSError<CodeGuruReviewerErrors>(CodeGuruReviewerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [CodeReviewArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -337,6 +367,12 @@ ListRecommendationsOutcome CodeGuruReviewerClient::ListRecommendations(const Lis
     AWS_LOGSTREAM_ERROR("ListRecommendations", "Required field: CodeReviewArn, is not set");
     return ListRecommendationsOutcome(Aws::Client::AWSError<CodeGuruReviewerErrors>(
         CodeGuruReviewerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CodeReviewArn]", false));
+  }
+  if (request.GetCodeReviewArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecommendations", "Required field: CodeReviewArn, must not be empty");
+    return ListRecommendationsOutcome(
+        Aws::Client::AWSError<CodeGuruReviewerErrors>(CodeGuruReviewerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [CodeReviewArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -369,6 +405,12 @@ ListTagsForResourceOutcome CodeGuruReviewerClient::ListTagsForResource(const Lis
     return ListTagsForResourceOutcome(Aws::Client::AWSError<CodeGuruReviewerErrors>(
         CodeGuruReviewerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<CodeGuruReviewerErrors>(CodeGuruReviewerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -398,6 +440,12 @@ TagResourceOutcome CodeGuruReviewerClient::TagResource(const TagResourceRequest&
     return TagResourceOutcome(Aws::Client::AWSError<CodeGuruReviewerErrors>(CodeGuruReviewerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<CodeGuruReviewerErrors>(CodeGuruReviewerErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -414,6 +462,12 @@ UntagResourceOutcome CodeGuruReviewerClient::UntagResource(const UntagResourceRe
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<CodeGuruReviewerErrors>(
         CodeGuruReviewerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<CodeGuruReviewerErrors>(CodeGuruReviewerErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");

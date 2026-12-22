@@ -245,6 +245,11 @@ AssociateAssessmentReportEvidenceFolderOutcome AuditManagerClient::AssociateAsse
     return AssociateAssessmentReportEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateAssessmentReportEvidenceFolder", "Required field: AssessmentId, must not be empty");
+    return AssociateAssessmentReportEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -264,6 +269,11 @@ BatchAssociateAssessmentReportEvidenceOutcome AuditManagerClient::BatchAssociate
     AWS_LOGSTREAM_ERROR("BatchAssociateAssessmentReportEvidence", "Required field: AssessmentId, is not set");
     return BatchAssociateAssessmentReportEvidenceOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
+  }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchAssociateAssessmentReportEvidence", "Required field: AssessmentId, must not be empty");
+    return BatchAssociateAssessmentReportEvidenceOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -285,6 +295,11 @@ BatchCreateDelegationByAssessmentOutcome AuditManagerClient::BatchCreateDelegati
     return BatchCreateDelegationByAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchCreateDelegationByAssessment", "Required field: AssessmentId, must not be empty");
+    return BatchCreateDelegationByAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -304,6 +319,11 @@ BatchDeleteDelegationByAssessmentOutcome AuditManagerClient::BatchDeleteDelegati
     AWS_LOGSTREAM_ERROR("BatchDeleteDelegationByAssessment", "Required field: AssessmentId, is not set");
     return BatchDeleteDelegationByAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
+  }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteDelegationByAssessment", "Required field: AssessmentId, must not be empty");
+    return BatchDeleteDelegationByAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -325,6 +345,11 @@ BatchDisassociateAssessmentReportEvidenceOutcome AuditManagerClient::BatchDisass
     return BatchDisassociateAssessmentReportEvidenceOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDisassociateAssessmentReportEvidence", "Required field: AssessmentId, must not be empty");
+    return BatchDisassociateAssessmentReportEvidenceOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -345,15 +370,30 @@ BatchImportEvidenceToAssessmentControlOutcome AuditManagerClient::BatchImportEvi
     return BatchImportEvidenceToAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchImportEvidenceToAssessmentControl", "Required field: AssessmentId, must not be empty");
+    return BatchImportEvidenceToAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
   if (!request.ControlSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchImportEvidenceToAssessmentControl", "Required field: ControlSetId, is not set");
     return BatchImportEvidenceToAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ControlSetId]", false));
   }
+  if (request.GetControlSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchImportEvidenceToAssessmentControl", "Required field: ControlSetId, must not be empty");
+    return BatchImportEvidenceToAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ControlSetId] must not be empty", false));
+  }
   if (!request.ControlIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchImportEvidenceToAssessmentControl", "Required field: ControlId, is not set");
     return BatchImportEvidenceToAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ControlId]", false));
+  }
+  if (request.GetControlId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchImportEvidenceToAssessmentControl", "Required field: ControlId, must not be empty");
+    return BatchImportEvidenceToAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ControlId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -400,6 +440,11 @@ CreateAssessmentReportOutcome AuditManagerClient::CreateAssessmentReport(const C
     return CreateAssessmentReportOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAssessmentReport", "Required field: AssessmentId, must not be empty");
+    return CreateAssessmentReportOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -429,6 +474,11 @@ DeleteAssessmentOutcome AuditManagerClient::DeleteAssessment(const DeleteAssessm
     return DeleteAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssessment", "Required field: AssessmentId, must not be empty");
+    return DeleteAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -446,6 +496,11 @@ DeleteAssessmentFrameworkOutcome AuditManagerClient::DeleteAssessmentFramework(c
     AWS_LOGSTREAM_ERROR("DeleteAssessmentFramework", "Required field: FrameworkId, is not set");
     return DeleteAssessmentFrameworkOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FrameworkId]", false));
+  }
+  if (request.GetFrameworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssessmentFramework", "Required field: FrameworkId, must not be empty");
+    return DeleteAssessmentFrameworkOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FrameworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -465,6 +520,11 @@ DeleteAssessmentFrameworkShareOutcome AuditManagerClient::DeleteAssessmentFramew
     AWS_LOGSTREAM_ERROR("DeleteAssessmentFrameworkShare", "Required field: RequestId, is not set");
     return DeleteAssessmentFrameworkShareOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RequestId]", false));
+  }
+  if (request.GetRequestId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssessmentFrameworkShare", "Required field: RequestId, must not be empty");
+    return DeleteAssessmentFrameworkShareOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RequestId] must not be empty", false));
   }
   if (!request.RequestTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAssessmentFrameworkShare", "Required field: RequestType, is not set");
@@ -489,10 +549,21 @@ DeleteAssessmentReportOutcome AuditManagerClient::DeleteAssessmentReport(const D
     return DeleteAssessmentReportOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssessmentReport", "Required field: AssessmentId, must not be empty");
+    return DeleteAssessmentReportOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
   if (!request.AssessmentReportIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAssessmentReport", "Required field: AssessmentReportId, is not set");
     return DeleteAssessmentReportOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentReportId]", false));
+  }
+  if (request.GetAssessmentReportId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssessmentReport", "Required field: AssessmentReportId, must not be empty");
+    return DeleteAssessmentReportOutcome(
+        Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [AssessmentReportId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -513,6 +584,11 @@ DeleteControlOutcome AuditManagerClient::DeleteControl(const DeleteControlReques
     AWS_LOGSTREAM_ERROR("DeleteControl", "Required field: ControlId, is not set");
     return DeleteControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ControlId]", false));
+  }
+  if (request.GetControlId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteControl", "Required field: ControlId, must not be empty");
+    return DeleteControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ControlId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -555,6 +631,11 @@ DisassociateAssessmentReportEvidenceFolderOutcome AuditManagerClient::Disassocia
     return DisassociateAssessmentReportEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateAssessmentReportEvidenceFolder", "Required field: AssessmentId, must not be empty");
+    return DisassociateAssessmentReportEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -585,6 +666,11 @@ GetAssessmentOutcome AuditManagerClient::GetAssessment(const GetAssessmentReques
     return GetAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssessment", "Required field: AssessmentId, must not be empty");
+    return GetAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -601,6 +687,11 @@ GetAssessmentFrameworkOutcome AuditManagerClient::GetAssessmentFramework(const G
     AWS_LOGSTREAM_ERROR("GetAssessmentFramework", "Required field: FrameworkId, is not set");
     return GetAssessmentFrameworkOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FrameworkId]", false));
+  }
+  if (request.GetFrameworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssessmentFramework", "Required field: FrameworkId, must not be empty");
+    return GetAssessmentFrameworkOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FrameworkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -620,10 +711,21 @@ GetAssessmentReportUrlOutcome AuditManagerClient::GetAssessmentReportUrl(const G
     return GetAssessmentReportUrlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentReportId]", false));
   }
+  if (request.GetAssessmentReportId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssessmentReportUrl", "Required field: AssessmentReportId, must not be empty");
+    return GetAssessmentReportUrlOutcome(
+        Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [AssessmentReportId] must not be empty", false));
+  }
   if (!request.AssessmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAssessmentReportUrl", "Required field: AssessmentId, is not set");
     return GetAssessmentReportUrlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
+  }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssessmentReportUrl", "Required field: AssessmentId, must not be empty");
+    return GetAssessmentReportUrlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -646,6 +748,11 @@ GetChangeLogsOutcome AuditManagerClient::GetChangeLogs(const GetChangeLogsReques
     return GetChangeLogsOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChangeLogs", "Required field: AssessmentId, must not be empty");
+    return GetChangeLogsOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -663,6 +770,11 @@ GetControlOutcome AuditManagerClient::GetControl(const GetControlRequest& reques
     AWS_LOGSTREAM_ERROR("GetControl", "Required field: ControlId, is not set");
     return GetControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ControlId]", false));
+  }
+  if (request.GetControlId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetControl", "Required field: ControlId, must not be empty");
+    return GetControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ControlId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -691,20 +803,41 @@ GetEvidenceOutcome AuditManagerClient::GetEvidence(const GetEvidenceRequest& req
     return GetEvidenceOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidence", "Required field: AssessmentId, must not be empty");
+    return GetEvidenceOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
   if (!request.ControlSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEvidence", "Required field: ControlSetId, is not set");
     return GetEvidenceOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ControlSetId]", false));
+  }
+  if (request.GetControlSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidence", "Required field: ControlSetId, must not be empty");
+    return GetEvidenceOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ControlSetId] must not be empty", false));
   }
   if (!request.EvidenceFolderIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEvidence", "Required field: EvidenceFolderId, is not set");
     return GetEvidenceOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [EvidenceFolderId]", false));
   }
+  if (request.GetEvidenceFolderId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidence", "Required field: EvidenceFolderId, must not be empty");
+    return GetEvidenceOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                        "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [EvidenceFolderId] must not be empty", false));
+  }
   if (!request.EvidenceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEvidence", "Required field: EvidenceId, is not set");
     return GetEvidenceOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [EvidenceId]", false));
+  }
+  if (request.GetEvidenceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidence", "Required field: EvidenceId, must not be empty");
+    return GetEvidenceOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EvidenceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -730,15 +863,31 @@ GetEvidenceByEvidenceFolderOutcome AuditManagerClient::GetEvidenceByEvidenceFold
     return GetEvidenceByEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidenceByEvidenceFolder", "Required field: AssessmentId, must not be empty");
+    return GetEvidenceByEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
   if (!request.ControlSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEvidenceByEvidenceFolder", "Required field: ControlSetId, is not set");
     return GetEvidenceByEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ControlSetId]", false));
   }
+  if (request.GetControlSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidenceByEvidenceFolder", "Required field: ControlSetId, must not be empty");
+    return GetEvidenceByEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ControlSetId] must not be empty", false));
+  }
   if (!request.EvidenceFolderIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEvidenceByEvidenceFolder", "Required field: EvidenceFolderId, is not set");
     return GetEvidenceByEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EvidenceFolderId]", false));
+  }
+  if (request.GetEvidenceFolderId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidenceByEvidenceFolder", "Required field: EvidenceFolderId, must not be empty");
+    return GetEvidenceByEvidenceFolderOutcome(
+        Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [EvidenceFolderId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -780,15 +929,31 @@ GetEvidenceFolderOutcome AuditManagerClient::GetEvidenceFolder(const GetEvidence
     return GetEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidenceFolder", "Required field: AssessmentId, must not be empty");
+    return GetEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
   if (!request.ControlSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEvidenceFolder", "Required field: ControlSetId, is not set");
     return GetEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ControlSetId]", false));
   }
+  if (request.GetControlSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidenceFolder", "Required field: ControlSetId, must not be empty");
+    return GetEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ControlSetId] must not be empty", false));
+  }
   if (!request.EvidenceFolderIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEvidenceFolder", "Required field: EvidenceFolderId, is not set");
     return GetEvidenceFolderOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [EvidenceFolderId]", false));
+  }
+  if (request.GetEvidenceFolderId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidenceFolder", "Required field: EvidenceFolderId, must not be empty");
+    return GetEvidenceFolderOutcome(
+        Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [EvidenceFolderId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -813,6 +978,11 @@ GetEvidenceFoldersByAssessmentOutcome AuditManagerClient::GetEvidenceFoldersByAs
     return GetEvidenceFoldersByAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidenceFoldersByAssessment", "Required field: AssessmentId, must not be empty");
+    return GetEvidenceFoldersByAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -833,15 +1003,30 @@ GetEvidenceFoldersByAssessmentControlOutcome AuditManagerClient::GetEvidenceFold
     return GetEvidenceFoldersByAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidenceFoldersByAssessmentControl", "Required field: AssessmentId, must not be empty");
+    return GetEvidenceFoldersByAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
   if (!request.ControlSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEvidenceFoldersByAssessmentControl", "Required field: ControlSetId, is not set");
     return GetEvidenceFoldersByAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ControlSetId]", false));
   }
+  if (request.GetControlSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidenceFoldersByAssessmentControl", "Required field: ControlSetId, must not be empty");
+    return GetEvidenceFoldersByAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ControlSetId] must not be empty", false));
+  }
   if (!request.ControlIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetEvidenceFoldersByAssessmentControl", "Required field: ControlId, is not set");
     return GetEvidenceFoldersByAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ControlId]", false));
+  }
+  if (request.GetControlId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvidenceFoldersByAssessmentControl", "Required field: ControlId, must not be empty");
+    return GetEvidenceFoldersByAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ControlId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -873,6 +1058,11 @@ GetInsightsByAssessmentOutcome AuditManagerClient::GetInsightsByAssessment(const
     AWS_LOGSTREAM_ERROR("GetInsightsByAssessment", "Required field: AssessmentId, is not set");
     return GetInsightsByAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
+  }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetInsightsByAssessment", "Required field: AssessmentId, must not be empty");
+    return GetInsightsByAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1103,6 +1293,11 @@ ListTagsForResourceOutcome AuditManagerClient::ListTagsForResource(const ListTag
     return ListTagsForResourceOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1145,6 +1340,11 @@ StartAssessmentFrameworkShareOutcome AuditManagerClient::StartAssessmentFramewor
     return StartAssessmentFrameworkShareOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FrameworkId]", false));
   }
+  if (request.GetFrameworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartAssessmentFrameworkShare", "Required field: FrameworkId, must not be empty");
+    return StartAssessmentFrameworkShareOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FrameworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1164,6 +1364,11 @@ TagResourceOutcome AuditManagerClient::TagResource(const TagResourceRequest& req
     return TagResourceOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1180,6 +1385,11 @@ UntagResourceOutcome AuditManagerClient::UntagResource(const UntagResourceReques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1203,6 +1413,11 @@ UpdateAssessmentOutcome AuditManagerClient::UpdateAssessment(const UpdateAssessm
     return UpdateAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssessment", "Required field: AssessmentId, must not be empty");
+    return UpdateAssessmentOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1221,15 +1436,30 @@ UpdateAssessmentControlOutcome AuditManagerClient::UpdateAssessmentControl(const
     return UpdateAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssessmentControl", "Required field: AssessmentId, must not be empty");
+    return UpdateAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
   if (!request.ControlSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAssessmentControl", "Required field: ControlSetId, is not set");
     return UpdateAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ControlSetId]", false));
   }
+  if (request.GetControlSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssessmentControl", "Required field: ControlSetId, must not be empty");
+    return UpdateAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ControlSetId] must not be empty", false));
+  }
   if (!request.ControlIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAssessmentControl", "Required field: ControlId, is not set");
     return UpdateAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ControlId]", false));
+  }
+  if (request.GetControlId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssessmentControl", "Required field: ControlId, must not be empty");
+    return UpdateAssessmentControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ControlId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1254,10 +1484,20 @@ UpdateAssessmentControlSetStatusOutcome AuditManagerClient::UpdateAssessmentCont
     return UpdateAssessmentControlSetStatusOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
   }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssessmentControlSetStatus", "Required field: AssessmentId, must not be empty");
+    return UpdateAssessmentControlSetStatusOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
+  }
   if (!request.ControlSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAssessmentControlSetStatus", "Required field: ControlSetId, is not set");
     return UpdateAssessmentControlSetStatusOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ControlSetId]", false));
+  }
+  if (request.GetControlSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssessmentControlSetStatus", "Required field: ControlSetId, must not be empty");
+    return UpdateAssessmentControlSetStatusOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ControlSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1280,6 +1520,11 @@ UpdateAssessmentFrameworkOutcome AuditManagerClient::UpdateAssessmentFramework(c
     return UpdateAssessmentFrameworkOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FrameworkId]", false));
   }
+  if (request.GetFrameworkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssessmentFramework", "Required field: FrameworkId, must not be empty");
+    return UpdateAssessmentFrameworkOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FrameworkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1299,6 +1544,11 @@ UpdateAssessmentFrameworkShareOutcome AuditManagerClient::UpdateAssessmentFramew
     return UpdateAssessmentFrameworkShareOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RequestId]", false));
   }
+  if (request.GetRequestId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssessmentFrameworkShare", "Required field: RequestId, must not be empty");
+    return UpdateAssessmentFrameworkShareOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RequestId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1316,6 +1566,11 @@ UpdateAssessmentStatusOutcome AuditManagerClient::UpdateAssessmentStatus(const U
     AWS_LOGSTREAM_ERROR("UpdateAssessmentStatus", "Required field: AssessmentId, is not set");
     return UpdateAssessmentStatusOutcome(Aws::Client::AWSError<AuditManagerErrors>(
         AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssessmentId]", false));
+  }
+  if (request.GetAssessmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssessmentStatus", "Required field: AssessmentId, must not be empty");
+    return UpdateAssessmentStatusOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssessmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1335,6 +1590,11 @@ UpdateControlOutcome AuditManagerClient::UpdateControl(const UpdateControlReques
     AWS_LOGSTREAM_ERROR("UpdateControl", "Required field: ControlId, is not set");
     return UpdateControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(AuditManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ControlId]", false));
+  }
+  if (request.GetControlId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateControl", "Required field: ControlId, must not be empty");
+    return UpdateControlOutcome(Aws::Client::AWSError<AuditManagerErrors>(
+        AuditManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ControlId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

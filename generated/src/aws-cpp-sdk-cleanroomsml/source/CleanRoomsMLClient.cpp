@@ -241,10 +241,22 @@ CancelTrainedModelOutcome CleanRoomsMLClient::CancelTrainedModel(const CancelTra
     return CancelTrainedModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelTrainedModel", "Required field: MembershipIdentifier, must not be empty");
+    return CancelTrainedModelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.TrainedModelArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelTrainedModel", "Required field: TrainedModelArn, is not set");
     return CancelTrainedModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [TrainedModelArn]", false));
+  }
+  if (request.GetTrainedModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelTrainedModel", "Required field: TrainedModelArn, must not be empty");
+    return CancelTrainedModelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [TrainedModelArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -267,10 +279,22 @@ CancelTrainedModelInferenceJobOutcome CleanRoomsMLClient::CancelTrainedModelInfe
     return CancelTrainedModelInferenceJobOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelTrainedModelInferenceJob", "Required field: MembershipIdentifier, must not be empty");
+    return CancelTrainedModelInferenceJobOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.TrainedModelInferenceJobArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelTrainedModelInferenceJob", "Required field: TrainedModelInferenceJobArn, is not set");
     return CancelTrainedModelInferenceJobOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainedModelInferenceJobArn]", false));
+  }
+  if (request.GetTrainedModelInferenceJobArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelTrainedModelInferenceJob", "Required field: TrainedModelInferenceJobArn, must not be empty");
+    return CancelTrainedModelInferenceJobOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [TrainedModelInferenceJobArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -328,6 +352,12 @@ CreateConfiguredModelAlgorithmAssociationOutcome CleanRoomsMLClient::CreateConfi
     return CreateConfiguredModelAlgorithmAssociationOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateConfiguredModelAlgorithmAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return CreateConfiguredModelAlgorithmAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -347,6 +377,12 @@ CreateMLInputChannelOutcome CleanRoomsMLClient::CreateMLInputChannel(const Creat
     return CreateMLInputChannelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMLInputChannel", "Required field: MembershipIdentifier, must not be empty");
+    return CreateMLInputChannelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -365,6 +401,12 @@ CreateTrainedModelOutcome CleanRoomsMLClient::CreateTrainedModel(const CreateTra
     AWS_LOGSTREAM_ERROR("CreateTrainedModel", "Required field: MembershipIdentifier, is not set");
     return CreateTrainedModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTrainedModel", "Required field: MembershipIdentifier, must not be empty");
+    return CreateTrainedModelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -397,6 +439,12 @@ DeleteAudienceGenerationJobOutcome CleanRoomsMLClient::DeleteAudienceGenerationJ
     return DeleteAudienceGenerationJobOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AudienceGenerationJobArn]", false));
   }
+  if (request.GetAudienceGenerationJobArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAudienceGenerationJob", "Required field: AudienceGenerationJobArn, must not be empty");
+    return DeleteAudienceGenerationJobOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [AudienceGenerationJobArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -414,6 +462,12 @@ DeleteAudienceModelOutcome CleanRoomsMLClient::DeleteAudienceModel(const DeleteA
     AWS_LOGSTREAM_ERROR("DeleteAudienceModel", "Required field: AudienceModelArn, is not set");
     return DeleteAudienceModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AudienceModelArn]", false));
+  }
+  if (request.GetAudienceModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAudienceModel", "Required field: AudienceModelArn, must not be empty");
+    return DeleteAudienceModelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [AudienceModelArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -434,6 +488,12 @@ DeleteConfiguredAudienceModelOutcome CleanRoomsMLClient::DeleteConfiguredAudienc
     return DeleteConfiguredAudienceModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredAudienceModelArn]", false));
   }
+  if (request.GetConfiguredAudienceModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguredAudienceModel", "Required field: ConfiguredAudienceModelArn, must not be empty");
+    return DeleteConfiguredAudienceModelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ConfiguredAudienceModelArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -452,6 +512,12 @@ DeleteConfiguredAudienceModelPolicyOutcome CleanRoomsMLClient::DeleteConfiguredA
     AWS_LOGSTREAM_ERROR("DeleteConfiguredAudienceModelPolicy", "Required field: ConfiguredAudienceModelArn, is not set");
     return DeleteConfiguredAudienceModelPolicyOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredAudienceModelArn]", false));
+  }
+  if (request.GetConfiguredAudienceModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguredAudienceModelPolicy", "Required field: ConfiguredAudienceModelArn, must not be empty");
+    return DeleteConfiguredAudienceModelPolicyOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ConfiguredAudienceModelArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -473,6 +539,12 @@ DeleteConfiguredModelAlgorithmOutcome CleanRoomsMLClient::DeleteConfiguredModelA
     return DeleteConfiguredModelAlgorithmOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredModelAlgorithmArn]", false));
   }
+  if (request.GetConfiguredModelAlgorithmArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguredModelAlgorithm", "Required field: ConfiguredModelAlgorithmArn, must not be empty");
+    return DeleteConfiguredModelAlgorithmOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ConfiguredModelAlgorithmArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -493,10 +565,23 @@ DeleteConfiguredModelAlgorithmAssociationOutcome CleanRoomsMLClient::DeleteConfi
         Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                   "Missing required field [ConfiguredModelAlgorithmAssociationArn]", false));
   }
+  if (request.GetConfiguredModelAlgorithmAssociationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguredModelAlgorithmAssociation",
+                        "Required field: ConfiguredModelAlgorithmAssociationArn, must not be empty");
+    return DeleteConfiguredModelAlgorithmAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ConfiguredModelAlgorithmAssociationArn] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteConfiguredModelAlgorithmAssociation", "Required field: MembershipIdentifier, is not set");
     return DeleteConfiguredModelAlgorithmAssociationOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguredModelAlgorithmAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return DeleteConfiguredModelAlgorithmAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -518,6 +603,12 @@ DeleteMLConfigurationOutcome CleanRoomsMLClient::DeleteMLConfiguration(const Del
     return DeleteMLConfigurationOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMLConfiguration", "Required field: MembershipIdentifier, must not be empty");
+    return DeleteMLConfigurationOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -537,10 +628,22 @@ DeleteMLInputChannelDataOutcome CleanRoomsMLClient::DeleteMLInputChannelData(con
     return DeleteMLInputChannelDataOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MlInputChannelArn]", false));
   }
+  if (request.GetMlInputChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMLInputChannelData", "Required field: MlInputChannelArn, must not be empty");
+    return DeleteMLInputChannelDataOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MlInputChannelArn] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMLInputChannelData", "Required field: MembershipIdentifier, is not set");
     return DeleteMLInputChannelDataOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMLInputChannelData", "Required field: MembershipIdentifier, must not be empty");
+    return DeleteMLInputChannelDataOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -562,10 +665,22 @@ DeleteTrainedModelOutputOutcome CleanRoomsMLClient::DeleteTrainedModelOutput(con
     return DeleteTrainedModelOutputOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainedModelArn]", false));
   }
+  if (request.GetTrainedModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTrainedModelOutput", "Required field: TrainedModelArn, must not be empty");
+    return DeleteTrainedModelOutputOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [TrainedModelArn] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTrainedModelOutput", "Required field: MembershipIdentifier, is not set");
     return DeleteTrainedModelOutputOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTrainedModelOutput", "Required field: MembershipIdentifier, must not be empty");
+    return DeleteTrainedModelOutputOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -587,6 +702,12 @@ DeleteTrainingDatasetOutcome CleanRoomsMLClient::DeleteTrainingDataset(const Del
     return DeleteTrainingDatasetOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainingDatasetArn]", false));
   }
+  if (request.GetTrainingDatasetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTrainingDataset", "Required field: TrainingDatasetArn, must not be empty");
+    return DeleteTrainingDatasetOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [TrainingDatasetArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -605,6 +726,12 @@ GetAudienceGenerationJobOutcome CleanRoomsMLClient::GetAudienceGenerationJob(con
     return GetAudienceGenerationJobOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AudienceGenerationJobArn]", false));
   }
+  if (request.GetAudienceGenerationJobArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAudienceGenerationJob", "Required field: AudienceGenerationJobArn, must not be empty");
+    return GetAudienceGenerationJobOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [AudienceGenerationJobArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -622,6 +749,12 @@ GetAudienceModelOutcome CleanRoomsMLClient::GetAudienceModel(const GetAudienceMo
     AWS_LOGSTREAM_ERROR("GetAudienceModel", "Required field: AudienceModelArn, is not set");
     return GetAudienceModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AudienceModelArn]", false));
+  }
+  if (request.GetAudienceModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAudienceModel", "Required field: AudienceModelArn, must not be empty");
+    return GetAudienceModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [AudienceModelArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -644,10 +777,24 @@ GetCollaborationConfiguredModelAlgorithmAssociationOutcome CleanRoomsMLClient::G
         Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                   "Missing required field [ConfiguredModelAlgorithmAssociationArn]", false));
   }
+  if (request.GetConfiguredModelAlgorithmAssociationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationConfiguredModelAlgorithmAssociation",
+                        "Required field: ConfiguredModelAlgorithmAssociationArn, must not be empty");
+    return GetCollaborationConfiguredModelAlgorithmAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ConfiguredModelAlgorithmAssociationArn] must not be empty", false));
+  }
   if (!request.CollaborationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCollaborationConfiguredModelAlgorithmAssociation", "Required field: CollaborationIdentifier, is not set");
     return GetCollaborationConfiguredModelAlgorithmAssociationOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
+  }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationConfiguredModelAlgorithmAssociation",
+                        "Required field: CollaborationIdentifier, must not be empty");
+    return GetCollaborationConfiguredModelAlgorithmAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CollaborationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -670,10 +817,22 @@ GetCollaborationMLInputChannelOutcome CleanRoomsMLClient::GetCollaborationMLInpu
     return GetCollaborationMLInputChannelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MlInputChannelArn]", false));
   }
+  if (request.GetMlInputChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationMLInputChannel", "Required field: MlInputChannelArn, must not be empty");
+    return GetCollaborationMLInputChannelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MlInputChannelArn] must not be empty", false));
+  }
   if (!request.CollaborationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCollaborationMLInputChannel", "Required field: CollaborationIdentifier, is not set");
     return GetCollaborationMLInputChannelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
+  }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationMLInputChannel", "Required field: CollaborationIdentifier, must not be empty");
+    return GetCollaborationMLInputChannelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CollaborationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -696,10 +855,22 @@ GetCollaborationTrainedModelOutcome CleanRoomsMLClient::GetCollaborationTrainedM
     return GetCollaborationTrainedModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainedModelArn]", false));
   }
+  if (request.GetTrainedModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationTrainedModel", "Required field: TrainedModelArn, must not be empty");
+    return GetCollaborationTrainedModelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [TrainedModelArn] must not be empty", false));
+  }
   if (!request.CollaborationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCollaborationTrainedModel", "Required field: CollaborationIdentifier, is not set");
     return GetCollaborationTrainedModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
+  }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollaborationTrainedModel", "Required field: CollaborationIdentifier, must not be empty");
+    return GetCollaborationTrainedModelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CollaborationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -721,6 +892,12 @@ GetConfiguredAudienceModelOutcome CleanRoomsMLClient::GetConfiguredAudienceModel
     return GetConfiguredAudienceModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredAudienceModelArn]", false));
   }
+  if (request.GetConfiguredAudienceModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguredAudienceModel", "Required field: ConfiguredAudienceModelArn, must not be empty");
+    return GetConfiguredAudienceModelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ConfiguredAudienceModelArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -739,6 +916,12 @@ GetConfiguredAudienceModelPolicyOutcome CleanRoomsMLClient::GetConfiguredAudienc
     AWS_LOGSTREAM_ERROR("GetConfiguredAudienceModelPolicy", "Required field: ConfiguredAudienceModelArn, is not set");
     return GetConfiguredAudienceModelPolicyOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredAudienceModelArn]", false));
+  }
+  if (request.GetConfiguredAudienceModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguredAudienceModelPolicy", "Required field: ConfiguredAudienceModelArn, must not be empty");
+    return GetConfiguredAudienceModelPolicyOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ConfiguredAudienceModelArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -760,6 +943,12 @@ GetConfiguredModelAlgorithmOutcome CleanRoomsMLClient::GetConfiguredModelAlgorit
     return GetConfiguredModelAlgorithmOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredModelAlgorithmArn]", false));
   }
+  if (request.GetConfiguredModelAlgorithmArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguredModelAlgorithm", "Required field: ConfiguredModelAlgorithmArn, must not be empty");
+    return GetConfiguredModelAlgorithmOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ConfiguredModelAlgorithmArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -780,10 +969,23 @@ GetConfiguredModelAlgorithmAssociationOutcome CleanRoomsMLClient::GetConfiguredM
         Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                   "Missing required field [ConfiguredModelAlgorithmAssociationArn]", false));
   }
+  if (request.GetConfiguredModelAlgorithmAssociationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguredModelAlgorithmAssociation",
+                        "Required field: ConfiguredModelAlgorithmAssociationArn, must not be empty");
+    return GetConfiguredModelAlgorithmAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ConfiguredModelAlgorithmAssociationArn] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetConfiguredModelAlgorithmAssociation", "Required field: MembershipIdentifier, is not set");
     return GetConfiguredModelAlgorithmAssociationOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguredModelAlgorithmAssociation", "Required field: MembershipIdentifier, must not be empty");
+    return GetConfiguredModelAlgorithmAssociationOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -805,6 +1007,12 @@ GetMLConfigurationOutcome CleanRoomsMLClient::GetMLConfiguration(const GetMLConf
     return GetMLConfigurationOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMLConfiguration", "Required field: MembershipIdentifier, must not be empty");
+    return GetMLConfigurationOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -824,10 +1032,22 @@ GetMLInputChannelOutcome CleanRoomsMLClient::GetMLInputChannel(const GetMLInputC
     return GetMLInputChannelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MlInputChannelArn]", false));
   }
+  if (request.GetMlInputChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMLInputChannel", "Required field: MlInputChannelArn, must not be empty");
+    return GetMLInputChannelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MlInputChannelArn] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMLInputChannel", "Required field: MembershipIdentifier, is not set");
     return GetMLInputChannelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMLInputChannel", "Required field: MembershipIdentifier, must not be empty");
+    return GetMLInputChannelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -849,10 +1069,22 @@ GetTrainedModelOutcome CleanRoomsMLClient::GetTrainedModel(const GetTrainedModel
     return GetTrainedModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [TrainedModelArn]", false));
   }
+  if (request.GetTrainedModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrainedModel", "Required field: TrainedModelArn, must not be empty");
+    return GetTrainedModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [TrainedModelArn] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTrainedModel", "Required field: MembershipIdentifier, is not set");
     return GetTrainedModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrainedModel", "Required field: MembershipIdentifier, must not be empty");
+    return GetTrainedModelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -875,10 +1107,22 @@ GetTrainedModelInferenceJobOutcome CleanRoomsMLClient::GetTrainedModelInferenceJ
     return GetTrainedModelInferenceJobOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrainedModelInferenceJob", "Required field: MembershipIdentifier, must not be empty");
+    return GetTrainedModelInferenceJobOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.TrainedModelInferenceJobArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTrainedModelInferenceJob", "Required field: TrainedModelInferenceJobArn, is not set");
     return GetTrainedModelInferenceJobOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainedModelInferenceJobArn]", false));
+  }
+  if (request.GetTrainedModelInferenceJobArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrainedModelInferenceJob", "Required field: TrainedModelInferenceJobArn, must not be empty");
+    return GetTrainedModelInferenceJobOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [TrainedModelInferenceJobArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -899,6 +1143,12 @@ GetTrainingDatasetOutcome CleanRoomsMLClient::GetTrainingDataset(const GetTraini
     AWS_LOGSTREAM_ERROR("GetTrainingDataset", "Required field: TrainingDatasetArn, is not set");
     return GetTrainingDatasetOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [TrainingDatasetArn]", false));
+  }
+  if (request.GetTrainingDatasetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrainingDataset", "Required field: TrainingDatasetArn, must not be empty");
+    return GetTrainingDatasetOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [TrainingDatasetArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -952,6 +1202,13 @@ ListCollaborationConfiguredModelAlgorithmAssociationsOutcome CleanRoomsMLClient:
     return ListCollaborationConfiguredModelAlgorithmAssociationsOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCollaborationConfiguredModelAlgorithmAssociations",
+                        "Required field: CollaborationIdentifier, must not be empty");
+    return ListCollaborationConfiguredModelAlgorithmAssociationsOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CollaborationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -971,6 +1228,12 @@ ListCollaborationMLInputChannelsOutcome CleanRoomsMLClient::ListCollaborationMLI
     AWS_LOGSTREAM_ERROR("ListCollaborationMLInputChannels", "Required field: CollaborationIdentifier, is not set");
     return ListCollaborationMLInputChannelsOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
+  }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCollaborationMLInputChannels", "Required field: CollaborationIdentifier, must not be empty");
+    return ListCollaborationMLInputChannelsOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CollaborationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -992,10 +1255,22 @@ ListCollaborationTrainedModelExportJobsOutcome CleanRoomsMLClient::ListCollabora
     return ListCollaborationTrainedModelExportJobsOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCollaborationTrainedModelExportJobs", "Required field: CollaborationIdentifier, must not be empty");
+    return ListCollaborationTrainedModelExportJobsOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CollaborationIdentifier] must not be empty", false));
+  }
   if (!request.TrainedModelArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListCollaborationTrainedModelExportJobs", "Required field: TrainedModelArn, is not set");
     return ListCollaborationTrainedModelExportJobsOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainedModelArn]", false));
+  }
+  if (request.GetTrainedModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCollaborationTrainedModelExportJobs", "Required field: TrainedModelArn, must not be empty");
+    return ListCollaborationTrainedModelExportJobsOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [TrainedModelArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1019,6 +1294,12 @@ ListCollaborationTrainedModelInferenceJobsOutcome CleanRoomsMLClient::ListCollab
     return ListCollaborationTrainedModelInferenceJobsOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
   }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCollaborationTrainedModelInferenceJobs", "Required field: CollaborationIdentifier, must not be empty");
+    return ListCollaborationTrainedModelInferenceJobsOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CollaborationIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1038,6 +1319,12 @@ ListCollaborationTrainedModelsOutcome CleanRoomsMLClient::ListCollaborationTrain
     AWS_LOGSTREAM_ERROR("ListCollaborationTrainedModels", "Required field: CollaborationIdentifier, is not set");
     return ListCollaborationTrainedModelsOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollaborationIdentifier]", false));
+  }
+  if (request.GetCollaborationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCollaborationTrainedModels", "Required field: CollaborationIdentifier, must not be empty");
+    return ListCollaborationTrainedModelsOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [CollaborationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1071,6 +1358,12 @@ ListConfiguredModelAlgorithmAssociationsOutcome CleanRoomsMLClient::ListConfigur
     return ListConfiguredModelAlgorithmAssociationsOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListConfiguredModelAlgorithmAssociations", "Required field: MembershipIdentifier, must not be empty");
+    return ListConfiguredModelAlgorithmAssociationsOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1102,6 +1395,12 @@ ListMLInputChannelsOutcome CleanRoomsMLClient::ListMLInputChannels(const ListMLI
     return ListMLInputChannelsOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMLInputChannels", "Required field: MembershipIdentifier, must not be empty");
+    return ListMLInputChannelsOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1120,6 +1419,11 @@ ListTagsForResourceOutcome CleanRoomsMLClient::ListTagsForResource(const ListTag
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
+        CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1140,6 +1444,12 @@ ListTrainedModelInferenceJobsOutcome CleanRoomsMLClient::ListTrainedModelInferen
     return ListTrainedModelInferenceJobsOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTrainedModelInferenceJobs", "Required field: MembershipIdentifier, must not be empty");
+    return ListTrainedModelInferenceJobsOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1159,10 +1469,22 @@ ListTrainedModelVersionsOutcome CleanRoomsMLClient::ListTrainedModelVersions(con
     return ListTrainedModelVersionsOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTrainedModelVersions", "Required field: MembershipIdentifier, must not be empty");
+    return ListTrainedModelVersionsOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
+  }
   if (!request.TrainedModelArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTrainedModelVersions", "Required field: TrainedModelArn, is not set");
     return ListTrainedModelVersionsOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainedModelArn]", false));
+  }
+  if (request.GetTrainedModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTrainedModelVersions", "Required field: TrainedModelArn, must not be empty");
+    return ListTrainedModelVersionsOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [TrainedModelArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1184,6 +1506,12 @@ ListTrainedModelsOutcome CleanRoomsMLClient::ListTrainedModels(const ListTrained
     AWS_LOGSTREAM_ERROR("ListTrainedModels", "Required field: MembershipIdentifier, is not set");
     return ListTrainedModelsOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTrainedModels", "Required field: MembershipIdentifier, must not be empty");
+    return ListTrainedModelsOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1216,6 +1544,12 @@ PutConfiguredAudienceModelPolicyOutcome CleanRoomsMLClient::PutConfiguredAudienc
     return PutConfiguredAudienceModelPolicyOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredAudienceModelArn]", false));
   }
+  if (request.GetConfiguredAudienceModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutConfiguredAudienceModelPolicy", "Required field: ConfiguredAudienceModelArn, must not be empty");
+    return PutConfiguredAudienceModelPolicyOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ConfiguredAudienceModelArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1234,6 +1568,12 @@ PutMLConfigurationOutcome CleanRoomsMLClient::PutMLConfiguration(const PutMLConf
     AWS_LOGSTREAM_ERROR("PutMLConfiguration", "Required field: MembershipIdentifier, is not set");
     return PutMLConfigurationOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMLConfiguration", "Required field: MembershipIdentifier, must not be empty");
+    return PutMLConfigurationOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1276,10 +1616,22 @@ StartTrainedModelExportJobOutcome CleanRoomsMLClient::StartTrainedModelExportJob
     return StartTrainedModelExportJobOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrainedModelArn]", false));
   }
+  if (request.GetTrainedModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartTrainedModelExportJob", "Required field: TrainedModelArn, must not be empty");
+    return StartTrainedModelExportJobOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [TrainedModelArn] must not be empty", false));
+  }
   if (!request.MembershipIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartTrainedModelExportJob", "Required field: MembershipIdentifier, is not set");
     return StartTrainedModelExportJobOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
+  }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartTrainedModelExportJob", "Required field: MembershipIdentifier, must not be empty");
+    return StartTrainedModelExportJobOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1303,6 +1655,12 @@ StartTrainedModelInferenceJobOutcome CleanRoomsMLClient::StartTrainedModelInfere
     return StartTrainedModelInferenceJobOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MembershipIdentifier]", false));
   }
+  if (request.GetMembershipIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartTrainedModelInferenceJob", "Required field: MembershipIdentifier, must not be empty");
+    return StartTrainedModelInferenceJobOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [MembershipIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1322,6 +1680,11 @@ TagResourceOutcome CleanRoomsMLClient::TagResource(const TagResourceRequest& req
     return TagResourceOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
+        CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1338,6 +1701,11 @@ UntagResourceOutcome CleanRoomsMLClient::UntagResource(const UntagResourceReques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
+        CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1361,6 +1729,12 @@ UpdateConfiguredAudienceModelOutcome CleanRoomsMLClient::UpdateConfiguredAudienc
     AWS_LOGSTREAM_ERROR("UpdateConfiguredAudienceModel", "Required field: ConfiguredAudienceModelArn, is not set");
     return UpdateConfiguredAudienceModelOutcome(Aws::Client::AWSError<CleanRoomsMLErrors>(
         CleanRoomsMLErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfiguredAudienceModelArn]", false));
+  }
+  if (request.GetConfiguredAudienceModelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfiguredAudienceModel", "Required field: ConfiguredAudienceModelArn, must not be empty");
+    return UpdateConfiguredAudienceModelOutcome(
+        Aws::Client::AWSError<CleanRoomsMLErrors>(CleanRoomsMLErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [ConfiguredAudienceModelArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -319,6 +319,11 @@ CreateAuthorizerOutcome APIGatewayClient::CreateAuthorizer(const CreateAuthorize
     return CreateAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAuthorizer", "Required field: RestApiId, must not be empty");
+    return CreateAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -337,6 +342,11 @@ CreateBasePathMappingOutcome APIGatewayClient::CreateBasePathMapping(const Creat
     AWS_LOGSTREAM_ERROR("CreateBasePathMapping", "Required field: DomainName, is not set");
     return CreateBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBasePathMapping", "Required field: DomainName, must not be empty");
+    return CreateBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -357,6 +367,11 @@ CreateDeploymentOutcome APIGatewayClient::CreateDeployment(const CreateDeploymen
     return CreateDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDeployment", "Required field: RestApiId, must not be empty");
+    return CreateDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -376,6 +391,11 @@ CreateDocumentationPartOutcome APIGatewayClient::CreateDocumentationPart(const C
     return CreateDocumentationPartOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDocumentationPart", "Required field: RestApiId, must not be empty");
+    return CreateDocumentationPartOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -394,6 +414,11 @@ CreateDocumentationVersionOutcome APIGatewayClient::CreateDocumentationVersion(c
     AWS_LOGSTREAM_ERROR("CreateDocumentationVersion", "Required field: RestApiId, is not set");
     return CreateDocumentationVersionOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestApiId]", false));
+  }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDocumentationVersion", "Required field: RestApiId, must not be empty");
+    return CreateDocumentationVersionOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -437,6 +462,11 @@ CreateModelOutcome APIGatewayClient::CreateModel(const CreateModelRequest& reque
     return CreateModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateModel", "Required field: RestApiId, must not be empty");
+    return CreateModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -454,6 +484,11 @@ CreateRequestValidatorOutcome APIGatewayClient::CreateRequestValidator(const Cre
     AWS_LOGSTREAM_ERROR("CreateRequestValidator", "Required field: RestApiId, is not set");
     return CreateRequestValidatorOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [RestApiId]", false));
+  }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRequestValidator", "Required field: RestApiId, must not be empty");
+    return CreateRequestValidatorOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -474,10 +509,20 @@ CreateResourceOutcome APIGatewayClient::CreateResource(const CreateResourceReque
     return CreateResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateResource", "Required field: RestApiId, must not be empty");
+    return CreateResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ParentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateResource", "Required field: ParentId, is not set");
     return CreateResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ParentId]", false));
+  }
+  if (request.GetParentId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateResource", "Required field: ParentId, must not be empty");
+    return CreateResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ParentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -508,6 +553,11 @@ CreateStageOutcome APIGatewayClient::CreateStage(const CreateStageRequest& reque
     return CreateStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateStage", "Required field: RestApiId, must not be empty");
+    return CreateStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -536,6 +586,11 @@ CreateUsagePlanKeyOutcome APIGatewayClient::CreateUsagePlanKey(const CreateUsage
     AWS_LOGSTREAM_ERROR("CreateUsagePlanKey", "Required field: UsagePlanId, is not set");
     return CreateUsagePlanKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [UsagePlanId]", false));
+  }
+  if (request.GetUsagePlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateUsagePlanKey", "Required field: UsagePlanId, must not be empty");
+    return CreateUsagePlanKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UsagePlanId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -566,6 +621,11 @@ DeleteApiKeyOutcome APIGatewayClient::DeleteApiKey(const DeleteApiKeyRequest& re
     return DeleteApiKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ApiKey]", false));
   }
+  if (request.GetApiKey().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApiKey", "Required field: ApiKey, must not be empty");
+    return DeleteApiKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ApiKey] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -583,10 +643,20 @@ DeleteAuthorizerOutcome APIGatewayClient::DeleteAuthorizer(const DeleteAuthorize
     return DeleteAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAuthorizer", "Required field: RestApiId, must not be empty");
+    return DeleteAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.AuthorizerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAuthorizer", "Required field: AuthorizerId, is not set");
     return DeleteAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AuthorizerId]", false));
+  }
+  if (request.GetAuthorizerId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAuthorizer", "Required field: AuthorizerId, must not be empty");
+    return DeleteAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AuthorizerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -608,10 +678,20 @@ DeleteBasePathMappingOutcome APIGatewayClient::DeleteBasePathMapping(const Delet
     return DeleteBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBasePathMapping", "Required field: DomainName, must not be empty");
+    return DeleteBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
+  }
   if (!request.BasePathHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBasePathMapping", "Required field: BasePath, is not set");
     return DeleteBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [BasePath]", false));
+  }
+  if (request.GetBasePath().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBasePathMapping", "Required field: BasePath, must not be empty");
+    return DeleteBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BasePath] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -633,6 +713,12 @@ DeleteClientCertificateOutcome APIGatewayClient::DeleteClientCertificate(const D
     return DeleteClientCertificateOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [ClientCertificateId]", false));
   }
+  if (request.GetClientCertificateId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteClientCertificate", "Required field: ClientCertificateId, must not be empty");
+    return DeleteClientCertificateOutcome(
+        Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ClientCertificateId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -651,10 +737,20 @@ DeleteDeploymentOutcome APIGatewayClient::DeleteDeployment(const DeleteDeploymen
     return DeleteDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDeployment", "Required field: RestApiId, must not be empty");
+    return DeleteDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.DeploymentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDeployment", "Required field: DeploymentId, is not set");
     return DeleteDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DeploymentId]", false));
+  }
+  if (request.GetDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDeployment", "Required field: DeploymentId, must not be empty");
+    return DeleteDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeploymentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -676,10 +772,21 @@ DeleteDocumentationPartOutcome APIGatewayClient::DeleteDocumentationPart(const D
     return DeleteDocumentationPartOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDocumentationPart", "Required field: RestApiId, must not be empty");
+    return DeleteDocumentationPartOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.DocumentationPartIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDocumentationPart", "Required field: DocumentationPartId, is not set");
     return DeleteDocumentationPartOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DocumentationPartId]", false));
+  }
+  if (request.GetDocumentationPartId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDocumentationPart", "Required field: DocumentationPartId, must not be empty");
+    return DeleteDocumentationPartOutcome(
+        Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DocumentationPartId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -701,10 +808,21 @@ DeleteDocumentationVersionOutcome APIGatewayClient::DeleteDocumentationVersion(c
     return DeleteDocumentationVersionOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDocumentationVersion", "Required field: RestApiId, must not be empty");
+    return DeleteDocumentationVersionOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.DocumentationVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDocumentationVersion", "Required field: DocumentationVersion, is not set");
     return DeleteDocumentationVersionOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DocumentationVersion]", false));
+  }
+  if (request.GetDocumentationVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDocumentationVersion", "Required field: DocumentationVersion, must not be empty");
+    return DeleteDocumentationVersionOutcome(
+        Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DocumentationVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -726,6 +844,11 @@ DeleteDomainNameOutcome APIGatewayClient::DeleteDomainName(const DeleteDomainNam
     return DeleteDomainNameOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomainName", "Required field: DomainName, must not be empty");
+    return DeleteDomainNameOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -745,6 +868,12 @@ DeleteDomainNameAccessAssociationOutcome APIGatewayClient::DeleteDomainNameAcces
     return DeleteDomainNameAccessAssociationOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainNameAccessAssociationArn]", false));
   }
+  if (request.GetDomainNameAccessAssociationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomainNameAccessAssociation", "Required field: DomainNameAccessAssociationArn, must not be empty");
+    return DeleteDomainNameAccessAssociationOutcome(
+        Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DomainNameAccessAssociationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -762,6 +891,11 @@ DeleteGatewayResponseOutcome APIGatewayClient::DeleteGatewayResponse(const Delet
     AWS_LOGSTREAM_ERROR("DeleteGatewayResponse", "Required field: RestApiId, is not set");
     return DeleteGatewayResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RestApiId]", false));
+  }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGatewayResponse", "Required field: RestApiId, must not be empty");
+    return DeleteGatewayResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
   }
   if (!request.ResponseTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteGatewayResponse", "Required field: ResponseType, is not set");
@@ -789,15 +923,30 @@ DeleteIntegrationOutcome APIGatewayClient::DeleteIntegration(const DeleteIntegra
     return DeleteIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegration", "Required field: RestApiId, must not be empty");
+    return DeleteIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntegration", "Required field: ResourceId, is not set");
     return DeleteIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegration", "Required field: ResourceId, must not be empty");
+    return DeleteIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
+  }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntegration", "Required field: HttpMethod, is not set");
     return DeleteIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [HttpMethod]", false));
+  }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegration", "Required field: HttpMethod, must not be empty");
+    return DeleteIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HttpMethod] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -822,20 +971,40 @@ DeleteIntegrationResponseOutcome APIGatewayClient::DeleteIntegrationResponse(con
     return DeleteIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegrationResponse", "Required field: RestApiId, must not be empty");
+    return DeleteIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntegrationResponse", "Required field: ResourceId, is not set");
     return DeleteIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegrationResponse", "Required field: ResourceId, must not be empty");
+    return DeleteIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntegrationResponse", "Required field: HttpMethod, is not set");
     return DeleteIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HttpMethod]", false));
   }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegrationResponse", "Required field: HttpMethod, must not be empty");
+    return DeleteIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HttpMethod] must not be empty", false));
+  }
   if (!request.StatusCodeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIntegrationResponse", "Required field: StatusCode, is not set");
     return DeleteIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StatusCode]", false));
+  }
+  if (request.GetStatusCode().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegrationResponse", "Required field: StatusCode, must not be empty");
+    return DeleteIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatusCode] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -861,15 +1030,30 @@ DeleteMethodOutcome APIGatewayClient::DeleteMethod(const DeleteMethodRequest& re
     return DeleteMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMethod", "Required field: RestApiId, must not be empty");
+    return DeleteMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMethod", "Required field: ResourceId, is not set");
     return DeleteMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMethod", "Required field: ResourceId, must not be empty");
+    return DeleteMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResourceId] must not be empty", false));
+  }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMethod", "Required field: HttpMethod, is not set");
     return DeleteMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [HttpMethod]", false));
+  }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMethod", "Required field: HttpMethod, must not be empty");
+    return DeleteMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [HttpMethod] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -892,20 +1076,40 @@ DeleteMethodResponseOutcome APIGatewayClient::DeleteMethodResponse(const DeleteM
     return DeleteMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMethodResponse", "Required field: RestApiId, must not be empty");
+    return DeleteMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMethodResponse", "Required field: ResourceId, is not set");
     return DeleteMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMethodResponse", "Required field: ResourceId, must not be empty");
+    return DeleteMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMethodResponse", "Required field: HttpMethod, is not set");
     return DeleteMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [HttpMethod]", false));
   }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMethodResponse", "Required field: HttpMethod, must not be empty");
+    return DeleteMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HttpMethod] must not be empty", false));
+  }
   if (!request.StatusCodeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMethodResponse", "Required field: StatusCode, is not set");
     return DeleteMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [StatusCode]", false));
+  }
+  if (request.GetStatusCode().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMethodResponse", "Required field: StatusCode, must not be empty");
+    return DeleteMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatusCode] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -931,10 +1135,20 @@ DeleteModelOutcome APIGatewayClient::DeleteModel(const DeleteModelRequest& reque
     return DeleteModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteModel", "Required field: RestApiId, must not be empty");
+    return DeleteModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ModelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteModel", "Required field: ModelName, is not set");
     return DeleteModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ModelName]", false));
+  }
+  if (request.GetModelName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteModel", "Required field: ModelName, must not be empty");
+    return DeleteModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ModelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -955,10 +1169,21 @@ DeleteRequestValidatorOutcome APIGatewayClient::DeleteRequestValidator(const Del
     return DeleteRequestValidatorOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRequestValidator", "Required field: RestApiId, must not be empty");
+    return DeleteRequestValidatorOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.RequestValidatorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRequestValidator", "Required field: RequestValidatorId, is not set");
     return DeleteRequestValidatorOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [RequestValidatorId]", false));
+  }
+  if (request.GetRequestValidatorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRequestValidator", "Required field: RequestValidatorId, must not be empty");
+    return DeleteRequestValidatorOutcome(
+        Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [RequestValidatorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -980,10 +1205,20 @@ DeleteResourceOutcome APIGatewayClient::DeleteResource(const DeleteResourceReque
     return DeleteResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResource", "Required field: RestApiId, must not be empty");
+    return DeleteResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteResource", "Required field: ResourceId, is not set");
     return DeleteResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResource", "Required field: ResourceId, must not be empty");
+    return DeleteResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1004,6 +1239,11 @@ DeleteRestApiOutcome APIGatewayClient::DeleteRestApi(const DeleteRestApiRequest&
     return DeleteRestApiOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRestApi", "Required field: RestApiId, must not be empty");
+    return DeleteRestApiOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1021,10 +1261,20 @@ DeleteStageOutcome APIGatewayClient::DeleteStage(const DeleteStageRequest& reque
     return DeleteStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteStage", "Required field: RestApiId, must not be empty");
+    return DeleteStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.StageNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteStage", "Required field: StageName, is not set");
     return DeleteStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [StageName]", false));
+  }
+  if (request.GetStageName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteStage", "Required field: StageName, must not be empty");
+    return DeleteStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [StageName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1045,6 +1295,11 @@ DeleteUsagePlanOutcome APIGatewayClient::DeleteUsagePlan(const DeleteUsagePlanRe
     return DeleteUsagePlanOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [UsagePlanId]", false));
   }
+  if (request.GetUsagePlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUsagePlan", "Required field: UsagePlanId, must not be empty");
+    return DeleteUsagePlanOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UsagePlanId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1063,10 +1318,20 @@ DeleteUsagePlanKeyOutcome APIGatewayClient::DeleteUsagePlanKey(const DeleteUsage
     return DeleteUsagePlanKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [UsagePlanId]", false));
   }
+  if (request.GetUsagePlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUsagePlanKey", "Required field: UsagePlanId, must not be empty");
+    return DeleteUsagePlanKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UsagePlanId] must not be empty", false));
+  }
   if (!request.KeyIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteUsagePlanKey", "Required field: KeyId, is not set");
     return DeleteUsagePlanKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [KeyId]", false));
+  }
+  if (request.GetKeyId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUsagePlanKey", "Required field: KeyId, must not be empty");
+    return DeleteUsagePlanKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KeyId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1088,6 +1353,11 @@ DeleteVpcLinkOutcome APIGatewayClient::DeleteVpcLink(const DeleteVpcLinkRequest&
     return DeleteVpcLinkOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [VpcLinkId]", false));
   }
+  if (request.GetVpcLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVpcLink", "Required field: VpcLinkId, must not be empty");
+    return DeleteVpcLinkOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VpcLinkId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1105,10 +1375,20 @@ FlushStageAuthorizersCacheOutcome APIGatewayClient::FlushStageAuthorizersCache(c
     return FlushStageAuthorizersCacheOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("FlushStageAuthorizersCache", "Required field: RestApiId, must not be empty");
+    return FlushStageAuthorizersCacheOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.StageNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("FlushStageAuthorizersCache", "Required field: StageName, is not set");
     return FlushStageAuthorizersCacheOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StageName]", false));
+  }
+  if (request.GetStageName().empty()) {
+    AWS_LOGSTREAM_ERROR("FlushStageAuthorizersCache", "Required field: StageName, must not be empty");
+    return FlushStageAuthorizersCacheOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StageName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1131,10 +1411,20 @@ FlushStageCacheOutcome APIGatewayClient::FlushStageCache(const FlushStageCacheRe
     return FlushStageCacheOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("FlushStageCache", "Required field: RestApiId, must not be empty");
+    return FlushStageCacheOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.StageNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("FlushStageCache", "Required field: StageName, is not set");
     return FlushStageCacheOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [StageName]", false));
+  }
+  if (request.GetStageName().empty()) {
+    AWS_LOGSTREAM_ERROR("FlushStageCache", "Required field: StageName, must not be empty");
+    return FlushStageCacheOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StageName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1178,6 +1468,11 @@ GetApiKeyOutcome APIGatewayClient::GetApiKey(const GetApiKeyRequest& request) co
     return GetApiKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ApiKey]", false));
   }
+  if (request.GetApiKey().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApiKey", "Required field: ApiKey, must not be empty");
+    return GetApiKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ApiKey] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1205,10 +1500,20 @@ GetAuthorizerOutcome APIGatewayClient::GetAuthorizer(const GetAuthorizerRequest&
     return GetAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAuthorizer", "Required field: RestApiId, must not be empty");
+    return GetAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.AuthorizerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAuthorizer", "Required field: AuthorizerId, is not set");
     return GetAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AuthorizerId]", false));
+  }
+  if (request.GetAuthorizerId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAuthorizer", "Required field: AuthorizerId, must not be empty");
+    return GetAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AuthorizerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1229,6 +1534,11 @@ GetAuthorizersOutcome APIGatewayClient::GetAuthorizers(const GetAuthorizersReque
     return GetAuthorizersOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAuthorizers", "Required field: RestApiId, must not be empty");
+    return GetAuthorizersOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1247,10 +1557,20 @@ GetBasePathMappingOutcome APIGatewayClient::GetBasePathMapping(const GetBasePath
     return GetBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBasePathMapping", "Required field: DomainName, must not be empty");
+    return GetBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
+  }
   if (!request.BasePathHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBasePathMapping", "Required field: BasePath, is not set");
     return GetBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [BasePath]", false));
+  }
+  if (request.GetBasePath().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBasePathMapping", "Required field: BasePath, must not be empty");
+    return GetBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BasePath] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1272,6 +1592,11 @@ GetBasePathMappingsOutcome APIGatewayClient::GetBasePathMappings(const GetBasePa
     return GetBasePathMappingsOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBasePathMappings", "Required field: DomainName, must not be empty");
+    return GetBasePathMappingsOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1290,6 +1615,12 @@ GetClientCertificateOutcome APIGatewayClient::GetClientCertificate(const GetClie
     AWS_LOGSTREAM_ERROR("GetClientCertificate", "Required field: ClientCertificateId, is not set");
     return GetClientCertificateOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ClientCertificateId]", false));
+  }
+  if (request.GetClientCertificateId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetClientCertificate", "Required field: ClientCertificateId, must not be empty");
+    return GetClientCertificateOutcome(
+        Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ClientCertificateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1320,10 +1651,20 @@ GetDeploymentOutcome APIGatewayClient::GetDeployment(const GetDeploymentRequest&
     return GetDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: RestApiId, must not be empty");
+    return GetDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.DeploymentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: DeploymentId, is not set");
     return GetDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DeploymentId]", false));
+  }
+  if (request.GetDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: DeploymentId, must not be empty");
+    return GetDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeploymentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1344,6 +1685,11 @@ GetDeploymentsOutcome APIGatewayClient::GetDeployments(const GetDeploymentsReque
     return GetDeploymentsOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeployments", "Required field: RestApiId, must not be empty");
+    return GetDeploymentsOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1362,10 +1708,21 @@ GetDocumentationPartOutcome APIGatewayClient::GetDocumentationPart(const GetDocu
     return GetDocumentationPartOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDocumentationPart", "Required field: RestApiId, must not be empty");
+    return GetDocumentationPartOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.DocumentationPartIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDocumentationPart", "Required field: DocumentationPartId, is not set");
     return GetDocumentationPartOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DocumentationPartId]", false));
+  }
+  if (request.GetDocumentationPartId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDocumentationPart", "Required field: DocumentationPartId, must not be empty");
+    return GetDocumentationPartOutcome(
+        Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DocumentationPartId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1387,6 +1744,11 @@ GetDocumentationPartsOutcome APIGatewayClient::GetDocumentationParts(const GetDo
     return GetDocumentationPartsOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDocumentationParts", "Required field: RestApiId, must not be empty");
+    return GetDocumentationPartsOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1406,10 +1768,21 @@ GetDocumentationVersionOutcome APIGatewayClient::GetDocumentationVersion(const G
     return GetDocumentationVersionOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDocumentationVersion", "Required field: RestApiId, must not be empty");
+    return GetDocumentationVersionOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.DocumentationVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDocumentationVersion", "Required field: DocumentationVersion, is not set");
     return GetDocumentationVersionOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DocumentationVersion]", false));
+  }
+  if (request.GetDocumentationVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDocumentationVersion", "Required field: DocumentationVersion, must not be empty");
+    return GetDocumentationVersionOutcome(
+        Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DocumentationVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1431,6 +1804,11 @@ GetDocumentationVersionsOutcome APIGatewayClient::GetDocumentationVersions(const
     return GetDocumentationVersionsOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDocumentationVersions", "Required field: RestApiId, must not be empty");
+    return GetDocumentationVersionsOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1449,6 +1827,11 @@ GetDomainNameOutcome APIGatewayClient::GetDomainName(const GetDomainNameRequest&
     AWS_LOGSTREAM_ERROR("GetDomainName", "Required field: DomainName, is not set");
     return GetDomainNameOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainName]", false));
+  }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomainName", "Required field: DomainName, must not be empty");
+    return GetDomainNameOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1491,15 +1874,30 @@ GetExportOutcome APIGatewayClient::GetExport(const GetExportRequest& request) co
     return GetExportOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExport", "Required field: RestApiId, must not be empty");
+    return GetExportOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.StageNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetExport", "Required field: StageName, is not set");
     return GetExportOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [StageName]", false));
   }
+  if (request.GetStageName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExport", "Required field: StageName, must not be empty");
+    return GetExportOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [StageName] must not be empty", false));
+  }
   if (!request.ExportTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetExport", "Required field: ExportType, is not set");
     return GetExportOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ExportType]", false));
+  }
+  if (request.GetExportType().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExport", "Required field: ExportType, must not be empty");
+    return GetExportOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ExportType] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetExport, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -1540,6 +1938,11 @@ GetGatewayResponseOutcome APIGatewayClient::GetGatewayResponse(const GetGatewayR
     return GetGatewayResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGatewayResponse", "Required field: RestApiId, must not be empty");
+    return GetGatewayResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResponseTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetGatewayResponse", "Required field: ResponseType, is not set");
     return GetGatewayResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -1566,6 +1969,11 @@ GetGatewayResponsesOutcome APIGatewayClient::GetGatewayResponses(const GetGatewa
     return GetGatewayResponsesOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGatewayResponses", "Required field: RestApiId, must not be empty");
+    return GetGatewayResponsesOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1585,15 +1993,30 @@ GetIntegrationOutcome APIGatewayClient::GetIntegration(const GetIntegrationReque
     return GetIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegration", "Required field: RestApiId, must not be empty");
+    return GetIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntegration", "Required field: ResourceId, is not set");
     return GetIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegration", "Required field: ResourceId, must not be empty");
+    return GetIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
+  }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntegration", "Required field: HttpMethod, is not set");
     return GetIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [HttpMethod]", false));
+  }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegration", "Required field: HttpMethod, must not be empty");
+    return GetIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HttpMethod] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1617,20 +2040,40 @@ GetIntegrationResponseOutcome APIGatewayClient::GetIntegrationResponse(const Get
     return GetIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegrationResponse", "Required field: RestApiId, must not be empty");
+    return GetIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntegrationResponse", "Required field: ResourceId, is not set");
     return GetIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegrationResponse", "Required field: ResourceId, must not be empty");
+    return GetIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntegrationResponse", "Required field: HttpMethod, is not set");
     return GetIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [HttpMethod]", false));
   }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegrationResponse", "Required field: HttpMethod, must not be empty");
+    return GetIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HttpMethod] must not be empty", false));
+  }
   if (!request.StatusCodeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIntegrationResponse", "Required field: StatusCode, is not set");
     return GetIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [StatusCode]", false));
+  }
+  if (request.GetStatusCode().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegrationResponse", "Required field: StatusCode, must not be empty");
+    return GetIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatusCode] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1656,15 +2099,30 @@ GetMethodOutcome APIGatewayClient::GetMethod(const GetMethodRequest& request) co
     return GetMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMethod", "Required field: RestApiId, must not be empty");
+    return GetMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMethod", "Required field: ResourceId, is not set");
     return GetMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMethod", "Required field: ResourceId, must not be empty");
+    return GetMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceId] must not be empty", false));
+  }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMethod", "Required field: HttpMethod, is not set");
     return GetMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [HttpMethod]", false));
+  }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMethod", "Required field: HttpMethod, must not be empty");
+    return GetMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [HttpMethod] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1687,20 +2145,40 @@ GetMethodResponseOutcome APIGatewayClient::GetMethodResponse(const GetMethodResp
     return GetMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMethodResponse", "Required field: RestApiId, must not be empty");
+    return GetMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMethodResponse", "Required field: ResourceId, is not set");
     return GetMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMethodResponse", "Required field: ResourceId, must not be empty");
+    return GetMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMethodResponse", "Required field: HttpMethod, is not set");
     return GetMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [HttpMethod]", false));
   }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMethodResponse", "Required field: HttpMethod, must not be empty");
+    return GetMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HttpMethod] must not be empty", false));
+  }
   if (!request.StatusCodeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMethodResponse", "Required field: StatusCode, is not set");
     return GetMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [StatusCode]", false));
+  }
+  if (request.GetStatusCode().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMethodResponse", "Required field: StatusCode, must not be empty");
+    return GetMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatusCode] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1726,10 +2204,20 @@ GetModelOutcome APIGatewayClient::GetModel(const GetModelRequest& request) const
     return GetModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModel", "Required field: RestApiId, must not be empty");
+    return GetModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ModelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetModel", "Required field: ModelName, is not set");
     return GetModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ModelName]", false));
+  }
+  if (request.GetModelName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModel", "Required field: ModelName, must not be empty");
+    return GetModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ModelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1750,10 +2238,20 @@ GetModelTemplateOutcome APIGatewayClient::GetModelTemplate(const GetModelTemplat
     return GetModelTemplateOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModelTemplate", "Required field: RestApiId, must not be empty");
+    return GetModelTemplateOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ModelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetModelTemplate", "Required field: ModelName, is not set");
     return GetModelTemplateOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ModelName]", false));
+  }
+  if (request.GetModelName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModelTemplate", "Required field: ModelName, must not be empty");
+    return GetModelTemplateOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1776,6 +2274,11 @@ GetModelsOutcome APIGatewayClient::GetModels(const GetModelsRequest& request) co
     return GetModelsOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModels", "Required field: RestApiId, must not be empty");
+    return GetModelsOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1794,10 +2297,21 @@ GetRequestValidatorOutcome APIGatewayClient::GetRequestValidator(const GetReques
     return GetRequestValidatorOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRequestValidator", "Required field: RestApiId, must not be empty");
+    return GetRequestValidatorOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.RequestValidatorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRequestValidator", "Required field: RequestValidatorId, is not set");
     return GetRequestValidatorOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [RequestValidatorId]", false));
+  }
+  if (request.GetRequestValidatorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRequestValidator", "Required field: RequestValidatorId, must not be empty");
+    return GetRequestValidatorOutcome(
+        Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [RequestValidatorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1819,6 +2333,11 @@ GetRequestValidatorsOutcome APIGatewayClient::GetRequestValidators(const GetRequ
     return GetRequestValidatorsOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRequestValidators", "Required field: RestApiId, must not be empty");
+    return GetRequestValidatorsOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1838,10 +2357,20 @@ GetResourceOutcome APIGatewayClient::GetResource(const GetResourceRequest& reque
     return GetResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResource", "Required field: RestApiId, must not be empty");
+    return GetResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetResource", "Required field: ResourceId, is not set");
     return GetResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResource", "Required field: ResourceId, must not be empty");
+    return GetResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ResourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1862,6 +2391,11 @@ GetResourcesOutcome APIGatewayClient::GetResources(const GetResourcesRequest& re
     return GetResourcesOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResources", "Required field: RestApiId, must not be empty");
+    return GetResourcesOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1879,6 +2413,11 @@ GetRestApiOutcome APIGatewayClient::GetRestApi(const GetRestApiRequest& request)
     AWS_LOGSTREAM_ERROR("GetRestApi", "Required field: RestApiId, is not set");
     return GetRestApiOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [RestApiId]", false));
+  }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRestApi", "Required field: RestApiId, must not be empty");
+    return GetRestApiOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [RestApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1909,15 +2448,30 @@ GetSdkOutcome APIGatewayClient::GetSdk(const GetSdkRequest& request) const {
     return GetSdkOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSdk", "Required field: RestApiId, must not be empty");
+    return GetSdkOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.StageNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSdk", "Required field: StageName, is not set");
     return GetSdkOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [StageName]", false));
   }
+  if (request.GetStageName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSdk", "Required field: StageName, must not be empty");
+    return GetSdkOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [StageName] must not be empty", false));
+  }
   if (!request.SdkTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSdk", "Required field: SdkType, is not set");
     return GetSdkOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [SdkType]", false));
+  }
+  if (request.GetSdkType().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSdk", "Required field: SdkType, must not be empty");
+    return GetSdkOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [SdkType] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetSdk, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -1958,6 +2512,11 @@ GetSdkTypeOutcome APIGatewayClient::GetSdkType(const GetSdkTypeRequest& request)
     return GetSdkTypeOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSdkType", "Required field: Id, must not be empty");
+    return GetSdkTypeOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1985,10 +2544,20 @@ GetStageOutcome APIGatewayClient::GetStage(const GetStageRequest& request) const
     return GetStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStage", "Required field: RestApiId, must not be empty");
+    return GetStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.StageNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetStage", "Required field: StageName, is not set");
     return GetStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [StageName]", false));
+  }
+  if (request.GetStageName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStage", "Required field: StageName, must not be empty");
+    return GetStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [StageName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2009,6 +2578,11 @@ GetStagesOutcome APIGatewayClient::GetStages(const GetStagesRequest& request) co
     return GetStagesOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStages", "Required field: RestApiId, must not be empty");
+    return GetStagesOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2027,6 +2601,11 @@ GetTagsOutcome APIGatewayClient::GetTags(const GetTagsRequest& request) const {
     return GetTagsOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTags", "Required field: ResourceArn, must not be empty");
+    return GetTagsOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2043,6 +2622,11 @@ GetUsageOutcome APIGatewayClient::GetUsage(const GetUsageRequest& request) const
     AWS_LOGSTREAM_ERROR("GetUsage", "Required field: UsagePlanId, is not set");
     return GetUsageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [UsagePlanId]", false));
+  }
+  if (request.GetUsagePlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUsage", "Required field: UsagePlanId, must not be empty");
+    return GetUsageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [UsagePlanId] must not be empty", false));
   }
   if (!request.StartDateHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetUsage", "Required field: StartDate, is not set");
@@ -2072,6 +2656,11 @@ GetUsagePlanOutcome APIGatewayClient::GetUsagePlan(const GetUsagePlanRequest& re
     return GetUsagePlanOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [UsagePlanId]", false));
   }
+  if (request.GetUsagePlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUsagePlan", "Required field: UsagePlanId, must not be empty");
+    return GetUsagePlanOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [UsagePlanId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2089,10 +2678,20 @@ GetUsagePlanKeyOutcome APIGatewayClient::GetUsagePlanKey(const GetUsagePlanKeyRe
     return GetUsagePlanKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [UsagePlanId]", false));
   }
+  if (request.GetUsagePlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUsagePlanKey", "Required field: UsagePlanId, must not be empty");
+    return GetUsagePlanKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UsagePlanId] must not be empty", false));
+  }
   if (!request.KeyIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetUsagePlanKey", "Required field: KeyId, is not set");
     return GetUsagePlanKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [KeyId]", false));
+  }
+  if (request.GetKeyId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUsagePlanKey", "Required field: KeyId, must not be empty");
+    return GetUsagePlanKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KeyId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2113,6 +2712,11 @@ GetUsagePlanKeysOutcome APIGatewayClient::GetUsagePlanKeys(const GetUsagePlanKey
     AWS_LOGSTREAM_ERROR("GetUsagePlanKeys", "Required field: UsagePlanId, is not set");
     return GetUsagePlanKeysOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [UsagePlanId]", false));
+  }
+  if (request.GetUsagePlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUsagePlanKeys", "Required field: UsagePlanId, must not be empty");
+    return GetUsagePlanKeysOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UsagePlanId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2142,6 +2746,11 @@ GetVpcLinkOutcome APIGatewayClient::GetVpcLink(const GetVpcLinkRequest& request)
     AWS_LOGSTREAM_ERROR("GetVpcLink", "Required field: VpcLinkId, is not set");
     return GetVpcLinkOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [VpcLinkId]", false));
+  }
+  if (request.GetVpcLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVpcLink", "Required field: VpcLinkId, must not be empty");
+    return GetVpcLinkOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [VpcLinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2189,6 +2798,11 @@ ImportDocumentationPartsOutcome APIGatewayClient::ImportDocumentationParts(const
     return ImportDocumentationPartsOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("ImportDocumentationParts", "Required field: RestApiId, must not be empty");
+    return ImportDocumentationPartsOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2221,6 +2835,11 @@ PutGatewayResponseOutcome APIGatewayClient::PutGatewayResponse(const PutGatewayR
     return PutGatewayResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutGatewayResponse", "Required field: RestApiId, must not be empty");
+    return PutGatewayResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResponseTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutGatewayResponse", "Required field: ResponseType, is not set");
     return PutGatewayResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -2247,15 +2866,30 @@ PutIntegrationOutcome APIGatewayClient::PutIntegration(const PutIntegrationReque
     return PutIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutIntegration", "Required field: RestApiId, must not be empty");
+    return PutIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutIntegration", "Required field: ResourceId, is not set");
     return PutIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutIntegration", "Required field: ResourceId, must not be empty");
+    return PutIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
+  }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutIntegration", "Required field: HttpMethod, is not set");
     return PutIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [HttpMethod]", false));
+  }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("PutIntegration", "Required field: HttpMethod, must not be empty");
+    return PutIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HttpMethod] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2279,20 +2913,40 @@ PutIntegrationResponseOutcome APIGatewayClient::PutIntegrationResponse(const Put
     return PutIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutIntegrationResponse", "Required field: RestApiId, must not be empty");
+    return PutIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutIntegrationResponse", "Required field: ResourceId, is not set");
     return PutIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutIntegrationResponse", "Required field: ResourceId, must not be empty");
+    return PutIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutIntegrationResponse", "Required field: HttpMethod, is not set");
     return PutIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [HttpMethod]", false));
   }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("PutIntegrationResponse", "Required field: HttpMethod, must not be empty");
+    return PutIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HttpMethod] must not be empty", false));
+  }
   if (!request.StatusCodeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutIntegrationResponse", "Required field: StatusCode, is not set");
     return PutIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [StatusCode]", false));
+  }
+  if (request.GetStatusCode().empty()) {
+    AWS_LOGSTREAM_ERROR("PutIntegrationResponse", "Required field: StatusCode, must not be empty");
+    return PutIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatusCode] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2318,15 +2972,30 @@ PutMethodOutcome APIGatewayClient::PutMethod(const PutMethodRequest& request) co
     return PutMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMethod", "Required field: RestApiId, must not be empty");
+    return PutMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutMethod", "Required field: ResourceId, is not set");
     return PutMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMethod", "Required field: ResourceId, must not be empty");
+    return PutMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceId] must not be empty", false));
+  }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutMethod", "Required field: HttpMethod, is not set");
     return PutMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [HttpMethod]", false));
+  }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMethod", "Required field: HttpMethod, must not be empty");
+    return PutMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [HttpMethod] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2349,20 +3018,40 @@ PutMethodResponseOutcome APIGatewayClient::PutMethodResponse(const PutMethodResp
     return PutMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMethodResponse", "Required field: RestApiId, must not be empty");
+    return PutMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutMethodResponse", "Required field: ResourceId, is not set");
     return PutMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMethodResponse", "Required field: ResourceId, must not be empty");
+    return PutMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutMethodResponse", "Required field: HttpMethod, is not set");
     return PutMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [HttpMethod]", false));
   }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMethodResponse", "Required field: HttpMethod, must not be empty");
+    return PutMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HttpMethod] must not be empty", false));
+  }
   if (!request.StatusCodeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutMethodResponse", "Required field: StatusCode, is not set");
     return PutMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [StatusCode]", false));
+  }
+  if (request.GetStatusCode().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMethodResponse", "Required field: StatusCode, must not be empty");
+    return PutMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatusCode] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2387,6 +3076,11 @@ PutRestApiOutcome APIGatewayClient::PutRestApi(const PutRestApiRequest& request)
     AWS_LOGSTREAM_ERROR("PutRestApi", "Required field: RestApiId, is not set");
     return PutRestApiOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [RestApiId]", false));
+  }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutRestApi", "Required field: RestApiId, must not be empty");
+    return PutRestApiOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [RestApiId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2428,6 +3122,11 @@ TagResourceOutcome APIGatewayClient::TagResource(const TagResourceRequest& reque
     return TagResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2445,10 +3144,20 @@ TestInvokeAuthorizerOutcome APIGatewayClient::TestInvokeAuthorizer(const TestInv
     return TestInvokeAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("TestInvokeAuthorizer", "Required field: RestApiId, must not be empty");
+    return TestInvokeAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.AuthorizerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("TestInvokeAuthorizer", "Required field: AuthorizerId, is not set");
     return TestInvokeAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AuthorizerId]", false));
+  }
+  if (request.GetAuthorizerId().empty()) {
+    AWS_LOGSTREAM_ERROR("TestInvokeAuthorizer", "Required field: AuthorizerId, must not be empty");
+    return TestInvokeAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AuthorizerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2470,15 +3179,30 @@ TestInvokeMethodOutcome APIGatewayClient::TestInvokeMethod(const TestInvokeMetho
     return TestInvokeMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("TestInvokeMethod", "Required field: RestApiId, must not be empty");
+    return TestInvokeMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("TestInvokeMethod", "Required field: ResourceId, is not set");
     return TestInvokeMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("TestInvokeMethod", "Required field: ResourceId, must not be empty");
+    return TestInvokeMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
+  }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("TestInvokeMethod", "Required field: HttpMethod, is not set");
     return TestInvokeMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [HttpMethod]", false));
+  }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("TestInvokeMethod", "Required field: HttpMethod, must not be empty");
+    return TestInvokeMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HttpMethod] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2501,6 +3225,11 @@ UntagResourceOutcome APIGatewayClient::UntagResource(const UntagResourceRequest&
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -2534,6 +3263,11 @@ UpdateApiKeyOutcome APIGatewayClient::UpdateApiKey(const UpdateApiKeyRequest& re
     return UpdateApiKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ApiKey]", false));
   }
+  if (request.GetApiKey().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApiKey", "Required field: ApiKey, must not be empty");
+    return UpdateApiKeyOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ApiKey] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2551,10 +3285,20 @@ UpdateAuthorizerOutcome APIGatewayClient::UpdateAuthorizer(const UpdateAuthorize
     return UpdateAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAuthorizer", "Required field: RestApiId, must not be empty");
+    return UpdateAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.AuthorizerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAuthorizer", "Required field: AuthorizerId, is not set");
     return UpdateAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AuthorizerId]", false));
+  }
+  if (request.GetAuthorizerId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAuthorizer", "Required field: AuthorizerId, must not be empty");
+    return UpdateAuthorizerOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AuthorizerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2576,10 +3320,20 @@ UpdateBasePathMappingOutcome APIGatewayClient::UpdateBasePathMapping(const Updat
     return UpdateBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBasePathMapping", "Required field: DomainName, must not be empty");
+    return UpdateBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
+  }
   if (!request.BasePathHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBasePathMapping", "Required field: BasePath, is not set");
     return UpdateBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [BasePath]", false));
+  }
+  if (request.GetBasePath().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBasePathMapping", "Required field: BasePath, must not be empty");
+    return UpdateBasePathMappingOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BasePath] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2601,6 +3355,12 @@ UpdateClientCertificateOutcome APIGatewayClient::UpdateClientCertificate(const U
     return UpdateClientCertificateOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [ClientCertificateId]", false));
   }
+  if (request.GetClientCertificateId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateClientCertificate", "Required field: ClientCertificateId, must not be empty");
+    return UpdateClientCertificateOutcome(
+        Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [ClientCertificateId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2619,10 +3379,20 @@ UpdateDeploymentOutcome APIGatewayClient::UpdateDeployment(const UpdateDeploymen
     return UpdateDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDeployment", "Required field: RestApiId, must not be empty");
+    return UpdateDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.DeploymentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDeployment", "Required field: DeploymentId, is not set");
     return UpdateDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DeploymentId]", false));
+  }
+  if (request.GetDeploymentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDeployment", "Required field: DeploymentId, must not be empty");
+    return UpdateDeploymentOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeploymentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2644,10 +3414,21 @@ UpdateDocumentationPartOutcome APIGatewayClient::UpdateDocumentationPart(const U
     return UpdateDocumentationPartOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDocumentationPart", "Required field: RestApiId, must not be empty");
+    return UpdateDocumentationPartOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.DocumentationPartIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDocumentationPart", "Required field: DocumentationPartId, is not set");
     return UpdateDocumentationPartOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [DocumentationPartId]", false));
+  }
+  if (request.GetDocumentationPartId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDocumentationPart", "Required field: DocumentationPartId, must not be empty");
+    return UpdateDocumentationPartOutcome(
+        Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DocumentationPartId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2669,10 +3450,21 @@ UpdateDocumentationVersionOutcome APIGatewayClient::UpdateDocumentationVersion(c
     return UpdateDocumentationVersionOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDocumentationVersion", "Required field: RestApiId, must not be empty");
+    return UpdateDocumentationVersionOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.DocumentationVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDocumentationVersion", "Required field: DocumentationVersion, is not set");
     return UpdateDocumentationVersionOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DocumentationVersion]", false));
+  }
+  if (request.GetDocumentationVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDocumentationVersion", "Required field: DocumentationVersion, must not be empty");
+    return UpdateDocumentationVersionOutcome(
+        Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [DocumentationVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2694,6 +3486,11 @@ UpdateDomainNameOutcome APIGatewayClient::UpdateDomainName(const UpdateDomainNam
     return UpdateDomainNameOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainName]", false));
   }
+  if (request.GetDomainName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDomainName", "Required field: DomainName, must not be empty");
+    return UpdateDomainNameOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2711,6 +3508,11 @@ UpdateGatewayResponseOutcome APIGatewayClient::UpdateGatewayResponse(const Updat
     AWS_LOGSTREAM_ERROR("UpdateGatewayResponse", "Required field: RestApiId, is not set");
     return UpdateGatewayResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RestApiId]", false));
+  }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGatewayResponse", "Required field: RestApiId, must not be empty");
+    return UpdateGatewayResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
   }
   if (!request.ResponseTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateGatewayResponse", "Required field: ResponseType, is not set");
@@ -2738,15 +3540,30 @@ UpdateIntegrationOutcome APIGatewayClient::UpdateIntegration(const UpdateIntegra
     return UpdateIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegration", "Required field: RestApiId, must not be empty");
+    return UpdateIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntegration", "Required field: ResourceId, is not set");
     return UpdateIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegration", "Required field: ResourceId, must not be empty");
+    return UpdateIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
+  }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntegration", "Required field: HttpMethod, is not set");
     return UpdateIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [HttpMethod]", false));
+  }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegration", "Required field: HttpMethod, must not be empty");
+    return UpdateIntegrationOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HttpMethod] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2771,20 +3588,40 @@ UpdateIntegrationResponseOutcome APIGatewayClient::UpdateIntegrationResponse(con
     return UpdateIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegrationResponse", "Required field: RestApiId, must not be empty");
+    return UpdateIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntegrationResponse", "Required field: ResourceId, is not set");
     return UpdateIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegrationResponse", "Required field: ResourceId, must not be empty");
+    return UpdateIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntegrationResponse", "Required field: HttpMethod, is not set");
     return UpdateIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HttpMethod]", false));
   }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegrationResponse", "Required field: HttpMethod, must not be empty");
+    return UpdateIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HttpMethod] must not be empty", false));
+  }
   if (!request.StatusCodeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIntegrationResponse", "Required field: StatusCode, is not set");
     return UpdateIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
         APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StatusCode]", false));
+  }
+  if (request.GetStatusCode().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegrationResponse", "Required field: StatusCode, must not be empty");
+    return UpdateIntegrationResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatusCode] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2810,15 +3647,30 @@ UpdateMethodOutcome APIGatewayClient::UpdateMethod(const UpdateMethodRequest& re
     return UpdateMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMethod", "Required field: RestApiId, must not be empty");
+    return UpdateMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateMethod", "Required field: ResourceId, is not set");
     return UpdateMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceId]", false));
   }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMethod", "Required field: ResourceId, must not be empty");
+    return UpdateMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResourceId] must not be empty", false));
+  }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateMethod", "Required field: HttpMethod, is not set");
     return UpdateMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [HttpMethod]", false));
+  }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMethod", "Required field: HttpMethod, must not be empty");
+    return UpdateMethodOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [HttpMethod] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2841,20 +3693,40 @@ UpdateMethodResponseOutcome APIGatewayClient::UpdateMethodResponse(const UpdateM
     return UpdateMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMethodResponse", "Required field: RestApiId, must not be empty");
+    return UpdateMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateMethodResponse", "Required field: ResourceId, is not set");
     return UpdateMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMethodResponse", "Required field: ResourceId, must not be empty");
+    return UpdateMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
   if (!request.HttpMethodHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateMethodResponse", "Required field: HttpMethod, is not set");
     return UpdateMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [HttpMethod]", false));
   }
+  if (request.GetHttpMethod().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMethodResponse", "Required field: HttpMethod, must not be empty");
+    return UpdateMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HttpMethod] must not be empty", false));
+  }
   if (!request.StatusCodeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateMethodResponse", "Required field: StatusCode, is not set");
     return UpdateMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [StatusCode]", false));
+  }
+  if (request.GetStatusCode().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMethodResponse", "Required field: StatusCode, must not be empty");
+    return UpdateMethodResponseOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatusCode] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2880,10 +3752,20 @@ UpdateModelOutcome APIGatewayClient::UpdateModel(const UpdateModelRequest& reque
     return UpdateModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateModel", "Required field: RestApiId, must not be empty");
+    return UpdateModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ModelNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateModel", "Required field: ModelName, is not set");
     return UpdateModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ModelName]", false));
+  }
+  if (request.GetModelName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateModel", "Required field: ModelName, must not be empty");
+    return UpdateModelOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ModelName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2904,10 +3786,21 @@ UpdateRequestValidatorOutcome APIGatewayClient::UpdateRequestValidator(const Upd
     return UpdateRequestValidatorOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRequestValidator", "Required field: RestApiId, must not be empty");
+    return UpdateRequestValidatorOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.RequestValidatorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRequestValidator", "Required field: RequestValidatorId, is not set");
     return UpdateRequestValidatorOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [RequestValidatorId]", false));
+  }
+  if (request.GetRequestValidatorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRequestValidator", "Required field: RequestValidatorId, must not be empty");
+    return UpdateRequestValidatorOutcome(
+        Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                "Required field [RequestValidatorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2929,10 +3822,20 @@ UpdateResourceOutcome APIGatewayClient::UpdateResource(const UpdateResourceReque
     return UpdateResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateResource", "Required field: RestApiId, must not be empty");
+    return UpdateResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.ResourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateResource", "Required field: ResourceId, is not set");
     return UpdateResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceId]", false));
+  }
+  if (request.GetResourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateResource", "Required field: ResourceId, must not be empty");
+    return UpdateResourceOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2953,6 +3856,11 @@ UpdateRestApiOutcome APIGatewayClient::UpdateRestApi(const UpdateRestApiRequest&
     return UpdateRestApiOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRestApi", "Required field: RestApiId, must not be empty");
+    return UpdateRestApiOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RestApiId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2970,10 +3878,20 @@ UpdateStageOutcome APIGatewayClient::UpdateStage(const UpdateStageRequest& reque
     return UpdateStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [RestApiId]", false));
   }
+  if (request.GetRestApiId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateStage", "Required field: RestApiId, must not be empty");
+    return UpdateStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [RestApiId] must not be empty", false));
+  }
   if (!request.StageNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateStage", "Required field: StageName, is not set");
     return UpdateStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [StageName]", false));
+  }
+  if (request.GetStageName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateStage", "Required field: StageName, must not be empty");
+    return UpdateStageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [StageName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2994,10 +3912,20 @@ UpdateUsageOutcome APIGatewayClient::UpdateUsage(const UpdateUsageRequest& reque
     return UpdateUsageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [UsagePlanId]", false));
   }
+  if (request.GetUsagePlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUsage", "Required field: UsagePlanId, must not be empty");
+    return UpdateUsageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [UsagePlanId] must not be empty", false));
+  }
   if (!request.KeyIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateUsage", "Required field: KeyId, is not set");
     return UpdateUsageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [KeyId]", false));
+  }
+  if (request.GetKeyId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUsage", "Required field: KeyId, must not be empty");
+    return UpdateUsageOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [KeyId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3019,6 +3947,11 @@ UpdateUsagePlanOutcome APIGatewayClient::UpdateUsagePlan(const UpdateUsagePlanRe
     return UpdateUsagePlanOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [UsagePlanId]", false));
   }
+  if (request.GetUsagePlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUsagePlan", "Required field: UsagePlanId, must not be empty");
+    return UpdateUsagePlanOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UsagePlanId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3036,6 +3969,11 @@ UpdateVpcLinkOutcome APIGatewayClient::UpdateVpcLink(const UpdateVpcLinkRequest&
     AWS_LOGSTREAM_ERROR("UpdateVpcLink", "Required field: VpcLinkId, is not set");
     return UpdateVpcLinkOutcome(Aws::Client::AWSError<APIGatewayErrors>(APIGatewayErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [VpcLinkId]", false));
+  }
+  if (request.GetVpcLinkId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVpcLink", "Required field: VpcLinkId, must not be empty");
+    return UpdateVpcLinkOutcome(Aws::Client::AWSError<APIGatewayErrors>(
+        APIGatewayErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VpcLinkId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

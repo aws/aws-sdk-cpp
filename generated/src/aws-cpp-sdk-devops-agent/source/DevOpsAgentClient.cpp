@@ -247,6 +247,11 @@ AssociateServiceOutcome DevOpsAgentClient::AssociateService(const AssociateServi
     return AssociateServiceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateService", "Required field: AgentSpaceId, must not be empty");
+    return AssociateServiceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -277,6 +282,11 @@ CreateAssetOutcome DevOpsAgentClient::CreateAsset(const CreateAssetRequest& requ
     return CreateAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAsset", "Required field: AgentSpaceId, must not be empty");
+    return CreateAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -295,15 +305,30 @@ CreateAssetFileOutcome DevOpsAgentClient::CreateAssetFile(const CreateAssetFileR
     return CreateAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAssetFile", "Required field: AgentSpaceId, must not be empty");
+    return CreateAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAssetFile", "Required field: AssetId, is not set");
     return CreateAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAssetFile", "Required field: AssetId, must not be empty");
+    return CreateAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
   if (!request.PathHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAssetFile", "Required field: Path, is not set");
     return CreateAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Path]", false));
+  }
+  if (request.GetPath().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAssetFile", "Required field: Path, must not be empty");
+    return CreateAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Path] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -327,6 +352,11 @@ CreateBacklogTaskOutcome DevOpsAgentClient::CreateBacklogTask(const CreateBacklo
     return CreateBacklogTaskOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBacklogTask", "Required field: AgentSpaceId, must not be empty");
+    return CreateBacklogTaskOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -345,6 +375,11 @@ CreateChatOutcome DevOpsAgentClient::CreateChat(const CreateChatRequest& request
     AWS_LOGSTREAM_ERROR("CreateChat", "Required field: AgentSpaceId, is not set");
     return CreateChatOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AgentSpaceId]", false));
+  }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateChat", "Required field: AgentSpaceId, must not be empty");
+    return CreateChatOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AgentSpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -375,6 +410,11 @@ CreateTriggerOutcome DevOpsAgentClient::CreateTrigger(const CreateTriggerRequest
     return CreateTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTrigger", "Required field: AgentSpaceId, must not be empty");
+    return CreateTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -392,6 +432,11 @@ DeleteAgentSpaceOutcome DevOpsAgentClient::DeleteAgentSpace(const DeleteAgentSpa
     AWS_LOGSTREAM_ERROR("DeleteAgentSpace", "Required field: AgentSpaceId, is not set");
     return DeleteAgentSpaceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AgentSpaceId]", false));
+  }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgentSpace", "Required field: AgentSpaceId, must not be empty");
+    return DeleteAgentSpaceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -411,10 +456,20 @@ DeleteAssetOutcome DevOpsAgentClient::DeleteAsset(const DeleteAssetRequest& requ
     return DeleteAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAsset", "Required field: AgentSpaceId, must not be empty");
+    return DeleteAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAsset", "Required field: AssetId, is not set");
     return DeleteAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AssetId]", false));
+  }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAsset", "Required field: AssetId, must not be empty");
+    return DeleteAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -435,15 +490,30 @@ DeleteAssetFileOutcome DevOpsAgentClient::DeleteAssetFile(const DeleteAssetFileR
     return DeleteAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssetFile", "Required field: AgentSpaceId, must not be empty");
+    return DeleteAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAssetFile", "Required field: AssetId, is not set");
     return DeleteAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssetFile", "Required field: AssetId, must not be empty");
+    return DeleteAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
   if (!request.PathHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAssetFile", "Required field: Path, is not set");
     return DeleteAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Path]", false));
+  }
+  if (request.GetPath().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssetFile", "Required field: Path, must not be empty");
+    return DeleteAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Path] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -467,6 +537,11 @@ DeletePrivateConnectionOutcome DevOpsAgentClient::DeletePrivateConnection(const 
     return DeletePrivateConnectionOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
         DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePrivateConnection", "Required field: Name, must not be empty");
+    return DeletePrivateConnectionOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -485,10 +560,20 @@ DeleteTriggerOutcome DevOpsAgentClient::DeleteTrigger(const DeleteTriggerRequest
     return DeleteTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTrigger", "Required field: AgentSpaceId, must not be empty");
+    return DeleteTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.TriggerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTrigger", "Required field: TriggerId, is not set");
     return DeleteTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [TriggerId]", false));
+  }
+  if (request.GetTriggerId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTrigger", "Required field: TriggerId, must not be empty");
+    return DeleteTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TriggerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -509,6 +594,11 @@ DeregisterServiceOutcome DevOpsAgentClient::DeregisterService(const DeregisterSe
     return DeregisterServiceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ServiceId]", false));
   }
+  if (request.GetServiceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterService", "Required field: ServiceId, must not be empty");
+    return DeregisterServiceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ServiceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -527,6 +617,11 @@ DescribePrivateConnectionOutcome DevOpsAgentClient::DescribePrivateConnection(co
     return DescribePrivateConnectionOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
         DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePrivateConnection", "Required field: Name, must not be empty");
+    return DescribePrivateConnectionOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -544,6 +639,11 @@ DisableOperatorAppOutcome DevOpsAgentClient::DisableOperatorApp(const DisableOpe
     AWS_LOGSTREAM_ERROR("DisableOperatorApp", "Required field: AgentSpaceId, is not set");
     return DisableOperatorAppOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AgentSpaceId]", false));
+  }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisableOperatorApp", "Required field: AgentSpaceId, must not be empty");
+    return DisableOperatorAppOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -564,10 +664,20 @@ DisassociateServiceOutcome DevOpsAgentClient::DisassociateService(const Disassoc
     return DisassociateServiceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateService", "Required field: AgentSpaceId, must not be empty");
+    return DisassociateServiceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateService", "Required field: AssociationId, is not set");
     return DisassociateServiceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateService", "Required field: AssociationId, must not be empty");
+    return DisassociateServiceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -588,6 +698,11 @@ EnableOperatorAppOutcome DevOpsAgentClient::EnableOperatorApp(const EnableOperat
     AWS_LOGSTREAM_ERROR("EnableOperatorApp", "Required field: AgentSpaceId, is not set");
     return EnableOperatorAppOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AgentSpaceId]", false));
+  }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("EnableOperatorApp", "Required field: AgentSpaceId, must not be empty");
+    return EnableOperatorAppOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -619,6 +734,11 @@ GetAgentSpaceOutcome DevOpsAgentClient::GetAgentSpace(const GetAgentSpaceRequest
     return GetAgentSpaceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentSpace", "Required field: AgentSpaceId, must not be empty");
+    return GetAgentSpaceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -636,10 +756,20 @@ GetAssetOutcome DevOpsAgentClient::GetAsset(const GetAssetRequest& request) cons
     return GetAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAsset", "Required field: AgentSpaceId, must not be empty");
+    return GetAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAsset", "Required field: AssetId, is not set");
     return GetAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AssetId]", false));
+  }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAsset", "Required field: AssetId, must not be empty");
+    return GetAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AssetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -660,10 +790,20 @@ GetAssetContentOutcome DevOpsAgentClient::GetAssetContent(const GetAssetContentR
     return GetAssetContentOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssetContent", "Required field: AgentSpaceId, must not be empty");
+    return GetAssetContentOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAssetContent", "Required field: AssetId, is not set");
     return GetAssetContentOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AssetId]", false));
+  }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssetContent", "Required field: AssetId, must not be empty");
+    return GetAssetContentOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -686,15 +826,30 @@ GetAssetFileOutcome DevOpsAgentClient::GetAssetFile(const GetAssetFileRequest& r
     return GetAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssetFile", "Required field: AgentSpaceId, must not be empty");
+    return GetAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAssetFile", "Required field: AssetId, is not set");
     return GetAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssetFile", "Required field: AssetId, must not be empty");
+    return GetAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
   if (!request.PathHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAssetFile", "Required field: Path, is not set");
     return GetAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Path]", false));
+  }
+  if (request.GetPath().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssetFile", "Required field: Path, must not be empty");
+    return GetAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Path] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -717,10 +872,20 @@ GetAssociationOutcome DevOpsAgentClient::GetAssociation(const GetAssociationRequ
     return GetAssociationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssociation", "Required field: AgentSpaceId, must not be empty");
+    return GetAssociationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAssociation", "Required field: AssociationId, is not set");
     return GetAssociationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssociation", "Required field: AssociationId, must not be empty");
+    return GetAssociationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -741,10 +906,20 @@ GetBacklogTaskOutcome DevOpsAgentClient::GetBacklogTask(const GetBacklogTaskRequ
     return GetBacklogTaskOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBacklogTask", "Required field: AgentSpaceId, must not be empty");
+    return GetBacklogTaskOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.TaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBacklogTask", "Required field: TaskId, is not set");
     return GetBacklogTaskOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [TaskId]", false));
+  }
+  if (request.GetTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBacklogTask", "Required field: TaskId, must not be empty");
+    return GetBacklogTaskOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -765,10 +940,20 @@ GetChatOutcome DevOpsAgentClient::GetChat(const GetChatRequest& request) const {
     return GetChatOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChat", "Required field: AgentSpaceId, must not be empty");
+    return GetChatOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.ExecutionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetChat", "Required field: ExecutionId, is not set");
     return GetChatOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ExecutionId]", false));
+  }
+  if (request.GetExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChat", "Required field: ExecutionId, must not be empty");
+    return GetChatOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ExecutionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -789,6 +974,11 @@ GetOperatorAppOutcome DevOpsAgentClient::GetOperatorApp(const GetOperatorAppRequ
     return GetOperatorAppOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOperatorApp", "Required field: AgentSpaceId, must not be empty");
+    return GetOperatorAppOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -807,10 +997,21 @@ GetRecommendationOutcome DevOpsAgentClient::GetRecommendation(const GetRecommend
     return GetRecommendationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecommendation", "Required field: AgentSpaceId, must not be empty");
+    return GetRecommendationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.RecommendationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRecommendation", "Required field: RecommendationId, is not set");
     return GetRecommendationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [RecommendationId]", false));
+  }
+  if (request.GetRecommendationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRecommendation", "Required field: RecommendationId, must not be empty");
+    return GetRecommendationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [RecommendationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -832,6 +1033,11 @@ GetServiceOutcome DevOpsAgentClient::GetService(const GetServiceRequest& request
     return GetServiceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ServiceId]", false));
   }
+  if (request.GetServiceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetService", "Required field: ServiceId, must not be empty");
+    return GetServiceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ServiceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -849,10 +1055,20 @@ GetTriggerOutcome DevOpsAgentClient::GetTrigger(const GetTriggerRequest& request
     return GetTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrigger", "Required field: AgentSpaceId, must not be empty");
+    return GetTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.TriggerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTrigger", "Required field: TriggerId, is not set");
     return GetTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [TriggerId]", false));
+  }
+  if (request.GetTriggerId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrigger", "Required field: TriggerId, must not be empty");
+    return GetTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [TriggerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -884,10 +1100,20 @@ ListAssetFilesOutcome DevOpsAgentClient::ListAssetFiles(const ListAssetFilesRequ
     return ListAssetFilesOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssetFiles", "Required field: AgentSpaceId, must not be empty");
+    return ListAssetFilesOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAssetFiles", "Required field: AssetId, is not set");
     return ListAssetFilesOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AssetId]", false));
+  }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssetFiles", "Required field: AssetId, must not be empty");
+    return ListAssetFilesOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -919,10 +1145,20 @@ ListAssetVersionsOutcome DevOpsAgentClient::ListAssetVersions(const ListAssetVer
     return ListAssetVersionsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssetVersions", "Required field: AgentSpaceId, must not be empty");
+    return ListAssetVersionsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAssetVersions", "Required field: AssetId, is not set");
     return ListAssetVersionsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AssetId]", false));
+  }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssetVersions", "Required field: AssetId, must not be empty");
+    return ListAssetVersionsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -945,6 +1181,11 @@ ListAssetsOutcome DevOpsAgentClient::ListAssets(const ListAssetsRequest& request
     return ListAssetsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssets", "Required field: AgentSpaceId, must not be empty");
+    return ListAssetsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AgentSpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -962,6 +1203,11 @@ ListAssociationsOutcome DevOpsAgentClient::ListAssociations(const ListAssociatio
     AWS_LOGSTREAM_ERROR("ListAssociations", "Required field: AgentSpaceId, is not set");
     return ListAssociationsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AgentSpaceId]", false));
+  }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssociations", "Required field: AgentSpaceId, must not be empty");
+    return ListAssociationsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -982,6 +1228,11 @@ ListBacklogTasksOutcome DevOpsAgentClient::ListBacklogTasks(const ListBacklogTas
     return ListBacklogTasksOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBacklogTasks", "Required field: AgentSpaceId, must not be empty");
+    return ListBacklogTasksOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1001,6 +1252,11 @@ ListChatsOutcome DevOpsAgentClient::ListChats(const ListChatsRequest& request) c
     return ListChatsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChats", "Required field: AgentSpaceId, must not be empty");
+    return ListChatsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AgentSpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1018,6 +1274,11 @@ ListExecutionsOutcome DevOpsAgentClient::ListExecutions(const ListExecutionsRequ
     AWS_LOGSTREAM_ERROR("ListExecutions", "Required field: AgentSpaceId, is not set");
     return ListExecutionsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AgentSpaceId]", false));
+  }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListExecutions", "Required field: AgentSpaceId, must not be empty");
+    return ListExecutionsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1037,6 +1298,11 @@ ListGoalsOutcome DevOpsAgentClient::ListGoals(const ListGoalsRequest& request) c
     return ListGoalsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListGoals", "Required field: AgentSpaceId, must not be empty");
+    return ListGoalsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AgentSpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1054,6 +1320,11 @@ ListJournalRecordsOutcome DevOpsAgentClient::ListJournalRecords(const ListJourna
     AWS_LOGSTREAM_ERROR("ListJournalRecords", "Required field: AgentSpaceId, is not set");
     return ListJournalRecordsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AgentSpaceId]", false));
+  }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJournalRecords", "Required field: AgentSpaceId, must not be empty");
+    return ListJournalRecordsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1073,6 +1344,11 @@ ListPendingMessagesOutcome DevOpsAgentClient::ListPendingMessages(const ListPend
     AWS_LOGSTREAM_ERROR("ListPendingMessages", "Required field: AgentSpaceId, is not set");
     return ListPendingMessagesOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AgentSpaceId]", false));
+  }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPendingMessages", "Required field: AgentSpaceId, must not be empty");
+    return ListPendingMessagesOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1104,6 +1380,11 @@ ListRecommendationsOutcome DevOpsAgentClient::ListRecommendations(const ListReco
     return ListRecommendationsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRecommendations", "Required field: AgentSpaceId, must not be empty");
+    return ListRecommendationsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1133,6 +1414,11 @@ ListTagsForResourceOutcome DevOpsAgentClient::ListTagsForResource(const ListTags
     return ListTagsForResourceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1150,6 +1436,11 @@ ListTriggersOutcome DevOpsAgentClient::ListTriggers(const ListTriggersRequest& r
     AWS_LOGSTREAM_ERROR("ListTriggers", "Required field: AgentSpaceId, is not set");
     return ListTriggersOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AgentSpaceId]", false));
+  }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTriggers", "Required field: AgentSpaceId, must not be empty");
+    return ListTriggersOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1169,10 +1460,20 @@ ListWebhooksOutcome DevOpsAgentClient::ListWebhooks(const ListWebhooksRequest& r
     return ListWebhooksOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWebhooks", "Required field: AgentSpaceId, must not be empty");
+    return ListWebhooksOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListWebhooks", "Required field: AssociationId, is not set");
     return ListWebhooksOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWebhooks", "Required field: AssociationId, must not be empty");
+    return ListWebhooksOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1214,6 +1515,11 @@ SendMessageOutcome DevOpsAgentClient::SendMessage(SendMessageRequest& request) c
     AWS_LOGSTREAM_ERROR("SendMessage", "Required field: AgentSpaceId, is not set");
     return SendMessageOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AgentSpaceId]", false));
+  }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendMessage", "Required field: AgentSpaceId, must not be empty");
+    return SendMessageOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, SendMessage, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -1265,6 +1571,11 @@ TagResourceOutcome DevOpsAgentClient::TagResource(const TagResourceRequest& requ
     return TagResourceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1281,6 +1592,11 @@ UntagResourceOutcome DevOpsAgentClient::UntagResource(const UntagResourceRequest
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1304,6 +1620,11 @@ UpdateAgentSpaceOutcome DevOpsAgentClient::UpdateAgentSpace(const UpdateAgentSpa
     return UpdateAgentSpaceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgentSpace", "Required field: AgentSpaceId, must not be empty");
+    return UpdateAgentSpaceOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1322,10 +1643,20 @@ UpdateApprovalActionOutcome DevOpsAgentClient::UpdateApprovalAction(const Update
     return UpdateApprovalActionOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApprovalAction", "Required field: AgentSpaceId, must not be empty");
+    return UpdateApprovalActionOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.ApprovalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateApprovalAction", "Required field: ApprovalId, is not set");
     return UpdateApprovalActionOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ApprovalId]", false));
+  }
+  if (request.GetApprovalId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApprovalAction", "Required field: ApprovalId, must not be empty");
+    return UpdateApprovalActionOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApprovalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1348,10 +1679,20 @@ UpdateAssetOutcome DevOpsAgentClient::UpdateAsset(const UpdateAssetRequest& requ
     return UpdateAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAsset", "Required field: AgentSpaceId, must not be empty");
+    return UpdateAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAsset", "Required field: AssetId, is not set");
     return UpdateAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AssetId]", false));
+  }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAsset", "Required field: AssetId, must not be empty");
+    return UpdateAssetOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1372,15 +1713,30 @@ UpdateAssetFileOutcome DevOpsAgentClient::UpdateAssetFile(const UpdateAssetFileR
     return UpdateAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssetFile", "Required field: AgentSpaceId, must not be empty");
+    return UpdateAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAssetFile", "Required field: AssetId, is not set");
     return UpdateAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AssetId]", false));
   }
+  if (request.GetAssetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssetFile", "Required field: AssetId, must not be empty");
+    return UpdateAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssetId] must not be empty", false));
+  }
   if (!request.PathHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAssetFile", "Required field: Path, is not set");
     return UpdateAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Path]", false));
+  }
+  if (request.GetPath().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssetFile", "Required field: Path, must not be empty");
+    return UpdateAssetFileOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Path] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1404,10 +1760,20 @@ UpdateAssociationOutcome DevOpsAgentClient::UpdateAssociation(const UpdateAssoci
     return UpdateAssociationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssociation", "Required field: AgentSpaceId, must not be empty");
+    return UpdateAssociationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAssociation", "Required field: AssociationId, is not set");
     return UpdateAssociationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssociation", "Required field: AssociationId, must not be empty");
+    return UpdateAssociationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1429,10 +1795,20 @@ UpdateBacklogTaskOutcome DevOpsAgentClient::UpdateBacklogTask(const UpdateBacklo
     return UpdateBacklogTaskOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBacklogTask", "Required field: AgentSpaceId, must not be empty");
+    return UpdateBacklogTaskOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.TaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBacklogTask", "Required field: TaskId, is not set");
     return UpdateBacklogTaskOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [TaskId]", false));
+  }
+  if (request.GetTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBacklogTask", "Required field: TaskId, must not be empty");
+    return UpdateBacklogTaskOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1454,10 +1830,20 @@ UpdateChatOutcome DevOpsAgentClient::UpdateChat(const UpdateChatRequest& request
     return UpdateChatOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChat", "Required field: AgentSpaceId, must not be empty");
+    return UpdateChatOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.ExecutionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateChat", "Required field: ExecutionId, is not set");
     return UpdateChatOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ExecutionId]", false));
+  }
+  if (request.GetExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChat", "Required field: ExecutionId, must not be empty");
+    return UpdateChatOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ExecutionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1478,10 +1864,20 @@ UpdateGoalOutcome DevOpsAgentClient::UpdateGoal(const UpdateGoalRequest& request
     return UpdateGoalOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGoal", "Required field: AgentSpaceId, must not be empty");
+    return UpdateGoalOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.GoalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateGoal", "Required field: GoalId, is not set");
     return UpdateGoalOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [GoalId]", false));
+  }
+  if (request.GetGoalId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGoal", "Required field: GoalId, must not be empty");
+    return UpdateGoalOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [GoalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1501,6 +1897,11 @@ UpdateOperatorAppIdpConfigOutcome DevOpsAgentClient::UpdateOperatorAppIdpConfig(
     AWS_LOGSTREAM_ERROR("UpdateOperatorAppIdpConfig", "Required field: AgentSpaceId, is not set");
     return UpdateOperatorAppIdpConfigOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
         DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentSpaceId]", false));
+  }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateOperatorAppIdpConfig", "Required field: AgentSpaceId, must not be empty");
+    return UpdateOperatorAppIdpConfigOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1522,6 +1923,11 @@ UpdatePrivateConnectionCertificateOutcome DevOpsAgentClient::UpdatePrivateConnec
     return UpdatePrivateConnectionCertificateOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
         DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePrivateConnectionCertificate", "Required field: Name, must not be empty");
+    return UpdatePrivateConnectionCertificateOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1541,10 +1947,21 @@ UpdateRecommendationOutcome DevOpsAgentClient::UpdateRecommendation(const Update
     return UpdateRecommendationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecommendation", "Required field: AgentSpaceId, must not be empty");
+    return UpdateRecommendationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.RecommendationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRecommendation", "Required field: RecommendationId, is not set");
     return UpdateRecommendationOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [RecommendationId]", false));
+  }
+  if (request.GetRecommendationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRecommendation", "Required field: RecommendationId, must not be empty");
+    return UpdateRecommendationOutcome(
+        Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                 "Required field [RecommendationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1566,10 +1983,20 @@ UpdateTriggerOutcome DevOpsAgentClient::UpdateTrigger(const UpdateTriggerRequest
     return UpdateTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AgentSpaceId]", false));
   }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTrigger", "Required field: AgentSpaceId, must not be empty");
+    return UpdateTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
+  }
   if (!request.TriggerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTrigger", "Required field: TriggerId, is not set");
     return UpdateTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [TriggerId]", false));
+  }
+  if (request.GetTriggerId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTrigger", "Required field: TriggerId, must not be empty");
+    return UpdateTriggerOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TriggerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1589,6 +2016,11 @@ ValidateAwsAssociationsOutcome DevOpsAgentClient::ValidateAwsAssociations(const 
     AWS_LOGSTREAM_ERROR("ValidateAwsAssociations", "Required field: AgentSpaceId, is not set");
     return ValidateAwsAssociationsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
         DevOpsAgentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AgentSpaceId]", false));
+  }
+  if (request.GetAgentSpaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ValidateAwsAssociations", "Required field: AgentSpaceId, must not be empty");
+    return ValidateAwsAssociationsOutcome(Aws::Client::AWSError<DevOpsAgentErrors>(
+        DevOpsAgentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AgentSpaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

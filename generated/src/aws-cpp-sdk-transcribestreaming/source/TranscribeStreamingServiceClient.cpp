@@ -202,6 +202,12 @@ GetMedicalScribeStreamOutcome TranscribeStreamingServiceClient::GetMedicalScribe
     return GetMedicalScribeStreamOutcome(Aws::Client::AWSError<TranscribeStreamingServiceErrors>(
         TranscribeStreamingServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SessionId]", false));
   }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMedicalScribeStream", "Required field: SessionId, must not be empty");
+    return GetMedicalScribeStreamOutcome(Aws::Client::AWSError<TranscribeStreamingServiceErrors>(
+        TranscribeStreamingServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [SessionId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;

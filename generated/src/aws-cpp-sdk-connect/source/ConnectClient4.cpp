@@ -43,10 +43,20 @@ UpdateViewMetadataOutcome ConnectClient::UpdateViewMetadata(const UpdateViewMeta
     return UpdateViewMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateViewMetadata", "Required field: InstanceId, must not be empty");
+    return UpdateViewMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.ViewIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateViewMetadata", "Required field: ViewId, is not set");
     return UpdateViewMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ViewId]", false));
+  }
+  if (request.GetViewId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateViewMetadata", "Required field: ViewId, must not be empty");
+    return UpdateViewMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [ViewId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -68,10 +78,20 @@ UpdateWorkspaceMetadataOutcome ConnectClient::UpdateWorkspaceMetadata(const Upda
     return UpdateWorkspaceMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkspaceMetadata", "Required field: InstanceId, must not be empty");
+    return UpdateWorkspaceMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.WorkspaceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWorkspaceMetadata", "Required field: WorkspaceId, is not set");
     return UpdateWorkspaceMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkspaceMetadata", "Required field: WorkspaceId, must not be empty");
+    return UpdateWorkspaceMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -93,15 +113,30 @@ UpdateWorkspacePageOutcome ConnectClient::UpdateWorkspacePage(const UpdateWorksp
     return UpdateWorkspacePageOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkspacePage", "Required field: InstanceId, must not be empty");
+    return UpdateWorkspacePageOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.WorkspaceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWorkspacePage", "Required field: WorkspaceId, is not set");
     return UpdateWorkspacePageOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkspaceId]", false));
   }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkspacePage", "Required field: WorkspaceId, must not be empty");
+    return UpdateWorkspacePageOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
+  }
   if (!request.PageHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWorkspacePage", "Required field: Page, is not set");
     return UpdateWorkspacePageOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Page]", false));
+  }
+  if (request.GetPage().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkspacePage", "Required field: Page, must not be empty");
+    return UpdateWorkspacePageOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Page] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -124,10 +159,20 @@ UpdateWorkspaceThemeOutcome ConnectClient::UpdateWorkspaceTheme(const UpdateWork
     return UpdateWorkspaceThemeOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkspaceTheme", "Required field: InstanceId, must not be empty");
+    return UpdateWorkspaceThemeOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.WorkspaceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWorkspaceTheme", "Required field: WorkspaceId, is not set");
     return UpdateWorkspaceThemeOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkspaceTheme", "Required field: WorkspaceId, must not be empty");
+    return UpdateWorkspaceThemeOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -149,10 +194,20 @@ UpdateWorkspaceVisibilityOutcome ConnectClient::UpdateWorkspaceVisibility(const 
     return UpdateWorkspaceVisibilityOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkspaceVisibility", "Required field: InstanceId, must not be empty");
+    return UpdateWorkspaceVisibilityOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.WorkspaceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWorkspaceVisibility", "Required field: WorkspaceId, is not set");
     return UpdateWorkspaceVisibilityOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [WorkspaceId]", false));
+  }
+  if (request.GetWorkspaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkspaceVisibility", "Required field: WorkspaceId, must not be empty");
+    return UpdateWorkspaceVisibilityOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkspaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

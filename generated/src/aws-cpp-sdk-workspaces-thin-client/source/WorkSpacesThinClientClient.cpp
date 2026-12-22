@@ -217,6 +217,11 @@ DeleteDeviceOutcome WorkSpacesThinClientClient::DeleteDevice(const DeleteDeviceR
     return DeleteDeviceOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
         WorkSpacesThinClientErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDevice", "Required field: Id, must not be empty");
+    return DeleteDeviceOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
+        WorkSpacesThinClientErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -233,6 +238,11 @@ DeleteEnvironmentOutcome WorkSpacesThinClientClient::DeleteEnvironment(const Del
     AWS_LOGSTREAM_ERROR("DeleteEnvironment", "Required field: Id, is not set");
     return DeleteEnvironmentOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
         WorkSpacesThinClientErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironment", "Required field: Id, must not be empty");
+    return DeleteEnvironmentOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
+        WorkSpacesThinClientErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -252,6 +262,11 @@ DeregisterDeviceOutcome WorkSpacesThinClientClient::DeregisterDevice(const Dereg
     return DeregisterDeviceOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
         WorkSpacesThinClientErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterDevice", "Required field: Id, must not be empty");
+    return DeregisterDeviceOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
+        WorkSpacesThinClientErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -270,6 +285,11 @@ GetDeviceOutcome WorkSpacesThinClientClient::GetDevice(const GetDeviceRequest& r
     return GetDeviceOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(WorkSpacesThinClientErrors::MISSING_PARAMETER,
                                                                               "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDevice", "Required field: Id, must not be empty");
+    return GetDeviceOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
+        WorkSpacesThinClientErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -287,6 +307,11 @@ GetEnvironmentOutcome WorkSpacesThinClientClient::GetEnvironment(const GetEnviro
     return GetEnvironmentOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
         WorkSpacesThinClientErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironment", "Required field: Id, must not be empty");
+    return GetEnvironmentOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
+        WorkSpacesThinClientErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -303,6 +328,11 @@ GetSoftwareSetOutcome WorkSpacesThinClientClient::GetSoftwareSet(const GetSoftwa
     AWS_LOGSTREAM_ERROR("GetSoftwareSet", "Required field: Id, is not set");
     return GetSoftwareSetOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
         WorkSpacesThinClientErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSoftwareSet", "Required field: Id, must not be empty");
+    return GetSoftwareSetOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
+        WorkSpacesThinClientErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -353,6 +383,12 @@ ListTagsForResourceOutcome WorkSpacesThinClientClient::ListTagsForResource(const
     return ListTagsForResourceOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
         WorkSpacesThinClientErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<WorkSpacesThinClientErrors>(WorkSpacesThinClientErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -371,6 +407,12 @@ TagResourceOutcome WorkSpacesThinClientClient::TagResource(const TagResourceRequ
     return TagResourceOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
         WorkSpacesThinClientErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(WorkSpacesThinClientErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -387,6 +429,12 @@ UntagResourceOutcome WorkSpacesThinClientClient::UntagResource(const UntagResour
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
         WorkSpacesThinClientErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(WorkSpacesThinClientErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -410,6 +458,11 @@ UpdateDeviceOutcome WorkSpacesThinClientClient::UpdateDevice(const UpdateDeviceR
     return UpdateDeviceOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
         WorkSpacesThinClientErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDevice", "Required field: Id, must not be empty");
+    return UpdateDeviceOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
+        WorkSpacesThinClientErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -426,6 +479,11 @@ UpdateEnvironmentOutcome WorkSpacesThinClientClient::UpdateEnvironment(const Upd
     AWS_LOGSTREAM_ERROR("UpdateEnvironment", "Required field: Id, is not set");
     return UpdateEnvironmentOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
         WorkSpacesThinClientErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironment", "Required field: Id, must not be empty");
+    return UpdateEnvironmentOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
+        WorkSpacesThinClientErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -444,6 +502,11 @@ UpdateSoftwareSetOutcome WorkSpacesThinClientClient::UpdateSoftwareSet(const Upd
     AWS_LOGSTREAM_ERROR("UpdateSoftwareSet", "Required field: Id, is not set");
     return UpdateSoftwareSetOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
         WorkSpacesThinClientErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSoftwareSet", "Required field: Id, must not be empty");
+    return UpdateSoftwareSetOutcome(Aws::Client::AWSError<WorkSpacesThinClientErrors>(
+        WorkSpacesThinClientErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

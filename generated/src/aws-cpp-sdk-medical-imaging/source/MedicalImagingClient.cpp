@@ -200,10 +200,21 @@ CopyImageSetOutcome MedicalImagingClient::CopyImageSet(const CopyImageSetRequest
     return CopyImageSetOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DatastoreId]", false));
   }
+  if (request.GetDatastoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("CopyImageSet", "Required field: DatastoreId, must not be empty");
+    return CopyImageSetOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatastoreId] must not be empty", false));
+  }
   if (!request.SourceImageSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CopyImageSet", "Required field: SourceImageSetId, is not set");
     return CopyImageSetOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SourceImageSetId]", false));
+  }
+  if (request.GetSourceImageSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CopyImageSet", "Required field: SourceImageSetId, must not be empty");
+    return CopyImageSetOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [SourceImageSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -236,6 +247,11 @@ DeleteDatastoreOutcome MedicalImagingClient::DeleteDatastore(const DeleteDatasto
     return DeleteDatastoreOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DatastoreId]", false));
   }
+  if (request.GetDatastoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDatastore", "Required field: DatastoreId, must not be empty");
+    return DeleteDatastoreOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatastoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -254,10 +270,20 @@ DeleteImageSetOutcome MedicalImagingClient::DeleteImageSet(const DeleteImageSetR
     return DeleteImageSetOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DatastoreId]", false));
   }
+  if (request.GetDatastoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteImageSet", "Required field: DatastoreId, must not be empty");
+    return DeleteImageSetOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatastoreId] must not be empty", false));
+  }
   if (!request.ImageSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteImageSet", "Required field: ImageSetId, is not set");
     return DeleteImageSetOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ImageSetId]", false));
+  }
+  if (request.GetImageSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteImageSet", "Required field: ImageSetId, must not be empty");
+    return DeleteImageSetOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ImageSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -279,10 +305,20 @@ GetDICOMImportJobOutcome MedicalImagingClient::GetDICOMImportJob(const GetDICOMI
     return GetDICOMImportJobOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
         MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatastoreId]", false));
   }
+  if (request.GetDatastoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDICOMImportJob", "Required field: DatastoreId, must not be empty");
+    return GetDICOMImportJobOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatastoreId] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDICOMImportJob", "Required field: JobId, is not set");
     return GetDICOMImportJobOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
         MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDICOMImportJob", "Required field: JobId, must not be empty");
+    return GetDICOMImportJobOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -304,6 +340,11 @@ GetDatastoreOutcome MedicalImagingClient::GetDatastore(const GetDatastoreRequest
     return GetDatastoreOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DatastoreId]", false));
   }
+  if (request.GetDatastoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDatastore", "Required field: DatastoreId, must not be empty");
+    return GetDatastoreOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatastoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -323,10 +364,20 @@ GetImageFrameOutcome MedicalImagingClient::GetImageFrame(const GetImageFrameRequ
     return GetImageFrameOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DatastoreId]", false));
   }
+  if (request.GetDatastoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetImageFrame", "Required field: DatastoreId, must not be empty");
+    return GetImageFrameOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatastoreId] must not be empty", false));
+  }
   if (!request.ImageSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetImageFrame", "Required field: ImageSetId, is not set");
     return GetImageFrameOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ImageSetId]", false));
+  }
+  if (request.GetImageSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetImageFrame", "Required field: ImageSetId, must not be empty");
+    return GetImageFrameOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ImageSetId] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetImageFrame, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -369,10 +420,20 @@ GetImageSetOutcome MedicalImagingClient::GetImageSet(const GetImageSetRequest& r
     return GetImageSetOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DatastoreId]", false));
   }
+  if (request.GetDatastoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetImageSet", "Required field: DatastoreId, must not be empty");
+    return GetImageSetOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatastoreId] must not be empty", false));
+  }
   if (!request.ImageSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetImageSet", "Required field: ImageSetId, is not set");
     return GetImageSetOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ImageSetId]", false));
+  }
+  if (request.GetImageSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetImageSet", "Required field: ImageSetId, must not be empty");
+    return GetImageSetOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ImageSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -396,10 +457,20 @@ GetImageSetMetadataOutcome MedicalImagingClient::GetImageSetMetadata(const GetIm
     return GetImageSetMetadataOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
         MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatastoreId]", false));
   }
+  if (request.GetDatastoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetImageSetMetadata", "Required field: DatastoreId, must not be empty");
+    return GetImageSetMetadataOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatastoreId] must not be empty", false));
+  }
   if (!request.ImageSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetImageSetMetadata", "Required field: ImageSetId, is not set");
     return GetImageSetMetadataOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
         MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageSetId]", false));
+  }
+  if (request.GetImageSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetImageSetMetadata", "Required field: ImageSetId, must not be empty");
+    return GetImageSetMetadataOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ImageSetId] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetImageSetMetadata, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -442,6 +513,11 @@ ListDICOMImportJobsOutcome MedicalImagingClient::ListDICOMImportJobs(const ListD
     return ListDICOMImportJobsOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
         MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatastoreId]", false));
   }
+  if (request.GetDatastoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDICOMImportJobs", "Required field: DatastoreId, must not be empty");
+    return ListDICOMImportJobsOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatastoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -470,10 +546,20 @@ ListImageSetVersionsOutcome MedicalImagingClient::ListImageSetVersions(const Lis
     return ListImageSetVersionsOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
         MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatastoreId]", false));
   }
+  if (request.GetDatastoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListImageSetVersions", "Required field: DatastoreId, must not be empty");
+    return ListImageSetVersionsOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatastoreId] must not be empty", false));
+  }
   if (!request.ImageSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListImageSetVersions", "Required field: ImageSetId, is not set");
     return ListImageSetVersionsOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
         MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageSetId]", false));
+  }
+  if (request.GetImageSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListImageSetVersions", "Required field: ImageSetId, must not be empty");
+    return ListImageSetVersionsOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ImageSetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -496,6 +582,11 @@ ListTagsForResourceOutcome MedicalImagingClient::ListTagsForResource(const ListT
     return ListTagsForResourceOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
         MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -513,6 +604,11 @@ SearchImageSetsOutcome MedicalImagingClient::SearchImageSets(const SearchImageSe
     AWS_LOGSTREAM_ERROR("SearchImageSets", "Required field: DatastoreId, is not set");
     return SearchImageSetsOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DatastoreId]", false));
+  }
+  if (request.GetDatastoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchImageSets", "Required field: DatastoreId, must not be empty");
+    return SearchImageSetsOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatastoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -533,6 +629,11 @@ StartDICOMImportJobOutcome MedicalImagingClient::StartDICOMImportJob(const Start
     return StartDICOMImportJobOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
         MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatastoreId]", false));
   }
+  if (request.GetDatastoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDICOMImportJob", "Required field: DatastoreId, must not be empty");
+    return StartDICOMImportJobOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatastoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -551,6 +652,11 @@ TagResourceOutcome MedicalImagingClient::TagResource(const TagResourceRequest& r
     return TagResourceOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -567,6 +673,11 @@ UntagResourceOutcome MedicalImagingClient::UntagResource(const UntagResourceRequ
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<MedicalImagingErrors>(MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -590,10 +701,20 @@ UpdateImageSetMetadataOutcome MedicalImagingClient::UpdateImageSetMetadata(const
     return UpdateImageSetMetadataOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
         MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DatastoreId]", false));
   }
+  if (request.GetDatastoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateImageSetMetadata", "Required field: DatastoreId, must not be empty");
+    return UpdateImageSetMetadataOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatastoreId] must not be empty", false));
+  }
   if (!request.ImageSetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateImageSetMetadata", "Required field: ImageSetId, is not set");
     return UpdateImageSetMetadataOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
         MedicalImagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ImageSetId]", false));
+  }
+  if (request.GetImageSetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateImageSetMetadata", "Required field: ImageSetId, must not be empty");
+    return UpdateImageSetMetadataOutcome(Aws::Client::AWSError<MedicalImagingErrors>(
+        MedicalImagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ImageSetId] must not be empty", false));
   }
   if (!request.LatestVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateImageSetMetadata", "Required field: LatestVersionId, is not set");

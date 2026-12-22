@@ -254,6 +254,11 @@ BatchAssociateScramSecretOutcome KafkaClient::BatchAssociateScramSecret(const Ba
     return BatchAssociateScramSecretOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchAssociateScramSecret", "Required field: ClusterArn, must not be empty");
+    return BatchAssociateScramSecretOutcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -272,6 +277,11 @@ BatchDisassociateScramSecretOutcome KafkaClient::BatchDisassociateScramSecret(co
     AWS_LOGSTREAM_ERROR("BatchDisassociateScramSecret", "Required field: ClusterArn, is not set");
     return BatchDisassociateScramSecretOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDisassociateScramSecret", "Required field: ClusterArn, must not be empty");
+    return BatchDisassociateScramSecretOutcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -292,6 +302,11 @@ CreateAssessmentOutcome KafkaClient::CreateAssessment(const CreateAssessmentRequ
     return CreateAssessmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAssessment", "Required field: ClusterArn, must not be empty");
+    return CreateAssessmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -310,6 +325,11 @@ CreateChannelOutcome KafkaClient::CreateChannel(const CreateChannelRequest& requ
     AWS_LOGSTREAM_ERROR("CreateChannel", "Required field: ClusterArn, is not set");
     return CreateChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateChannel", "Required field: ClusterArn, must not be empty");
+    return CreateChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -372,6 +392,11 @@ CreateTopicOutcome KafkaClient::CreateTopic(const CreateTopicRequest& request) c
     return CreateTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTopic", "Required field: ClusterArn, must not be empty");
+    return CreateTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -401,10 +426,20 @@ DeleteAssessmentOutcome KafkaClient::DeleteAssessment(const DeleteAssessmentRequ
     return DeleteAssessmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AssessmentArn]", false));
   }
+  if (request.GetAssessmentArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssessment", "Required field: AssessmentArn, must not be empty");
+    return DeleteAssessmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AssessmentArn] must not be empty", false));
+  }
   if (!request.ClusterArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAssessment", "Required field: ClusterArn, is not set");
     return DeleteAssessmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssessment", "Required field: ClusterArn, must not be empty");
+    return DeleteAssessmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -426,10 +461,20 @@ DeleteChannelOutcome KafkaClient::DeleteChannel(const DeleteChannelRequest& requ
     return DeleteChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannel", "Required field: ChannelArn, must not be empty");
+    return DeleteChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.ClusterArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChannel", "Required field: ClusterArn, is not set");
     return DeleteChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChannel", "Required field: ClusterArn, must not be empty");
+    return DeleteChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -450,6 +495,11 @@ DeleteClusterOutcome KafkaClient::DeleteCluster(const DeleteClusterRequest& requ
     return DeleteClusterOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCluster", "Required field: ClusterArn, must not be empty");
+    return DeleteClusterOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -466,6 +516,11 @@ DeleteClusterPolicyOutcome KafkaClient::DeleteClusterPolicy(const DeleteClusterP
     AWS_LOGSTREAM_ERROR("DeleteClusterPolicy", "Required field: ClusterArn, is not set");
     return DeleteClusterPolicyOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteClusterPolicy", "Required field: ClusterArn, must not be empty");
+    return DeleteClusterPolicyOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -486,6 +541,11 @@ DeleteConfigurationOutcome KafkaClient::DeleteConfiguration(const DeleteConfigur
     return DeleteConfigurationOutcome(
         Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguration", "Required field: Arn, must not be empty");
+    return DeleteConfigurationOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -503,6 +563,11 @@ DeleteReplicatorOutcome KafkaClient::DeleteReplicator(const DeleteReplicatorRequ
     AWS_LOGSTREAM_ERROR("DeleteReplicator", "Required field: ReplicatorArn, is not set");
     return DeleteReplicatorOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ReplicatorArn]", false));
+  }
+  if (request.GetReplicatorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteReplicator", "Required field: ReplicatorArn, must not be empty");
+    return DeleteReplicatorOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ReplicatorArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -522,10 +587,20 @@ DeleteTopicOutcome KafkaClient::DeleteTopic(const DeleteTopicRequest& request) c
     return DeleteTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTopic", "Required field: ClusterArn, must not be empty");
+    return DeleteTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ClusterArn] must not be empty", false));
+  }
   if (!request.TopicNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTopic", "Required field: TopicName, is not set");
     return DeleteTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [TopicName]", false));
+  }
+  if (request.GetTopicName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTopic", "Required field: TopicName, must not be empty");
+    return DeleteTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [TopicName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -546,6 +621,11 @@ DeleteVpcConnectionOutcome KafkaClient::DeleteVpcConnection(const DeleteVpcConne
     return DeleteVpcConnectionOutcome(
         Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVpcConnection", "Required field: Arn, must not be empty");
+    return DeleteVpcConnectionOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -564,10 +644,20 @@ DescribeAssessmentOutcome KafkaClient::DescribeAssessment(const DescribeAssessme
     return DescribeAssessmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AssessmentArn]", false));
   }
+  if (request.GetAssessmentArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAssessment", "Required field: AssessmentArn, must not be empty");
+    return DescribeAssessmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [AssessmentArn] must not be empty", false));
+  }
   if (!request.ClusterArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeAssessment", "Required field: ClusterArn, is not set");
     return DescribeAssessmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAssessment", "Required field: ClusterArn, must not be empty");
+    return DescribeAssessmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -589,10 +679,20 @@ DescribeChannelOutcome KafkaClient::DescribeChannel(const DescribeChannelRequest
     return DescribeChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannel", "Required field: ChannelArn, must not be empty");
+    return DescribeChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.ClusterArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeChannel", "Required field: ClusterArn, is not set");
     return DescribeChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeChannel", "Required field: ClusterArn, must not be empty");
+    return DescribeChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -614,6 +714,11 @@ DescribeClusterOutcome KafkaClient::DescribeCluster(const DescribeClusterRequest
     return DescribeClusterOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCluster", "Required field: ClusterArn, must not be empty");
+    return DescribeClusterOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -631,6 +736,11 @@ DescribeClusterOperationOutcome KafkaClient::DescribeClusterOperation(const Desc
     AWS_LOGSTREAM_ERROR("DescribeClusterOperation", "Required field: ClusterOperationArn, is not set");
     return DescribeClusterOperationOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ClusterOperationArn]", false));
+  }
+  if (request.GetClusterOperationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeClusterOperation", "Required field: ClusterOperationArn, must not be empty");
+    return DescribeClusterOperationOutcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterOperationArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -650,6 +760,11 @@ DescribeClusterOperationV2Outcome KafkaClient::DescribeClusterOperationV2(const 
     return DescribeClusterOperationV2Outcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ClusterOperationArn]", false));
   }
+  if (request.GetClusterOperationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeClusterOperationV2", "Required field: ClusterOperationArn, must not be empty");
+    return DescribeClusterOperationV2Outcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterOperationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -667,6 +782,11 @@ DescribeClusterV2Outcome KafkaClient::DescribeClusterV2(const DescribeClusterV2R
     AWS_LOGSTREAM_ERROR("DescribeClusterV2", "Required field: ClusterArn, is not set");
     return DescribeClusterV2Outcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeClusterV2", "Required field: ClusterArn, must not be empty");
+    return DescribeClusterV2Outcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -686,6 +806,11 @@ DescribeConfigurationOutcome KafkaClient::DescribeConfiguration(const DescribeCo
     return DescribeConfigurationOutcome(
         Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeConfiguration", "Required field: Arn, must not be empty");
+    return DescribeConfigurationOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -703,6 +828,11 @@ DescribeConfigurationRevisionOutcome KafkaClient::DescribeConfigurationRevision(
     AWS_LOGSTREAM_ERROR("DescribeConfigurationRevision", "Required field: Arn, is not set");
     return DescribeConfigurationRevisionOutcome(
         Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeConfigurationRevision", "Required field: Arn, must not be empty");
+    return DescribeConfigurationRevisionOutcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
   if (!request.RevisionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeConfigurationRevision", "Required field: Revision, is not set");
@@ -729,6 +859,11 @@ DescribeReplicatorOutcome KafkaClient::DescribeReplicator(const DescribeReplicat
     return DescribeReplicatorOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ReplicatorArn]", false));
   }
+  if (request.GetReplicatorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeReplicator", "Required field: ReplicatorArn, must not be empty");
+    return DescribeReplicatorOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ReplicatorArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -747,10 +882,20 @@ DescribeTopicOutcome KafkaClient::DescribeTopic(const DescribeTopicRequest& requ
     return DescribeTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTopic", "Required field: ClusterArn, must not be empty");
+    return DescribeTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ClusterArn] must not be empty", false));
+  }
   if (!request.TopicNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeTopic", "Required field: TopicName, is not set");
     return DescribeTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [TopicName]", false));
+  }
+  if (request.GetTopicName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTopic", "Required field: TopicName, must not be empty");
+    return DescribeTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [TopicName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -771,10 +916,20 @@ DescribeTopicPartitionsOutcome KafkaClient::DescribeTopicPartitions(const Descri
     return DescribeTopicPartitionsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTopicPartitions", "Required field: ClusterArn, must not be empty");
+    return DescribeTopicPartitionsOutcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
+  }
   if (!request.TopicNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeTopicPartitions", "Required field: TopicName, is not set");
     return DescribeTopicPartitionsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [TopicName]", false));
+  }
+  if (request.GetTopicName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTopicPartitions", "Required field: TopicName, must not be empty");
+    return DescribeTopicPartitionsOutcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TopicName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -797,10 +952,21 @@ DescribeTopicReassignmentOutcome KafkaClient::DescribeTopicReassignment(const De
     return DescribeTopicReassignmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTopicReassignment", "Required field: ClusterArn, must not be empty");
+    return DescribeTopicReassignmentOutcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
+  }
   if (!request.TopicReassignmentOperationArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeTopicReassignment", "Required field: TopicReassignmentOperationArn, is not set");
     return DescribeTopicReassignmentOutcome(Aws::Client::AWSError<KafkaErrors>(
         KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TopicReassignmentOperationArn]", false));
+  }
+  if (request.GetTopicReassignmentOperationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTopicReassignment", "Required field: TopicReassignmentOperationArn, must not be empty");
+    return DescribeTopicReassignmentOutcome(
+        Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                           "Required field [TopicReassignmentOperationArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -822,6 +988,11 @@ DescribeVpcConnectionOutcome KafkaClient::DescribeVpcConnection(const DescribeVp
     return DescribeVpcConnectionOutcome(
         Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVpcConnection", "Required field: Arn, must not be empty");
+    return DescribeVpcConnectionOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -839,6 +1010,11 @@ GetBootstrapBrokersOutcome KafkaClient::GetBootstrapBrokers(const GetBootstrapBr
     AWS_LOGSTREAM_ERROR("GetBootstrapBrokers", "Required field: ClusterArn, is not set");
     return GetBootstrapBrokersOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBootstrapBrokers", "Required field: ClusterArn, must not be empty");
+    return GetBootstrapBrokersOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -858,6 +1034,11 @@ GetClusterPolicyOutcome KafkaClient::GetClusterPolicy(const GetClusterPolicyRequ
     AWS_LOGSTREAM_ERROR("GetClusterPolicy", "Required field: ClusterArn, is not set");
     return GetClusterPolicyOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetClusterPolicy", "Required field: ClusterArn, must not be empty");
+    return GetClusterPolicyOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -889,10 +1070,20 @@ ListAssessmentFindingsOutcome KafkaClient::ListAssessmentFindings(const ListAsse
     return ListAssessmentFindingsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AssessmentArn]", false));
   }
+  if (request.GetAssessmentArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssessmentFindings", "Required field: AssessmentArn, must not be empty");
+    return ListAssessmentFindingsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [AssessmentArn] must not be empty", false));
+  }
   if (!request.ClusterArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAssessmentFindings", "Required field: ClusterArn, is not set");
     return ListAssessmentFindingsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssessmentFindings", "Required field: ClusterArn, must not be empty");
+    return ListAssessmentFindingsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -915,6 +1106,11 @@ ListAssessmentsOutcome KafkaClient::ListAssessments(const ListAssessmentsRequest
     return ListAssessmentsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssessments", "Required field: ClusterArn, must not be empty");
+    return ListAssessmentsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -934,6 +1130,11 @@ ListChannelsOutcome KafkaClient::ListChannels(const ListChannelsRequest& request
     return ListChannelsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChannels", "Required field: ClusterArn, must not be empty");
+    return ListChannelsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -951,6 +1152,11 @@ ListClientVpcConnectionsOutcome KafkaClient::ListClientVpcConnections(const List
     AWS_LOGSTREAM_ERROR("ListClientVpcConnections", "Required field: ClusterArn, is not set");
     return ListClientVpcConnectionsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListClientVpcConnections", "Required field: ClusterArn, must not be empty");
+    return ListClientVpcConnectionsOutcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -971,6 +1177,11 @@ ListClusterOperationsOutcome KafkaClient::ListClusterOperations(const ListCluste
     return ListClusterOperationsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListClusterOperations", "Required field: ClusterArn, must not be empty");
+    return ListClusterOperationsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -989,6 +1200,11 @@ ListClusterOperationsV2Outcome KafkaClient::ListClusterOperationsV2(const ListCl
     AWS_LOGSTREAM_ERROR("ListClusterOperationsV2", "Required field: ClusterArn, is not set");
     return ListClusterOperationsV2Outcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListClusterOperationsV2", "Required field: ClusterArn, must not be empty");
+    return ListClusterOperationsV2Outcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1028,6 +1244,11 @@ ListConfigurationRevisionsOutcome KafkaClient::ListConfigurationRevisions(const 
     AWS_LOGSTREAM_ERROR("ListConfigurationRevisions", "Required field: Arn, is not set");
     return ListConfigurationRevisionsOutcome(
         Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListConfigurationRevisions", "Required field: Arn, must not be empty");
+    return ListConfigurationRevisionsOutcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1070,6 +1291,11 @@ ListNodesOutcome KafkaClient::ListNodes(const ListNodesRequest& request) const {
     return ListNodesOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNodes", "Required field: ClusterArn, must not be empty");
+    return ListNodesOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1099,6 +1325,11 @@ ListScramSecretsOutcome KafkaClient::ListScramSecrets(const ListScramSecretsRequ
     return ListScramSecretsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListScramSecrets", "Required field: ClusterArn, must not be empty");
+    return ListScramSecretsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1118,6 +1349,11 @@ ListTagsForResourceOutcome KafkaClient::ListTagsForResource(const ListTagsForRes
     return ListTagsForResourceOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1135,6 +1371,11 @@ ListTopicReassignmentsOutcome KafkaClient::ListTopicReassignments(const ListTopi
     AWS_LOGSTREAM_ERROR("ListTopicReassignments", "Required field: ClusterArn, is not set");
     return ListTopicReassignmentsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTopicReassignments", "Required field: ClusterArn, must not be empty");
+    return ListTopicReassignmentsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1154,6 +1395,11 @@ ListTopicsOutcome KafkaClient::ListTopics(const ListTopicsRequest& request) cons
     AWS_LOGSTREAM_ERROR("ListTopics", "Required field: ClusterArn, is not set");
     return ListTopicsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTopics", "Required field: ClusterArn, must not be empty");
+    return ListTopicsOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1184,6 +1430,11 @@ PutClusterPolicyOutcome KafkaClient::PutClusterPolicy(const PutClusterPolicyRequ
     return PutClusterPolicyOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutClusterPolicy", "Required field: ClusterArn, must not be empty");
+    return PutClusterPolicyOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1203,6 +1454,11 @@ RebootBrokerOutcome KafkaClient::RebootBroker(const RebootBrokerRequest& request
     return RebootBrokerOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RebootBroker", "Required field: ClusterArn, must not be empty");
+    return RebootBrokerOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1220,6 +1476,11 @@ RejectClientVpcConnectionOutcome KafkaClient::RejectClientVpcConnection(const Re
     AWS_LOGSTREAM_ERROR("RejectClientVpcConnection", "Required field: ClusterArn, is not set");
     return RejectClientVpcConnectionOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectClientVpcConnection", "Required field: ClusterArn, must not be empty");
+    return RejectClientVpcConnectionOutcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1240,6 +1501,11 @@ StartTopicReassignmentOutcome KafkaClient::StartTopicReassignment(const StartTop
     return StartTopicReassignmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartTopicReassignment", "Required field: ClusterArn, must not be empty");
+    return StartTopicReassignmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1259,10 +1525,21 @@ StopTopicReassignmentOutcome KafkaClient::StopTopicReassignment(const StopTopicR
     return StopTopicReassignmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StopTopicReassignment", "Required field: ClusterArn, must not be empty");
+    return StopTopicReassignmentOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ClusterArn] must not be empty", false));
+  }
   if (!request.TopicReassignmentOperationArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopTopicReassignment", "Required field: TopicReassignmentOperationArn, is not set");
     return StopTopicReassignmentOutcome(Aws::Client::AWSError<KafkaErrors>(
         KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TopicReassignmentOperationArn]", false));
+  }
+  if (request.GetTopicReassignmentOperationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StopTopicReassignment", "Required field: TopicReassignmentOperationArn, must not be empty");
+    return StopTopicReassignmentOutcome(
+        Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                           "Required field [TopicReassignmentOperationArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1285,6 +1562,11 @@ TagResourceOutcome KafkaClient::TagResource(const TagResourceRequest& request) c
     return TagResourceOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1301,6 +1583,11 @@ UntagResourceOutcome KafkaClient::UntagResource(const UntagResourceRequest& requ
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1324,6 +1611,11 @@ UpdateBrokerCountOutcome KafkaClient::UpdateBrokerCount(const UpdateBrokerCountR
     return UpdateBrokerCountOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBrokerCount", "Required field: ClusterArn, must not be empty");
+    return UpdateBrokerCountOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1342,6 +1634,11 @@ UpdateBrokerStorageOutcome KafkaClient::UpdateBrokerStorage(const UpdateBrokerSt
     AWS_LOGSTREAM_ERROR("UpdateBrokerStorage", "Required field: ClusterArn, is not set");
     return UpdateBrokerStorageOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBrokerStorage", "Required field: ClusterArn, must not be empty");
+    return UpdateBrokerStorageOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1362,6 +1659,11 @@ UpdateBrokerTypeOutcome KafkaClient::UpdateBrokerType(const UpdateBrokerTypeRequ
     return UpdateBrokerTypeOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBrokerType", "Required field: ClusterArn, must not be empty");
+    return UpdateBrokerTypeOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1381,10 +1683,20 @@ UpdateChannelOutcome KafkaClient::UpdateChannel(const UpdateChannelRequest& requ
     return UpdateChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannel", "Required field: ChannelArn, must not be empty");
+    return UpdateChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ChannelArn] must not be empty", false));
+  }
   if (!request.ClusterArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateChannel", "Required field: ClusterArn, is not set");
     return UpdateChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChannel", "Required field: ClusterArn, must not be empty");
+    return UpdateChannelOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1405,6 +1717,11 @@ UpdateClusterConfigurationOutcome KafkaClient::UpdateClusterConfiguration(const 
     return UpdateClusterConfigurationOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateClusterConfiguration", "Required field: ClusterArn, must not be empty");
+    return UpdateClusterConfigurationOutcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1423,6 +1740,11 @@ UpdateClusterKafkaVersionOutcome KafkaClient::UpdateClusterKafkaVersion(const Up
     AWS_LOGSTREAM_ERROR("UpdateClusterKafkaVersion", "Required field: ClusterArn, is not set");
     return UpdateClusterKafkaVersionOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateClusterKafkaVersion", "Required field: ClusterArn, must not be empty");
+    return UpdateClusterKafkaVersionOutcome(Aws::Client::AWSError<KafkaErrors>(
+        KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1443,6 +1765,11 @@ UpdateConfigurationOutcome KafkaClient::UpdateConfiguration(const UpdateConfigur
     return UpdateConfigurationOutcome(
         Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfiguration", "Required field: Arn, must not be empty");
+    return UpdateConfigurationOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1460,6 +1787,11 @@ UpdateConnectivityOutcome KafkaClient::UpdateConnectivity(const UpdateConnectivi
     AWS_LOGSTREAM_ERROR("UpdateConnectivity", "Required field: ClusterArn, is not set");
     return UpdateConnectivityOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConnectivity", "Required field: ClusterArn, must not be empty");
+    return UpdateConnectivityOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1480,6 +1812,11 @@ UpdateMonitoringOutcome KafkaClient::UpdateMonitoring(const UpdateMonitoringRequ
     return UpdateMonitoringOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMonitoring", "Required field: ClusterArn, must not be empty");
+    return UpdateMonitoringOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1498,6 +1835,11 @@ UpdateRebalancingOutcome KafkaClient::UpdateRebalancing(const UpdateRebalancingR
     AWS_LOGSTREAM_ERROR("UpdateRebalancing", "Required field: ClusterArn, is not set");
     return UpdateRebalancingOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRebalancing", "Required field: ClusterArn, must not be empty");
+    return UpdateRebalancingOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1518,6 +1860,11 @@ UpdateReplicationInfoOutcome KafkaClient::UpdateReplicationInfo(const UpdateRepl
     return UpdateReplicationInfoOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ReplicatorArn]", false));
   }
+  if (request.GetReplicatorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateReplicationInfo", "Required field: ReplicatorArn, must not be empty");
+    return UpdateReplicationInfoOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ReplicatorArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1537,6 +1884,11 @@ UpdateSecurityOutcome KafkaClient::UpdateSecurity(const UpdateSecurityRequest& r
     return UpdateSecurityOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSecurity", "Required field: ClusterArn, must not be empty");
+    return UpdateSecurityOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ClusterArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1554,6 +1906,11 @@ UpdateStorageOutcome KafkaClient::UpdateStorage(const UpdateStorageRequest& requ
     AWS_LOGSTREAM_ERROR("UpdateStorage", "Required field: ClusterArn, is not set");
     return UpdateStorageOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ClusterArn]", false));
+  }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateStorage", "Required field: ClusterArn, must not be empty");
+    return UpdateStorageOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ClusterArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1573,10 +1930,20 @@ UpdateTopicOutcome KafkaClient::UpdateTopic(const UpdateTopicRequest& request) c
     return UpdateTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [ClusterArn]", false));
   }
+  if (request.GetClusterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTopic", "Required field: ClusterArn, must not be empty");
+    return UpdateTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ClusterArn] must not be empty", false));
+  }
   if (!request.TopicNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTopic", "Required field: TopicName, is not set");
     return UpdateTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [TopicName]", false));
+  }
+  if (request.GetTopicName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTopic", "Required field: TopicName, must not be empty");
+    return UpdateTopicOutcome(Aws::Client::AWSError<KafkaErrors>(KafkaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [TopicName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

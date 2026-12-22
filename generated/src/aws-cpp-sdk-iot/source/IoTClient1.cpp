@@ -172,6 +172,11 @@ DescribeFleetMetricOutcome IoTClient::DescribeFleetMetric(const DescribeFleetMet
     return DescribeFleetMetricOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MetricName]", false));
   }
+  if (request.GetMetricName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeFleetMetric", "Required field: MetricName, must not be empty");
+    return DescribeFleetMetricOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [MetricName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -190,6 +195,11 @@ DescribeIndexOutcome IoTClient::DescribeIndex(const DescribeIndexRequest& reques
     return DescribeIndexOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IndexName]", false));
   }
+  if (request.GetIndexName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeIndex", "Required field: IndexName, must not be empty");
+    return DescribeIndexOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [IndexName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -206,6 +216,11 @@ DescribeJobOutcome IoTClient::DescribeJob(const DescribeJobRequest& request) con
     AWS_LOGSTREAM_ERROR("DescribeJob", "Required field: JobId, is not set");
     return DescribeJobOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeJob", "Required field: JobId, must not be empty");
+    return DescribeJobOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -224,10 +239,20 @@ DescribeJobExecutionOutcome IoTClient::DescribeJobExecution(const DescribeJobExe
     return DescribeJobExecutionOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeJobExecution", "Required field: JobId, must not be empty");
+    return DescribeJobExecutionOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [JobId] must not be empty", false));
+  }
   if (!request.ThingNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeJobExecution", "Required field: ThingName, is not set");
     return DescribeJobExecutionOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ThingName]", false));
+  }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeJobExecution", "Required field: ThingName, must not be empty");
+    return DescribeJobExecutionOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ThingName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -249,6 +274,11 @@ DescribeJobTemplateOutcome IoTClient::DescribeJobTemplate(const DescribeJobTempl
     return DescribeJobTemplateOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [JobTemplateId]", false));
   }
+  if (request.GetJobTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeJobTemplate", "Required field: JobTemplateId, must not be empty");
+    return DescribeJobTemplateOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [JobTemplateId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -266,6 +296,11 @@ DescribeManagedJobTemplateOutcome IoTClient::DescribeManagedJobTemplate(const De
     AWS_LOGSTREAM_ERROR("DescribeManagedJobTemplate", "Required field: TemplateName, is not set");
     return DescribeManagedJobTemplateOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [TemplateName]", false));
+  }
+  if (request.GetTemplateName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeManagedJobTemplate", "Required field: TemplateName, must not be empty");
+    return DescribeManagedJobTemplateOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [TemplateName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -285,6 +320,11 @@ DescribeMitigationActionOutcome IoTClient::DescribeMitigationAction(const Descri
     return DescribeMitigationActionOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ActionName]", false));
   }
+  if (request.GetActionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeMitigationAction", "Required field: ActionName, must not be empty");
+    return DescribeMitigationActionOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ActionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -302,6 +342,11 @@ DescribeProvisioningTemplateOutcome IoTClient::DescribeProvisioningTemplate(cons
     AWS_LOGSTREAM_ERROR("DescribeProvisioningTemplate", "Required field: TemplateName, is not set");
     return DescribeProvisioningTemplateOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [TemplateName]", false));
+  }
+  if (request.GetTemplateName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeProvisioningTemplate", "Required field: TemplateName, must not be empty");
+    return DescribeProvisioningTemplateOutcome(Aws::Client::AWSError<IoTErrors>(
+        IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -321,6 +366,11 @@ DescribeProvisioningTemplateVersionOutcome IoTClient::DescribeProvisioningTempla
     AWS_LOGSTREAM_ERROR("DescribeProvisioningTemplateVersion", "Required field: TemplateName, is not set");
     return DescribeProvisioningTemplateVersionOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                        "Missing required field [TemplateName]", false));
+  }
+  if (request.GetTemplateName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeProvisioningTemplateVersion", "Required field: TemplateName, must not be empty");
+    return DescribeProvisioningTemplateVersionOutcome(Aws::Client::AWSError<IoTErrors>(
+        IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateName] must not be empty", false));
   }
   if (!request.VersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeProvisioningTemplateVersion", "Required field: VersionId, is not set");
@@ -347,6 +397,11 @@ DescribeRoleAliasOutcome IoTClient::DescribeRoleAlias(const DescribeRoleAliasReq
     return DescribeRoleAliasOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RoleAlias]", false));
   }
+  if (request.GetRoleAlias().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeRoleAlias", "Required field: RoleAlias, must not be empty");
+    return DescribeRoleAliasOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [RoleAlias] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -364,6 +419,11 @@ DescribeScheduledAuditOutcome IoTClient::DescribeScheduledAudit(const DescribeSc
     AWS_LOGSTREAM_ERROR("DescribeScheduledAudit", "Required field: ScheduledAuditName, is not set");
     return DescribeScheduledAuditOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ScheduledAuditName]", false));
+  }
+  if (request.GetScheduledAuditName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeScheduledAudit", "Required field: ScheduledAuditName, must not be empty");
+    return DescribeScheduledAuditOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [ScheduledAuditName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -383,6 +443,11 @@ DescribeSecurityProfileOutcome IoTClient::DescribeSecurityProfile(const Describe
     return DescribeSecurityProfileOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SecurityProfileName]", false));
   }
+  if (request.GetSecurityProfileName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSecurityProfile", "Required field: SecurityProfileName, must not be empty");
+    return DescribeSecurityProfileOutcome(Aws::Client::AWSError<IoTErrors>(
+        IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SecurityProfileName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -401,6 +466,11 @@ DescribeStreamOutcome IoTClient::DescribeStream(const DescribeStreamRequest& req
     return DescribeStreamOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StreamId]", false));
   }
+  if (request.GetStreamId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeStream", "Required field: StreamId, must not be empty");
+    return DescribeStreamOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [StreamId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -418,6 +488,11 @@ DescribeThingOutcome IoTClient::DescribeThing(const DescribeThingRequest& reques
     return DescribeThingOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ThingName]", false));
   }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeThing", "Required field: ThingName, must not be empty");
+    return DescribeThingOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -434,6 +509,11 @@ DescribeThingGroupOutcome IoTClient::DescribeThingGroup(const DescribeThingGroup
     AWS_LOGSTREAM_ERROR("DescribeThingGroup", "Required field: ThingGroupName, is not set");
     return DescribeThingGroupOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ThingGroupName]", false));
+  }
+  if (request.GetThingGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeThingGroup", "Required field: ThingGroupName, must not be empty");
+    return DescribeThingGroupOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ThingGroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -453,6 +533,11 @@ DescribeThingRegistrationTaskOutcome IoTClient::DescribeThingRegistrationTask(co
     return DescribeThingRegistrationTaskOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TaskId]", false));
   }
+  if (request.GetTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeThingRegistrationTask", "Required field: TaskId, must not be empty");
+    return DescribeThingRegistrationTaskOutcome(Aws::Client::AWSError<IoTErrors>(
+        IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TaskId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -470,6 +555,11 @@ DescribeThingTypeOutcome IoTClient::DescribeThingType(const DescribeThingTypeReq
     AWS_LOGSTREAM_ERROR("DescribeThingType", "Required field: ThingTypeName, is not set");
     return DescribeThingTypeOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ThingTypeName]", false));
+  }
+  if (request.GetThingTypeName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeThingType", "Required field: ThingTypeName, must not be empty");
+    return DescribeThingTypeOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ThingTypeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -489,6 +579,11 @@ DetachPolicyOutcome IoTClient::DetachPolicy(const DetachPolicyRequest& request) 
     return DetachPolicyOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyName]", false));
   }
+  if (request.GetPolicyName().empty()) {
+    AWS_LOGSTREAM_ERROR("DetachPolicy", "Required field: PolicyName, must not be empty");
+    return DetachPolicyOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [PolicyName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -505,6 +600,11 @@ DetachSecurityProfileOutcome IoTClient::DetachSecurityProfile(const DetachSecuri
     AWS_LOGSTREAM_ERROR("DetachSecurityProfile", "Required field: SecurityProfileName, is not set");
     return DetachSecurityProfileOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SecurityProfileName]", false));
+  }
+  if (request.GetSecurityProfileName().empty()) {
+    AWS_LOGSTREAM_ERROR("DetachSecurityProfile", "Required field: SecurityProfileName, must not be empty");
+    return DetachSecurityProfileOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [SecurityProfileName] must not be empty", false));
   }
   if (!request.SecurityProfileTargetArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DetachSecurityProfile", "Required field: SecurityProfileTargetArn, is not set");
@@ -530,6 +630,11 @@ DetachThingPrincipalOutcome IoTClient::DetachThingPrincipal(const DetachThingPri
     return DetachThingPrincipalOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ThingName]", false));
   }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("DetachThingPrincipal", "Required field: ThingName, must not be empty");
+    return DetachThingPrincipalOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ThingName] must not be empty", false));
+  }
   if (!request.PrincipalHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DetachThingPrincipal", "Required field: Principal, is not set");
     return DetachThingPrincipalOutcome(
@@ -554,6 +659,11 @@ DisableTopicRuleOutcome IoTClient::DisableTopicRule(const DisableTopicRuleReques
     return DisableTopicRuleOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleName]", false));
   }
+  if (request.GetRuleName().empty()) {
+    AWS_LOGSTREAM_ERROR("DisableTopicRule", "Required field: RuleName, must not be empty");
+    return DisableTopicRuleOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [RuleName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -574,10 +684,20 @@ DisassociateSbomFromPackageVersionOutcome IoTClient::DisassociateSbomFromPackage
     return DisassociateSbomFromPackageVersionOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageName]", false));
   }
+  if (request.GetPackageName().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateSbomFromPackageVersion", "Required field: PackageName, must not be empty");
+    return DisassociateSbomFromPackageVersionOutcome(Aws::Client::AWSError<IoTErrors>(
+        IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PackageName] must not be empty", false));
+  }
   if (!request.VersionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateSbomFromPackageVersion", "Required field: VersionName, is not set");
     return DisassociateSbomFromPackageVersionOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VersionName]", false));
+  }
+  if (request.GetVersionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateSbomFromPackageVersion", "Required field: VersionName, must not be empty");
+    return DisassociateSbomFromPackageVersionOutcome(Aws::Client::AWSError<IoTErrors>(
+        IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VersionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -599,6 +719,11 @@ EnableTopicRuleOutcome IoTClient::EnableTopicRule(const EnableTopicRuleRequest& 
     AWS_LOGSTREAM_ERROR("EnableTopicRule", "Required field: RuleName, is not set");
     return EnableTopicRuleOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleName]", false));
+  }
+  if (request.GetRuleName().empty()) {
+    AWS_LOGSTREAM_ERROR("EnableTopicRule", "Required field: RuleName, must not be empty");
+    return EnableTopicRuleOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [RuleName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -652,6 +777,11 @@ GetCommandOutcome IoTClient::GetCommand(const GetCommandRequest& request) const 
     return GetCommandOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CommandId]", false));
   }
+  if (request.GetCommandId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCommand", "Required field: CommandId, must not be empty");
+    return GetCommandOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [CommandId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -668,6 +798,11 @@ GetCommandExecutionOutcome IoTClient::GetCommandExecution(const GetCommandExecut
     AWS_LOGSTREAM_ERROR("GetCommandExecution", "Required field: ExecutionId, is not set");
     return GetCommandExecutionOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExecutionId]", false));
+  }
+  if (request.GetExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCommandExecution", "Required field: ExecutionId, must not be empty");
+    return GetCommandExecutionOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ExecutionId] must not be empty", false));
   }
   if (!request.TargetArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCommandExecution", "Required field: TargetArn, is not set");
@@ -714,6 +849,11 @@ GetJobDocumentOutcome IoTClient::GetJobDocument(const GetJobDocumentRequest& req
     return GetJobDocumentOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJobDocument", "Required field: JobId, must not be empty");
+    return GetJobDocumentOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [JobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -743,6 +883,11 @@ GetOTAUpdateOutcome IoTClient::GetOTAUpdate(const GetOTAUpdateRequest& request) 
     return GetOTAUpdateOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OtaUpdateId]", false));
   }
+  if (request.GetOtaUpdateId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOTAUpdate", "Required field: OtaUpdateId, must not be empty");
+    return GetOTAUpdateOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [OtaUpdateId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -759,6 +904,11 @@ GetPackageOutcome IoTClient::GetPackage(const GetPackageRequest& request) const 
     AWS_LOGSTREAM_ERROR("GetPackage", "Required field: PackageName, is not set");
     return GetPackageOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageName]", false));
+  }
+  if (request.GetPackageName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPackage", "Required field: PackageName, must not be empty");
+    return GetPackageOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [PackageName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -788,10 +938,20 @@ GetPackageVersionOutcome IoTClient::GetPackageVersion(const GetPackageVersionReq
     return GetPackageVersionOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageName]", false));
   }
+  if (request.GetPackageName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPackageVersion", "Required field: PackageName, must not be empty");
+    return GetPackageVersionOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [PackageName] must not be empty", false));
+  }
   if (!request.VersionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPackageVersion", "Required field: VersionName, is not set");
     return GetPackageVersionOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VersionName]", false));
+  }
+  if (request.GetVersionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPackageVersion", "Required field: VersionName, must not be empty");
+    return GetPackageVersionOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [VersionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -823,6 +983,11 @@ GetPolicyOutcome IoTClient::GetPolicy(const GetPolicyRequest& request) const {
     return GetPolicyOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyName]", false));
   }
+  if (request.GetPolicyName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPolicy", "Required field: PolicyName, must not be empty");
+    return GetPolicyOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [PolicyName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -840,10 +1005,20 @@ GetPolicyVersionOutcome IoTClient::GetPolicyVersion(const GetPolicyVersionReques
     return GetPolicyVersionOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyName]", false));
   }
+  if (request.GetPolicyName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPolicyVersion", "Required field: PolicyName, must not be empty");
+    return GetPolicyVersionOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [PolicyName] must not be empty", false));
+  }
   if (!request.PolicyVersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPolicyVersion", "Required field: PolicyVersionId, is not set");
     return GetPolicyVersionOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [PolicyVersionId]", false));
+  }
+  if (request.GetPolicyVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPolicyVersion", "Required field: PolicyVersionId, must not be empty");
+    return GetPolicyVersionOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [PolicyVersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -886,6 +1061,11 @@ GetThingConnectivityDataOutcome IoTClient::GetThingConnectivityData(const GetThi
     return GetThingConnectivityDataOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ThingName]", false));
   }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetThingConnectivityData", "Required field: ThingName, must not be empty");
+    return GetThingConnectivityDataOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -905,6 +1085,11 @@ GetTopicRuleOutcome IoTClient::GetTopicRule(const GetTopicRuleRequest& request) 
     return GetTopicRuleOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleName]", false));
   }
+  if (request.GetRuleName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTopicRule", "Required field: RuleName, must not be empty");
+    return GetTopicRuleOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [RuleName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -921,6 +1106,11 @@ GetTopicRuleDestinationOutcome IoTClient::GetTopicRuleDestination(const GetTopic
     AWS_LOGSTREAM_ERROR("GetTopicRuleDestination", "Required field: Arn, is not set");
     return GetTopicRuleDestinationOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTopicRuleDestination", "Required field: Arn, must not be empty");
+    return GetTopicRuleDestinationOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -961,6 +1151,11 @@ ListAttachedPoliciesOutcome IoTClient::ListAttachedPolicies(const ListAttachedPo
     AWS_LOGSTREAM_ERROR("ListAttachedPolicies", "Required field: Target, is not set");
     return ListAttachedPoliciesOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Target]", false));
+  }
+  if (request.GetTarget().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAttachedPolicies", "Required field: Target, must not be empty");
+    return ListAttachedPoliciesOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Target] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1124,6 +1319,11 @@ ListCertificatesByCAOutcome IoTClient::ListCertificatesByCA(const ListCertificat
     return ListCertificatesByCAOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [CaCertificateId]", false));
   }
+  if (request.GetCaCertificateId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCertificatesByCA", "Required field: CaCertificateId, must not be empty");
+    return ListCertificatesByCAOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [CaCertificateId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1251,6 +1451,11 @@ ListJobExecutionsForJobOutcome IoTClient::ListJobExecutionsForJob(const ListJobE
     return ListJobExecutionsForJobOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobExecutionsForJob", "Required field: JobId, must not be empty");
+    return ListJobExecutionsForJobOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [JobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1269,6 +1474,11 @@ ListJobExecutionsForThingOutcome IoTClient::ListJobExecutionsForThing(const List
     AWS_LOGSTREAM_ERROR("ListJobExecutionsForThing", "Required field: ThingName, is not set");
     return ListJobExecutionsForThingOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ThingName]", false));
+  }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobExecutionsForThing", "Required field: ThingName, must not be empty");
+    return ListJobExecutionsForThingOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ThingName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1385,6 +1595,11 @@ ListPackageVersionsOutcome IoTClient::ListPackageVersions(const ListPackageVersi
     return ListPackageVersionsOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageName]", false));
   }
+  if (request.GetPackageName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPackageVersions", "Required field: PackageName, must not be empty");
+    return ListPackageVersionsOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [PackageName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1423,6 +1638,11 @@ ListPolicyVersionsOutcome IoTClient::ListPolicyVersions(const ListPolicyVersions
     AWS_LOGSTREAM_ERROR("ListPolicyVersions", "Required field: PolicyName, is not set");
     return ListPolicyVersionsOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyName]", false));
+  }
+  if (request.GetPolicyName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPolicyVersions", "Required field: PolicyName, must not be empty");
+    return ListPolicyVersionsOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [PolicyName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1477,6 +1697,11 @@ ListProvisioningTemplateVersionsOutcome IoTClient::ListProvisioningTemplateVersi
     AWS_LOGSTREAM_ERROR("ListProvisioningTemplateVersions", "Required field: TemplateName, is not set");
     return ListProvisioningTemplateVersionsOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [TemplateName]", false));
+  }
+  if (request.GetTemplateName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProvisioningTemplateVersions", "Required field: TemplateName, must not be empty");
+    return ListProvisioningTemplateVersionsOutcome(Aws::Client::AWSError<IoTErrors>(
+        IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1537,10 +1762,20 @@ ListSbomValidationResultsOutcome IoTClient::ListSbomValidationResults(const List
     return ListSbomValidationResultsOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PackageName]", false));
   }
+  if (request.GetPackageName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSbomValidationResults", "Required field: PackageName, must not be empty");
+    return ListSbomValidationResultsOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [PackageName] must not be empty", false));
+  }
   if (!request.VersionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSbomValidationResults", "Required field: VersionName, is not set");
     return ListSbomValidationResultsOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VersionName]", false));
+  }
+  if (request.GetVersionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSbomValidationResults", "Required field: VersionName, must not be empty");
+    return ListSbomValidationResultsOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [VersionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1629,6 +1864,11 @@ ListTargetsForPolicyOutcome IoTClient::ListTargetsForPolicy(const ListTargetsFor
     return ListTargetsForPolicyOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyName]", false));
   }
+  if (request.GetPolicyName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTargetsForPolicy", "Required field: PolicyName, must not be empty");
+    return ListTargetsForPolicyOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [PolicyName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1646,6 +1886,11 @@ ListTargetsForSecurityProfileOutcome IoTClient::ListTargetsForSecurityProfile(co
     AWS_LOGSTREAM_ERROR("ListTargetsForSecurityProfile", "Required field: SecurityProfileName, is not set");
     return ListTargetsForSecurityProfileOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [SecurityProfileName]", false));
+  }
+  if (request.GetSecurityProfileName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTargetsForSecurityProfile", "Required field: SecurityProfileName, must not be empty");
+    return ListTargetsForSecurityProfileOutcome(Aws::Client::AWSError<IoTErrors>(
+        IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SecurityProfileName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1677,6 +1922,11 @@ ListThingGroupsForThingOutcome IoTClient::ListThingGroupsForThing(const ListThin
     return ListThingGroupsForThingOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ThingName]", false));
   }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListThingGroupsForThing", "Required field: ThingName, must not be empty");
+    return ListThingGroupsForThingOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ThingName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1695,6 +1945,11 @@ ListThingPrincipalsOutcome IoTClient::ListThingPrincipals(const ListThingPrincip
     AWS_LOGSTREAM_ERROR("ListThingPrincipals", "Required field: ThingName, is not set");
     return ListThingPrincipalsOutcome(
         Aws::Client::AWSError<IoTErrors>(IoTErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ThingName]", false));
+  }
+  if (request.GetThingName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListThingPrincipals", "Required field: ThingName, must not be empty");
+    return ListThingPrincipalsOutcome(Aws::Client::AWSError<IoTErrors>(IoTErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ThingName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

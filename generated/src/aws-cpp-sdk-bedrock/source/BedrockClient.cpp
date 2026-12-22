@@ -339,6 +339,11 @@ ArchiveProjectOutcome BedrockClient::ArchiveProject(const ArchiveProjectRequest&
     return ArchiveProjectOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ProjectIdentifier]", false));
   }
+  if (request.GetProjectIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ArchiveProject", "Required field: ProjectIdentifier, must not be empty");
+    return ArchiveProjectOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ProjectIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -375,10 +380,20 @@ CancelAutomatedReasoningPolicyBuildWorkflowOutcome BedrockClient::CancelAutomate
     return CancelAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelAutomatedReasoningPolicyBuildWorkflow", "Required field: PolicyArn, must not be empty");
+    return CancelAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
   if (!request.BuildWorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelAutomatedReasoningPolicyBuildWorkflow", "Required field: BuildWorkflowId, is not set");
     return CancelAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BuildWorkflowId]", false));
+  }
+  if (request.GetBuildWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelAutomatedReasoningPolicyBuildWorkflow", "Required field: BuildWorkflowId, must not be empty");
+    return CancelAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BuildWorkflowId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -418,6 +433,11 @@ CreateAutomatedReasoningPolicyTestCaseOutcome BedrockClient::CreateAutomatedReas
     return CreateAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAutomatedReasoningPolicyTestCase", "Required field: PolicyArn, must not be empty");
+    return CreateAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -436,6 +456,11 @@ CreateAutomatedReasoningPolicyVersionOutcome BedrockClient::CreateAutomatedReaso
     AWS_LOGSTREAM_ERROR("CreateAutomatedReasoningPolicyVersion", "Required field: PolicyArn, is not set");
     return CreateAutomatedReasoningPolicyVersionOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
+  }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAutomatedReasoningPolicyVersion", "Required field: PolicyArn, must not be empty");
+    return CreateAutomatedReasoningPolicyVersionOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -495,6 +520,12 @@ CreateGuardrailVersionOutcome BedrockClient::CreateGuardrailVersion(const Create
     AWS_LOGSTREAM_ERROR("CreateGuardrailVersion", "Required field: GuardrailIdentifier, is not set");
     return CreateGuardrailVersionOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [GuardrailIdentifier]", false));
+  }
+  if (request.GetGuardrailIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateGuardrailVersion", "Required field: GuardrailIdentifier, must not be empty");
+    return CreateGuardrailVersionOutcome(
+        Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [GuardrailIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -597,6 +628,11 @@ DeleteAutomatedReasoningPolicyOutcome BedrockClient::DeleteAutomatedReasoningPol
     return DeleteAutomatedReasoningPolicyOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAutomatedReasoningPolicy", "Required field: PolicyArn, must not be empty");
+    return DeleteAutomatedReasoningPolicyOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -615,10 +651,20 @@ DeleteAutomatedReasoningPolicyBuildWorkflowOutcome BedrockClient::DeleteAutomate
     return DeleteAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAutomatedReasoningPolicyBuildWorkflow", "Required field: PolicyArn, must not be empty");
+    return DeleteAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
   if (!request.BuildWorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAutomatedReasoningPolicyBuildWorkflow", "Required field: BuildWorkflowId, is not set");
     return DeleteAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BuildWorkflowId]", false));
+  }
+  if (request.GetBuildWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAutomatedReasoningPolicyBuildWorkflow", "Required field: BuildWorkflowId, must not be empty");
+    return DeleteAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BuildWorkflowId] must not be empty", false));
   }
   if (!request.LastUpdatedAtHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAutomatedReasoningPolicyBuildWorkflow", "Required field: LastUpdatedAt, is not set");
@@ -645,10 +691,20 @@ DeleteAutomatedReasoningPolicyTestCaseOutcome BedrockClient::DeleteAutomatedReas
     return DeleteAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAutomatedReasoningPolicyTestCase", "Required field: PolicyArn, must not be empty");
+    return DeleteAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
   if (!request.TestCaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAutomatedReasoningPolicyTestCase", "Required field: TestCaseId, is not set");
     return DeleteAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestCaseId]", false));
+  }
+  if (request.GetTestCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAutomatedReasoningPolicyTestCase", "Required field: TestCaseId, must not be empty");
+    return DeleteAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestCaseId] must not be empty", false));
   }
   if (!request.LastUpdatedAtHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAutomatedReasoningPolicyTestCase", "Required field: LastUpdatedAt, is not set");
@@ -674,6 +730,11 @@ DeleteCustomModelOutcome BedrockClient::DeleteCustomModel(const DeleteCustomMode
     return DeleteCustomModelOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ModelIdentifier]", false));
   }
+  if (request.GetModelIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCustomModel", "Required field: ModelIdentifier, must not be empty");
+    return DeleteCustomModelOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ModelIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -690,6 +751,12 @@ DeleteCustomModelDeploymentOutcome BedrockClient::DeleteCustomModelDeployment(co
     AWS_LOGSTREAM_ERROR("DeleteCustomModelDeployment", "Required field: CustomModelDeploymentIdentifier, is not set");
     return DeleteCustomModelDeploymentOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CustomModelDeploymentIdentifier]", false));
+  }
+  if (request.GetCustomModelDeploymentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCustomModelDeployment", "Required field: CustomModelDeploymentIdentifier, must not be empty");
+    return DeleteCustomModelDeploymentOutcome(
+        Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [CustomModelDeploymentIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -708,6 +775,11 @@ DeleteEnforcedGuardrailConfigurationOutcome BedrockClient::DeleteEnforcedGuardra
     AWS_LOGSTREAM_ERROR("DeleteEnforcedGuardrailConfiguration", "Required field: ConfigId, is not set");
     return DeleteEnforcedGuardrailConfigurationOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConfigId]", false));
+  }
+  if (request.GetConfigId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnforcedGuardrailConfiguration", "Required field: ConfigId, must not be empty");
+    return DeleteEnforcedGuardrailConfigurationOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConfigId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -735,6 +807,11 @@ DeleteGuardrailOutcome BedrockClient::DeleteGuardrail(const DeleteGuardrailReque
     return DeleteGuardrailOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [GuardrailIdentifier]", false));
   }
+  if (request.GetGuardrailIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGuardrail", "Required field: GuardrailIdentifier, must not be empty");
+    return DeleteGuardrailOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [GuardrailIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -751,6 +828,11 @@ DeleteImportedModelOutcome BedrockClient::DeleteImportedModel(const DeleteImport
     AWS_LOGSTREAM_ERROR("DeleteImportedModel", "Required field: ModelIdentifier, is not set");
     return DeleteImportedModelOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ModelIdentifier]", false));
+  }
+  if (request.GetModelIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteImportedModel", "Required field: ModelIdentifier, must not be empty");
+    return DeleteImportedModelOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModelIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -769,6 +851,12 @@ DeleteInferenceProfileOutcome BedrockClient::DeleteInferenceProfile(const Delete
     return DeleteInferenceProfileOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InferenceProfileIdentifier]", false));
   }
+  if (request.GetInferenceProfileIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInferenceProfile", "Required field: InferenceProfileIdentifier, must not be empty");
+    return DeleteInferenceProfileOutcome(
+        Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [InferenceProfileIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -786,6 +874,11 @@ DeleteMarketplaceModelEndpointOutcome BedrockClient::DeleteMarketplaceModelEndpo
     AWS_LOGSTREAM_ERROR("DeleteMarketplaceModelEndpoint", "Required field: EndpointArn, is not set");
     return DeleteMarketplaceModelEndpointOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [EndpointArn]", false));
+  }
+  if (request.GetEndpointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMarketplaceModelEndpoint", "Required field: EndpointArn, must not be empty");
+    return DeleteMarketplaceModelEndpointOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EndpointArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -832,6 +925,11 @@ DeleteProjectDataRetentionStorageOutcome BedrockClient::DeleteProjectDataRetenti
     return DeleteProjectDataRetentionStorageOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectIdentifier]", false));
   }
+  if (request.GetProjectIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProjectDataRetentionStorage", "Required field: ProjectIdentifier, must not be empty");
+    return DeleteProjectDataRetentionStorageOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectIdentifier] must not be empty", false));
+  }
   if (!request.ModelProviderHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProjectDataRetentionStorage", "Required field: ModelProvider, is not set");
     return DeleteProjectDataRetentionStorageOutcome(Aws::Client::AWSError<BedrockErrors>(
@@ -857,6 +955,11 @@ DeletePromptRouterOutcome BedrockClient::DeletePromptRouter(const DeletePromptRo
     return DeletePromptRouterOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [PromptRouterArn]", false));
   }
+  if (request.GetPromptRouterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePromptRouter", "Required field: PromptRouterArn, must not be empty");
+    return DeletePromptRouterOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [PromptRouterArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -875,6 +978,11 @@ DeleteProvisionedModelThroughputOutcome BedrockClient::DeleteProvisionedModelThr
     return DeleteProvisionedModelThroughputOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProvisionedModelId]", false));
   }
+  if (request.GetProvisionedModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProvisionedModelThroughput", "Required field: ProvisionedModelId, must not be empty");
+    return DeleteProvisionedModelThroughputOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProvisionedModelId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -891,6 +999,11 @@ DeleteResourcePolicyOutcome BedrockClient::DeleteResourcePolicy(const DeleteReso
     AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: ResourceArn, is not set");
     return DeleteResourcePolicyOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return DeleteResourcePolicyOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -910,6 +1023,11 @@ DeregisterMarketplaceModelEndpointOutcome BedrockClient::DeregisterMarketplaceMo
     return DeregisterMarketplaceModelEndpointOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EndpointArn]", false));
   }
+  if (request.GetEndpointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterMarketplaceModelEndpoint", "Required field: EndpointArn, must not be empty");
+    return DeregisterMarketplaceModelEndpointOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EndpointArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -928,6 +1046,11 @@ ExportAutomatedReasoningPolicyVersionOutcome BedrockClient::ExportAutomatedReaso
     AWS_LOGSTREAM_ERROR("ExportAutomatedReasoningPolicyVersion", "Required field: PolicyArn, is not set");
     return ExportAutomatedReasoningPolicyVersionOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
+  }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportAutomatedReasoningPolicyVersion", "Required field: PolicyArn, must not be empty");
+    return ExportAutomatedReasoningPolicyVersionOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -974,6 +1097,11 @@ GetAdvancedPromptOptimizationJobOutcome BedrockClient::GetAdvancedPromptOptimiza
     return GetAdvancedPromptOptimizationJobOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobIdentifier]", false));
   }
+  if (request.GetJobIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAdvancedPromptOptimizationJob", "Required field: JobIdentifier, must not be empty");
+    return GetAdvancedPromptOptimizationJobOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -990,6 +1118,11 @@ GetAutomatedReasoningPolicyOutcome BedrockClient::GetAutomatedReasoningPolicy(co
     AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicy", "Required field: PolicyArn, is not set");
     return GetAutomatedReasoningPolicyOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [PolicyArn]", false));
+  }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicy", "Required field: PolicyArn, must not be empty");
+    return GetAutomatedReasoningPolicyOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1009,10 +1142,20 @@ GetAutomatedReasoningPolicyAnnotationsOutcome BedrockClient::GetAutomatedReasoni
     return GetAutomatedReasoningPolicyAnnotationsOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyAnnotations", "Required field: PolicyArn, must not be empty");
+    return GetAutomatedReasoningPolicyAnnotationsOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
   if (!request.BuildWorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyAnnotations", "Required field: BuildWorkflowId, is not set");
     return GetAutomatedReasoningPolicyAnnotationsOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BuildWorkflowId]", false));
+  }
+  if (request.GetBuildWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyAnnotations", "Required field: BuildWorkflowId, must not be empty");
+    return GetAutomatedReasoningPolicyAnnotationsOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BuildWorkflowId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1035,10 +1178,20 @@ GetAutomatedReasoningPolicyBuildWorkflowOutcome BedrockClient::GetAutomatedReaso
     return GetAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyBuildWorkflow", "Required field: PolicyArn, must not be empty");
+    return GetAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
   if (!request.BuildWorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyBuildWorkflow", "Required field: BuildWorkflowId, is not set");
     return GetAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BuildWorkflowId]", false));
+  }
+  if (request.GetBuildWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyBuildWorkflow", "Required field: BuildWorkflowId, must not be empty");
+    return GetAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BuildWorkflowId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1060,10 +1213,20 @@ GetAutomatedReasoningPolicyBuildWorkflowResultAssetsOutcome BedrockClient::GetAu
     return GetAutomatedReasoningPolicyBuildWorkflowResultAssetsOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyBuildWorkflowResultAssets", "Required field: PolicyArn, must not be empty");
+    return GetAutomatedReasoningPolicyBuildWorkflowResultAssetsOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
   if (!request.BuildWorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyBuildWorkflowResultAssets", "Required field: BuildWorkflowId, is not set");
     return GetAutomatedReasoningPolicyBuildWorkflowResultAssetsOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BuildWorkflowId]", false));
+  }
+  if (request.GetBuildWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyBuildWorkflowResultAssets", "Required field: BuildWorkflowId, must not be empty");
+    return GetAutomatedReasoningPolicyBuildWorkflowResultAssetsOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BuildWorkflowId] must not be empty", false));
   }
   if (!request.AssetTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyBuildWorkflowResultAssets", "Required field: AssetType, is not set");
@@ -1091,10 +1254,20 @@ GetAutomatedReasoningPolicyNextScenarioOutcome BedrockClient::GetAutomatedReason
     return GetAutomatedReasoningPolicyNextScenarioOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyNextScenario", "Required field: PolicyArn, must not be empty");
+    return GetAutomatedReasoningPolicyNextScenarioOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
   if (!request.BuildWorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyNextScenario", "Required field: BuildWorkflowId, is not set");
     return GetAutomatedReasoningPolicyNextScenarioOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BuildWorkflowId]", false));
+  }
+  if (request.GetBuildWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyNextScenario", "Required field: BuildWorkflowId, must not be empty");
+    return GetAutomatedReasoningPolicyNextScenarioOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BuildWorkflowId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1117,10 +1290,20 @@ GetAutomatedReasoningPolicyTestCaseOutcome BedrockClient::GetAutomatedReasoningP
     return GetAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyTestCase", "Required field: PolicyArn, must not be empty");
+    return GetAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
   if (!request.TestCaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyTestCase", "Required field: TestCaseId, is not set");
     return GetAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestCaseId]", false));
+  }
+  if (request.GetTestCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyTestCase", "Required field: TestCaseId, must not be empty");
+    return GetAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestCaseId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1142,15 +1325,30 @@ GetAutomatedReasoningPolicyTestResultOutcome BedrockClient::GetAutomatedReasonin
     return GetAutomatedReasoningPolicyTestResultOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyTestResult", "Required field: PolicyArn, must not be empty");
+    return GetAutomatedReasoningPolicyTestResultOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
   if (!request.BuildWorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyTestResult", "Required field: BuildWorkflowId, is not set");
     return GetAutomatedReasoningPolicyTestResultOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BuildWorkflowId]", false));
   }
+  if (request.GetBuildWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyTestResult", "Required field: BuildWorkflowId, must not be empty");
+    return GetAutomatedReasoningPolicyTestResultOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BuildWorkflowId] must not be empty", false));
+  }
   if (!request.TestCaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyTestResult", "Required field: TestCaseId, is not set");
     return GetAutomatedReasoningPolicyTestResultOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestCaseId]", false));
+  }
+  if (request.GetTestCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAutomatedReasoningPolicyTestResult", "Required field: TestCaseId, must not be empty");
+    return GetAutomatedReasoningPolicyTestResultOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestCaseId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1174,6 +1372,11 @@ GetCustomModelOutcome BedrockClient::GetCustomModel(const GetCustomModelRequest&
     return GetCustomModelOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ModelIdentifier]", false));
   }
+  if (request.GetModelIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCustomModel", "Required field: ModelIdentifier, must not be empty");
+    return GetCustomModelOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ModelIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1189,6 +1392,12 @@ GetCustomModelDeploymentOutcome BedrockClient::GetCustomModelDeployment(const Ge
     AWS_LOGSTREAM_ERROR("GetCustomModelDeployment", "Required field: CustomModelDeploymentIdentifier, is not set");
     return GetCustomModelDeploymentOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CustomModelDeploymentIdentifier]", false));
+  }
+  if (request.GetCustomModelDeploymentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCustomModelDeployment", "Required field: CustomModelDeploymentIdentifier, must not be empty");
+    return GetCustomModelDeploymentOutcome(
+        Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [CustomModelDeploymentIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1207,6 +1416,11 @@ GetEvaluationJobOutcome BedrockClient::GetEvaluationJob(const GetEvaluationJobRe
     return GetEvaluationJobOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [JobIdentifier]", false));
   }
+  if (request.GetJobIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEvaluationJob", "Required field: JobIdentifier, must not be empty");
+    return GetEvaluationJobOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [JobIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1223,6 +1437,11 @@ GetFoundationModelOutcome BedrockClient::GetFoundationModel(const GetFoundationM
     AWS_LOGSTREAM_ERROR("GetFoundationModel", "Required field: ModelIdentifier, is not set");
     return GetFoundationModelOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ModelIdentifier]", false));
+  }
+  if (request.GetModelIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFoundationModel", "Required field: ModelIdentifier, must not be empty");
+    return GetFoundationModelOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [ModelIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1242,6 +1461,11 @@ GetFoundationModelAvailabilityOutcome BedrockClient::GetFoundationModelAvailabil
     return GetFoundationModelAvailabilityOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [ModelId]", false));
   }
+  if (request.GetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFoundationModelAvailability", "Required field: ModelId, must not be empty");
+    return GetFoundationModelAvailabilityOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModelId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1259,6 +1483,11 @@ GetGuardrailOutcome BedrockClient::GetGuardrail(const GetGuardrailRequest& reque
     return GetGuardrailOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [GuardrailIdentifier]", false));
   }
+  if (request.GetGuardrailIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGuardrail", "Required field: GuardrailIdentifier, must not be empty");
+    return GetGuardrailOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [GuardrailIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1274,6 +1503,11 @@ GetImportedModelOutcome BedrockClient::GetImportedModel(const GetImportedModelRe
     AWS_LOGSTREAM_ERROR("GetImportedModel", "Required field: ModelIdentifier, is not set");
     return GetImportedModelOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ModelIdentifier]", false));
+  }
+  if (request.GetModelIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetImportedModel", "Required field: ModelIdentifier, must not be empty");
+    return GetImportedModelOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ModelIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1292,6 +1526,12 @@ GetInferenceProfileOutcome BedrockClient::GetInferenceProfile(const GetInference
     return GetInferenceProfileOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [InferenceProfileIdentifier]", false));
   }
+  if (request.GetInferenceProfileIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetInferenceProfile", "Required field: InferenceProfileIdentifier, must not be empty");
+    return GetInferenceProfileOutcome(
+        Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [InferenceProfileIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1308,6 +1548,11 @@ GetMarketplaceModelEndpointOutcome BedrockClient::GetMarketplaceModelEndpoint(co
     AWS_LOGSTREAM_ERROR("GetMarketplaceModelEndpoint", "Required field: EndpointArn, is not set");
     return GetMarketplaceModelEndpointOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [EndpointArn]", false));
+  }
+  if (request.GetEndpointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMarketplaceModelEndpoint", "Required field: EndpointArn, must not be empty");
+    return GetMarketplaceModelEndpointOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EndpointArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1326,6 +1571,11 @@ GetModelCopyJobOutcome BedrockClient::GetModelCopyJob(const GetModelCopyJobReque
     return GetModelCopyJobOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [JobArn]", false));
   }
+  if (request.GetJobArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModelCopyJob", "Required field: JobArn, must not be empty");
+    return GetModelCopyJobOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [JobArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1342,6 +1592,11 @@ GetModelCustomizationJobOutcome BedrockClient::GetModelCustomizationJob(const Ge
     AWS_LOGSTREAM_ERROR("GetModelCustomizationJob", "Required field: JobIdentifier, is not set");
     return GetModelCustomizationJobOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [JobIdentifier]", false));
+  }
+  if (request.GetJobIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModelCustomizationJob", "Required field: JobIdentifier, must not be empty");
+    return GetModelCustomizationJobOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1360,6 +1615,11 @@ GetModelImportJobOutcome BedrockClient::GetModelImportJob(const GetModelImportJo
     return GetModelImportJobOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [JobIdentifier]", false));
   }
+  if (request.GetJobIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModelImportJob", "Required field: JobIdentifier, must not be empty");
+    return GetModelImportJobOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [JobIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1376,6 +1636,11 @@ GetModelInvocationJobOutcome BedrockClient::GetModelInvocationJob(const GetModel
     AWS_LOGSTREAM_ERROR("GetModelInvocationJob", "Required field: JobIdentifier, is not set");
     return GetModelInvocationJobOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [JobIdentifier]", false));
+  }
+  if (request.GetJobIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetModelInvocationJob", "Required field: JobIdentifier, must not be empty");
+    return GetModelInvocationJobOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1421,6 +1686,11 @@ GetProjectOutcome BedrockClient::GetProject(const GetProjectRequest& request) co
     return GetProjectOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ProjectIdentifier]", false));
   }
+  if (request.GetProjectIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProject", "Required field: ProjectIdentifier, must not be empty");
+    return GetProjectOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ProjectIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1437,6 +1707,11 @@ GetProjectDataRetentionStorageOutcome BedrockClient::GetProjectDataRetentionStor
     AWS_LOGSTREAM_ERROR("GetProjectDataRetentionStorage", "Required field: ProjectIdentifier, is not set");
     return GetProjectDataRetentionStorageOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [ProjectIdentifier]", false));
+  }
+  if (request.GetProjectIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProjectDataRetentionStorage", "Required field: ProjectIdentifier, must not be empty");
+    return GetProjectDataRetentionStorageOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectIdentifier] must not be empty", false));
   }
   if (!request.ModelProviderHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProjectDataRetentionStorage", "Required field: ModelProvider, is not set");
@@ -1463,6 +1738,11 @@ GetPromptRouterOutcome BedrockClient::GetPromptRouter(const GetPromptRouterReque
     return GetPromptRouterOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [PromptRouterArn]", false));
   }
+  if (request.GetPromptRouterArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPromptRouter", "Required field: PromptRouterArn, must not be empty");
+    return GetPromptRouterOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [PromptRouterArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1481,6 +1761,11 @@ GetProvisionedModelThroughputOutcome BedrockClient::GetProvisionedModelThroughpu
     return GetProvisionedModelThroughputOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [ProvisionedModelId]", false));
   }
+  if (request.GetProvisionedModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProvisionedModelThroughput", "Required field: ProvisionedModelId, must not be empty");
+    return GetProvisionedModelThroughputOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProvisionedModelId] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1497,6 +1782,11 @@ GetResourcePolicyOutcome BedrockClient::GetResourcePolicy(const GetResourcePolic
     AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: ResourceArn, is not set");
     return GetResourcePolicyOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return GetResourcePolicyOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ResourceArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1515,6 +1805,11 @@ GetTrustedAccessProgramOutcome BedrockClient::GetTrustedAccessProgram(const GetT
     return GetTrustedAccessProgramOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ProgramIdentifier]", false));
   }
+  if (request.GetProgramIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrustedAccessProgram", "Required field: ProgramIdentifier, must not be empty");
+    return GetTrustedAccessProgramOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1532,6 +1827,11 @@ GetTrustedAccessProgramAccountEnrollmentOutcome BedrockClient::GetTrustedAccessP
     AWS_LOGSTREAM_ERROR("GetTrustedAccessProgramAccountEnrollment", "Required field: ProgramIdentifier, is not set");
     return GetTrustedAccessProgramAccountEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProgramIdentifier]", false));
+  }
+  if (request.GetProgramIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrustedAccessProgramAccountEnrollment", "Required field: ProgramIdentifier, must not be empty");
+    return GetTrustedAccessProgramAccountEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1552,6 +1852,11 @@ GetTrustedAccessProgramOrganizationEnrollmentOutcome BedrockClient::GetTrustedAc
     return GetTrustedAccessProgramOrganizationEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProgramIdentifier]", false));
   }
+  if (request.GetProgramIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrustedAccessProgramOrganizationEnrollment", "Required field: ProgramIdentifier, must not be empty");
+    return GetTrustedAccessProgramOrganizationEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1571,10 +1876,20 @@ GetTrustedAccessProgramProjectEnrollmentOutcome BedrockClient::GetTrustedAccessP
     return GetTrustedAccessProgramProjectEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProgramIdentifier]", false));
   }
+  if (request.GetProgramIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrustedAccessProgramProjectEnrollment", "Required field: ProgramIdentifier, must not be empty");
+    return GetTrustedAccessProgramProjectEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramIdentifier] must not be empty", false));
+  }
   if (!request.ProjectIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTrustedAccessProgramProjectEnrollment", "Required field: ProjectIdentifier, is not set");
     return GetTrustedAccessProgramProjectEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectIdentifier]", false));
+  }
+  if (request.GetProjectIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrustedAccessProgramProjectEnrollment", "Required field: ProjectIdentifier, must not be empty");
+    return GetTrustedAccessProgramProjectEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1620,6 +1935,11 @@ ListAutomatedReasoningPolicyBuildWorkflowsOutcome BedrockClient::ListAutomatedRe
     return ListAutomatedReasoningPolicyBuildWorkflowsOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAutomatedReasoningPolicyBuildWorkflows", "Required field: PolicyArn, must not be empty");
+    return ListAutomatedReasoningPolicyBuildWorkflowsOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1638,6 +1958,11 @@ ListAutomatedReasoningPolicyTestCasesOutcome BedrockClient::ListAutomatedReasoni
     AWS_LOGSTREAM_ERROR("ListAutomatedReasoningPolicyTestCases", "Required field: PolicyArn, is not set");
     return ListAutomatedReasoningPolicyTestCasesOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
+  }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAutomatedReasoningPolicyTestCases", "Required field: PolicyArn, must not be empty");
+    return ListAutomatedReasoningPolicyTestCasesOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1658,10 +1983,20 @@ ListAutomatedReasoningPolicyTestResultsOutcome BedrockClient::ListAutomatedReaso
     return ListAutomatedReasoningPolicyTestResultsOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAutomatedReasoningPolicyTestResults", "Required field: PolicyArn, must not be empty");
+    return ListAutomatedReasoningPolicyTestResultsOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
   if (!request.BuildWorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAutomatedReasoningPolicyTestResults", "Required field: BuildWorkflowId, is not set");
     return ListAutomatedReasoningPolicyTestResultsOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BuildWorkflowId]", false));
+  }
+  if (request.GetBuildWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAutomatedReasoningPolicyTestResults", "Required field: BuildWorkflowId, must not be empty");
+    return ListAutomatedReasoningPolicyTestResultsOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BuildWorkflowId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1715,6 +2050,11 @@ ListFoundationModelAgreementOffersOutcome BedrockClient::ListFoundationModelAgre
     AWS_LOGSTREAM_ERROR("ListFoundationModelAgreementOffers", "Required field: ModelId, is not set");
     return ListFoundationModelAgreementOffersOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ModelId]", false));
+  }
+  if (request.GetModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFoundationModelAgreementOffers", "Required field: ModelId, must not be empty");
+    return ListFoundationModelAgreementOffersOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ModelId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1893,6 +2233,11 @@ PutProjectDataRetentionStorageOutcome BedrockClient::PutProjectDataRetentionStor
     return PutProjectDataRetentionStorageOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [ProjectIdentifier]", false));
   }
+  if (request.GetProjectIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PutProjectDataRetentionStorage", "Required field: ProjectIdentifier, must not be empty");
+    return PutProjectDataRetentionStorageOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectIdentifier] must not be empty", false));
+  }
   if (!request.ModelProviderHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutProjectDataRetentionStorage", "Required field: ModelProvider, is not set");
     return PutProjectDataRetentionStorageOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -1926,6 +2271,11 @@ PutTrustedAccessProgramAccountEnrollmentOutcome BedrockClient::PutTrustedAccessP
     return PutTrustedAccessProgramAccountEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProgramIdentifier]", false));
   }
+  if (request.GetProgramIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTrustedAccessProgramAccountEnrollment", "Required field: ProgramIdentifier, must not be empty");
+    return PutTrustedAccessProgramAccountEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -1944,6 +2294,11 @@ PutTrustedAccessProgramOrganizationEnrollmentOutcome BedrockClient::PutTrustedAc
     AWS_LOGSTREAM_ERROR("PutTrustedAccessProgramOrganizationEnrollment", "Required field: ProgramIdentifier, is not set");
     return PutTrustedAccessProgramOrganizationEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProgramIdentifier]", false));
+  }
+  if (request.GetProgramIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTrustedAccessProgramOrganizationEnrollment", "Required field: ProgramIdentifier, must not be empty");
+    return PutTrustedAccessProgramOrganizationEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1964,10 +2319,20 @@ PutTrustedAccessProgramProjectEnrollmentOutcome BedrockClient::PutTrustedAccessP
     return PutTrustedAccessProgramProjectEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProgramIdentifier]", false));
   }
+  if (request.GetProgramIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTrustedAccessProgramProjectEnrollment", "Required field: ProgramIdentifier, must not be empty");
+    return PutTrustedAccessProgramProjectEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramIdentifier] must not be empty", false));
+  }
   if (!request.ProjectIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutTrustedAccessProgramProjectEnrollment", "Required field: ProjectIdentifier, is not set");
     return PutTrustedAccessProgramProjectEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectIdentifier]", false));
+  }
+  if (request.GetProjectIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("PutTrustedAccessProgramProjectEnrollment", "Required field: ProjectIdentifier, must not be empty");
+    return PutTrustedAccessProgramProjectEnrollmentOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -1996,6 +2361,11 @@ RegisterMarketplaceModelEndpointOutcome BedrockClient::RegisterMarketplaceModelE
     return RegisterMarketplaceModelEndpointOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EndpointIdentifier]", false));
   }
+  if (request.GetEndpointIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterMarketplaceModelEndpoint", "Required field: EndpointIdentifier, must not be empty");
+    return RegisterMarketplaceModelEndpointOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EndpointIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -2014,6 +2384,11 @@ StartAutomatedReasoningPolicyBuildWorkflowOutcome BedrockClient::StartAutomatedR
     AWS_LOGSTREAM_ERROR("StartAutomatedReasoningPolicyBuildWorkflow", "Required field: PolicyArn, is not set");
     return StartAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
+  }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartAutomatedReasoningPolicyBuildWorkflow", "Required field: PolicyArn, must not be empty");
+    return StartAutomatedReasoningPolicyBuildWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
   }
   if (!request.BuildWorkflowTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartAutomatedReasoningPolicyBuildWorkflow", "Required field: BuildWorkflowType, is not set");
@@ -2043,10 +2418,20 @@ StartAutomatedReasoningPolicyTestWorkflowOutcome BedrockClient::StartAutomatedRe
     return StartAutomatedReasoningPolicyTestWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartAutomatedReasoningPolicyTestWorkflow", "Required field: PolicyArn, must not be empty");
+    return StartAutomatedReasoningPolicyTestWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
   if (!request.BuildWorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartAutomatedReasoningPolicyTestWorkflow", "Required field: BuildWorkflowId, is not set");
     return StartAutomatedReasoningPolicyTestWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BuildWorkflowId]", false));
+  }
+  if (request.GetBuildWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartAutomatedReasoningPolicyTestWorkflow", "Required field: BuildWorkflowId, must not be empty");
+    return StartAutomatedReasoningPolicyTestWorkflowOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BuildWorkflowId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -2069,6 +2454,11 @@ StartTrustedAccessProgramAccountApplicationOutcome BedrockClient::StartTrustedAc
     return StartTrustedAccessProgramAccountApplicationOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProgramIdentifier]", false));
   }
+  if (request.GetProgramIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartTrustedAccessProgramAccountApplication", "Required field: ProgramIdentifier, must not be empty");
+    return StartTrustedAccessProgramAccountApplicationOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -2087,6 +2477,11 @@ StartTrustedAccessProgramOrganizationApplicationOutcome BedrockClient::StartTrus
     AWS_LOGSTREAM_ERROR("StartTrustedAccessProgramOrganizationApplication", "Required field: ProgramIdentifier, is not set");
     return StartTrustedAccessProgramOrganizationApplicationOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProgramIdentifier]", false));
+  }
+  if (request.GetProgramIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartTrustedAccessProgramOrganizationApplication", "Required field: ProgramIdentifier, must not be empty");
+    return StartTrustedAccessProgramOrganizationApplicationOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -2107,10 +2502,20 @@ StartTrustedAccessProgramProjectApplicationOutcome BedrockClient::StartTrustedAc
     return StartTrustedAccessProgramProjectApplicationOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProgramIdentifier]", false));
   }
+  if (request.GetProgramIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartTrustedAccessProgramProjectApplication", "Required field: ProgramIdentifier, must not be empty");
+    return StartTrustedAccessProgramProjectApplicationOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProgramIdentifier] must not be empty", false));
+  }
   if (!request.ProjectIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartTrustedAccessProgramProjectApplication", "Required field: ProjectIdentifier, is not set");
     return StartTrustedAccessProgramProjectApplicationOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProjectIdentifier]", false));
+  }
+  if (request.GetProjectIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartTrustedAccessProgramProjectApplication", "Required field: ProjectIdentifier, must not be empty");
+    return StartTrustedAccessProgramProjectApplicationOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProjectIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -2132,6 +2537,11 @@ StopAdvancedPromptOptimizationJobOutcome BedrockClient::StopAdvancedPromptOptimi
     return StopAdvancedPromptOptimizationJobOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobIdentifier]", false));
   }
+  if (request.GetJobIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StopAdvancedPromptOptimizationJob", "Required field: JobIdentifier, must not be empty");
+    return StopAdvancedPromptOptimizationJobOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -2149,6 +2559,11 @@ StopEvaluationJobOutcome BedrockClient::StopEvaluationJob(const StopEvaluationJo
     AWS_LOGSTREAM_ERROR("StopEvaluationJob", "Required field: JobIdentifier, is not set");
     return StopEvaluationJobOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [JobIdentifier]", false));
+  }
+  if (request.GetJobIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StopEvaluationJob", "Required field: JobIdentifier, must not be empty");
+    return StopEvaluationJobOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [JobIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -2168,6 +2583,11 @@ StopModelCustomizationJobOutcome BedrockClient::StopModelCustomizationJob(const 
     return StopModelCustomizationJobOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [JobIdentifier]", false));
   }
+  if (request.GetJobIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StopModelCustomizationJob", "Required field: JobIdentifier, must not be empty");
+    return StopModelCustomizationJobOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -2185,6 +2605,11 @@ StopModelInvocationJobOutcome BedrockClient::StopModelInvocationJob(const StopMo
     AWS_LOGSTREAM_ERROR("StopModelInvocationJob", "Required field: JobIdentifier, is not set");
     return StopModelInvocationJobOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [JobIdentifier]", false));
+  }
+  if (request.GetJobIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StopModelInvocationJob", "Required field: JobIdentifier, must not be empty");
+    return StopModelInvocationJobOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -2217,6 +2642,11 @@ UpdateAutomatedReasoningPolicyOutcome BedrockClient::UpdateAutomatedReasoningPol
     return UpdateAutomatedReasoningPolicyOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAutomatedReasoningPolicy", "Required field: PolicyArn, must not be empty");
+    return UpdateAutomatedReasoningPolicyOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -2235,10 +2665,20 @@ UpdateAutomatedReasoningPolicyAnnotationsOutcome BedrockClient::UpdateAutomatedR
     return UpdateAutomatedReasoningPolicyAnnotationsOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAutomatedReasoningPolicyAnnotations", "Required field: PolicyArn, must not be empty");
+    return UpdateAutomatedReasoningPolicyAnnotationsOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
   if (!request.BuildWorkflowIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAutomatedReasoningPolicyAnnotations", "Required field: BuildWorkflowId, is not set");
     return UpdateAutomatedReasoningPolicyAnnotationsOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BuildWorkflowId]", false));
+  }
+  if (request.GetBuildWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAutomatedReasoningPolicyAnnotations", "Required field: BuildWorkflowId, must not be empty");
+    return UpdateAutomatedReasoningPolicyAnnotationsOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [BuildWorkflowId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -2261,10 +2701,20 @@ UpdateAutomatedReasoningPolicyTestCaseOutcome BedrockClient::UpdateAutomatedReas
     return UpdateAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAutomatedReasoningPolicyTestCase", "Required field: PolicyArn, must not be empty");
+    return UpdateAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PolicyArn] must not be empty", false));
+  }
   if (!request.TestCaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAutomatedReasoningPolicyTestCase", "Required field: TestCaseId, is not set");
     return UpdateAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TestCaseId]", false));
+  }
+  if (request.GetTestCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAutomatedReasoningPolicyTestCase", "Required field: TestCaseId, must not be empty");
+    return UpdateAutomatedReasoningPolicyTestCaseOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TestCaseId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -2285,6 +2735,12 @@ UpdateCustomModelDeploymentOutcome BedrockClient::UpdateCustomModelDeployment(co
     return UpdateCustomModelDeploymentOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CustomModelDeploymentIdentifier]", false));
   }
+  if (request.GetCustomModelDeploymentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCustomModelDeployment", "Required field: CustomModelDeploymentIdentifier, must not be empty");
+    return UpdateCustomModelDeploymentOutcome(
+        Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                             "Required field [CustomModelDeploymentIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -2301,6 +2757,11 @@ UpdateGuardrailOutcome BedrockClient::UpdateGuardrail(const UpdateGuardrailReque
     AWS_LOGSTREAM_ERROR("UpdateGuardrail", "Required field: GuardrailIdentifier, is not set");
     return UpdateGuardrailOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [GuardrailIdentifier]", false));
+  }
+  if (request.GetGuardrailIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGuardrail", "Required field: GuardrailIdentifier, must not be empty");
+    return UpdateGuardrailOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [GuardrailIdentifier] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(
@@ -2320,6 +2781,11 @@ UpdateMarketplaceModelEndpointOutcome BedrockClient::UpdateMarketplaceModelEndpo
     return UpdateMarketplaceModelEndpointOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [EndpointArn]", false));
   }
+  if (request.GetEndpointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMarketplaceModelEndpoint", "Required field: EndpointArn, must not be empty");
+    return UpdateMarketplaceModelEndpointOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EndpointArn] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -2337,6 +2803,11 @@ UpdateProjectOutcome BedrockClient::UpdateProject(const UpdateProjectRequest& re
     return UpdateProjectOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ProjectIdentifier]", false));
   }
+  if (request.GetProjectIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProject", "Required field: ProjectIdentifier, must not be empty");
+    return UpdateProjectOutcome(Aws::Client::AWSError<BedrockErrors>(BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ProjectIdentifier] must not be empty", false));
+  }
 
   auto result = InvokeServiceOperation(
       request,
@@ -2353,6 +2824,11 @@ UpdateProvisionedModelThroughputOutcome BedrockClient::UpdateProvisionedModelThr
     AWS_LOGSTREAM_ERROR("UpdateProvisionedModelThroughput", "Required field: ProvisionedModelId, is not set");
     return UpdateProvisionedModelThroughputOutcome(Aws::Client::AWSError<BedrockErrors>(
         BedrockErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProvisionedModelId]", false));
+  }
+  if (request.GetProvisionedModelId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProvisionedModelThroughput", "Required field: ProvisionedModelId, must not be empty");
+    return UpdateProvisionedModelThroughputOutcome(Aws::Client::AWSError<BedrockErrors>(
+        BedrockErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProvisionedModelId] must not be empty", false));
   }
 
   auto result = InvokeServiceOperation(

@@ -275,10 +275,20 @@ ActivateMessageTemplateOutcome QConnectClient::ActivateMessageTemplate(const Act
     return ActivateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ActivateMessageTemplate", "Required field: KnowledgeBaseId, must not be empty");
+    return ActivateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.MessageTemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ActivateMessageTemplate", "Required field: MessageTemplateId, is not set");
     return ActivateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [MessageTemplateId]", false));
+  }
+  if (request.GetMessageTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("ActivateMessageTemplate", "Required field: MessageTemplateId, must not be empty");
+    return ActivateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MessageTemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -301,6 +311,11 @@ CreateAIAgentOutcome QConnectClient::CreateAIAgent(const CreateAIAgentRequest& r
     return CreateAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAIAgent", "Required field: AssistantId, must not be empty");
+    return CreateAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -319,10 +334,20 @@ CreateAIAgentVersionOutcome QConnectClient::CreateAIAgentVersion(const CreateAIA
     return CreateAIAgentVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAIAgentVersion", "Required field: AssistantId, must not be empty");
+    return CreateAIAgentVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiAgentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAIAgentVersion", "Required field: AiAgentId, is not set");
     return CreateAIAgentVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AiAgentId]", false));
+  }
+  if (request.GetAiAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAIAgentVersion", "Required field: AiAgentId, must not be empty");
+    return CreateAIAgentVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AiAgentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -345,6 +370,11 @@ CreateAIGuardrailOutcome QConnectClient::CreateAIGuardrail(const CreateAIGuardra
     return CreateAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAIGuardrail", "Required field: AssistantId, must not be empty");
+    return CreateAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -364,10 +394,20 @@ CreateAIGuardrailVersionOutcome QConnectClient::CreateAIGuardrailVersion(const C
     return CreateAIGuardrailVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAIGuardrailVersion", "Required field: AssistantId, must not be empty");
+    return CreateAIGuardrailVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiGuardrailIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAIGuardrailVersion", "Required field: AiGuardrailId, is not set");
     return CreateAIGuardrailVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AiGuardrailId]", false));
+  }
+  if (request.GetAiGuardrailId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAIGuardrailVersion", "Required field: AiGuardrailId, must not be empty");
+    return CreateAIGuardrailVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AiGuardrailId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -390,6 +430,11 @@ CreateAIPromptOutcome QConnectClient::CreateAIPrompt(const CreateAIPromptRequest
     return CreateAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAIPrompt", "Required field: AssistantId, must not be empty");
+    return CreateAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -408,10 +453,20 @@ CreateAIPromptVersionOutcome QConnectClient::CreateAIPromptVersion(const CreateA
     return CreateAIPromptVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAIPromptVersion", "Required field: AssistantId, must not be empty");
+    return CreateAIPromptVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiPromptIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAIPromptVersion", "Required field: AiPromptId, is not set");
     return CreateAIPromptVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AiPromptId]", false));
+  }
+  if (request.GetAiPromptId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAIPromptVersion", "Required field: AiPromptId, must not be empty");
+    return CreateAIPromptVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AiPromptId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -445,6 +500,11 @@ CreateAssistantAssociationOutcome QConnectClient::CreateAssistantAssociation(con
     return CreateAssistantAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAssistantAssociation", "Required field: AssistantId, must not be empty");
+    return CreateAssistantAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -464,6 +524,11 @@ CreateContentOutcome QConnectClient::CreateContent(const CreateContentRequest& r
     return CreateContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateContent", "Required field: KnowledgeBaseId, must not be empty");
+    return CreateContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -482,10 +547,20 @@ CreateContentAssociationOutcome QConnectClient::CreateContentAssociation(const C
     return CreateContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateContentAssociation", "Required field: KnowledgeBaseId, must not be empty");
+    return CreateContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.ContentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateContentAssociation", "Required field: ContentId, is not set");
     return CreateContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ContentId]", false));
+  }
+  if (request.GetContentId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateContentAssociation", "Required field: ContentId, must not be empty");
+    return CreateContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -519,6 +594,11 @@ CreateMessageTemplateOutcome QConnectClient::CreateMessageTemplate(const CreateM
     return CreateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMessageTemplate", "Required field: KnowledgeBaseId, must not be empty");
+    return CreateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -539,10 +619,20 @@ CreateMessageTemplateAttachmentOutcome QConnectClient::CreateMessageTemplateAtta
     return CreateMessageTemplateAttachmentOutcome(Aws::Client::AWSError<QConnectErrors>(
         QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMessageTemplateAttachment", "Required field: KnowledgeBaseId, must not be empty");
+    return CreateMessageTemplateAttachmentOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.MessageTemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateMessageTemplateAttachment", "Required field: MessageTemplateId, is not set");
     return CreateMessageTemplateAttachmentOutcome(Aws::Client::AWSError<QConnectErrors>(
         QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MessageTemplateId]", false));
+  }
+  if (request.GetMessageTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMessageTemplateAttachment", "Required field: MessageTemplateId, must not be empty");
+    return CreateMessageTemplateAttachmentOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MessageTemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -565,10 +655,20 @@ CreateMessageTemplateVersionOutcome QConnectClient::CreateMessageTemplateVersion
     return CreateMessageTemplateVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMessageTemplateVersion", "Required field: KnowledgeBaseId, must not be empty");
+    return CreateMessageTemplateVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.MessageTemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateMessageTemplateVersion", "Required field: MessageTemplateId, is not set");
     return CreateMessageTemplateVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [MessageTemplateId]", false));
+  }
+  if (request.GetMessageTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMessageTemplateVersion", "Required field: MessageTemplateId, must not be empty");
+    return CreateMessageTemplateVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MessageTemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -591,6 +691,11 @@ CreateQuickResponseOutcome QConnectClient::CreateQuickResponse(const CreateQuick
     return CreateQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateQuickResponse", "Required field: KnowledgeBaseId, must not be empty");
+    return CreateQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -610,6 +715,11 @@ CreateSessionOutcome QConnectClient::CreateSession(const CreateSessionRequest& r
     return CreateSessionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSession", "Required field: AssistantId, must not be empty");
+    return CreateSessionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -628,10 +738,20 @@ DeactivateMessageTemplateOutcome QConnectClient::DeactivateMessageTemplate(const
     return DeactivateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeactivateMessageTemplate", "Required field: KnowledgeBaseId, must not be empty");
+    return DeactivateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.MessageTemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeactivateMessageTemplate", "Required field: MessageTemplateId, is not set");
     return DeactivateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [MessageTemplateId]", false));
+  }
+  if (request.GetMessageTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeactivateMessageTemplate", "Required field: MessageTemplateId, must not be empty");
+    return DeactivateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MessageTemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -654,10 +774,20 @@ DeleteAIAgentOutcome QConnectClient::DeleteAIAgent(const DeleteAIAgentRequest& r
     return DeleteAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAIAgent", "Required field: AssistantId, must not be empty");
+    return DeleteAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiAgentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAIAgent", "Required field: AiAgentId, is not set");
     return DeleteAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AiAgentId]", false));
+  }
+  if (request.GetAiAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAIAgent", "Required field: AiAgentId, must not be empty");
+    return DeleteAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AiAgentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -678,10 +808,20 @@ DeleteAIAgentVersionOutcome QConnectClient::DeleteAIAgentVersion(const DeleteAIA
     return DeleteAIAgentVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAIAgentVersion", "Required field: AssistantId, must not be empty");
+    return DeleteAIAgentVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiAgentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAIAgentVersion", "Required field: AiAgentId, is not set");
     return DeleteAIAgentVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AiAgentId]", false));
+  }
+  if (request.GetAiAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAIAgentVersion", "Required field: AiAgentId, must not be empty");
+    return DeleteAIAgentVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AiAgentId] must not be empty", false));
   }
   if (!request.VersionNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAIAgentVersion", "Required field: VersionNumber, is not set");
@@ -710,10 +850,20 @@ DeleteAIGuardrailOutcome QConnectClient::DeleteAIGuardrail(const DeleteAIGuardra
     return DeleteAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAIGuardrail", "Required field: AssistantId, must not be empty");
+    return DeleteAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiGuardrailIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAIGuardrail", "Required field: AiGuardrailId, is not set");
     return DeleteAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AiGuardrailId]", false));
+  }
+  if (request.GetAiGuardrailId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAIGuardrail", "Required field: AiGuardrailId, must not be empty");
+    return DeleteAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AiGuardrailId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -735,10 +885,20 @@ DeleteAIGuardrailVersionOutcome QConnectClient::DeleteAIGuardrailVersion(const D
     return DeleteAIGuardrailVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAIGuardrailVersion", "Required field: AssistantId, must not be empty");
+    return DeleteAIGuardrailVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiGuardrailIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAIGuardrailVersion", "Required field: AiGuardrailId, is not set");
     return DeleteAIGuardrailVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AiGuardrailId]", false));
+  }
+  if (request.GetAiGuardrailId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAIGuardrailVersion", "Required field: AiGuardrailId, must not be empty");
+    return DeleteAIGuardrailVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AiGuardrailId] must not be empty", false));
   }
   if (!request.VersionNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAIGuardrailVersion", "Required field: VersionNumber, is not set");
@@ -767,10 +927,20 @@ DeleteAIPromptOutcome QConnectClient::DeleteAIPrompt(const DeleteAIPromptRequest
     return DeleteAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAIPrompt", "Required field: AssistantId, must not be empty");
+    return DeleteAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiPromptIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAIPrompt", "Required field: AiPromptId, is not set");
     return DeleteAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AiPromptId]", false));
+  }
+  if (request.GetAiPromptId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAIPrompt", "Required field: AiPromptId, must not be empty");
+    return DeleteAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AiPromptId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -791,10 +961,20 @@ DeleteAIPromptVersionOutcome QConnectClient::DeleteAIPromptVersion(const DeleteA
     return DeleteAIPromptVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAIPromptVersion", "Required field: AssistantId, must not be empty");
+    return DeleteAIPromptVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiPromptIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAIPromptVersion", "Required field: AiPromptId, is not set");
     return DeleteAIPromptVersionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AiPromptId]", false));
+  }
+  if (request.GetAiPromptId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAIPromptVersion", "Required field: AiPromptId, must not be empty");
+    return DeleteAIPromptVersionOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AiPromptId] must not be empty", false));
   }
   if (!request.VersionNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAIPromptVersion", "Required field: VersionNumber, is not set");
@@ -823,6 +1003,11 @@ DeleteAssistantOutcome QConnectClient::DeleteAssistant(const DeleteAssistantRequ
     return DeleteAssistantOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssistant", "Required field: AssistantId, must not be empty");
+    return DeleteAssistantOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -841,10 +1026,21 @@ DeleteAssistantAssociationOutcome QConnectClient::DeleteAssistantAssociation(con
     return DeleteAssistantAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(
         QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantAssociationId]", false));
   }
+  if (request.GetAssistantAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssistantAssociation", "Required field: AssistantAssociationId, must not be empty");
+    return DeleteAssistantAssociationOutcome(
+        Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [AssistantAssociationId] must not be empty", false));
+  }
   if (!request.AssistantIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAssistantAssociation", "Required field: AssistantId, is not set");
     return DeleteAssistantAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [AssistantId]", false));
+  }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAssistantAssociation", "Required field: AssistantId, must not be empty");
+    return DeleteAssistantAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -866,10 +1062,20 @@ DeleteContentOutcome QConnectClient::DeleteContent(const DeleteContentRequest& r
     return DeleteContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteContent", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.ContentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteContent", "Required field: ContentId, is not set");
     return DeleteContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ContentId]", false));
+  }
+  if (request.GetContentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteContent", "Required field: ContentId, must not be empty");
+    return DeleteContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ContentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -890,15 +1096,31 @@ DeleteContentAssociationOutcome QConnectClient::DeleteContentAssociation(const D
     return DeleteContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteContentAssociation", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.ContentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteContentAssociation", "Required field: ContentId, is not set");
     return DeleteContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ContentId]", false));
   }
+  if (request.GetContentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteContentAssociation", "Required field: ContentId, must not be empty");
+    return DeleteContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContentId] must not be empty", false));
+  }
   if (!request.ContentAssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteContentAssociation", "Required field: ContentAssociationId, is not set");
     return DeleteContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ContentAssociationId]", false));
+  }
+  if (request.GetContentAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteContentAssociation", "Required field: ContentAssociationId, must not be empty");
+    return DeleteContentAssociationOutcome(
+        Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [ContentAssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -922,10 +1144,20 @@ DeleteImportJobOutcome QConnectClient::DeleteImportJob(const DeleteImportJobRequ
     return DeleteImportJobOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteImportJob", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteImportJobOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.ImportJobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteImportJob", "Required field: ImportJobId, is not set");
     return DeleteImportJobOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ImportJobId]", false));
+  }
+  if (request.GetImportJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteImportJob", "Required field: ImportJobId, must not be empty");
+    return DeleteImportJobOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ImportJobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -947,6 +1179,11 @@ DeleteKnowledgeBaseOutcome QConnectClient::DeleteKnowledgeBase(const DeleteKnowl
     return DeleteKnowledgeBaseOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKnowledgeBase", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteKnowledgeBaseOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -965,10 +1202,20 @@ DeleteMessageTemplateOutcome QConnectClient::DeleteMessageTemplate(const DeleteM
     return DeleteMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMessageTemplate", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.MessageTemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMessageTemplate", "Required field: MessageTemplateId, is not set");
     return DeleteMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MessageTemplateId]", false));
+  }
+  if (request.GetMessageTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMessageTemplate", "Required field: MessageTemplateId, must not be empty");
+    return DeleteMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MessageTemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -991,15 +1238,30 @@ DeleteMessageTemplateAttachmentOutcome QConnectClient::DeleteMessageTemplateAtta
     return DeleteMessageTemplateAttachmentOutcome(Aws::Client::AWSError<QConnectErrors>(
         QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMessageTemplateAttachment", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteMessageTemplateAttachmentOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.MessageTemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMessageTemplateAttachment", "Required field: MessageTemplateId, is not set");
     return DeleteMessageTemplateAttachmentOutcome(Aws::Client::AWSError<QConnectErrors>(
         QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MessageTemplateId]", false));
   }
+  if (request.GetMessageTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMessageTemplateAttachment", "Required field: MessageTemplateId, must not be empty");
+    return DeleteMessageTemplateAttachmentOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MessageTemplateId] must not be empty", false));
+  }
   if (!request.AttachmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMessageTemplateAttachment", "Required field: AttachmentId, is not set");
     return DeleteMessageTemplateAttachmentOutcome(Aws::Client::AWSError<QConnectErrors>(
         QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttachmentId]", false));
+  }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMessageTemplateAttachment", "Required field: AttachmentId, must not be empty");
+    return DeleteMessageTemplateAttachmentOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AttachmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1023,10 +1285,20 @@ DeleteQuickResponseOutcome QConnectClient::DeleteQuickResponse(const DeleteQuick
     return DeleteQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQuickResponse", "Required field: KnowledgeBaseId, must not be empty");
+    return DeleteQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.QuickResponseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteQuickResponse", "Required field: QuickResponseId, is not set");
     return DeleteQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [QuickResponseId]", false));
+  }
+  if (request.GetQuickResponseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQuickResponse", "Required field: QuickResponseId, must not be empty");
+    return DeleteQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QuickResponseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1048,10 +1320,20 @@ GetAIAgentOutcome QConnectClient::GetAIAgent(const GetAIAgentRequest& request) c
     return GetAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAIAgent", "Required field: AssistantId, must not be empty");
+    return GetAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiAgentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAIAgent", "Required field: AiAgentId, is not set");
     return GetAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [AiAgentId]", false));
+  }
+  if (request.GetAiAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAIAgent", "Required field: AiAgentId, must not be empty");
+    return GetAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [AiAgentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1072,10 +1354,20 @@ GetAIGuardrailOutcome QConnectClient::GetAIGuardrail(const GetAIGuardrailRequest
     return GetAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAIGuardrail", "Required field: AssistantId, must not be empty");
+    return GetAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiGuardrailIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAIGuardrail", "Required field: AiGuardrailId, is not set");
     return GetAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AiGuardrailId]", false));
+  }
+  if (request.GetAiGuardrailId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAIGuardrail", "Required field: AiGuardrailId, must not be empty");
+    return GetAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AiGuardrailId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1096,10 +1388,20 @@ GetAIPromptOutcome QConnectClient::GetAIPrompt(const GetAIPromptRequest& request
     return GetAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAIPrompt", "Required field: AssistantId, must not be empty");
+    return GetAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiPromptIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAIPrompt", "Required field: AiPromptId, is not set");
     return GetAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AiPromptId]", false));
+  }
+  if (request.GetAiPromptId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAIPrompt", "Required field: AiPromptId, must not be empty");
+    return GetAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AiPromptId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1120,6 +1422,11 @@ GetAssistantOutcome QConnectClient::GetAssistant(const GetAssistantRequest& requ
     return GetAssistantOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssistant", "Required field: AssistantId, must not be empty");
+    return GetAssistantOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1137,10 +1444,21 @@ GetAssistantAssociationOutcome QConnectClient::GetAssistantAssociation(const Get
     return GetAssistantAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AssistantAssociationId]", false));
   }
+  if (request.GetAssistantAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssistantAssociation", "Required field: AssistantAssociationId, must not be empty");
+    return GetAssistantAssociationOutcome(
+        Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [AssistantAssociationId] must not be empty", false));
+  }
   if (!request.AssistantIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAssistantAssociation", "Required field: AssistantId, is not set");
     return GetAssistantAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AssistantId]", false));
+  }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAssistantAssociation", "Required field: AssistantId, must not be empty");
+    return GetAssistantAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1162,10 +1480,20 @@ GetContentOutcome QConnectClient::GetContent(const GetContentRequest& request) c
     return GetContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ContentId]", false));
   }
+  if (request.GetContentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContent", "Required field: ContentId, must not be empty");
+    return GetContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ContentId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetContent", "Required field: KnowledgeBaseId, is not set");
     return GetContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContent", "Required field: KnowledgeBaseId, must not be empty");
+    return GetContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1186,15 +1514,31 @@ GetContentAssociationOutcome QConnectClient::GetContentAssociation(const GetCont
     return GetContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContentAssociation", "Required field: KnowledgeBaseId, must not be empty");
+    return GetContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.ContentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetContentAssociation", "Required field: ContentId, is not set");
     return GetContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ContentId]", false));
   }
+  if (request.GetContentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContentAssociation", "Required field: ContentId, must not be empty");
+    return GetContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContentId] must not be empty", false));
+  }
   if (!request.ContentAssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetContentAssociation", "Required field: ContentAssociationId, is not set");
     return GetContentAssociationOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ContentAssociationId]", false));
+  }
+  if (request.GetContentAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContentAssociation", "Required field: ContentAssociationId, must not be empty");
+    return GetContentAssociationOutcome(
+        Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [ContentAssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1218,10 +1562,20 @@ GetContentSummaryOutcome QConnectClient::GetContentSummary(const GetContentSumma
     return GetContentSummaryOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ContentId]", false));
   }
+  if (request.GetContentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContentSummary", "Required field: ContentId, must not be empty");
+    return GetContentSummaryOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContentId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetContentSummary", "Required field: KnowledgeBaseId, is not set");
     return GetContentSummaryOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetContentSummary", "Required field: KnowledgeBaseId, must not be empty");
+    return GetContentSummaryOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1244,10 +1598,20 @@ GetImportJobOutcome QConnectClient::GetImportJob(const GetImportJobRequest& requ
     return GetImportJobOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ImportJobId]", false));
   }
+  if (request.GetImportJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetImportJob", "Required field: ImportJobId, must not be empty");
+    return GetImportJobOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ImportJobId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetImportJob", "Required field: KnowledgeBaseId, is not set");
     return GetImportJobOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetImportJob", "Required field: KnowledgeBaseId, must not be empty");
+    return GetImportJobOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1268,6 +1632,11 @@ GetKnowledgeBaseOutcome QConnectClient::GetKnowledgeBase(const GetKnowledgeBaseR
     return GetKnowledgeBaseOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetKnowledgeBase", "Required field: KnowledgeBaseId, must not be empty");
+    return GetKnowledgeBaseOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1286,10 +1655,20 @@ GetMessageTemplateOutcome QConnectClient::GetMessageTemplate(const GetMessageTem
     return GetMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MessageTemplateId]", false));
   }
+  if (request.GetMessageTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMessageTemplate", "Required field: MessageTemplateId, must not be empty");
+    return GetMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MessageTemplateId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMessageTemplate", "Required field: KnowledgeBaseId, is not set");
     return GetMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMessageTemplate", "Required field: KnowledgeBaseId, must not be empty");
+    return GetMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1311,10 +1690,20 @@ GetNextMessageOutcome QConnectClient::GetNextMessage(const GetNextMessageRequest
     return GetNextMessageOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNextMessage", "Required field: AssistantId, must not be empty");
+    return GetNextMessageOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetNextMessage", "Required field: SessionId, is not set");
     return GetNextMessageOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNextMessage", "Required field: SessionId, must not be empty");
+    return GetNextMessageOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [SessionId] must not be empty", false));
   }
   if (!request.NextMessageTokenHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetNextMessage", "Required field: NextMessageToken, is not set");
@@ -1341,10 +1730,20 @@ GetQuickResponseOutcome QConnectClient::GetQuickResponse(const GetQuickResponseR
     return GetQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [QuickResponseId]", false));
   }
+  if (request.GetQuickResponseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQuickResponse", "Required field: QuickResponseId, must not be empty");
+    return GetQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [QuickResponseId] must not be empty", false));
+  }
   if (!request.KnowledgeBaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQuickResponse", "Required field: KnowledgeBaseId, is not set");
     return GetQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQuickResponse", "Required field: KnowledgeBaseId, must not be empty");
+    return GetQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1366,10 +1765,20 @@ GetSessionOutcome QConnectClient::GetSession(const GetSessionRequest& request) c
     return GetSessionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: AssistantId, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSession", "Required field: SessionId, is not set");
     return GetSessionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: SessionId, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1390,10 +1799,20 @@ ListAIAgentVersionsOutcome QConnectClient::ListAIAgentVersions(const ListAIAgent
     return ListAIAgentVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAIAgentVersions", "Required field: AssistantId, must not be empty");
+    return ListAIAgentVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiAgentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAIAgentVersions", "Required field: AiAgentId, is not set");
     return ListAIAgentVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AiAgentId]", false));
+  }
+  if (request.GetAiAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAIAgentVersions", "Required field: AiAgentId, must not be empty");
+    return ListAIAgentVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AiAgentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1416,6 +1835,11 @@ ListAIAgentsOutcome QConnectClient::ListAIAgents(const ListAIAgentsRequest& requ
     return ListAIAgentsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAIAgents", "Required field: AssistantId, must not be empty");
+    return ListAIAgentsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1434,10 +1858,20 @@ ListAIGuardrailVersionsOutcome QConnectClient::ListAIGuardrailVersions(const Lis
     return ListAIGuardrailVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAIGuardrailVersions", "Required field: AssistantId, must not be empty");
+    return ListAIGuardrailVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiGuardrailIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAIGuardrailVersions", "Required field: AiGuardrailId, is not set");
     return ListAIGuardrailVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AiGuardrailId]", false));
+  }
+  if (request.GetAiGuardrailId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAIGuardrailVersions", "Required field: AiGuardrailId, must not be empty");
+    return ListAIGuardrailVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AiGuardrailId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1460,6 +1894,11 @@ ListAIGuardrailsOutcome QConnectClient::ListAIGuardrails(const ListAIGuardrailsR
     return ListAIGuardrailsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAIGuardrails", "Required field: AssistantId, must not be empty");
+    return ListAIGuardrailsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1479,10 +1918,20 @@ ListAIPromptVersionsOutcome QConnectClient::ListAIPromptVersions(const ListAIPro
     return ListAIPromptVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAIPromptVersions", "Required field: AssistantId, must not be empty");
+    return ListAIPromptVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiPromptIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAIPromptVersions", "Required field: AiPromptId, is not set");
     return ListAIPromptVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AiPromptId]", false));
+  }
+  if (request.GetAiPromptId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAIPromptVersions", "Required field: AiPromptId, must not be empty");
+    return ListAIPromptVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AiPromptId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1505,6 +1954,11 @@ ListAIPromptsOutcome QConnectClient::ListAIPrompts(const ListAIPromptsRequest& r
     return ListAIPromptsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAIPrompts", "Required field: AssistantId, must not be empty");
+    return ListAIPromptsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1522,6 +1976,11 @@ ListAssistantAssociationsOutcome QConnectClient::ListAssistantAssociations(const
     AWS_LOGSTREAM_ERROR("ListAssistantAssociations", "Required field: AssistantId, is not set");
     return ListAssistantAssociationsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [AssistantId]", false));
+  }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssistantAssociations", "Required field: AssistantId, must not be empty");
+    return ListAssistantAssociationsOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1552,10 +2011,20 @@ ListContentAssociationsOutcome QConnectClient::ListContentAssociations(const Lis
     return ListContentAssociationsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContentAssociations", "Required field: KnowledgeBaseId, must not be empty");
+    return ListContentAssociationsOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.ContentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListContentAssociations", "Required field: ContentId, is not set");
     return ListContentAssociationsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ContentId]", false));
+  }
+  if (request.GetContentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContentAssociations", "Required field: ContentId, must not be empty");
+    return ListContentAssociationsOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ContentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1578,6 +2047,11 @@ ListContentsOutcome QConnectClient::ListContents(const ListContentsRequest& requ
     return ListContentsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListContents", "Required field: KnowledgeBaseId, must not be empty");
+    return ListContentsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1595,6 +2069,11 @@ ListImportJobsOutcome QConnectClient::ListImportJobs(const ListImportJobsRequest
     AWS_LOGSTREAM_ERROR("ListImportJobs", "Required field: KnowledgeBaseId, is not set");
     return ListImportJobsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListImportJobs", "Required field: KnowledgeBaseId, must not be empty");
+    return ListImportJobsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1625,10 +2104,20 @@ ListMessageTemplateVersionsOutcome QConnectClient::ListMessageTemplateVersions(c
     return ListMessageTemplateVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMessageTemplateVersions", "Required field: KnowledgeBaseId, must not be empty");
+    return ListMessageTemplateVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.MessageTemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListMessageTemplateVersions", "Required field: MessageTemplateId, is not set");
     return ListMessageTemplateVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [MessageTemplateId]", false));
+  }
+  if (request.GetMessageTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMessageTemplateVersions", "Required field: MessageTemplateId, must not be empty");
+    return ListMessageTemplateVersionsOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MessageTemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1651,6 +2140,11 @@ ListMessageTemplatesOutcome QConnectClient::ListMessageTemplates(const ListMessa
     return ListMessageTemplatesOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMessageTemplates", "Required field: KnowledgeBaseId, must not be empty");
+    return ListMessageTemplatesOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1670,10 +2164,20 @@ ListMessagesOutcome QConnectClient::ListMessages(const ListMessagesRequest& requ
     return ListMessagesOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMessages", "Required field: AssistantId, must not be empty");
+    return ListMessagesOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListMessages", "Required field: SessionId, is not set");
     return ListMessagesOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMessages", "Required field: SessionId, must not be empty");
+    return ListMessagesOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1695,6 +2199,11 @@ ListModelsOutcome QConnectClient::ListModels(const ListModelsRequest& request) c
     return ListModelsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListModels", "Required field: AssistantId, must not be empty");
+    return ListModelsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1712,6 +2221,11 @@ ListQuickResponsesOutcome QConnectClient::ListQuickResponses(const ListQuickResp
     AWS_LOGSTREAM_ERROR("ListQuickResponses", "Required field: KnowledgeBaseId, is not set");
     return ListQuickResponsesOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQuickResponses", "Required field: KnowledgeBaseId, must not be empty");
+    return ListQuickResponsesOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1732,10 +2246,20 @@ ListSpansOutcome QConnectClient::ListSpans(const ListSpansRequest& request) cons
     return ListSpansOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSpans", "Required field: AssistantId, must not be empty");
+    return ListSpansOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSpans", "Required field: SessionId, is not set");
     return ListSpansOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSpans", "Required field: SessionId, must not be empty");
+    return ListSpansOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1757,6 +2281,11 @@ ListTagsForResourceOutcome QConnectClient::ListTagsForResource(const ListTagsFor
     return ListTagsForResourceOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1776,10 +2305,20 @@ NotifyRecommendationsReceivedOutcome QConnectClient::NotifyRecommendationsReceiv
     return NotifyRecommendationsReceivedOutcome(Aws::Client::AWSError<QConnectErrors>(
         QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("NotifyRecommendationsReceived", "Required field: AssistantId, must not be empty");
+    return NotifyRecommendationsReceivedOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("NotifyRecommendationsReceived", "Required field: SessionId, is not set");
     return NotifyRecommendationsReceivedOutcome(Aws::Client::AWSError<QConnectErrors>(
         QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("NotifyRecommendationsReceived", "Required field: SessionId, must not be empty");
+    return NotifyRecommendationsReceivedOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1802,6 +2341,11 @@ PutFeedbackOutcome QConnectClient::PutFeedback(const PutFeedbackRequest& request
     return PutFeedbackOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutFeedback", "Required field: AssistantId, must not be empty");
+    return PutFeedbackOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1819,6 +2363,11 @@ RegisterAssistantReplicaKeyOutcome QConnectClient::RegisterAssistantReplicaKey(c
     AWS_LOGSTREAM_ERROR("RegisterAssistantReplicaKey", "Required field: AssistantId, is not set");
     return RegisterAssistantReplicaKeyOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [AssistantId]", false));
+  }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterAssistantReplicaKey", "Required field: AssistantId, must not be empty");
+    return RegisterAssistantReplicaKeyOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1840,6 +2389,11 @@ RegisterKnowledgeBaseReplicaKeyOutcome QConnectClient::RegisterKnowledgeBaseRepl
     return RegisterKnowledgeBaseReplicaKeyOutcome(Aws::Client::AWSError<QConnectErrors>(
         QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("RegisterKnowledgeBaseReplicaKey", "Required field: KnowledgeBaseId, must not be empty");
+    return RegisterKnowledgeBaseReplicaKeyOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1858,6 +2412,11 @@ RemoveAssistantAIAgentOutcome QConnectClient::RemoveAssistantAIAgent(const Remov
     AWS_LOGSTREAM_ERROR("RemoveAssistantAIAgent", "Required field: AssistantId, is not set");
     return RemoveAssistantAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AssistantId]", false));
+  }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveAssistantAIAgent", "Required field: AssistantId, must not be empty");
+    return RemoveAssistantAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
   }
   if (!request.AiAgentTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveAssistantAIAgent", "Required field: AiAgentType, is not set");
@@ -1884,6 +2443,11 @@ RemoveKnowledgeBaseTemplateUriOutcome QConnectClient::RemoveKnowledgeBaseTemplat
     return RemoveKnowledgeBaseTemplateUriOutcome(Aws::Client::AWSError<QConnectErrors>(
         QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveKnowledgeBaseTemplateUri", "Required field: KnowledgeBaseId, must not be empty");
+    return RemoveKnowledgeBaseTemplateUriOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1903,10 +2467,20 @@ RenderMessageTemplateOutcome QConnectClient::RenderMessageTemplate(const RenderM
     return RenderMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("RenderMessageTemplate", "Required field: KnowledgeBaseId, must not be empty");
+    return RenderMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.MessageTemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RenderMessageTemplate", "Required field: MessageTemplateId, is not set");
     return RenderMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MessageTemplateId]", false));
+  }
+  if (request.GetMessageTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("RenderMessageTemplate", "Required field: MessageTemplateId, must not be empty");
+    return RenderMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MessageTemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1929,6 +2503,11 @@ RetrieveOutcome QConnectClient::Retrieve(const RetrieveRequest& request) const {
     return RetrieveOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("Retrieve", "Required field: AssistantId, must not be empty");
+    return RetrieveOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1947,6 +2526,11 @@ SearchContentOutcome QConnectClient::SearchContent(const SearchContentRequest& r
     return SearchContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchContent", "Required field: KnowledgeBaseId, must not be empty");
+    return SearchContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1964,6 +2548,11 @@ SearchMessageTemplatesOutcome QConnectClient::SearchMessageTemplates(const Searc
     AWS_LOGSTREAM_ERROR("SearchMessageTemplates", "Required field: KnowledgeBaseId, is not set");
     return SearchMessageTemplatesOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [KnowledgeBaseId]", false));
+  }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchMessageTemplates", "Required field: KnowledgeBaseId, must not be empty");
+    return SearchMessageTemplatesOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1984,6 +2573,11 @@ SearchQuickResponsesOutcome QConnectClient::SearchQuickResponses(const SearchQui
     return SearchQuickResponsesOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchQuickResponses", "Required field: KnowledgeBaseId, must not be empty");
+    return SearchQuickResponsesOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2003,6 +2597,11 @@ SearchSessionsOutcome QConnectClient::SearchSessions(const SearchSessionsRequest
     return SearchSessionsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchSessions", "Required field: AssistantId, must not be empty");
+    return SearchSessionsOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2021,10 +2620,20 @@ SendMessageOutcome QConnectClient::SendMessage(const SendMessageRequest& request
     return SendMessageOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendMessage", "Required field: AssistantId, must not be empty");
+    return SendMessageOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SendMessage", "Required field: SessionId, is not set");
     return SendMessageOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendMessage", "Required field: SessionId, must not be empty");
+    return SendMessageOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2046,6 +2655,11 @@ StartContentUploadOutcome QConnectClient::StartContentUpload(const StartContentU
     return StartContentUploadOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartContentUpload", "Required field: KnowledgeBaseId, must not be empty");
+    return StartContentUploadOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2065,6 +2679,11 @@ StartImportJobOutcome QConnectClient::StartImportJob(const StartImportJobRequest
     return StartImportJobOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartImportJob", "Required field: KnowledgeBaseId, must not be empty");
+    return StartImportJobOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2083,6 +2702,11 @@ TagResourceOutcome QConnectClient::TagResource(const TagResourceRequest& request
     return TagResourceOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2099,6 +2723,11 @@ UntagResourceOutcome QConnectClient::UntagResource(const UntagResourceRequest& r
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -2122,10 +2751,20 @@ UpdateAIAgentOutcome QConnectClient::UpdateAIAgent(const UpdateAIAgentRequest& r
     return UpdateAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAIAgent", "Required field: AssistantId, must not be empty");
+    return UpdateAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiAgentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAIAgent", "Required field: AiAgentId, is not set");
     return UpdateAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AiAgentId]", false));
+  }
+  if (request.GetAiAgentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAIAgent", "Required field: AiAgentId, must not be empty");
+    return UpdateAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AiAgentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2146,10 +2785,20 @@ UpdateAIGuardrailOutcome QConnectClient::UpdateAIGuardrail(const UpdateAIGuardra
     return UpdateAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAIGuardrail", "Required field: AssistantId, must not be empty");
+    return UpdateAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiGuardrailIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAIGuardrail", "Required field: AiGuardrailId, is not set");
     return UpdateAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AiGuardrailId]", false));
+  }
+  if (request.GetAiGuardrailId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAIGuardrail", "Required field: AiGuardrailId, must not be empty");
+    return UpdateAIGuardrailOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AiGuardrailId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2171,10 +2820,20 @@ UpdateAIPromptOutcome QConnectClient::UpdateAIPrompt(const UpdateAIPromptRequest
     return UpdateAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAIPrompt", "Required field: AssistantId, must not be empty");
+    return UpdateAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.AiPromptIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAIPrompt", "Required field: AiPromptId, is not set");
     return UpdateAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AiPromptId]", false));
+  }
+  if (request.GetAiPromptId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAIPrompt", "Required field: AiPromptId, must not be empty");
+    return UpdateAIPromptOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AiPromptId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2195,6 +2854,11 @@ UpdateAssistantAIAgentOutcome QConnectClient::UpdateAssistantAIAgent(const Updat
     return UpdateAssistantAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAssistantAIAgent", "Required field: AssistantId, must not be empty");
+    return UpdateAssistantAIAgentOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2214,10 +2878,20 @@ UpdateContentOutcome QConnectClient::UpdateContent(const UpdateContentRequest& r
     return UpdateContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateContent", "Required field: KnowledgeBaseId, must not be empty");
+    return UpdateContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.ContentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateContent", "Required field: ContentId, is not set");
     return UpdateContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ContentId]", false));
+  }
+  if (request.GetContentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateContent", "Required field: ContentId, must not be empty");
+    return UpdateContentOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ContentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2239,6 +2913,11 @@ UpdateKnowledgeBaseTemplateUriOutcome QConnectClient::UpdateKnowledgeBaseTemplat
     return UpdateKnowledgeBaseTemplateUriOutcome(Aws::Client::AWSError<QConnectErrors>(
         QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateKnowledgeBaseTemplateUri", "Required field: KnowledgeBaseId, must not be empty");
+    return UpdateKnowledgeBaseTemplateUriOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2258,10 +2937,20 @@ UpdateMessageTemplateOutcome QConnectClient::UpdateMessageTemplate(const UpdateM
     return UpdateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMessageTemplate", "Required field: KnowledgeBaseId, must not be empty");
+    return UpdateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.MessageTemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateMessageTemplate", "Required field: MessageTemplateId, is not set");
     return UpdateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MessageTemplateId]", false));
+  }
+  if (request.GetMessageTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMessageTemplate", "Required field: MessageTemplateId, must not be empty");
+    return UpdateMessageTemplateOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MessageTemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2284,10 +2973,20 @@ UpdateMessageTemplateMetadataOutcome QConnectClient::UpdateMessageTemplateMetada
     return UpdateMessageTemplateMetadataOutcome(Aws::Client::AWSError<QConnectErrors>(
         QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMessageTemplateMetadata", "Required field: KnowledgeBaseId, must not be empty");
+    return UpdateMessageTemplateMetadataOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.MessageTemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateMessageTemplateMetadata", "Required field: MessageTemplateId, is not set");
     return UpdateMessageTemplateMetadataOutcome(Aws::Client::AWSError<QConnectErrors>(
         QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MessageTemplateId]", false));
+  }
+  if (request.GetMessageTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMessageTemplateMetadata", "Required field: MessageTemplateId, must not be empty");
+    return UpdateMessageTemplateMetadataOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MessageTemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2310,10 +3009,20 @@ UpdateQuickResponseOutcome QConnectClient::UpdateQuickResponse(const UpdateQuick
     return UpdateQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [KnowledgeBaseId]", false));
   }
+  if (request.GetKnowledgeBaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQuickResponse", "Required field: KnowledgeBaseId, must not be empty");
+    return UpdateQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KnowledgeBaseId] must not be empty", false));
+  }
   if (!request.QuickResponseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateQuickResponse", "Required field: QuickResponseId, is not set");
     return UpdateQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [QuickResponseId]", false));
+  }
+  if (request.GetQuickResponseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQuickResponse", "Required field: QuickResponseId, must not be empty");
+    return UpdateQuickResponseOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QuickResponseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2335,10 +3044,20 @@ UpdateSessionOutcome QConnectClient::UpdateSession(const UpdateSessionRequest& r
     return UpdateSessionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSession", "Required field: AssistantId, must not be empty");
+    return UpdateSessionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSession", "Required field: SessionId, is not set");
     return UpdateSessionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSession", "Required field: SessionId, must not be empty");
+    return UpdateSessionOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2359,10 +3078,20 @@ UpdateSessionDataOutcome QConnectClient::UpdateSessionData(const UpdateSessionDa
     return UpdateSessionDataOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AssistantId]", false));
   }
+  if (request.GetAssistantId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSessionData", "Required field: AssistantId, must not be empty");
+    return UpdateSessionDataOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssistantId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSessionData", "Required field: SessionId, is not set");
     return UpdateSessionDataOutcome(Aws::Client::AWSError<QConnectErrors>(QConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSessionData", "Required field: SessionId, must not be empty");
+    return UpdateSessionDataOutcome(Aws::Client::AWSError<QConnectErrors>(
+        QConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

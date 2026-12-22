@@ -226,10 +226,20 @@ CancelCapacityTaskOutcome OutpostsClient::CancelCapacityTask(const CancelCapacit
     return CancelCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [CapacityTaskId]", false));
   }
+  if (request.GetCapacityTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelCapacityTask", "Required field: CapacityTaskId, must not be empty");
+    return CancelCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CapacityTaskId] must not be empty", false));
+  }
   if (!request.OutpostIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelCapacityTask", "Required field: OutpostIdentifier, is not set");
     return CancelCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [OutpostIdentifier]", false));
+  }
+  if (request.GetOutpostIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelCapacityTask", "Required field: OutpostIdentifier, must not be empty");
+    return CancelCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutpostIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -250,6 +260,11 @@ CancelOrderOutcome OutpostsClient::CancelOrder(const CancelOrderRequest& request
     AWS_LOGSTREAM_ERROR("CancelOrder", "Required field: OrderId, is not set");
     return CancelOrderOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [OrderId]", false));
+  }
+  if (request.GetOrderId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelOrder", "Required field: OrderId, must not be empty");
+    return CancelOrderOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [OrderId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -289,6 +304,11 @@ CreatePrivateConnectivityConfigOutcome OutpostsClient::CreatePrivateConnectivity
     AWS_LOGSTREAM_ERROR("CreatePrivateConnectivityConfig", "Required field: OutpostId, is not set");
     return CreatePrivateConnectivityConfigOutcome(Aws::Client::AWSError<OutpostsErrors>(
         OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OutpostId]", false));
+  }
+  if (request.GetOutpostId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePrivateConnectivityConfig", "Required field: OutpostId, must not be empty");
+    return CreatePrivateConnectivityConfigOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutpostId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -339,6 +359,11 @@ DeleteOutpostOutcome OutpostsClient::DeleteOutpost(const DeleteOutpostRequest& r
     return DeleteOutpostOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [OutpostId]", false));
   }
+  if (request.GetOutpostId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOutpost", "Required field: OutpostId, must not be empty");
+    return DeleteOutpostOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [OutpostId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -355,6 +380,11 @@ DeleteQuoteOutcome OutpostsClient::DeleteQuote(const DeleteQuoteRequest& request
     AWS_LOGSTREAM_ERROR("DeleteQuote", "Required field: QuoteIdentifier, is not set");
     return DeleteQuoteOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [QuoteIdentifier]", false));
+  }
+  if (request.GetQuoteIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQuote", "Required field: QuoteIdentifier, must not be empty");
+    return DeleteQuoteOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [QuoteIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -373,6 +403,11 @@ DeleteSiteOutcome OutpostsClient::DeleteSite(const DeleteSiteRequest& request) c
     return DeleteSiteOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [SiteId]", false));
   }
+  if (request.GetSiteId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSite", "Required field: SiteId, must not be empty");
+    return DeleteSiteOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [SiteId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -390,10 +425,20 @@ GetCapacityTaskOutcome OutpostsClient::GetCapacityTask(const GetCapacityTaskRequ
     return GetCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [CapacityTaskId]", false));
   }
+  if (request.GetCapacityTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCapacityTask", "Required field: CapacityTaskId, must not be empty");
+    return GetCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [CapacityTaskId] must not be empty", false));
+  }
   if (!request.OutpostIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCapacityTask", "Required field: OutpostIdentifier, is not set");
     return GetCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [OutpostIdentifier]", false));
+  }
+  if (request.GetOutpostIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCapacityTask", "Required field: OutpostIdentifier, must not be empty");
+    return GetCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [OutpostIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -415,6 +460,11 @@ GetCatalogItemOutcome OutpostsClient::GetCatalogItem(const GetCatalogItemRequest
     return GetCatalogItemOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [CatalogItemId]", false));
   }
+  if (request.GetCatalogItemId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCatalogItem", "Required field: CatalogItemId, must not be empty");
+    return GetCatalogItemOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [CatalogItemId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -431,6 +481,11 @@ GetConnectionOutcome OutpostsClient::GetConnection(const GetConnectionRequest& r
     AWS_LOGSTREAM_ERROR("GetConnection", "Required field: ConnectionId, is not set");
     return GetConnectionOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ConnectionId]", false));
+  }
+  if (request.GetConnectionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnection", "Required field: ConnectionId, must not be empty");
+    return GetConnectionOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ConnectionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -449,6 +504,11 @@ GetOrderOutcome OutpostsClient::GetOrder(const GetOrderRequest& request) const {
     return GetOrderOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [OrderId]", false));
   }
+  if (request.GetOrderId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOrder", "Required field: OrderId, must not be empty");
+    return GetOrderOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [OrderId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -466,6 +526,11 @@ GetOutpostOutcome OutpostsClient::GetOutpost(const GetOutpostRequest& request) c
     return GetOutpostOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [OutpostId]", false));
   }
+  if (request.GetOutpostId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOutpost", "Required field: OutpostId, must not be empty");
+    return GetOutpostOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [OutpostId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -482,6 +547,11 @@ GetOutpostBillingInformationOutcome OutpostsClient::GetOutpostBillingInformation
     AWS_LOGSTREAM_ERROR("GetOutpostBillingInformation", "Required field: OutpostIdentifier, is not set");
     return GetOutpostBillingInformationOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [OutpostIdentifier]", false));
+  }
+  if (request.GetOutpostIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOutpostBillingInformation", "Required field: OutpostIdentifier, must not be empty");
+    return GetOutpostBillingInformationOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutpostIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -501,6 +571,11 @@ GetOutpostInstanceTypesOutcome OutpostsClient::GetOutpostInstanceTypes(const Get
     AWS_LOGSTREAM_ERROR("GetOutpostInstanceTypes", "Required field: OutpostId, is not set");
     return GetOutpostInstanceTypesOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [OutpostId]", false));
+  }
+  if (request.GetOutpostId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOutpostInstanceTypes", "Required field: OutpostId, must not be empty");
+    return GetOutpostInstanceTypesOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutpostId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -522,6 +597,11 @@ GetOutpostSupportedInstanceTypesOutcome OutpostsClient::GetOutpostSupportedInsta
     return GetOutpostSupportedInstanceTypesOutcome(Aws::Client::AWSError<OutpostsErrors>(
         OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OutpostIdentifier]", false));
   }
+  if (request.GetOutpostIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOutpostSupportedInstanceTypes", "Required field: OutpostIdentifier, must not be empty");
+    return GetOutpostSupportedInstanceTypesOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutpostIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -540,6 +620,11 @@ GetPrivateConnectivityConfigOutcome OutpostsClient::GetPrivateConnectivityConfig
     AWS_LOGSTREAM_ERROR("GetPrivateConnectivityConfig", "Required field: OutpostId, is not set");
     return GetPrivateConnectivityConfigOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [OutpostId]", false));
+  }
+  if (request.GetOutpostId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPrivateConnectivityConfig", "Required field: OutpostId, must not be empty");
+    return GetPrivateConnectivityConfigOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutpostId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -560,6 +645,11 @@ GetQuoteOutcome OutpostsClient::GetQuote(const GetQuoteRequest& request) const {
     return GetQuoteOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [QuoteIdentifier]", false));
   }
+  if (request.GetQuoteIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQuote", "Required field: QuoteIdentifier, must not be empty");
+    return GetQuoteOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [QuoteIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -576,6 +666,11 @@ GetRenewalPricingOutcome OutpostsClient::GetRenewalPricing(const GetRenewalPrici
     AWS_LOGSTREAM_ERROR("GetRenewalPricing", "Required field: OutpostIdentifier, is not set");
     return GetRenewalPricingOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [OutpostIdentifier]", false));
+  }
+  if (request.GetOutpostIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRenewalPricing", "Required field: OutpostIdentifier, must not be empty");
+    return GetRenewalPricingOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutpostIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -596,6 +691,11 @@ GetSiteOutcome OutpostsClient::GetSite(const GetSiteRequest& request) const {
     return GetSiteOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [SiteId]", false));
   }
+  if (request.GetSiteId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSite", "Required field: SiteId, must not be empty");
+    return GetSiteOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [SiteId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -612,6 +712,11 @@ GetSiteAddressOutcome OutpostsClient::GetSiteAddress(const GetSiteAddressRequest
     AWS_LOGSTREAM_ERROR("GetSiteAddress", "Required field: SiteId, is not set");
     return GetSiteAddressOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [SiteId]", false));
+  }
+  if (request.GetSiteId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSiteAddress", "Required field: SiteId, must not be empty");
+    return GetSiteAddressOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [SiteId] must not be empty", false));
   }
   if (!request.AddressTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSiteAddress", "Required field: AddressType, is not set");
@@ -636,6 +741,11 @@ ListAssetInstancesOutcome OutpostsClient::ListAssetInstances(const ListAssetInst
     return ListAssetInstancesOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [OutpostIdentifier]", false));
   }
+  if (request.GetOutpostIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssetInstances", "Required field: OutpostIdentifier, must not be empty");
+    return ListAssetInstancesOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutpostIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -654,6 +764,11 @@ ListAssetsOutcome OutpostsClient::ListAssets(const ListAssetsRequest& request) c
     AWS_LOGSTREAM_ERROR("ListAssets", "Required field: OutpostIdentifier, is not set");
     return ListAssetsOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [OutpostIdentifier]", false));
+  }
+  if (request.GetOutpostIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssets", "Required field: OutpostIdentifier, must not be empty");
+    return ListAssetsOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [OutpostIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -674,10 +789,20 @@ ListBlockingInstancesForCapacityTaskOutcome OutpostsClient::ListBlockingInstance
     return ListBlockingInstancesForCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(
         OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OutpostIdentifier]", false));
   }
+  if (request.GetOutpostIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBlockingInstancesForCapacityTask", "Required field: OutpostIdentifier, must not be empty");
+    return ListBlockingInstancesForCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutpostIdentifier] must not be empty", false));
+  }
   if (!request.CapacityTaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListBlockingInstancesForCapacityTask", "Required field: CapacityTaskId, is not set");
     return ListBlockingInstancesForCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(
         OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CapacityTaskId]", false));
+  }
+  if (request.GetCapacityTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBlockingInstancesForCapacityTask", "Required field: CapacityTaskId, must not be empty");
+    return ListBlockingInstancesForCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CapacityTaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -773,6 +898,11 @@ ListTagsForResourceOutcome OutpostsClient::ListTagsForResource(const ListTagsFor
     return ListTagsForResourceOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -790,6 +920,11 @@ StartCapacityTaskOutcome OutpostsClient::StartCapacityTask(const StartCapacityTa
     AWS_LOGSTREAM_ERROR("StartCapacityTask", "Required field: OutpostIdentifier, is not set");
     return StartCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [OutpostIdentifier]", false));
+  }
+  if (request.GetOutpostIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartCapacityTask", "Required field: OutpostIdentifier, must not be empty");
+    return StartCapacityTaskOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutpostIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -821,6 +956,11 @@ StartOutpostDecommissionOutcome OutpostsClient::StartOutpostDecommission(const S
     return StartOutpostDecommissionOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [OutpostIdentifier]", false));
   }
+  if (request.GetOutpostIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartOutpostDecommission", "Required field: OutpostIdentifier, must not be empty");
+    return StartOutpostDecommissionOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [OutpostIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -840,6 +980,11 @@ TagResourceOutcome OutpostsClient::TagResource(const TagResourceRequest& request
     return TagResourceOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -856,6 +1001,11 @@ UntagResourceOutcome OutpostsClient::UntagResource(const UntagResourceRequest& r
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -879,6 +1029,11 @@ UpdateOutpostOutcome OutpostsClient::UpdateOutpost(const UpdateOutpostRequest& r
     return UpdateOutpostOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [OutpostId]", false));
   }
+  if (request.GetOutpostId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateOutpost", "Required field: OutpostId, must not be empty");
+    return UpdateOutpostOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [OutpostId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -895,6 +1050,11 @@ UpdateQuoteOutcome OutpostsClient::UpdateQuote(const UpdateQuoteRequest& request
     AWS_LOGSTREAM_ERROR("UpdateQuote", "Required field: QuoteIdentifier, is not set");
     return UpdateQuoteOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [QuoteIdentifier]", false));
+  }
+  if (request.GetQuoteIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQuote", "Required field: QuoteIdentifier, must not be empty");
+    return UpdateQuoteOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [QuoteIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -913,6 +1073,11 @@ UpdateSiteOutcome OutpostsClient::UpdateSite(const UpdateSiteRequest& request) c
     return UpdateSiteOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [SiteId]", false));
   }
+  if (request.GetSiteId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSite", "Required field: SiteId, must not be empty");
+    return UpdateSiteOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [SiteId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -929,6 +1094,11 @@ UpdateSiteAddressOutcome OutpostsClient::UpdateSiteAddress(const UpdateSiteAddre
     AWS_LOGSTREAM_ERROR("UpdateSiteAddress", "Required field: SiteId, is not set");
     return UpdateSiteAddressOutcome(Aws::Client::AWSError<OutpostsErrors>(OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SiteId]", false));
+  }
+  if (request.GetSiteId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSiteAddress", "Required field: SiteId, must not be empty");
+    return UpdateSiteAddressOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SiteId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -949,6 +1119,11 @@ UpdateSiteRackPhysicalPropertiesOutcome OutpostsClient::UpdateSiteRackPhysicalPr
     AWS_LOGSTREAM_ERROR("UpdateSiteRackPhysicalProperties", "Required field: SiteId, is not set");
     return UpdateSiteRackPhysicalPropertiesOutcome(Aws::Client::AWSError<OutpostsErrors>(
         OutpostsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SiteId]", false));
+  }
+  if (request.GetSiteId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSiteRackPhysicalProperties", "Required field: SiteId, must not be empty");
+    return UpdateSiteRackPhysicalPropertiesOutcome(Aws::Client::AWSError<OutpostsErrors>(
+        OutpostsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SiteId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

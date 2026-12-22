@@ -240,6 +240,11 @@ BatchGetCaseRuleOutcome ConnectCasesClient::BatchGetCaseRule(const BatchGetCaseR
     return BatchGetCaseRuleOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetCaseRule", "Required field: DomainId, must not be empty");
+    return BatchGetCaseRuleOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -259,6 +264,11 @@ BatchGetFieldOutcome ConnectCasesClient::BatchGetField(const BatchGetFieldReques
     return BatchGetFieldOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetField", "Required field: DomainId, must not be empty");
+    return BatchGetFieldOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -277,10 +287,20 @@ BatchPutFieldOptionsOutcome ConnectCasesClient::BatchPutFieldOptions(const Batch
     return BatchPutFieldOptionsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchPutFieldOptions", "Required field: DomainId, must not be empty");
+    return BatchPutFieldOptionsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.FieldIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchPutFieldOptions", "Required field: FieldId, is not set");
     return BatchPutFieldOptionsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FieldId]", false));
+  }
+  if (request.GetFieldId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchPutFieldOptions", "Required field: FieldId, must not be empty");
+    return BatchPutFieldOptionsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FieldId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -314,6 +334,11 @@ CreateCaseOutcome ConnectCasesClient::CreateCase(const CreateCaseRequest& reques
     return CreateCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCase", "Required field: DomainId, must not be empty");
+    return CreateCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -331,6 +356,11 @@ CreateCaseRuleOutcome ConnectCasesClient::CreateCaseRule(const CreateCaseRuleReq
     AWS_LOGSTREAM_ERROR("CreateCaseRule", "Required field: DomainId, is not set");
     return CreateCaseRuleOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainId]", false));
+  }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCaseRule", "Required field: DomainId, must not be empty");
+    return CreateCaseRuleOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -360,6 +390,11 @@ CreateFieldOutcome ConnectCasesClient::CreateField(const CreateFieldRequest& req
     return CreateFieldOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateField", "Required field: DomainId, must not be empty");
+    return CreateFieldOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -377,6 +412,11 @@ CreateLayoutOutcome ConnectCasesClient::CreateLayout(const CreateLayoutRequest& 
     AWS_LOGSTREAM_ERROR("CreateLayout", "Required field: DomainId, is not set");
     return CreateLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainId]", false));
+  }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLayout", "Required field: DomainId, must not be empty");
+    return CreateLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -396,10 +436,20 @@ CreateRelatedItemOutcome ConnectCasesClient::CreateRelatedItem(const CreateRelat
     return CreateRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRelatedItem", "Required field: DomainId, must not be empty");
+    return CreateRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.CaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateRelatedItem", "Required field: CaseId, is not set");
     return CreateRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [CaseId]", false));
+  }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRelatedItem", "Required field: CaseId, must not be empty");
+    return CreateRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -422,6 +472,11 @@ CreateTemplateOutcome ConnectCasesClient::CreateTemplate(const CreateTemplateReq
     return CreateTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTemplate", "Required field: DomainId, must not be empty");
+    return CreateTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -440,10 +495,20 @@ DeleteCaseOutcome ConnectCasesClient::DeleteCase(const DeleteCaseRequest& reques
     return DeleteCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCase", "Required field: DomainId, must not be empty");
+    return DeleteCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.CaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteCase", "Required field: CaseId, is not set");
     return DeleteCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [CaseId]", false));
+  }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCase", "Required field: CaseId, must not be empty");
+    return DeleteCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -464,10 +529,20 @@ DeleteCaseRuleOutcome ConnectCasesClient::DeleteCaseRule(const DeleteCaseRuleReq
     return DeleteCaseRuleOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCaseRule", "Required field: DomainId, must not be empty");
+    return DeleteCaseRuleOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.CaseRuleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteCaseRule", "Required field: CaseRuleId, is not set");
     return DeleteCaseRuleOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [CaseRuleId]", false));
+  }
+  if (request.GetCaseRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCaseRule", "Required field: CaseRuleId, must not be empty");
+    return DeleteCaseRuleOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseRuleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -488,6 +563,11 @@ DeleteDomainOutcome ConnectCasesClient::DeleteDomain(const DeleteDomainRequest& 
     return DeleteDomainOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomain", "Required field: DomainId, must not be empty");
+    return DeleteDomainOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -505,10 +585,20 @@ DeleteFieldOutcome ConnectCasesClient::DeleteField(const DeleteFieldRequest& req
     return DeleteFieldOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteField", "Required field: DomainId, must not be empty");
+    return DeleteFieldOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.FieldIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteField", "Required field: FieldId, is not set");
     return DeleteFieldOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [FieldId]", false));
+  }
+  if (request.GetFieldId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteField", "Required field: FieldId, must not be empty");
+    return DeleteFieldOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FieldId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -529,10 +619,20 @@ DeleteLayoutOutcome ConnectCasesClient::DeleteLayout(const DeleteLayoutRequest& 
     return DeleteLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLayout", "Required field: DomainId, must not be empty");
+    return DeleteLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.LayoutIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLayout", "Required field: LayoutId, is not set");
     return DeleteLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [LayoutId]", false));
+  }
+  if (request.GetLayoutId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLayout", "Required field: LayoutId, must not be empty");
+    return DeleteLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LayoutId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -553,15 +653,30 @@ DeleteRelatedItemOutcome ConnectCasesClient::DeleteRelatedItem(const DeleteRelat
     return DeleteRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRelatedItem", "Required field: DomainId, must not be empty");
+    return DeleteRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.CaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRelatedItem", "Required field: CaseId, is not set");
     return DeleteRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [CaseId]", false));
   }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRelatedItem", "Required field: CaseId, must not be empty");
+    return DeleteRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
+  }
   if (!request.RelatedItemIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRelatedItem", "Required field: RelatedItemId, is not set");
     return DeleteRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [RelatedItemId]", false));
+  }
+  if (request.GetRelatedItemId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRelatedItem", "Required field: RelatedItemId, must not be empty");
+    return DeleteRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RelatedItemId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -585,10 +700,20 @@ DeleteTemplateOutcome ConnectCasesClient::DeleteTemplate(const DeleteTemplateReq
     return DeleteTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplate", "Required field: DomainId, must not be empty");
+    return DeleteTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.TemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTemplate", "Required field: TemplateId, is not set");
     return DeleteTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [TemplateId]", false));
+  }
+  if (request.GetTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplate", "Required field: TemplateId, must not be empty");
+    return DeleteTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -609,10 +734,20 @@ GetCaseOutcome ConnectCasesClient::GetCase(const GetCaseRequest& request) const 
     return GetCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [CaseId]", false));
   }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCase", "Required field: CaseId, must not be empty");
+    return GetCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [CaseId] must not be empty", false));
+  }
   if (!request.DomainIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCase", "Required field: DomainId, is not set");
     return GetCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [DomainId]", false));
+  }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCase", "Required field: DomainId, must not be empty");
+    return GetCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [DomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -633,10 +768,20 @@ GetCaseAuditEventsOutcome ConnectCasesClient::GetCaseAuditEvents(const GetCaseAu
     return GetCaseAuditEventsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [CaseId]", false));
   }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCaseAuditEvents", "Required field: CaseId, must not be empty");
+    return GetCaseAuditEventsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
+  }
   if (!request.DomainIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCaseAuditEvents", "Required field: DomainId, is not set");
     return GetCaseAuditEventsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DomainId]", false));
+  }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCaseAuditEvents", "Required field: DomainId, must not be empty");
+    return GetCaseAuditEventsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -659,6 +804,11 @@ GetCaseEventConfigurationOutcome ConnectCasesClient::GetCaseEventConfiguration(c
     return GetCaseEventConfigurationOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
         ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCaseEventConfiguration", "Required field: DomainId, must not be empty");
+    return GetCaseEventConfigurationOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -678,6 +828,11 @@ GetDomainOutcome ConnectCasesClient::GetDomain(const GetDomainRequest& request) 
     return GetDomainOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomain", "Required field: DomainId, must not be empty");
+    return GetDomainOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -695,10 +850,20 @@ GetLayoutOutcome ConnectCasesClient::GetLayout(const GetLayoutRequest& request) 
     return GetLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLayout", "Required field: DomainId, must not be empty");
+    return GetLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.LayoutIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetLayout", "Required field: LayoutId, is not set");
     return GetLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [LayoutId]", false));
+  }
+  if (request.GetLayoutId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLayout", "Required field: LayoutId, must not be empty");
+    return GetLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LayoutId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -719,10 +884,20 @@ GetMergeCasesStatusOutcome ConnectCasesClient::GetMergeCasesStatus(const GetMerg
     return GetMergeCasesStatusOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMergeCasesStatus", "Required field: DomainId, must not be empty");
+    return GetMergeCasesStatusOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.CaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMergeCasesStatus", "Required field: CaseId, is not set");
     return GetMergeCasesStatusOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [CaseId]", false));
+  }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMergeCasesStatus", "Required field: CaseId, must not be empty");
+    return GetMergeCasesStatusOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -745,10 +920,20 @@ GetTemplateOutcome ConnectCasesClient::GetTemplate(const GetTemplateRequest& req
     return GetTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTemplate", "Required field: DomainId, must not be empty");
+    return GetTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.TemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTemplate", "Required field: TemplateId, is not set");
     return GetTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [TemplateId]", false));
+  }
+  if (request.GetTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTemplate", "Required field: TemplateId, must not be empty");
+    return GetTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -769,6 +954,11 @@ ListCaseRulesOutcome ConnectCasesClient::ListCaseRules(const ListCaseRulesReques
     return ListCaseRulesOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCaseRules", "Required field: DomainId, must not be empty");
+    return ListCaseRulesOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -786,6 +976,11 @@ ListCasesForContactOutcome ConnectCasesClient::ListCasesForContact(const ListCas
     AWS_LOGSTREAM_ERROR("ListCasesForContact", "Required field: DomainId, is not set");
     return ListCasesForContactOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainId]", false));
+  }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCasesForContact", "Required field: DomainId, must not be empty");
+    return ListCasesForContactOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -816,10 +1011,20 @@ ListFieldOptionsOutcome ConnectCasesClient::ListFieldOptions(const ListFieldOpti
     return ListFieldOptionsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFieldOptions", "Required field: DomainId, must not be empty");
+    return ListFieldOptionsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.FieldIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListFieldOptions", "Required field: FieldId, is not set");
     return ListFieldOptionsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FieldId]", false));
+  }
+  if (request.GetFieldId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFieldOptions", "Required field: FieldId, must not be empty");
+    return ListFieldOptionsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FieldId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -842,6 +1047,11 @@ ListFieldsOutcome ConnectCasesClient::ListFields(const ListFieldsRequest& reques
     return ListFieldsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFields", "Required field: DomainId, must not be empty");
+    return ListFieldsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -859,6 +1069,11 @@ ListLayoutsOutcome ConnectCasesClient::ListLayouts(const ListLayoutsRequest& req
     AWS_LOGSTREAM_ERROR("ListLayouts", "Required field: DomainId, is not set");
     return ListLayoutsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainId]", false));
+  }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLayouts", "Required field: DomainId, must not be empty");
+    return ListLayoutsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -878,6 +1093,11 @@ ListTagsForResourceOutcome ConnectCasesClient::ListTagsForResource(const ListTag
     return ListTagsForResourceOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: Arn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -896,6 +1116,11 @@ ListTemplatesOutcome ConnectCasesClient::ListTemplates(const ListTemplatesReques
     return ListTemplatesOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTemplates", "Required field: DomainId, must not be empty");
+    return ListTemplatesOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -913,6 +1138,11 @@ PutCaseEventConfigurationOutcome ConnectCasesClient::PutCaseEventConfiguration(c
     AWS_LOGSTREAM_ERROR("PutCaseEventConfiguration", "Required field: DomainId, is not set");
     return PutCaseEventConfigurationOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
         ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainId]", false));
+  }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutCaseEventConfiguration", "Required field: DomainId, must not be empty");
+    return PutCaseEventConfigurationOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -933,6 +1163,11 @@ SearchAllRelatedItemsOutcome ConnectCasesClient::SearchAllRelatedItems(const Sea
     return SearchAllRelatedItemsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
         ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchAllRelatedItems", "Required field: DomainId, must not be empty");
+    return SearchAllRelatedItemsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -952,6 +1187,11 @@ SearchCasesOutcome ConnectCasesClient::SearchCases(const SearchCasesRequest& req
     return SearchCasesOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchCases", "Required field: DomainId, must not be empty");
+    return SearchCasesOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -970,10 +1210,20 @@ SearchRelatedItemsOutcome ConnectCasesClient::SearchRelatedItems(const SearchRel
     return SearchRelatedItemsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchRelatedItems", "Required field: DomainId, must not be empty");
+    return SearchRelatedItemsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.CaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SearchRelatedItems", "Required field: CaseId, is not set");
     return SearchRelatedItemsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [CaseId]", false));
+  }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchRelatedItems", "Required field: CaseId, must not be empty");
+    return SearchRelatedItemsOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -996,10 +1246,20 @@ StartMergeCasesOutcome ConnectCasesClient::StartMergeCases(const StartMergeCases
     return StartMergeCasesOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartMergeCases", "Required field: DomainId, must not be empty");
+    return StartMergeCasesOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.CaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartMergeCases", "Required field: CaseId, is not set");
     return StartMergeCasesOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [CaseId]", false));
+  }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartMergeCases", "Required field: CaseId, must not be empty");
+    return StartMergeCasesOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1022,6 +1282,11 @@ TagResourceOutcome ConnectCasesClient::TagResource(const TagResourceRequest& req
     return TagResourceOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: Arn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1038,6 +1303,11 @@ UntagResourceOutcome ConnectCasesClient::UntagResource(const UntagResourceReques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Arn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Arn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1061,10 +1331,20 @@ UpdateCaseOutcome ConnectCasesClient::UpdateCase(const UpdateCaseRequest& reques
     return UpdateCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCase", "Required field: DomainId, must not be empty");
+    return UpdateCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.CaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateCase", "Required field: CaseId, is not set");
     return UpdateCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [CaseId]", false));
+  }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCase", "Required field: CaseId, must not be empty");
+    return UpdateCaseOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1085,10 +1365,20 @@ UpdateCaseRuleOutcome ConnectCasesClient::UpdateCaseRule(const UpdateCaseRuleReq
     return UpdateCaseRuleOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCaseRule", "Required field: DomainId, must not be empty");
+    return UpdateCaseRuleOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.CaseRuleIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateCaseRule", "Required field: CaseRuleId, is not set");
     return UpdateCaseRuleOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [CaseRuleId]", false));
+  }
+  if (request.GetCaseRuleId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCaseRule", "Required field: CaseRuleId, must not be empty");
+    return UpdateCaseRuleOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseRuleId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1109,10 +1399,20 @@ UpdateFieldOutcome ConnectCasesClient::UpdateField(const UpdateFieldRequest& req
     return UpdateFieldOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateField", "Required field: DomainId, must not be empty");
+    return UpdateFieldOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.FieldIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateField", "Required field: FieldId, is not set");
     return UpdateFieldOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [FieldId]", false));
+  }
+  if (request.GetFieldId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateField", "Required field: FieldId, must not be empty");
+    return UpdateFieldOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FieldId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1133,10 +1433,20 @@ UpdateLayoutOutcome ConnectCasesClient::UpdateLayout(const UpdateLayoutRequest& 
     return UpdateLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLayout", "Required field: DomainId, must not be empty");
+    return UpdateLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.LayoutIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateLayout", "Required field: LayoutId, is not set");
     return UpdateLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [LayoutId]", false));
+  }
+  if (request.GetLayoutId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLayout", "Required field: LayoutId, must not be empty");
+    return UpdateLayoutOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LayoutId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1157,15 +1467,30 @@ UpdateRelatedItemOutcome ConnectCasesClient::UpdateRelatedItem(const UpdateRelat
     return UpdateRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRelatedItem", "Required field: DomainId, must not be empty");
+    return UpdateRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.CaseIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRelatedItem", "Required field: CaseId, is not set");
     return UpdateRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [CaseId]", false));
   }
+  if (request.GetCaseId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRelatedItem", "Required field: CaseId, must not be empty");
+    return UpdateRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CaseId] must not be empty", false));
+  }
   if (!request.RelatedItemIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRelatedItem", "Required field: RelatedItemId, is not set");
     return UpdateRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [RelatedItemId]", false));
+  }
+  if (request.GetRelatedItemId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRelatedItem", "Required field: RelatedItemId, must not be empty");
+    return UpdateRelatedItemOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RelatedItemId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1189,10 +1514,20 @@ UpdateTemplateOutcome ConnectCasesClient::UpdateTemplate(const UpdateTemplateReq
     return UpdateTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTemplate", "Required field: DomainId, must not be empty");
+    return UpdateTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.TemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTemplate", "Required field: TemplateId, is not set");
     return UpdateTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(ConnectCasesErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [TemplateId]", false));
+  }
+  if (request.GetTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTemplate", "Required field: TemplateId, must not be empty");
+    return UpdateTemplateOutcome(Aws::Client::AWSError<ConnectCasesErrors>(
+        ConnectCasesErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -197,6 +197,11 @@ CancelPracticeRunOutcome ARCZonalShiftClient::CancelPracticeRun(const CancelPrac
     return CancelPracticeRunOutcome(Aws::Client::AWSError<ARCZonalShiftErrors>(ARCZonalShiftErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ZonalShiftId]", false));
   }
+  if (request.GetZonalShiftId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelPracticeRun", "Required field: ZonalShiftId, must not be empty");
+    return CancelPracticeRunOutcome(Aws::Client::AWSError<ARCZonalShiftErrors>(
+        ARCZonalShiftErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ZonalShiftId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -214,6 +219,11 @@ CancelZonalShiftOutcome ARCZonalShiftClient::CancelZonalShift(const CancelZonalS
     AWS_LOGSTREAM_ERROR("CancelZonalShift", "Required field: ZonalShiftId, is not set");
     return CancelZonalShiftOutcome(Aws::Client::AWSError<ARCZonalShiftErrors>(ARCZonalShiftErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ZonalShiftId]", false));
+  }
+  if (request.GetZonalShiftId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelZonalShift", "Required field: ZonalShiftId, must not be empty");
+    return CancelZonalShiftOutcome(Aws::Client::AWSError<ARCZonalShiftErrors>(
+        ARCZonalShiftErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ZonalShiftId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -246,6 +256,12 @@ DeletePracticeRunConfigurationOutcome ARCZonalShiftClient::DeletePracticeRunConf
     return DeletePracticeRunConfigurationOutcome(Aws::Client::AWSError<ARCZonalShiftErrors>(
         ARCZonalShiftErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceIdentifier]", false));
   }
+  if (request.GetResourceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePracticeRunConfiguration", "Required field: ResourceIdentifier, must not be empty");
+    return DeletePracticeRunConfigurationOutcome(
+        Aws::Client::AWSError<ARCZonalShiftErrors>(ARCZonalShiftErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [ResourceIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -275,6 +291,12 @@ GetManagedResourceOutcome ARCZonalShiftClient::GetManagedResource(const GetManag
     AWS_LOGSTREAM_ERROR("GetManagedResource", "Required field: ResourceIdentifier, is not set");
     return GetManagedResourceOutcome(Aws::Client::AWSError<ARCZonalShiftErrors>(ARCZonalShiftErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceIdentifier]", false));
+  }
+  if (request.GetResourceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedResource", "Required field: ResourceIdentifier, must not be empty");
+    return GetManagedResourceOutcome(
+        Aws::Client::AWSError<ARCZonalShiftErrors>(ARCZonalShiftErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [ResourceIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -361,6 +383,12 @@ UpdatePracticeRunConfigurationOutcome ARCZonalShiftClient::UpdatePracticeRunConf
     return UpdatePracticeRunConfigurationOutcome(Aws::Client::AWSError<ARCZonalShiftErrors>(
         ARCZonalShiftErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceIdentifier]", false));
   }
+  if (request.GetResourceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePracticeRunConfiguration", "Required field: ResourceIdentifier, must not be empty");
+    return UpdatePracticeRunConfigurationOutcome(
+        Aws::Client::AWSError<ARCZonalShiftErrors>(ARCZonalShiftErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [ResourceIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -380,6 +408,12 @@ UpdateZonalAutoshiftConfigurationOutcome ARCZonalShiftClient::UpdateZonalAutoshi
     return UpdateZonalAutoshiftConfigurationOutcome(Aws::Client::AWSError<ARCZonalShiftErrors>(
         ARCZonalShiftErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceIdentifier]", false));
   }
+  if (request.GetResourceIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateZonalAutoshiftConfiguration", "Required field: ResourceIdentifier, must not be empty");
+    return UpdateZonalAutoshiftConfigurationOutcome(
+        Aws::Client::AWSError<ARCZonalShiftErrors>(ARCZonalShiftErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [ResourceIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -397,6 +431,11 @@ UpdateZonalShiftOutcome ARCZonalShiftClient::UpdateZonalShift(const UpdateZonalS
     AWS_LOGSTREAM_ERROR("UpdateZonalShift", "Required field: ZonalShiftId, is not set");
     return UpdateZonalShiftOutcome(Aws::Client::AWSError<ARCZonalShiftErrors>(ARCZonalShiftErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ZonalShiftId]", false));
+  }
+  if (request.GetZonalShiftId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateZonalShift", "Required field: ZonalShiftId, must not be empty");
+    return UpdateZonalShiftOutcome(Aws::Client::AWSError<ARCZonalShiftErrors>(
+        ARCZonalShiftErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ZonalShiftId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

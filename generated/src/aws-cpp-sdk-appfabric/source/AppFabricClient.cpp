@@ -218,10 +218,22 @@ ConnectAppAuthorizationOutcome AppFabricClient::ConnectAppAuthorization(const Co
     return ConnectAppAuthorizationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ConnectAppAuthorization", "Required field: AppBundleIdentifier, must not be empty");
+    return ConnectAppAuthorizationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppBundleIdentifier] must not be empty", false));
+  }
   if (!request.AppAuthorizationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ConnectAppAuthorization", "Required field: AppAuthorizationIdentifier, is not set");
     return ConnectAppAuthorizationOutcome(Aws::Client::AWSError<AppFabricErrors>(
         AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppAuthorizationIdentifier]", false));
+  }
+  if (request.GetAppAuthorizationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ConnectAppAuthorization", "Required field: AppAuthorizationIdentifier, must not be empty");
+    return ConnectAppAuthorizationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppAuthorizationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -243,6 +255,12 @@ CreateAppAuthorizationOutcome AppFabricClient::CreateAppAuthorization(const Crea
     AWS_LOGSTREAM_ERROR("CreateAppAuthorization", "Required field: AppBundleIdentifier, is not set");
     return CreateAppAuthorizationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AppBundleIdentifier]", false));
+  }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAppAuthorization", "Required field: AppBundleIdentifier, must not be empty");
+    return CreateAppAuthorizationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppBundleIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -274,6 +292,12 @@ CreateIngestionOutcome AppFabricClient::CreateIngestion(const CreateIngestionReq
     return CreateIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIngestion", "Required field: AppBundleIdentifier, must not be empty");
+    return CreateIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [AppBundleIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -293,10 +317,22 @@ CreateIngestionDestinationOutcome AppFabricClient::CreateIngestionDestination(co
     return CreateIngestionDestinationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIngestionDestination", "Required field: AppBundleIdentifier, must not be empty");
+    return CreateIngestionDestinationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppBundleIdentifier] must not be empty", false));
+  }
   if (!request.IngestionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateIngestionDestination", "Required field: IngestionIdentifier, is not set");
     return CreateIngestionDestinationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [IngestionIdentifier]", false));
+  }
+  if (request.GetIngestionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIngestionDestination", "Required field: IngestionIdentifier, must not be empty");
+    return CreateIngestionDestinationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [IngestionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -319,10 +355,22 @@ DeleteAppAuthorizationOutcome AppFabricClient::DeleteAppAuthorization(const Dele
     return DeleteAppAuthorizationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAppAuthorization", "Required field: AppBundleIdentifier, must not be empty");
+    return DeleteAppAuthorizationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppBundleIdentifier] must not be empty", false));
+  }
   if (!request.AppAuthorizationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAppAuthorization", "Required field: AppAuthorizationIdentifier, is not set");
     return DeleteAppAuthorizationOutcome(Aws::Client::AWSError<AppFabricErrors>(
         AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppAuthorizationIdentifier]", false));
+  }
+  if (request.GetAppAuthorizationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAppAuthorization", "Required field: AppAuthorizationIdentifier, must not be empty");
+    return DeleteAppAuthorizationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppAuthorizationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -344,6 +392,12 @@ DeleteAppBundleOutcome AppFabricClient::DeleteAppBundle(const DeleteAppBundleReq
     return DeleteAppBundleOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAppBundle", "Required field: AppBundleIdentifier, must not be empty");
+    return DeleteAppBundleOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [AppBundleIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -362,10 +416,22 @@ DeleteIngestionOutcome AppFabricClient::DeleteIngestion(const DeleteIngestionReq
     return DeleteIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIngestion", "Required field: AppBundleIdentifier, must not be empty");
+    return DeleteIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [AppBundleIdentifier] must not be empty", false));
+  }
   if (!request.IngestionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIngestion", "Required field: IngestionIdentifier, is not set");
     return DeleteIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [IngestionIdentifier]", false));
+  }
+  if (request.GetIngestionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIngestion", "Required field: IngestionIdentifier, must not be empty");
+    return DeleteIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [IngestionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -387,15 +453,33 @@ DeleteIngestionDestinationOutcome AppFabricClient::DeleteIngestionDestination(co
     return DeleteIngestionDestinationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIngestionDestination", "Required field: AppBundleIdentifier, must not be empty");
+    return DeleteIngestionDestinationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppBundleIdentifier] must not be empty", false));
+  }
   if (!request.IngestionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIngestionDestination", "Required field: IngestionIdentifier, is not set");
     return DeleteIngestionDestinationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [IngestionIdentifier]", false));
   }
+  if (request.GetIngestionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIngestionDestination", "Required field: IngestionIdentifier, must not be empty");
+    return DeleteIngestionDestinationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [IngestionIdentifier] must not be empty", false));
+  }
   if (!request.IngestionDestinationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIngestionDestination", "Required field: IngestionDestinationIdentifier, is not set");
     return DeleteIngestionDestinationOutcome(Aws::Client::AWSError<AppFabricErrors>(
         AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IngestionDestinationIdentifier]", false));
+  }
+  if (request.GetIngestionDestinationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIngestionDestination", "Required field: IngestionDestinationIdentifier, must not be empty");
+    return DeleteIngestionDestinationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [IngestionDestinationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -419,10 +503,22 @@ GetAppAuthorizationOutcome AppFabricClient::GetAppAuthorization(const GetAppAuth
     return GetAppAuthorizationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAppAuthorization", "Required field: AppBundleIdentifier, must not be empty");
+    return GetAppAuthorizationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppBundleIdentifier] must not be empty", false));
+  }
   if (!request.AppAuthorizationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAppAuthorization", "Required field: AppAuthorizationIdentifier, is not set");
     return GetAppAuthorizationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AppAuthorizationIdentifier]", false));
+  }
+  if (request.GetAppAuthorizationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAppAuthorization", "Required field: AppAuthorizationIdentifier, must not be empty");
+    return GetAppAuthorizationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppAuthorizationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -444,6 +540,11 @@ GetAppBundleOutcome AppFabricClient::GetAppBundle(const GetAppBundleRequest& req
     return GetAppBundleOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAppBundle", "Required field: AppBundleIdentifier, must not be empty");
+    return GetAppBundleOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AppBundleIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -461,10 +562,20 @@ GetIngestionOutcome AppFabricClient::GetIngestion(const GetIngestionRequest& req
     return GetIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIngestion", "Required field: AppBundleIdentifier, must not be empty");
+    return GetIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [AppBundleIdentifier] must not be empty", false));
+  }
   if (!request.IngestionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIngestion", "Required field: IngestionIdentifier, is not set");
     return GetIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [IngestionIdentifier]", false));
+  }
+  if (request.GetIngestionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIngestion", "Required field: IngestionIdentifier, must not be empty");
+    return GetIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [IngestionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -485,15 +596,33 @@ GetIngestionDestinationOutcome AppFabricClient::GetIngestionDestination(const Ge
     return GetIngestionDestinationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionDestination", "Required field: AppBundleIdentifier, must not be empty");
+    return GetIngestionDestinationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppBundleIdentifier] must not be empty", false));
+  }
   if (!request.IngestionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIngestionDestination", "Required field: IngestionIdentifier, is not set");
     return GetIngestionDestinationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [IngestionIdentifier]", false));
   }
+  if (request.GetIngestionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionDestination", "Required field: IngestionIdentifier, must not be empty");
+    return GetIngestionDestinationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [IngestionIdentifier] must not be empty", false));
+  }
   if (!request.IngestionDestinationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIngestionDestination", "Required field: IngestionDestinationIdentifier, is not set");
     return GetIngestionDestinationOutcome(Aws::Client::AWSError<AppFabricErrors>(
         AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IngestionDestinationIdentifier]", false));
+  }
+  if (request.GetIngestionDestinationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIngestionDestination", "Required field: IngestionDestinationIdentifier, must not be empty");
+    return GetIngestionDestinationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [IngestionDestinationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -516,6 +645,12 @@ ListAppAuthorizationsOutcome AppFabricClient::ListAppAuthorizations(const ListAp
     AWS_LOGSTREAM_ERROR("ListAppAuthorizations", "Required field: AppBundleIdentifier, is not set");
     return ListAppAuthorizationsOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AppBundleIdentifier]", false));
+  }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAppAuthorizations", "Required field: AppBundleIdentifier, must not be empty");
+    return ListAppAuthorizationsOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppBundleIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -546,10 +681,22 @@ ListIngestionDestinationsOutcome AppFabricClient::ListIngestionDestinations(cons
     return ListIngestionDestinationsOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIngestionDestinations", "Required field: AppBundleIdentifier, must not be empty");
+    return ListIngestionDestinationsOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppBundleIdentifier] must not be empty", false));
+  }
   if (!request.IngestionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListIngestionDestinations", "Required field: IngestionIdentifier, is not set");
     return ListIngestionDestinationsOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [IngestionIdentifier]", false));
+  }
+  if (request.GetIngestionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIngestionDestinations", "Required field: IngestionIdentifier, must not be empty");
+    return ListIngestionDestinationsOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [IngestionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -572,6 +719,11 @@ ListIngestionsOutcome AppFabricClient::ListIngestions(const ListIngestionsReques
     return ListIngestionsOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIngestions", "Required field: AppBundleIdentifier, must not be empty");
+    return ListIngestionsOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [AppBundleIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -589,6 +741,11 @@ ListTagsForResourceOutcome AppFabricClient::ListTagsForResource(const ListTagsFo
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<AppFabricErrors>(
+        AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -608,10 +765,20 @@ StartIngestionOutcome AppFabricClient::StartIngestion(const StartIngestionReques
     return StartIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [IngestionIdentifier]", false));
   }
+  if (request.GetIngestionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartIngestion", "Required field: IngestionIdentifier, must not be empty");
+    return StartIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [IngestionIdentifier] must not be empty", false));
+  }
   if (!request.AppBundleIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartIngestion", "Required field: AppBundleIdentifier, is not set");
     return StartIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AppBundleIdentifier]", false));
+  }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartIngestion", "Required field: AppBundleIdentifier, must not be empty");
+    return StartIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [AppBundleIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -644,10 +811,20 @@ StopIngestionOutcome AppFabricClient::StopIngestion(const StopIngestionRequest& 
     return StopIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [IngestionIdentifier]", false));
   }
+  if (request.GetIngestionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StopIngestion", "Required field: IngestionIdentifier, must not be empty");
+    return StopIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [IngestionIdentifier] must not be empty", false));
+  }
   if (!request.AppBundleIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopIngestion", "Required field: AppBundleIdentifier, is not set");
     return StopIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AppBundleIdentifier]", false));
+  }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StopIngestion", "Required field: AppBundleIdentifier, must not be empty");
+    return StopIngestionOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [AppBundleIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -669,6 +846,11 @@ TagResourceOutcome AppFabricClient::TagResource(const TagResourceRequest& reques
     return TagResourceOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -685,6 +867,11 @@ UntagResourceOutcome AppFabricClient::UntagResource(const UntagResourceRequest& 
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -708,10 +895,22 @@ UpdateAppAuthorizationOutcome AppFabricClient::UpdateAppAuthorization(const Upda
     return UpdateAppAuthorizationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAppAuthorization", "Required field: AppBundleIdentifier, must not be empty");
+    return UpdateAppAuthorizationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppBundleIdentifier] must not be empty", false));
+  }
   if (!request.AppAuthorizationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAppAuthorization", "Required field: AppAuthorizationIdentifier, is not set");
     return UpdateAppAuthorizationOutcome(Aws::Client::AWSError<AppFabricErrors>(
         AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppAuthorizationIdentifier]", false));
+  }
+  if (request.GetAppAuthorizationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAppAuthorization", "Required field: AppAuthorizationIdentifier, must not be empty");
+    return UpdateAppAuthorizationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppAuthorizationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -733,15 +932,33 @@ UpdateIngestionDestinationOutcome AppFabricClient::UpdateIngestionDestination(co
     return UpdateIngestionDestinationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [AppBundleIdentifier]", false));
   }
+  if (request.GetAppBundleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIngestionDestination", "Required field: AppBundleIdentifier, must not be empty");
+    return UpdateIngestionDestinationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [AppBundleIdentifier] must not be empty", false));
+  }
   if (!request.IngestionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIngestionDestination", "Required field: IngestionIdentifier, is not set");
     return UpdateIngestionDestinationOutcome(Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [IngestionIdentifier]", false));
   }
+  if (request.GetIngestionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIngestionDestination", "Required field: IngestionIdentifier, must not be empty");
+    return UpdateIngestionDestinationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [IngestionIdentifier] must not be empty", false));
+  }
   if (!request.IngestionDestinationIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIngestionDestination", "Required field: IngestionDestinationIdentifier, is not set");
     return UpdateIngestionDestinationOutcome(Aws::Client::AWSError<AppFabricErrors>(
         AppFabricErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IngestionDestinationIdentifier]", false));
+  }
+  if (request.GetIngestionDestinationIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIngestionDestination", "Required field: IngestionDestinationIdentifier, must not be empty");
+    return UpdateIngestionDestinationOutcome(
+        Aws::Client::AWSError<AppFabricErrors>(AppFabricErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [IngestionDestinationIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

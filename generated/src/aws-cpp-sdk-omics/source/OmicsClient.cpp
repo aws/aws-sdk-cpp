@@ -292,10 +292,20 @@ AbortMultipartReadSetUploadOutcome OmicsClient::AbortMultipartReadSetUpload(cons
     return AbortMultipartReadSetUploadOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [SequenceStoreId]", false));
   }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("AbortMultipartReadSetUpload", "Required field: SequenceStoreId, must not be empty");
+    return AbortMultipartReadSetUploadOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SequenceStoreId] must not be empty", false));
+  }
   if (!request.UploadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AbortMultipartReadSetUpload", "Required field: UploadId, is not set");
     return AbortMultipartReadSetUploadOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [UploadId]", false));
+  }
+  if (request.GetUploadId().empty()) {
+    AWS_LOGSTREAM_ERROR("AbortMultipartReadSetUpload", "Required field: UploadId, must not be empty");
+    return AbortMultipartReadSetUploadOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UploadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -318,6 +328,11 @@ AcceptShareOutcome OmicsClient::AcceptShare(const AcceptShareRequest& request) c
     return AcceptShareOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ShareId]", false));
   }
+  if (request.GetShareId().empty()) {
+    AWS_LOGSTREAM_ERROR("AcceptShare", "Required field: ShareId, must not be empty");
+    return AcceptShareOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ShareId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -334,6 +349,11 @@ BatchDeleteReadSetOutcome OmicsClient::BatchDeleteReadSet(const BatchDeleteReadS
     AWS_LOGSTREAM_ERROR("BatchDeleteReadSet", "Required field: SequenceStoreId, is not set");
     return BatchDeleteReadSetOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [SequenceStoreId]", false));
+  }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteReadSet", "Required field: SequenceStoreId, must not be empty");
+    return BatchDeleteReadSetOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [SequenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -354,6 +374,11 @@ CancelAnnotationImportJobOutcome OmicsClient::CancelAnnotationImportJob(const Ca
     return CancelAnnotationImportJobOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelAnnotationImportJob", "Required field: JobId, must not be empty");
+    return CancelAnnotationImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -371,6 +396,11 @@ CancelRunOutcome OmicsClient::CancelRun(const CancelRunRequest& request) const {
     AWS_LOGSTREAM_ERROR("CancelRun", "Required field: Id, is not set");
     return CancelRunOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelRun", "Required field: Id, must not be empty");
+    return CancelRunOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -400,6 +430,11 @@ CancelVariantImportJobOutcome OmicsClient::CancelVariantImportJob(const CancelVa
     return CancelVariantImportJobOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelVariantImportJob", "Required field: JobId, must not be empty");
+    return CancelVariantImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [JobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -419,10 +454,20 @@ CompleteMultipartReadSetUploadOutcome OmicsClient::CompleteMultipartReadSetUploa
     return CompleteMultipartReadSetUploadOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [SequenceStoreId]", false));
   }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("CompleteMultipartReadSetUpload", "Required field: SequenceStoreId, must not be empty");
+    return CompleteMultipartReadSetUploadOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SequenceStoreId] must not be empty", false));
+  }
   if (!request.UploadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CompleteMultipartReadSetUpload", "Required field: UploadId, is not set");
     return CompleteMultipartReadSetUploadOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [UploadId]", false));
+  }
+  if (request.GetUploadId().empty()) {
+    AWS_LOGSTREAM_ERROR("CompleteMultipartReadSetUpload", "Required field: UploadId, must not be empty");
+    return CompleteMultipartReadSetUploadOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UploadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -456,6 +501,11 @@ CreateAnnotationStoreVersionOutcome OmicsClient::CreateAnnotationStoreVersion(co
     return CreateAnnotationStoreVersionOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAnnotationStoreVersion", "Required field: Name, must not be empty");
+    return CreateAnnotationStoreVersionOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -485,6 +535,11 @@ CreateMultipartReadSetUploadOutcome OmicsClient::CreateMultipartReadSetUpload(co
     AWS_LOGSTREAM_ERROR("CreateMultipartReadSetUpload", "Required field: SequenceStoreId, is not set");
     return CreateMultipartReadSetUploadOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [SequenceStoreId]", false));
+  }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMultipartReadSetUpload", "Required field: SequenceStoreId, must not be empty");
+    return CreateMultipartReadSetUploadOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SequenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -578,6 +633,11 @@ CreateWorkflowVersionOutcome OmicsClient::CreateWorkflowVersion(const CreateWork
     return CreateWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkflowId]", false));
   }
+  if (request.GetWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateWorkflowVersion", "Required field: WorkflowId, must not be empty");
+    return CreateWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [WorkflowId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -597,6 +657,11 @@ DeleteAnnotationStoreOutcome OmicsClient::DeleteAnnotationStore(const DeleteAnno
     return DeleteAnnotationStoreOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnnotationStore", "Required field: Name, must not be empty");
+    return DeleteAnnotationStoreOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -614,6 +679,11 @@ DeleteAnnotationStoreVersionsOutcome OmicsClient::DeleteAnnotationStoreVersions(
     AWS_LOGSTREAM_ERROR("DeleteAnnotationStoreVersions", "Required field: Name, is not set");
     return DeleteAnnotationStoreVersionsOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnnotationStoreVersions", "Required field: Name, must not be empty");
+    return DeleteAnnotationStoreVersionsOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -634,6 +704,11 @@ DeleteBatchOutcome OmicsClient::DeleteBatch(const DeleteBatchRequest& request) c
     return DeleteBatchOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BatchId]", false));
   }
+  if (request.GetBatchId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBatch", "Required field: BatchId, must not be empty");
+    return DeleteBatchOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [BatchId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -650,6 +725,11 @@ DeleteConfigurationOutcome OmicsClient::DeleteConfiguration(const DeleteConfigur
     AWS_LOGSTREAM_ERROR("DeleteConfiguration", "Required field: Name, is not set");
     return DeleteConfigurationOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguration", "Required field: Name, must not be empty");
+    return DeleteConfigurationOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -669,10 +749,20 @@ DeleteReferenceOutcome OmicsClient::DeleteReference(const DeleteReferenceRequest
     return DeleteReferenceOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteReference", "Required field: Id, must not be empty");
+    return DeleteReferenceOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Id] must not be empty", false));
+  }
   if (!request.ReferenceStoreIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteReference", "Required field: ReferenceStoreId, is not set");
     return DeleteReferenceOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ReferenceStoreId]", false));
+  }
+  if (request.GetReferenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteReference", "Required field: ReferenceStoreId, must not be empty");
+    return DeleteReferenceOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ReferenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -694,6 +784,11 @@ DeleteReferenceStoreOutcome OmicsClient::DeleteReferenceStore(const DeleteRefere
     return DeleteReferenceStoreOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteReferenceStore", "Required field: Id, must not be empty");
+    return DeleteReferenceStoreOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -711,6 +806,11 @@ DeleteRunOutcome OmicsClient::DeleteRun(const DeleteRunRequest& request) const {
     AWS_LOGSTREAM_ERROR("DeleteRun", "Required field: Id, is not set");
     return DeleteRunOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRun", "Required field: Id, must not be empty");
+    return DeleteRunOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -739,6 +839,11 @@ DeleteRunCacheOutcome OmicsClient::DeleteRunCache(const DeleteRunCacheRequest& r
     return DeleteRunCacheOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRunCache", "Required field: Id, must not be empty");
+    return DeleteRunCacheOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -756,6 +861,11 @@ DeleteRunGroupOutcome OmicsClient::DeleteRunGroup(const DeleteRunGroupRequest& r
     return DeleteRunGroupOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRunGroup", "Required field: Id, must not be empty");
+    return DeleteRunGroupOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -772,6 +882,11 @@ DeleteS3AccessPolicyOutcome OmicsClient::DeleteS3AccessPolicy(const DeleteS3Acce
     AWS_LOGSTREAM_ERROR("DeleteS3AccessPolicy", "Required field: S3AccessPointArn, is not set");
     return DeleteS3AccessPolicyOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [S3AccessPointArn]", false));
+  }
+  if (request.GetS3AccessPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteS3AccessPolicy", "Required field: S3AccessPointArn, must not be empty");
+    return DeleteS3AccessPolicyOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [S3AccessPointArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -791,6 +906,11 @@ DeleteSequenceStoreOutcome OmicsClient::DeleteSequenceStore(const DeleteSequence
     return DeleteSequenceStoreOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSequenceStore", "Required field: Id, must not be empty");
+    return DeleteSequenceStoreOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -809,6 +929,11 @@ DeleteShareOutcome OmicsClient::DeleteShare(const DeleteShareRequest& request) c
     return DeleteShareOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ShareId]", false));
   }
+  if (request.GetShareId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteShare", "Required field: ShareId, must not be empty");
+    return DeleteShareOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ShareId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -825,6 +950,11 @@ DeleteVariantStoreOutcome OmicsClient::DeleteVariantStore(const DeleteVariantSto
     AWS_LOGSTREAM_ERROR("DeleteVariantStore", "Required field: Name, is not set");
     return DeleteVariantStoreOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVariantStore", "Required field: Name, must not be empty");
+    return DeleteVariantStoreOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -844,6 +974,11 @@ DeleteWorkflowOutcome OmicsClient::DeleteWorkflow(const DeleteWorkflowRequest& r
     return DeleteWorkflowOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkflow", "Required field: Id, must not be empty");
+    return DeleteWorkflowOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -861,10 +996,20 @@ DeleteWorkflowVersionOutcome OmicsClient::DeleteWorkflowVersion(const DeleteWork
     return DeleteWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkflowId]", false));
   }
+  if (request.GetWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkflowVersion", "Required field: WorkflowId, must not be empty");
+    return DeleteWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [WorkflowId] must not be empty", false));
+  }
   if (!request.VersionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteWorkflowVersion", "Required field: VersionName, is not set");
     return DeleteWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [VersionName]", false));
+  }
+  if (request.GetVersionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorkflowVersion", "Required field: VersionName, must not be empty");
+    return DeleteWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [VersionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -886,6 +1031,11 @@ GetAnnotationImportJobOutcome OmicsClient::GetAnnotationImportJob(const GetAnnot
     return GetAnnotationImportJobOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAnnotationImportJob", "Required field: JobId, must not be empty");
+    return GetAnnotationImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [JobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -903,6 +1053,11 @@ GetAnnotationStoreOutcome OmicsClient::GetAnnotationStore(const GetAnnotationSto
     AWS_LOGSTREAM_ERROR("GetAnnotationStore", "Required field: Name, is not set");
     return GetAnnotationStoreOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAnnotationStore", "Required field: Name, must not be empty");
+    return GetAnnotationStoreOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -922,10 +1077,20 @@ GetAnnotationStoreVersionOutcome OmicsClient::GetAnnotationStoreVersion(const Ge
     return GetAnnotationStoreVersionOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAnnotationStoreVersion", "Required field: Name, must not be empty");
+    return GetAnnotationStoreVersionOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
   if (!request.VersionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAnnotationStoreVersion", "Required field: VersionName, is not set");
     return GetAnnotationStoreVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [VersionName]", false));
+  }
+  if (request.GetVersionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAnnotationStoreVersion", "Required field: VersionName, must not be empty");
+    return GetAnnotationStoreVersionOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VersionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -947,6 +1112,11 @@ GetBatchOutcome OmicsClient::GetBatch(const GetBatchRequest& request) const {
     return GetBatchOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BatchId]", false));
   }
+  if (request.GetBatchId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBatch", "Required field: BatchId, must not be empty");
+    return GetBatchOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [BatchId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -963,6 +1133,11 @@ GetConfigurationOutcome OmicsClient::GetConfiguration(const GetConfigurationRequ
     AWS_LOGSTREAM_ERROR("GetConfiguration", "Required field: Name, is not set");
     return GetConfigurationOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguration", "Required field: Name, must not be empty");
+    return GetConfigurationOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -984,10 +1159,20 @@ GetReadSetOutcome OmicsClient::GetReadSet(const GetReadSetRequest& request) cons
     return GetReadSetOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReadSet", "Required field: Id, must not be empty");
+    return GetReadSetOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [Id] must not be empty", false));
+  }
   if (!request.SequenceStoreIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetReadSet", "Required field: SequenceStoreId, is not set");
     return GetReadSetOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [SequenceStoreId]", false));
+  }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReadSet", "Required field: SequenceStoreId, must not be empty");
+    return GetReadSetOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [SequenceStoreId] must not be empty", false));
   }
   if (!request.PartNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetReadSet", "Required field: PartNumber, is not set");
@@ -1033,10 +1218,20 @@ GetReadSetActivationJobOutcome OmicsClient::GetReadSetActivationJob(const GetRea
     return GetReadSetActivationJobOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReadSetActivationJob", "Required field: Id, must not be empty");
+    return GetReadSetActivationJobOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
   if (!request.SequenceStoreIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetReadSetActivationJob", "Required field: SequenceStoreId, is not set");
     return GetReadSetActivationJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [SequenceStoreId]", false));
+  }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReadSetActivationJob", "Required field: SequenceStoreId, must not be empty");
+    return GetReadSetActivationJobOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SequenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1058,10 +1253,20 @@ GetReadSetExportJobOutcome OmicsClient::GetReadSetExportJob(const GetReadSetExpo
     return GetReadSetExportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SequenceStoreId]", false));
   }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReadSetExportJob", "Required field: SequenceStoreId, must not be empty");
+    return GetReadSetExportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [SequenceStoreId] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetReadSetExportJob", "Required field: Id, is not set");
     return GetReadSetExportJobOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReadSetExportJob", "Required field: Id, must not be empty");
+    return GetReadSetExportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1083,10 +1288,20 @@ GetReadSetImportJobOutcome OmicsClient::GetReadSetImportJob(const GetReadSetImpo
     return GetReadSetImportJobOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReadSetImportJob", "Required field: Id, must not be empty");
+    return GetReadSetImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Id] must not be empty", false));
+  }
   if (!request.SequenceStoreIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetReadSetImportJob", "Required field: SequenceStoreId, is not set");
     return GetReadSetImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SequenceStoreId]", false));
+  }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReadSetImportJob", "Required field: SequenceStoreId, must not be empty");
+    return GetReadSetImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [SequenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1108,10 +1323,20 @@ GetReadSetMetadataOutcome OmicsClient::GetReadSetMetadata(const GetReadSetMetada
     return GetReadSetMetadataOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReadSetMetadata", "Required field: Id, must not be empty");
+    return GetReadSetMetadataOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Id] must not be empty", false));
+  }
   if (!request.SequenceStoreIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetReadSetMetadata", "Required field: SequenceStoreId, is not set");
     return GetReadSetMetadataOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [SequenceStoreId]", false));
+  }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReadSetMetadata", "Required field: SequenceStoreId, must not be empty");
+    return GetReadSetMetadataOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [SequenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1136,10 +1361,20 @@ GetReferenceOutcome OmicsClient::GetReference(const GetReferenceRequest& request
     return GetReferenceOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReference", "Required field: Id, must not be empty");
+    return GetReferenceOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Id] must not be empty", false));
+  }
   if (!request.ReferenceStoreIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetReference", "Required field: ReferenceStoreId, is not set");
     return GetReferenceOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ReferenceStoreId]", false));
+  }
+  if (request.GetReferenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReference", "Required field: ReferenceStoreId, must not be empty");
+    return GetReferenceOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ReferenceStoreId] must not be empty", false));
   }
   if (!request.PartNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetReference", "Required field: PartNumber, is not set");
@@ -1186,10 +1421,20 @@ GetReferenceImportJobOutcome OmicsClient::GetReferenceImportJob(const GetReferen
     return GetReferenceImportJobOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReferenceImportJob", "Required field: Id, must not be empty");
+    return GetReferenceImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [Id] must not be empty", false));
+  }
   if (!request.ReferenceStoreIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetReferenceImportJob", "Required field: ReferenceStoreId, is not set");
     return GetReferenceImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ReferenceStoreId]", false));
+  }
+  if (request.GetReferenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReferenceImportJob", "Required field: ReferenceStoreId, must not be empty");
+    return GetReferenceImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ReferenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1211,10 +1456,20 @@ GetReferenceMetadataOutcome OmicsClient::GetReferenceMetadata(const GetReference
     return GetReferenceMetadataOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReferenceMetadata", "Required field: Id, must not be empty");
+    return GetReferenceMetadataOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [Id] must not be empty", false));
+  }
   if (!request.ReferenceStoreIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetReferenceMetadata", "Required field: ReferenceStoreId, is not set");
     return GetReferenceMetadataOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ReferenceStoreId]", false));
+  }
+  if (request.GetReferenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReferenceMetadata", "Required field: ReferenceStoreId, must not be empty");
+    return GetReferenceMetadataOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [ReferenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1237,6 +1492,11 @@ GetReferenceStoreOutcome OmicsClient::GetReferenceStore(const GetReferenceStoreR
     return GetReferenceStoreOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetReferenceStore", "Required field: Id, must not be empty");
+    return GetReferenceStoreOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1255,6 +1515,11 @@ GetRunOutcome OmicsClient::GetRun(const GetRunRequest& request) const {
     return GetRunOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRun", "Required field: Id, must not be empty");
+    return GetRunOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                            "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1271,6 +1536,11 @@ GetRunCacheOutcome OmicsClient::GetRunCache(const GetRunCacheRequest& request) c
     AWS_LOGSTREAM_ERROR("GetRunCache", "Required field: Id, is not set");
     return GetRunCacheOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRunCache", "Required field: Id, must not be empty");
+    return GetRunCacheOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1289,6 +1559,11 @@ GetRunGroupOutcome OmicsClient::GetRunGroup(const GetRunGroupRequest& request) c
     return GetRunGroupOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRunGroup", "Required field: Id, must not be empty");
+    return GetRunGroupOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1306,10 +1581,20 @@ GetRunTaskOutcome OmicsClient::GetRunTask(const GetRunTaskRequest& request) cons
     return GetRunTaskOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRunTask", "Required field: Id, must not be empty");
+    return GetRunTaskOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [Id] must not be empty", false));
+  }
   if (!request.TaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRunTask", "Required field: TaskId, is not set");
     return GetRunTaskOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TaskId]", false));
+  }
+  if (request.GetTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRunTask", "Required field: TaskId, must not be empty");
+    return GetRunTaskOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [TaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1330,6 +1615,11 @@ GetS3AccessPolicyOutcome OmicsClient::GetS3AccessPolicy(const GetS3AccessPolicyR
     return GetS3AccessPolicyOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [S3AccessPointArn]", false));
   }
+  if (request.GetS3AccessPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetS3AccessPolicy", "Required field: S3AccessPointArn, must not be empty");
+    return GetS3AccessPolicyOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [S3AccessPointArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1347,6 +1637,11 @@ GetSequenceStoreOutcome OmicsClient::GetSequenceStore(const GetSequenceStoreRequ
     AWS_LOGSTREAM_ERROR("GetSequenceStore", "Required field: Id, is not set");
     return GetSequenceStoreOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSequenceStore", "Required field: Id, must not be empty");
+    return GetSequenceStoreOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1366,6 +1661,11 @@ GetShareOutcome OmicsClient::GetShare(const GetShareRequest& request) const {
     return GetShareOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ShareId]", false));
   }
+  if (request.GetShareId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetShare", "Required field: ShareId, must not be empty");
+    return GetShareOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [ShareId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1382,6 +1682,11 @@ GetVariantImportJobOutcome OmicsClient::GetVariantImportJob(const GetVariantImpo
     AWS_LOGSTREAM_ERROR("GetVariantImportJob", "Required field: JobId, is not set");
     return GetVariantImportJobOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVariantImportJob", "Required field: JobId, must not be empty");
+    return GetVariantImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1401,6 +1706,11 @@ GetVariantStoreOutcome OmicsClient::GetVariantStore(const GetVariantStoreRequest
     return GetVariantStoreOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVariantStore", "Required field: Name, must not be empty");
+    return GetVariantStoreOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1419,6 +1729,11 @@ GetWorkflowOutcome OmicsClient::GetWorkflow(const GetWorkflowRequest& request) c
     return GetWorkflowOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflow", "Required field: Id, must not be empty");
+    return GetWorkflowOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1436,10 +1751,20 @@ GetWorkflowVersionOutcome OmicsClient::GetWorkflowVersion(const GetWorkflowVersi
     return GetWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [WorkflowId]", false));
   }
+  if (request.GetWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflowVersion", "Required field: WorkflowId, must not be empty");
+    return GetWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [WorkflowId] must not be empty", false));
+  }
   if (!request.VersionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWorkflowVersion", "Required field: VersionName, is not set");
     return GetWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [VersionName]", false));
+  }
+  if (request.GetVersionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorkflowVersion", "Required field: VersionName, must not be empty");
+    return GetWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [VersionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1471,6 +1796,11 @@ ListAnnotationStoreVersionsOutcome OmicsClient::ListAnnotationStoreVersions(cons
     AWS_LOGSTREAM_ERROR("ListAnnotationStoreVersions", "Required field: Name, is not set");
     return ListAnnotationStoreVersionsOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAnnotationStoreVersions", "Required field: Name, must not be empty");
+    return ListAnnotationStoreVersionsOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1523,6 +1853,11 @@ ListMultipartReadSetUploadsOutcome OmicsClient::ListMultipartReadSetUploads(cons
     return ListMultipartReadSetUploadsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [SequenceStoreId]", false));
   }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMultipartReadSetUploads", "Required field: SequenceStoreId, must not be empty");
+    return ListMultipartReadSetUploadsOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SequenceStoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1541,6 +1876,11 @@ ListReadSetActivationJobsOutcome OmicsClient::ListReadSetActivationJobs(const Li
     AWS_LOGSTREAM_ERROR("ListReadSetActivationJobs", "Required field: SequenceStoreId, is not set");
     return ListReadSetActivationJobsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [SequenceStoreId]", false));
+  }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListReadSetActivationJobs", "Required field: SequenceStoreId, must not be empty");
+    return ListReadSetActivationJobsOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SequenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1561,6 +1901,11 @@ ListReadSetExportJobsOutcome OmicsClient::ListReadSetExportJobs(const ListReadSe
     return ListReadSetExportJobsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SequenceStoreId]", false));
   }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListReadSetExportJobs", "Required field: SequenceStoreId, must not be empty");
+    return ListReadSetExportJobsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [SequenceStoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1579,6 +1924,11 @@ ListReadSetImportJobsOutcome OmicsClient::ListReadSetImportJobs(const ListReadSe
     AWS_LOGSTREAM_ERROR("ListReadSetImportJobs", "Required field: SequenceStoreId, is not set");
     return ListReadSetImportJobsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SequenceStoreId]", false));
+  }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListReadSetImportJobs", "Required field: SequenceStoreId, must not be empty");
+    return ListReadSetImportJobsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [SequenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1599,10 +1949,20 @@ ListReadSetUploadPartsOutcome OmicsClient::ListReadSetUploadParts(const ListRead
     return ListReadSetUploadPartsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [SequenceStoreId]", false));
   }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListReadSetUploadParts", "Required field: SequenceStoreId, must not be empty");
+    return ListReadSetUploadPartsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [SequenceStoreId] must not be empty", false));
+  }
   if (!request.UploadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListReadSetUploadParts", "Required field: UploadId, is not set");
     return ListReadSetUploadPartsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [UploadId]", false));
+  }
+  if (request.GetUploadId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListReadSetUploadParts", "Required field: UploadId, must not be empty");
+    return ListReadSetUploadPartsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [UploadId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1625,6 +1985,11 @@ ListReadSetsOutcome OmicsClient::ListReadSets(const ListReadSetsRequest& request
     return ListReadSetsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [SequenceStoreId]", false));
   }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListReadSets", "Required field: SequenceStoreId, must not be empty");
+    return ListReadSetsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [SequenceStoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1642,6 +2007,11 @@ ListReferenceImportJobsOutcome OmicsClient::ListReferenceImportJobs(const ListRe
     AWS_LOGSTREAM_ERROR("ListReferenceImportJobs", "Required field: ReferenceStoreId, is not set");
     return ListReferenceImportJobsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ReferenceStoreId]", false));
+  }
+  if (request.GetReferenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListReferenceImportJobs", "Required field: ReferenceStoreId, must not be empty");
+    return ListReferenceImportJobsOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReferenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1672,6 +2042,11 @@ ListReferencesOutcome OmicsClient::ListReferences(const ListReferencesRequest& r
     AWS_LOGSTREAM_ERROR("ListReferences", "Required field: ReferenceStoreId, is not set");
     return ListReferencesOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ReferenceStoreId]", false));
+  }
+  if (request.GetReferenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListReferences", "Required field: ReferenceStoreId, must not be empty");
+    return ListReferencesOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ReferenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1711,6 +2086,11 @@ ListRunTasksOutcome OmicsClient::ListRunTasks(const ListRunTasksRequest& request
     return ListRunTasksOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRunTasks", "Required field: Id, must not be empty");
+    return ListRunTasksOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1738,6 +2118,11 @@ ListRunsInBatchOutcome OmicsClient::ListRunsInBatch(const ListRunsInBatchRequest
     AWS_LOGSTREAM_ERROR("ListRunsInBatch", "Required field: BatchId, is not set");
     return ListRunsInBatchOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BatchId]", false));
+  }
+  if (request.GetBatchId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRunsInBatch", "Required field: BatchId, must not be empty");
+    return ListRunsInBatchOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [BatchId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1779,6 +2164,11 @@ ListTagsForResourceOutcome OmicsClient::ListTagsForResource(const ListTagsForRes
     return ListTagsForResourceOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1819,6 +2209,11 @@ ListWorkflowVersionsOutcome OmicsClient::ListWorkflowVersions(const ListWorkflow
     return ListWorkflowVersionsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [WorkflowId]", false));
   }
+  if (request.GetWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkflowVersions", "Required field: WorkflowId, must not be empty");
+    return ListWorkflowVersionsOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [WorkflowId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1847,6 +2242,11 @@ PutS3AccessPolicyOutcome OmicsClient::PutS3AccessPolicy(const PutS3AccessPolicyR
     AWS_LOGSTREAM_ERROR("PutS3AccessPolicy", "Required field: S3AccessPointArn, is not set");
     return PutS3AccessPolicyOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [S3AccessPointArn]", false));
+  }
+  if (request.GetS3AccessPointArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutS3AccessPolicy", "Required field: S3AccessPointArn, must not be empty");
+    return PutS3AccessPolicyOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [S3AccessPointArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1877,6 +2277,11 @@ StartReadSetActivationJobOutcome OmicsClient::StartReadSetActivationJob(const St
     return StartReadSetActivationJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [SequenceStoreId]", false));
   }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartReadSetActivationJob", "Required field: SequenceStoreId, must not be empty");
+    return StartReadSetActivationJobOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SequenceStoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1895,6 +2300,11 @@ StartReadSetExportJobOutcome OmicsClient::StartReadSetExportJob(const StartReadS
     AWS_LOGSTREAM_ERROR("StartReadSetExportJob", "Required field: SequenceStoreId, is not set");
     return StartReadSetExportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SequenceStoreId]", false));
+  }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartReadSetExportJob", "Required field: SequenceStoreId, must not be empty");
+    return StartReadSetExportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [SequenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1915,6 +2325,11 @@ StartReadSetImportJobOutcome OmicsClient::StartReadSetImportJob(const StartReadS
     return StartReadSetImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SequenceStoreId]", false));
   }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartReadSetImportJob", "Required field: SequenceStoreId, must not be empty");
+    return StartReadSetImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [SequenceStoreId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1933,6 +2348,11 @@ StartReferenceImportJobOutcome OmicsClient::StartReferenceImportJob(const StartR
     AWS_LOGSTREAM_ERROR("StartReferenceImportJob", "Required field: ReferenceStoreId, is not set");
     return StartReferenceImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ReferenceStoreId]", false));
+  }
+  if (request.GetReferenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartReferenceImportJob", "Required field: ReferenceStoreId, must not be empty");
+    return StartReferenceImportJobOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ReferenceStoreId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1984,6 +2404,11 @@ TagResourceOutcome OmicsClient::TagResource(const TagResourceRequest& request) c
     return TagResourceOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2000,6 +2425,11 @@ UntagResourceOutcome OmicsClient::UntagResource(const UntagResourceRequest& requ
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -2023,6 +2453,11 @@ UpdateAnnotationStoreOutcome OmicsClient::UpdateAnnotationStore(const UpdateAnno
     return UpdateAnnotationStoreOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnnotationStore", "Required field: Name, must not be empty");
+    return UpdateAnnotationStoreOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2041,10 +2476,20 @@ UpdateAnnotationStoreVersionOutcome OmicsClient::UpdateAnnotationStoreVersion(co
     return UpdateAnnotationStoreVersionOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnnotationStoreVersion", "Required field: Name, must not be empty");
+    return UpdateAnnotationStoreVersionOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
+  }
   if (!request.VersionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAnnotationStoreVersion", "Required field: VersionName, is not set");
     return UpdateAnnotationStoreVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [VersionName]", false));
+  }
+  if (request.GetVersionName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnnotationStoreVersion", "Required field: VersionName, must not be empty");
+    return UpdateAnnotationStoreVersionOutcome(Aws::Client::AWSError<OmicsErrors>(
+        OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VersionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2066,6 +2511,11 @@ UpdateRunCacheOutcome OmicsClient::UpdateRunCache(const UpdateRunCacheRequest& r
     return UpdateRunCacheOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRunCache", "Required field: Id, must not be empty");
+    return UpdateRunCacheOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2083,6 +2533,11 @@ UpdateRunGroupOutcome OmicsClient::UpdateRunGroup(const UpdateRunGroupRequest& r
     return UpdateRunGroupOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRunGroup", "Required field: Id, must not be empty");
+    return UpdateRunGroupOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2099,6 +2554,11 @@ UpdateSequenceStoreOutcome OmicsClient::UpdateSequenceStore(const UpdateSequence
     AWS_LOGSTREAM_ERROR("UpdateSequenceStore", "Required field: Id, is not set");
     return UpdateSequenceStoreOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSequenceStore", "Required field: Id, must not be empty");
+    return UpdateSequenceStoreOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2118,6 +2578,11 @@ UpdateVariantStoreOutcome OmicsClient::UpdateVariantStore(const UpdateVariantSto
     return UpdateVariantStoreOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVariantStore", "Required field: Name, must not be empty");
+    return UpdateVariantStoreOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2136,6 +2601,11 @@ UpdateWorkflowOutcome OmicsClient::UpdateWorkflow(const UpdateWorkflowRequest& r
     return UpdateWorkflowOutcome(
         Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkflow", "Required field: Id, must not be empty");
+    return UpdateWorkflowOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2153,10 +2623,20 @@ UpdateWorkflowVersionOutcome OmicsClient::UpdateWorkflowVersion(const UpdateWork
     return UpdateWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [WorkflowId]", false));
   }
+  if (request.GetWorkflowId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkflowVersion", "Required field: WorkflowId, must not be empty");
+    return UpdateWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [WorkflowId] must not be empty", false));
+  }
   if (!request.VersionNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWorkflowVersion", "Required field: VersionName, is not set");
     return UpdateWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [VersionName]", false));
+  }
+  if (request.GetVersionName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkflowVersion", "Required field: VersionName, must not be empty");
+    return UpdateWorkflowVersionOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [VersionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2178,10 +2658,20 @@ UploadReadSetPartOutcome OmicsClient::UploadReadSetPart(const UploadReadSetPartR
     return UploadReadSetPartOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [SequenceStoreId]", false));
   }
+  if (request.GetSequenceStoreId().empty()) {
+    AWS_LOGSTREAM_ERROR("UploadReadSetPart", "Required field: SequenceStoreId, must not be empty");
+    return UploadReadSetPartOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [SequenceStoreId] must not be empty", false));
+  }
   if (!request.UploadIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UploadReadSetPart", "Required field: UploadId, is not set");
     return UploadReadSetPartOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [UploadId]", false));
+  }
+  if (request.GetUploadId().empty()) {
+    AWS_LOGSTREAM_ERROR("UploadReadSetPart", "Required field: UploadId, must not be empty");
+    return UploadReadSetPartOutcome(Aws::Client::AWSError<OmicsErrors>(OmicsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [UploadId] must not be empty", false));
   }
   if (!request.PartSourceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UploadReadSetPart", "Required field: PartSource, is not set");

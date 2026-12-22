@@ -233,10 +233,20 @@ ArchiveMetricOutcome AppMonetizationClient::ArchiveMetric(const ArchiveMetricReq
     return ArchiveMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ArchiveMetric", "Required field: AppId, must not be empty");
+    return ArchiveMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.MetricIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ArchiveMetric", "Required field: MetricId, is not set");
     return ArchiveMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [MetricId]", false));
+  }
+  if (request.GetMetricId().empty()) {
+    AWS_LOGSTREAM_ERROR("ArchiveMetric", "Required field: MetricId, must not be empty");
+    return ArchiveMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MetricId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -258,10 +268,20 @@ ArchivePlanOutcome AppMonetizationClient::ArchivePlan(const ArchivePlanRequest& 
     return ArchivePlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ArchivePlan", "Required field: AppId, must not be empty");
+    return ArchivePlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.PlanIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ArchivePlan", "Required field: PlanId, is not set");
     return ArchivePlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [PlanId]", false));
+  }
+  if (request.GetPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("ArchivePlan", "Required field: PlanId, must not be empty");
+    return ArchivePlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PlanId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -283,10 +303,20 @@ CancelSubscriptionOutcome AppMonetizationClient::CancelSubscription(const Cancel
     return CancelSubscriptionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelSubscription", "Required field: AppId, must not be empty");
+    return CancelSubscriptionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelSubscription", "Required field: UserId, is not set");
     return CancelSubscriptionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelSubscription", "Required field: UserId, must not be empty");
+    return CancelSubscriptionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelSubscription", "Required field: Scope, is not set");
@@ -325,6 +355,11 @@ CreateAppPaymentRegistrationOutcome AppMonetizationClient::CreateAppPaymentRegis
     return CreateAppPaymentRegistrationOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAppPaymentRegistration", "Required field: AppId, must not be empty");
+    return CreateAppPaymentRegistrationOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAppPaymentRegistration", "Required field: Scope, is not set");
     return CreateAppPaymentRegistrationOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
@@ -350,10 +385,20 @@ CreateBillingPortalSessionOutcome AppMonetizationClient::CreateBillingPortalSess
     return CreateBillingPortalSessionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBillingPortalSession", "Required field: AppId, must not be empty");
+    return CreateBillingPortalSessionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateBillingPortalSession", "Required field: UserId, is not set");
     return CreateBillingPortalSessionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBillingPortalSession", "Required field: UserId, must not be empty");
+    return CreateBillingPortalSessionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateBillingPortalSession", "Required field: Scope, is not set");
@@ -381,6 +426,11 @@ CreateMetricOutcome AppMonetizationClient::CreateMetric(const CreateMetricReques
     return CreateMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateMetric", "Required field: AppId, must not be empty");
+    return CreateMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -400,10 +450,20 @@ CreateOneTimeCheckoutSessionOutcome AppMonetizationClient::CreateOneTimeCheckout
     return CreateOneTimeCheckoutSessionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateOneTimeCheckoutSession", "Required field: AppId, must not be empty");
+    return CreateOneTimeCheckoutSessionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateOneTimeCheckoutSession", "Required field: UserId, is not set");
     return CreateOneTimeCheckoutSessionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateOneTimeCheckoutSession", "Required field: UserId, must not be empty");
+    return CreateOneTimeCheckoutSessionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateOneTimeCheckoutSession", "Required field: Scope, is not set");
@@ -431,6 +491,11 @@ CreateOneTimePriceOutcome AppMonetizationClient::CreateOneTimePrice(const Create
     return CreateOneTimePriceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateOneTimePrice", "Required field: AppId, must not be empty");
+    return CreateOneTimePriceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -449,6 +514,11 @@ CreatePlanOutcome AppMonetizationClient::CreatePlan(const CreatePlanRequest& req
     AWS_LOGSTREAM_ERROR("CreatePlan", "Required field: AppId, is not set");
     return CreatePlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePlan", "Required field: AppId, must not be empty");
+    return CreatePlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -469,10 +539,20 @@ CreateSubscriptionCheckoutSessionOutcome AppMonetizationClient::CreateSubscripti
     return CreateSubscriptionCheckoutSessionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSubscriptionCheckoutSession", "Required field: AppId, must not be empty");
+    return CreateSubscriptionCheckoutSessionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSubscriptionCheckoutSession", "Required field: UserId, is not set");
     return CreateSubscriptionCheckoutSessionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSubscriptionCheckoutSession", "Required field: UserId, must not be empty");
+    return CreateSubscriptionCheckoutSessionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSubscriptionCheckoutSession", "Required field: Scope, is not set");
@@ -500,6 +580,11 @@ DeleteAppOutcome AppMonetizationClient::DeleteApp(const DeleteAppRequest& reques
     return DeleteAppOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApp", "Required field: AppId, must not be empty");
+    return DeleteAppOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -517,10 +602,21 @@ DeleteOneTimePriceOutcome AppMonetizationClient::DeleteOneTimePrice(const Delete
     return DeleteOneTimePriceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOneTimePrice", "Required field: AppId, must not be empty");
+    return DeleteOneTimePriceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.OneTimePriceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteOneTimePrice", "Required field: OneTimePriceId, is not set");
     return DeleteOneTimePriceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OneTimePriceId]", false));
+  }
+  if (request.GetOneTimePriceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteOneTimePrice", "Required field: OneTimePriceId, must not be empty");
+    return DeleteOneTimePriceOutcome(
+        Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [OneTimePriceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -542,10 +638,20 @@ DeleteThirdPartyCostOutcome AppMonetizationClient::DeleteThirdPartyCost(const De
     return DeleteThirdPartyCostOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteThirdPartyCost", "Required field: AppId, must not be empty");
+    return DeleteThirdPartyCostOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.CostIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteThirdPartyCost", "Required field: CostId, is not set");
     return DeleteThirdPartyCostOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CostId]", false));
+  }
+  if (request.GetCostId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteThirdPartyCost", "Required field: CostId, must not be empty");
+    return DeleteThirdPartyCostOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CostId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -567,6 +673,11 @@ GetAppOutcome AppMonetizationClient::GetApp(const GetAppRequest& request) const 
     return GetAppOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApp", "Required field: AppId, must not be empty");
+    return GetAppOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -583,6 +694,11 @@ GetAppInfraCostSummaryOutcome AppMonetizationClient::GetAppInfraCostSummary(cons
     AWS_LOGSTREAM_ERROR("GetAppInfraCostSummary", "Required field: AppId, is not set");
     return GetAppInfraCostSummaryOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAppInfraCostSummary", "Required field: AppId, must not be empty");
+    return GetAppInfraCostSummaryOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAppInfraCostSummary", "Required field: Scope, is not set");
@@ -608,6 +724,11 @@ GetAppPaymentRegistrationOutcome AppMonetizationClient::GetAppPaymentRegistratio
     return GetAppPaymentRegistrationOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAppPaymentRegistration", "Required field: AppId, must not be empty");
+    return GetAppPaymentRegistrationOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAppPaymentRegistration", "Required field: Scope, is not set");
     return GetAppPaymentRegistrationOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
@@ -631,6 +752,11 @@ GetAppRevenueSummaryOutcome AppMonetizationClient::GetAppRevenueSummary(const Ge
     AWS_LOGSTREAM_ERROR("GetAppRevenueSummary", "Required field: AppId, is not set");
     return GetAppRevenueSummaryOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAppRevenueSummary", "Required field: AppId, must not be empty");
+    return GetAppRevenueSummaryOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAppRevenueSummary", "Required field: Scope, is not set");
@@ -656,6 +782,11 @@ GetAppSubscriptionSummaryOutcome AppMonetizationClient::GetAppSubscriptionSummar
     return GetAppSubscriptionSummaryOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAppSubscriptionSummary", "Required field: AppId, must not be empty");
+    return GetAppSubscriptionSummaryOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAppSubscriptionSummary", "Required field: Scope, is not set");
     return GetAppSubscriptionSummaryOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
@@ -679,6 +810,11 @@ GetAppUsageSummaryOutcome AppMonetizationClient::GetAppUsageSummary(const GetApp
     AWS_LOGSTREAM_ERROR("GetAppUsageSummary", "Required field: AppId, is not set");
     return GetAppUsageSummaryOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAppUsageSummary", "Required field: AppId, must not be empty");
+    return GetAppUsageSummaryOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAppUsageSummary", "Required field: Scope, is not set");
@@ -704,6 +840,11 @@ GetEntitlementDecisionOutcome AppMonetizationClient::GetEntitlementDecision(cons
     return GetEntitlementDecisionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEntitlementDecision", "Required field: AppId, must not be empty");
+    return GetEntitlementDecisionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -723,10 +864,20 @@ GetMetricOutcome AppMonetizationClient::GetMetric(const GetMetricRequest& reques
     return GetMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMetric", "Required field: AppId, must not be empty");
+    return GetMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.MetricIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMetric", "Required field: MetricId, is not set");
     return GetMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MetricId]", false));
+  }
+  if (request.GetMetricId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMetric", "Required field: MetricId, must not be empty");
+    return GetMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MetricId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMetric", "Required field: Scope, is not set");
@@ -752,10 +903,20 @@ GetMetricUsageOutcome AppMonetizationClient::GetMetricUsage(const GetMetricUsage
     return GetMetricUsageOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMetricUsage", "Required field: AppId, must not be empty");
+    return GetMetricUsageOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMetricUsage", "Required field: UserId, is not set");
     return GetMetricUsageOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMetricUsage", "Required field: UserId, must not be empty");
+    return GetMetricUsageOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
   if (!request.StartedAtHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMetricUsage", "Required field: StartedAt, is not set");
@@ -792,10 +953,21 @@ GetOneTimePriceOutcome AppMonetizationClient::GetOneTimePrice(const GetOneTimePr
     return GetOneTimePriceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOneTimePrice", "Required field: AppId, must not be empty");
+    return GetOneTimePriceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.OneTimePriceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetOneTimePrice", "Required field: OneTimePriceId, is not set");
     return GetOneTimePriceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OneTimePriceId]", false));
+  }
+  if (request.GetOneTimePriceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOneTimePrice", "Required field: OneTimePriceId, must not be empty");
+    return GetOneTimePriceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [OneTimePriceId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetOneTimePrice", "Required field: Scope, is not set");
@@ -822,10 +994,20 @@ GetPlanOutcome AppMonetizationClient::GetPlan(const GetPlanRequest& request) con
     return GetPlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPlan", "Required field: AppId, must not be empty");
+    return GetPlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.PlanIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPlan", "Required field: PlanId, is not set");
     return GetPlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [PlanId]", false));
+  }
+  if (request.GetPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPlan", "Required field: PlanId, must not be empty");
+    return GetPlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PlanId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPlan", "Required field: Scope, is not set");
@@ -862,10 +1044,20 @@ GetSubscriptionOutcome AppMonetizationClient::GetSubscription(const GetSubscript
     return GetSubscriptionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscription", "Required field: AppId, must not be empty");
+    return GetSubscriptionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSubscription", "Required field: UserId, is not set");
     return GetSubscriptionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscription", "Required field: UserId, must not be empty");
+    return GetSubscriptionOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSubscription", "Required field: Scope, is not set");
@@ -892,10 +1084,20 @@ GetSubscriptionHistoryOutcome AppMonetizationClient::GetSubscriptionHistory(cons
     return GetSubscriptionHistoryOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscriptionHistory", "Required field: AppId, must not be empty");
+    return GetSubscriptionHistoryOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSubscriptionHistory", "Required field: UserId, is not set");
     return GetSubscriptionHistoryOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscriptionHistory", "Required field: UserId, must not be empty");
+    return GetSubscriptionHistoryOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSubscriptionHistory", "Required field: Scope, is not set");
@@ -923,10 +1125,20 @@ GetThirdPartyCostOutcome AppMonetizationClient::GetThirdPartyCost(const GetThird
     return GetThirdPartyCostOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetThirdPartyCost", "Required field: AppId, must not be empty");
+    return GetThirdPartyCostOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.CostIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetThirdPartyCost", "Required field: CostId, is not set");
     return GetThirdPartyCostOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CostId]", false));
+  }
+  if (request.GetCostId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetThirdPartyCost", "Required field: CostId, must not be empty");
+    return GetThirdPartyCostOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CostId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -958,6 +1170,11 @@ ListMetricsOutcome AppMonetizationClient::ListMetrics(const ListMetricsRequest& 
     return ListMetricsOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMetrics", "Required field: AppId, must not be empty");
+    return ListMetricsOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListMetrics", "Required field: Scope, is not set");
     return ListMetricsOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -980,6 +1197,11 @@ ListOneTimePricesOutcome AppMonetizationClient::ListOneTimePrices(const ListOneT
     AWS_LOGSTREAM_ERROR("ListOneTimePrices", "Required field: AppId, is not set");
     return ListOneTimePricesOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListOneTimePrices", "Required field: AppId, must not be empty");
+    return ListOneTimePricesOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListOneTimePrices", "Required field: Scope, is not set");
@@ -1005,6 +1227,11 @@ ListPlansOutcome AppMonetizationClient::ListPlans(const ListPlansRequest& reques
     return ListPlansOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPlans", "Required field: AppId, must not be empty");
+    return ListPlansOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListPlans", "Required field: Scope, is not set");
     return ListPlansOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -1027,6 +1254,11 @@ ListSubscriptionsOutcome AppMonetizationClient::ListSubscriptions(const ListSubs
     AWS_LOGSTREAM_ERROR("ListSubscriptions", "Required field: AppId, is not set");
     return ListSubscriptionsOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSubscriptions", "Required field: AppId, must not be empty");
+    return ListSubscriptionsOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSubscriptions", "Required field: Scope, is not set");
@@ -1052,6 +1284,12 @@ ListTagsForResourceOutcome AppMonetizationClient::ListTagsForResource(const List
     return ListTagsForResourceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1069,6 +1307,11 @@ ListThirdPartyCostsOutcome AppMonetizationClient::ListThirdPartyCosts(const List
     AWS_LOGSTREAM_ERROR("ListThirdPartyCosts", "Required field: AppId, is not set");
     return ListThirdPartyCostsOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListThirdPartyCosts", "Required field: AppId, must not be empty");
+    return ListThirdPartyCostsOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1089,6 +1332,11 @@ PublishDraftOutcome AppMonetizationClient::PublishDraft(const PublishDraftReques
     return PublishDraftOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("PublishDraft", "Required field: AppId, must not be empty");
+    return PublishDraftOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1106,6 +1354,11 @@ PutAwsServiceEventOutcome AppMonetizationClient::PutAwsServiceEvent(const PutAws
     AWS_LOGSTREAM_ERROR("PutAwsServiceEvent", "Required field: AppId, is not set");
     return PutAwsServiceEventOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutAwsServiceEvent", "Required field: AppId, must not be empty");
+    return PutAwsServiceEventOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutAwsServiceEvent", "Required field: Scope, is not set");
@@ -1131,10 +1384,20 @@ PutCustomChargesOutcome AppMonetizationClient::PutCustomCharges(const PutCustomC
     return PutCustomChargesOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutCustomCharges", "Required field: AppId, must not be empty");
+    return PutCustomChargesOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutCustomCharges", "Required field: UserId, is not set");
     return PutCustomChargesOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutCustomCharges", "Required field: UserId, must not be empty");
+    return PutCustomChargesOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutCustomCharges", "Required field: Scope, is not set");
@@ -1162,6 +1425,11 @@ PutEventOutcome AppMonetizationClient::PutEvent(const PutEventRequest& request) 
     return PutEventOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutEvent", "Required field: AppId, must not be empty");
+    return PutEventOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutEvent", "Required field: Scope, is not set");
     return PutEventOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -1185,6 +1453,11 @@ PutThirdPartyCostOutcome AppMonetizationClient::PutThirdPartyCost(const PutThird
     return PutThirdPartyCostOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutThirdPartyCost", "Required field: AppId, must not be empty");
+    return PutThirdPartyCostOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1204,6 +1477,12 @@ TagResourceOutcome AppMonetizationClient::TagResource(const TagResourceRequest& 
     return TagResourceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1220,6 +1499,12 @@ UntagResourceOutcome AppMonetizationClient::UntagResource(const UntagResourceReq
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1243,6 +1528,11 @@ UpdateAppOutcome AppMonetizationClient::UpdateApp(const UpdateAppRequest& reques
     return UpdateAppOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApp", "Required field: AppId, must not be empty");
+    return UpdateAppOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1260,6 +1550,11 @@ UpdateAppPaymentRegistrationOutcome AppMonetizationClient::UpdateAppPaymentRegis
     AWS_LOGSTREAM_ERROR("UpdateAppPaymentRegistration", "Required field: AppId, is not set");
     return UpdateAppPaymentRegistrationOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
+  }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAppPaymentRegistration", "Required field: AppId, must not be empty");
+    return UpdateAppPaymentRegistrationOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
   }
   if (!request.ScopeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAppPaymentRegistration", "Required field: Scope, is not set");
@@ -1285,10 +1580,20 @@ UpdateMetricOutcome AppMonetizationClient::UpdateMetric(const UpdateMetricReques
     return UpdateMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMetric", "Required field: AppId, must not be empty");
+    return UpdateMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.MetricIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateMetric", "Required field: MetricId, is not set");
     return UpdateMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MetricId]", false));
+  }
+  if (request.GetMetricId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMetric", "Required field: MetricId, must not be empty");
+    return UpdateMetricOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MetricId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1309,10 +1614,21 @@ UpdateOneTimePriceOutcome AppMonetizationClient::UpdateOneTimePrice(const Update
     return UpdateOneTimePriceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateOneTimePrice", "Required field: AppId, must not be empty");
+    return UpdateOneTimePriceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.OneTimePriceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateOneTimePrice", "Required field: OneTimePriceId, is not set");
     return UpdateOneTimePriceOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
         AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OneTimePriceId]", false));
+  }
+  if (request.GetOneTimePriceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateOneTimePrice", "Required field: OneTimePriceId, must not be empty");
+    return UpdateOneTimePriceOutcome(
+        Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [OneTimePriceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1334,10 +1650,20 @@ UpdatePlanOutcome AppMonetizationClient::UpdatePlan(const UpdatePlanRequest& req
     return UpdatePlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePlan", "Required field: AppId, must not be empty");
+    return UpdatePlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.PlanIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdatePlan", "Required field: PlanId, is not set");
     return UpdatePlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(AppMonetizationErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [PlanId]", false));
+  }
+  if (request.GetPlanId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePlan", "Required field: PlanId, must not be empty");
+    return UpdatePlanOutcome(Aws::Client::AWSError<AppMonetizationErrors>(
+        AppMonetizationErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PlanId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

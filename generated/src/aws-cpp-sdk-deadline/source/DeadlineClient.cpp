@@ -308,10 +308,20 @@ AssociateMemberToFarmOutcome DeadlineClient::AssociateMemberToFarm(const Associa
     return AssociateMemberToFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateMemberToFarm", "Required field: FarmId, must not be empty");
+    return AssociateMemberToFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.PrincipalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateMemberToFarm", "Required field: PrincipalId, is not set");
     return AssociateMemberToFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [PrincipalId]", false));
+  }
+  if (request.GetPrincipalId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateMemberToFarm", "Required field: PrincipalId, must not be empty");
+    return AssociateMemberToFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PrincipalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -333,15 +343,30 @@ AssociateMemberToFleetOutcome DeadlineClient::AssociateMemberToFleet(const Assoc
     return AssociateMemberToFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateMemberToFleet", "Required field: FarmId, must not be empty");
+    return AssociateMemberToFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateMemberToFleet", "Required field: FleetId, is not set");
     return AssociateMemberToFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FleetId]", false));
   }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateMemberToFleet", "Required field: FleetId, must not be empty");
+    return AssociateMemberToFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FleetId] must not be empty", false));
+  }
   if (!request.PrincipalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateMemberToFleet", "Required field: PrincipalId, is not set");
     return AssociateMemberToFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [PrincipalId]", false));
+  }
+  if (request.GetPrincipalId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateMemberToFleet", "Required field: PrincipalId, must not be empty");
+    return AssociateMemberToFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PrincipalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -365,20 +390,40 @@ AssociateMemberToJobOutcome DeadlineClient::AssociateMemberToJob(const Associate
     return AssociateMemberToJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateMemberToJob", "Required field: FarmId, must not be empty");
+    return AssociateMemberToJobOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateMemberToJob", "Required field: QueueId, is not set");
     return AssociateMemberToJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateMemberToJob", "Required field: QueueId, must not be empty");
+    return AssociateMemberToJobOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateMemberToJob", "Required field: JobId, is not set");
     return AssociateMemberToJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateMemberToJob", "Required field: JobId, must not be empty");
+    return AssociateMemberToJobOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
+  }
   if (!request.PrincipalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateMemberToJob", "Required field: PrincipalId, is not set");
     return AssociateMemberToJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [PrincipalId]", false));
+  }
+  if (request.GetPrincipalId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateMemberToJob", "Required field: PrincipalId, must not be empty");
+    return AssociateMemberToJobOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PrincipalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -404,15 +449,30 @@ AssociateMemberToQueueOutcome DeadlineClient::AssociateMemberToQueue(const Assoc
     return AssociateMemberToQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateMemberToQueue", "Required field: FarmId, must not be empty");
+    return AssociateMemberToQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateMemberToQueue", "Required field: QueueId, is not set");
     return AssociateMemberToQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateMemberToQueue", "Required field: QueueId, must not be empty");
+    return AssociateMemberToQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.PrincipalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateMemberToQueue", "Required field: PrincipalId, is not set");
     return AssociateMemberToQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [PrincipalId]", false));
+  }
+  if (request.GetPrincipalId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateMemberToQueue", "Required field: PrincipalId, must not be empty");
+    return AssociateMemberToQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PrincipalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -436,10 +496,20 @@ AssumeFleetRoleForReadOutcome DeadlineClient::AssumeFleetRoleForRead(const Assum
     return AssumeFleetRoleForReadOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssumeFleetRoleForRead", "Required field: FarmId, must not be empty");
+    return AssumeFleetRoleForReadOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssumeFleetRoleForRead", "Required field: FleetId, is not set");
     return AssumeFleetRoleForReadOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FleetId]", false));
+  }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssumeFleetRoleForRead", "Required field: FleetId, must not be empty");
+    return AssumeFleetRoleForReadOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FleetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -462,15 +532,30 @@ AssumeFleetRoleForWorkerOutcome DeadlineClient::AssumeFleetRoleForWorker(const A
     return AssumeFleetRoleForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssumeFleetRoleForWorker", "Required field: FarmId, must not be empty");
+    return AssumeFleetRoleForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssumeFleetRoleForWorker", "Required field: FleetId, is not set");
     return AssumeFleetRoleForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FleetId]", false));
   }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssumeFleetRoleForWorker", "Required field: FleetId, must not be empty");
+    return AssumeFleetRoleForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FleetId] must not be empty", false));
+  }
   if (!request.WorkerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssumeFleetRoleForWorker", "Required field: WorkerId, is not set");
     return AssumeFleetRoleForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [WorkerId]", false));
+  }
+  if (request.GetWorkerId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssumeFleetRoleForWorker", "Required field: WorkerId, must not be empty");
+    return AssumeFleetRoleForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -495,10 +580,20 @@ AssumeQueueRoleForReadOutcome DeadlineClient::AssumeQueueRoleForRead(const Assum
     return AssumeQueueRoleForReadOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssumeQueueRoleForRead", "Required field: FarmId, must not be empty");
+    return AssumeQueueRoleForReadOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssumeQueueRoleForRead", "Required field: QueueId, is not set");
     return AssumeQueueRoleForReadOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssumeQueueRoleForRead", "Required field: QueueId, must not be empty");
+    return AssumeQueueRoleForReadOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -521,10 +616,20 @@ AssumeQueueRoleForUserOutcome DeadlineClient::AssumeQueueRoleForUser(const Assum
     return AssumeQueueRoleForUserOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssumeQueueRoleForUser", "Required field: FarmId, must not be empty");
+    return AssumeQueueRoleForUserOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssumeQueueRoleForUser", "Required field: QueueId, is not set");
     return AssumeQueueRoleForUserOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssumeQueueRoleForUser", "Required field: QueueId, must not be empty");
+    return AssumeQueueRoleForUserOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -547,15 +652,30 @@ AssumeQueueRoleForWorkerOutcome DeadlineClient::AssumeQueueRoleForWorker(const A
     return AssumeQueueRoleForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssumeQueueRoleForWorker", "Required field: FarmId, must not be empty");
+    return AssumeQueueRoleForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssumeQueueRoleForWorker", "Required field: FleetId, is not set");
     return AssumeQueueRoleForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FleetId]", false));
   }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssumeQueueRoleForWorker", "Required field: FleetId, must not be empty");
+    return AssumeQueueRoleForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FleetId] must not be empty", false));
+  }
   if (!request.WorkerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssumeQueueRoleForWorker", "Required field: WorkerId, is not set");
     return AssumeQueueRoleForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [WorkerId]", false));
+  }
+  if (request.GetWorkerId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssumeQueueRoleForWorker", "Required field: WorkerId, must not be empty");
+    return AssumeQueueRoleForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkerId] must not be empty", false));
   }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssumeQueueRoleForWorker", "Required field: QueueId, is not set");
@@ -595,15 +715,30 @@ BatchGetJobEntityOutcome DeadlineClient::BatchGetJobEntity(const BatchGetJobEnti
     return BatchGetJobEntityOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetJobEntity", "Required field: FarmId, must not be empty");
+    return BatchGetJobEntityOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchGetJobEntity", "Required field: FleetId, is not set");
     return BatchGetJobEntityOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [FleetId]", false));
   }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetJobEntity", "Required field: FleetId, must not be empty");
+    return BatchGetJobEntityOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FleetId] must not be empty", false));
+  }
   if (!request.WorkerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchGetJobEntity", "Required field: WorkerId, is not set");
     return BatchGetJobEntityOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [WorkerId]", false));
+  }
+  if (request.GetWorkerId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetJobEntity", "Required field: WorkerId, must not be empty");
+    return BatchGetJobEntityOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -701,15 +836,30 @@ CopyJobTemplateOutcome DeadlineClient::CopyJobTemplate(const CopyJobTemplateRequ
     return CopyJobTemplateOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("CopyJobTemplate", "Required field: FarmId, must not be empty");
+    return CopyJobTemplateOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CopyJobTemplate", "Required field: QueueId, is not set");
     return CopyJobTemplateOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("CopyJobTemplate", "Required field: QueueId, must not be empty");
+    return CopyJobTemplateOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [QueueId] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CopyJobTemplate", "Required field: JobId, is not set");
     return CopyJobTemplateOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("CopyJobTemplate", "Required field: JobId, must not be empty");
+    return CopyJobTemplateOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -733,6 +883,11 @@ CreateBudgetOutcome DeadlineClient::CreateBudget(const CreateBudgetRequest& requ
     AWS_LOGSTREAM_ERROR("CreateBudget", "Required field: FarmId, is not set");
     return CreateBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FarmId]", false));
+  }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBudget", "Required field: FarmId, must not be empty");
+    return CreateBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FarmId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -762,6 +917,11 @@ CreateFleetOutcome DeadlineClient::CreateFleet(const CreateFleetRequest& request
     return CreateFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFleet", "Required field: FarmId, must not be empty");
+    return CreateFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -780,10 +940,20 @@ CreateJobOutcome DeadlineClient::CreateJob(const CreateJobRequest& request) cons
     return CreateJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateJob", "Required field: FarmId, must not be empty");
+    return CreateJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateJob", "Required field: QueueId, is not set");
     return CreateJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateJob", "Required field: QueueId, must not be empty");
+    return CreateJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [QueueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -816,6 +986,11 @@ CreateLimitOutcome DeadlineClient::CreateLimit(const CreateLimitRequest& request
     return CreateLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateLimit", "Required field: FarmId, must not be empty");
+    return CreateLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -844,6 +1019,11 @@ CreateQueueOutcome DeadlineClient::CreateQueue(const CreateQueueRequest& request
     return CreateQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateQueue", "Required field: FarmId, must not be empty");
+    return CreateQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -862,10 +1042,20 @@ CreateQueueEnvironmentOutcome DeadlineClient::CreateQueueEnvironment(const Creat
     return CreateQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateQueueEnvironment", "Required field: FarmId, must not be empty");
+    return CreateQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateQueueEnvironment", "Required field: QueueId, is not set");
     return CreateQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateQueueEnvironment", "Required field: QueueId, must not be empty");
+    return CreateQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -888,6 +1078,11 @@ CreateQueueFleetAssociationOutcome DeadlineClient::CreateQueueFleetAssociation(c
     return CreateQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateQueueFleetAssociation", "Required field: FarmId, must not be empty");
+    return CreateQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -906,6 +1101,11 @@ CreateQueueLimitAssociationOutcome DeadlineClient::CreateQueueLimitAssociation(c
     AWS_LOGSTREAM_ERROR("CreateQueueLimitAssociation", "Required field: FarmId, is not set");
     return CreateQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [FarmId]", false));
+  }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateQueueLimitAssociation", "Required field: FarmId, must not be empty");
+    return CreateQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -926,6 +1126,11 @@ CreateStorageProfileOutcome DeadlineClient::CreateStorageProfile(const CreateSto
     return CreateStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateStorageProfile", "Required field: FarmId, must not be empty");
+    return CreateStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -945,10 +1150,20 @@ CreateWorkerOutcome DeadlineClient::CreateWorker(const CreateWorkerRequest& requ
     return CreateWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateWorker", "Required field: FarmId, must not be empty");
+    return CreateWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateWorker", "Required field: FleetId, is not set");
     return CreateWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FleetId]", false));
+  }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateWorker", "Required field: FleetId, must not be empty");
+    return CreateWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FleetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -970,10 +1185,20 @@ DeleteBudgetOutcome DeadlineClient::DeleteBudget(const DeleteBudgetRequest& requ
     return DeleteBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBudget", "Required field: FarmId, must not be empty");
+    return DeleteBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FarmId] must not be empty", false));
+  }
   if (!request.BudgetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBudget", "Required field: BudgetId, is not set");
     return DeleteBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [BudgetId]", false));
+  }
+  if (request.GetBudgetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBudget", "Required field: BudgetId, must not be empty");
+    return DeleteBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [BudgetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -994,6 +1219,11 @@ DeleteFarmOutcome DeadlineClient::DeleteFarm(const DeleteFarmRequest& request) c
     return DeleteFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFarm", "Required field: FarmId, must not be empty");
+    return DeleteFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1011,10 +1241,20 @@ DeleteFleetOutcome DeadlineClient::DeleteFleet(const DeleteFleetRequest& request
     return DeleteFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFleet", "Required field: FarmId, must not be empty");
+    return DeleteFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteFleet", "Required field: FleetId, is not set");
     return DeleteFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FleetId]", false));
+  }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFleet", "Required field: FleetId, must not be empty");
+    return DeleteFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FleetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1035,6 +1275,11 @@ DeleteLicenseEndpointOutcome DeadlineClient::DeleteLicenseEndpoint(const DeleteL
     return DeleteLicenseEndpointOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [LicenseEndpointId]", false));
   }
+  if (request.GetLicenseEndpointId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLicenseEndpoint", "Required field: LicenseEndpointId, must not be empty");
+    return DeleteLicenseEndpointOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LicenseEndpointId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1053,10 +1298,20 @@ DeleteLimitOutcome DeadlineClient::DeleteLimit(const DeleteLimitRequest& request
     return DeleteLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLimit", "Required field: FarmId, must not be empty");
+    return DeleteLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
+  }
   if (!request.LimitIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLimit", "Required field: LimitId, is not set");
     return DeleteLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [LimitId]", false));
+  }
+  if (request.GetLimitId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLimit", "Required field: LimitId, must not be empty");
+    return DeleteLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [LimitId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1077,10 +1332,20 @@ DeleteMeteredProductOutcome DeadlineClient::DeleteMeteredProduct(const DeleteMet
     return DeleteMeteredProductOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [LicenseEndpointId]", false));
   }
+  if (request.GetLicenseEndpointId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMeteredProduct", "Required field: LicenseEndpointId, must not be empty");
+    return DeleteMeteredProductOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LicenseEndpointId] must not be empty", false));
+  }
   if (!request.ProductIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteMeteredProduct", "Required field: ProductId, is not set");
     return DeleteMeteredProductOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMeteredProduct", "Required field: ProductId, must not be empty");
+    return DeleteMeteredProductOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1102,6 +1367,11 @@ DeleteMonitorOutcome DeadlineClient::DeleteMonitor(const DeleteMonitorRequest& r
     return DeleteMonitorOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [MonitorId]", false));
   }
+  if (request.GetMonitorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMonitor", "Required field: MonitorId, must not be empty");
+    return DeleteMonitorOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [MonitorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1119,10 +1389,20 @@ DeleteQueueOutcome DeadlineClient::DeleteQueue(const DeleteQueueRequest& request
     return DeleteQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQueue", "Required field: FarmId, must not be empty");
+    return DeleteQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteQueue", "Required field: QueueId, is not set");
     return DeleteQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQueue", "Required field: QueueId, must not be empty");
+    return DeleteQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [QueueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1143,15 +1423,31 @@ DeleteQueueEnvironmentOutcome DeadlineClient::DeleteQueueEnvironment(const Delet
     return DeleteQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQueueEnvironment", "Required field: FarmId, must not be empty");
+    return DeleteQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteQueueEnvironment", "Required field: QueueId, is not set");
     return DeleteQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQueueEnvironment", "Required field: QueueId, must not be empty");
+    return DeleteQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.QueueEnvironmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteQueueEnvironment", "Required field: QueueEnvironmentId, is not set");
     return DeleteQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [QueueEnvironmentId]", false));
+  }
+  if (request.GetQueueEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQueueEnvironment", "Required field: QueueEnvironmentId, must not be empty");
+    return DeleteQueueEnvironmentOutcome(
+        Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [QueueEnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1175,15 +1471,30 @@ DeleteQueueFleetAssociationOutcome DeadlineClient::DeleteQueueFleetAssociation(c
     return DeleteQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQueueFleetAssociation", "Required field: FarmId, must not be empty");
+    return DeleteQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteQueueFleetAssociation", "Required field: QueueId, is not set");
     return DeleteQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQueueFleetAssociation", "Required field: QueueId, must not be empty");
+    return DeleteQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteQueueFleetAssociation", "Required field: FleetId, is not set");
     return DeleteQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [FleetId]", false));
+  }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQueueFleetAssociation", "Required field: FleetId, must not be empty");
+    return DeleteQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FleetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1206,15 +1517,30 @@ DeleteQueueLimitAssociationOutcome DeadlineClient::DeleteQueueLimitAssociation(c
     return DeleteQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQueueLimitAssociation", "Required field: FarmId, must not be empty");
+    return DeleteQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteQueueLimitAssociation", "Required field: QueueId, is not set");
     return DeleteQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQueueLimitAssociation", "Required field: QueueId, must not be empty");
+    return DeleteQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.LimitIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteQueueLimitAssociation", "Required field: LimitId, is not set");
     return DeleteQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [LimitId]", false));
+  }
+  if (request.GetLimitId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteQueueLimitAssociation", "Required field: LimitId, must not be empty");
+    return DeleteQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LimitId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1237,10 +1563,20 @@ DeleteStorageProfileOutcome DeadlineClient::DeleteStorageProfile(const DeleteSto
     return DeleteStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteStorageProfile", "Required field: FarmId, must not be empty");
+    return DeleteStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.StorageProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteStorageProfile", "Required field: StorageProfileId, is not set");
     return DeleteStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [StorageProfileId]", false));
+  }
+  if (request.GetStorageProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteStorageProfile", "Required field: StorageProfileId, must not be empty");
+    return DeleteStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StorageProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1262,15 +1598,30 @@ DeleteVolumeOutcome DeadlineClient::DeleteVolume(const DeleteVolumeRequest& requ
     return DeleteVolumeOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVolume", "Required field: FarmId, must not be empty");
+    return DeleteVolumeOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteVolume", "Required field: FleetId, is not set");
     return DeleteVolumeOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FleetId]", false));
   }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVolume", "Required field: FleetId, must not be empty");
+    return DeleteVolumeOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FleetId] must not be empty", false));
+  }
   if (!request.VolumeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteVolume", "Required field: VolumeId, is not set");
     return DeleteVolumeOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [VolumeId]", false));
+  }
+  if (request.GetVolumeId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVolume", "Required field: VolumeId, must not be empty");
+    return DeleteVolumeOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [VolumeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1293,15 +1644,30 @@ DeleteWorkerOutcome DeadlineClient::DeleteWorker(const DeleteWorkerRequest& requ
     return DeleteWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorker", "Required field: FarmId, must not be empty");
+    return DeleteWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteWorker", "Required field: FleetId, is not set");
     return DeleteWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FleetId]", false));
   }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorker", "Required field: FleetId, must not be empty");
+    return DeleteWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FleetId] must not be empty", false));
+  }
   if (!request.WorkerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteWorker", "Required field: WorkerId, is not set");
     return DeleteWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [WorkerId]", false));
+  }
+  if (request.GetWorkerId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWorker", "Required field: WorkerId, must not be empty");
+    return DeleteWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [WorkerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1324,10 +1690,20 @@ DisassociateMemberFromFarmOutcome DeadlineClient::DisassociateMemberFromFarm(con
     return DisassociateMemberFromFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMemberFromFarm", "Required field: FarmId, must not be empty");
+    return DisassociateMemberFromFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.PrincipalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateMemberFromFarm", "Required field: PrincipalId, is not set");
     return DisassociateMemberFromFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [PrincipalId]", false));
+  }
+  if (request.GetPrincipalId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMemberFromFarm", "Required field: PrincipalId, must not be empty");
+    return DisassociateMemberFromFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PrincipalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1349,15 +1725,30 @@ DisassociateMemberFromFleetOutcome DeadlineClient::DisassociateMemberFromFleet(c
     return DisassociateMemberFromFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMemberFromFleet", "Required field: FarmId, must not be empty");
+    return DisassociateMemberFromFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateMemberFromFleet", "Required field: FleetId, is not set");
     return DisassociateMemberFromFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [FleetId]", false));
   }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMemberFromFleet", "Required field: FleetId, must not be empty");
+    return DisassociateMemberFromFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FleetId] must not be empty", false));
+  }
   if (!request.PrincipalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateMemberFromFleet", "Required field: PrincipalId, is not set");
     return DisassociateMemberFromFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [PrincipalId]", false));
+  }
+  if (request.GetPrincipalId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMemberFromFleet", "Required field: PrincipalId, must not be empty");
+    return DisassociateMemberFromFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PrincipalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1381,20 +1772,40 @@ DisassociateMemberFromJobOutcome DeadlineClient::DisassociateMemberFromJob(const
     return DisassociateMemberFromJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMemberFromJob", "Required field: FarmId, must not be empty");
+    return DisassociateMemberFromJobOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateMemberFromJob", "Required field: QueueId, is not set");
     return DisassociateMemberFromJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMemberFromJob", "Required field: QueueId, must not be empty");
+    return DisassociateMemberFromJobOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateMemberFromJob", "Required field: JobId, is not set");
     return DisassociateMemberFromJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMemberFromJob", "Required field: JobId, must not be empty");
+    return DisassociateMemberFromJobOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
+  }
   if (!request.PrincipalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateMemberFromJob", "Required field: PrincipalId, is not set");
     return DisassociateMemberFromJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [PrincipalId]", false));
+  }
+  if (request.GetPrincipalId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMemberFromJob", "Required field: PrincipalId, must not be empty");
+    return DisassociateMemberFromJobOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PrincipalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1420,15 +1831,30 @@ DisassociateMemberFromQueueOutcome DeadlineClient::DisassociateMemberFromQueue(c
     return DisassociateMemberFromQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMemberFromQueue", "Required field: FarmId, must not be empty");
+    return DisassociateMemberFromQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateMemberFromQueue", "Required field: QueueId, is not set");
     return DisassociateMemberFromQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMemberFromQueue", "Required field: QueueId, must not be empty");
+    return DisassociateMemberFromQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.PrincipalIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateMemberFromQueue", "Required field: PrincipalId, is not set");
     return DisassociateMemberFromQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [PrincipalId]", false));
+  }
+  if (request.GetPrincipalId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateMemberFromQueue", "Required field: PrincipalId, must not be empty");
+    return DisassociateMemberFromQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PrincipalId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1452,10 +1878,20 @@ GetBudgetOutcome DeadlineClient::GetBudget(const GetBudgetRequest& request) cons
     return GetBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBudget", "Required field: FarmId, must not be empty");
+    return GetBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FarmId] must not be empty", false));
+  }
   if (!request.BudgetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBudget", "Required field: BudgetId, is not set");
     return GetBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [BudgetId]", false));
+  }
+  if (request.GetBudgetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBudget", "Required field: BudgetId, must not be empty");
+    return GetBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [BudgetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1476,6 +1912,11 @@ GetFarmOutcome DeadlineClient::GetFarm(const GetFarmRequest& request) const {
     return GetFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFarm", "Required field: FarmId, must not be empty");
+    return GetFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1493,10 +1934,20 @@ GetFleetOutcome DeadlineClient::GetFleet(const GetFleetRequest& request) const {
     return GetFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFleet", "Required field: FarmId, must not be empty");
+    return GetFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetFleet", "Required field: FleetId, is not set");
     return GetFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [FleetId]", false));
+  }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFleet", "Required field: FleetId, must not be empty");
+    return GetFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [FleetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1517,15 +1968,30 @@ GetJobOutcome DeadlineClient::GetJob(const GetJobRequest& request) const {
     return GetJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJob", "Required field: FarmId, must not be empty");
+    return GetJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetJob", "Required field: QueueId, is not set");
     return GetJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJob", "Required field: QueueId, must not be empty");
+    return GetJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [QueueId] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetJob", "Required field: JobId, is not set");
     return GetJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJob", "Required field: JobId, must not be empty");
+    return GetJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1548,6 +2014,11 @@ GetLicenseEndpointOutcome DeadlineClient::GetLicenseEndpoint(const GetLicenseEnd
     return GetLicenseEndpointOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [LicenseEndpointId]", false));
   }
+  if (request.GetLicenseEndpointId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLicenseEndpoint", "Required field: LicenseEndpointId, must not be empty");
+    return GetLicenseEndpointOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LicenseEndpointId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1566,10 +2037,20 @@ GetLimitOutcome DeadlineClient::GetLimit(const GetLimitRequest& request) const {
     return GetLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLimit", "Required field: FarmId, must not be empty");
+    return GetLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [FarmId] must not be empty", false));
+  }
   if (!request.LimitIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetLimit", "Required field: LimitId, is not set");
     return GetLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [LimitId]", false));
+  }
+  if (request.GetLimitId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLimit", "Required field: LimitId, must not be empty");
+    return GetLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [LimitId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1590,6 +2071,11 @@ GetMonitorOutcome DeadlineClient::GetMonitor(const GetMonitorRequest& request) c
     return GetMonitorOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [MonitorId]", false));
   }
+  if (request.GetMonitorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMonitor", "Required field: MonitorId, must not be empty");
+    return GetMonitorOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [MonitorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1606,6 +2092,11 @@ GetMonitorSettingsOutcome DeadlineClient::GetMonitorSettings(const GetMonitorSet
     AWS_LOGSTREAM_ERROR("GetMonitorSettings", "Required field: MonitorId, is not set");
     return GetMonitorSettingsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MonitorId]", false));
+  }
+  if (request.GetMonitorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMonitorSettings", "Required field: MonitorId, must not be empty");
+    return GetMonitorSettingsOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MonitorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1626,10 +2117,20 @@ GetQueueOutcome DeadlineClient::GetQueue(const GetQueueRequest& request) const {
     return GetQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueue", "Required field: FarmId, must not be empty");
+    return GetQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueue", "Required field: QueueId, is not set");
     return GetQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueue", "Required field: QueueId, must not be empty");
+    return GetQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [QueueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1650,15 +2151,31 @@ GetQueueEnvironmentOutcome DeadlineClient::GetQueueEnvironment(const GetQueueEnv
     return GetQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueueEnvironment", "Required field: FarmId, must not be empty");
+    return GetQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueueEnvironment", "Required field: QueueId, is not set");
     return GetQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueueEnvironment", "Required field: QueueId, must not be empty");
+    return GetQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.QueueEnvironmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueueEnvironment", "Required field: QueueEnvironmentId, is not set");
     return GetQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [QueueEnvironmentId]", false));
+  }
+  if (request.GetQueueEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueueEnvironment", "Required field: QueueEnvironmentId, must not be empty");
+    return GetQueueEnvironmentOutcome(
+        Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [QueueEnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1682,15 +2199,30 @@ GetQueueFleetAssociationOutcome DeadlineClient::GetQueueFleetAssociation(const G
     return GetQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueueFleetAssociation", "Required field: FarmId, must not be empty");
+    return GetQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueueFleetAssociation", "Required field: QueueId, is not set");
     return GetQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueueFleetAssociation", "Required field: QueueId, must not be empty");
+    return GetQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueueFleetAssociation", "Required field: FleetId, is not set");
     return GetQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FleetId]", false));
+  }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueueFleetAssociation", "Required field: FleetId, must not be empty");
+    return GetQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FleetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1713,15 +2245,30 @@ GetQueueLimitAssociationOutcome DeadlineClient::GetQueueLimitAssociation(const G
     return GetQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueueLimitAssociation", "Required field: FarmId, must not be empty");
+    return GetQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueueLimitAssociation", "Required field: QueueId, is not set");
     return GetQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueueLimitAssociation", "Required field: QueueId, must not be empty");
+    return GetQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.LimitIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueueLimitAssociation", "Required field: LimitId, is not set");
     return GetQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [LimitId]", false));
+  }
+  if (request.GetLimitId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueueLimitAssociation", "Required field: LimitId, must not be empty");
+    return GetQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LimitId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1744,20 +2291,40 @@ GetSessionOutcome DeadlineClient::GetSession(const GetSessionRequest& request) c
     return GetSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: FarmId, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSession", "Required field: QueueId, is not set");
     return GetSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: QueueId, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [QueueId] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSession", "Required field: JobId, is not set");
     return GetSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: JobId, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [JobId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSession", "Required field: SessionId, is not set");
     return GetSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: SessionId, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1782,20 +2349,40 @@ GetSessionActionOutcome DeadlineClient::GetSessionAction(const GetSessionActionR
     return GetSessionActionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSessionAction", "Required field: FarmId, must not be empty");
+    return GetSessionActionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSessionAction", "Required field: QueueId, is not set");
     return GetSessionActionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSessionAction", "Required field: QueueId, must not be empty");
+    return GetSessionActionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [QueueId] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSessionAction", "Required field: JobId, is not set");
     return GetSessionActionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSessionAction", "Required field: JobId, must not be empty");
+    return GetSessionActionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [JobId] must not be empty", false));
+  }
   if (!request.SessionActionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSessionAction", "Required field: SessionActionId, is not set");
     return GetSessionActionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [SessionActionId]", false));
+  }
+  if (request.GetSessionActionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSessionAction", "Required field: SessionActionId, must not be empty");
+    return GetSessionActionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [SessionActionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1822,6 +2409,11 @@ GetSessionsStatisticsAggregationOutcome DeadlineClient::GetSessionsStatisticsAgg
     return GetSessionsStatisticsAggregationOutcome(Aws::Client::AWSError<DeadlineErrors>(
         DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSessionsStatisticsAggregation", "Required field: FarmId, must not be empty");
+    return GetSessionsStatisticsAggregationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.AggregationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSessionsStatisticsAggregation", "Required field: AggregationId, is not set");
     return GetSessionsStatisticsAggregationOutcome(Aws::Client::AWSError<DeadlineErrors>(
@@ -1846,20 +2438,40 @@ GetStepOutcome DeadlineClient::GetStep(const GetStepRequest& request) const {
     return GetStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStep", "Required field: FarmId, must not be empty");
+    return GetStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetStep", "Required field: QueueId, is not set");
     return GetStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStep", "Required field: QueueId, must not be empty");
+    return GetStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [QueueId] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetStep", "Required field: JobId, is not set");
     return GetStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStep", "Required field: JobId, must not be empty");
+    return GetStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [JobId] must not be empty", false));
+  }
   if (!request.StepIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetStep", "Required field: StepId, is not set");
     return GetStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [StepId]", false));
+  }
+  if (request.GetStepId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStep", "Required field: StepId, must not be empty");
+    return GetStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [StepId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1884,10 +2496,20 @@ GetStorageProfileOutcome DeadlineClient::GetStorageProfile(const GetStorageProfi
     return GetStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStorageProfile", "Required field: FarmId, must not be empty");
+    return GetStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.StorageProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetStorageProfile", "Required field: StorageProfileId, is not set");
     return GetStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [StorageProfileId]", false));
+  }
+  if (request.GetStorageProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStorageProfile", "Required field: StorageProfileId, must not be empty");
+    return GetStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StorageProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1909,15 +2531,30 @@ GetStorageProfileForQueueOutcome DeadlineClient::GetStorageProfileForQueue(const
     return GetStorageProfileForQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStorageProfileForQueue", "Required field: FarmId, must not be empty");
+    return GetStorageProfileForQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetStorageProfileForQueue", "Required field: QueueId, is not set");
     return GetStorageProfileForQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStorageProfileForQueue", "Required field: QueueId, must not be empty");
+    return GetStorageProfileForQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.StorageProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetStorageProfileForQueue", "Required field: StorageProfileId, is not set");
     return GetStorageProfileForQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [StorageProfileId]", false));
+  }
+  if (request.GetStorageProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStorageProfileForQueue", "Required field: StorageProfileId, must not be empty");
+    return GetStorageProfileForQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StorageProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1941,25 +2578,50 @@ GetTaskOutcome DeadlineClient::GetTask(const GetTaskRequest& request) const {
     return GetTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTask", "Required field: FarmId, must not be empty");
+    return GetTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTask", "Required field: QueueId, is not set");
     return GetTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTask", "Required field: QueueId, must not be empty");
+    return GetTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [QueueId] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTask", "Required field: JobId, is not set");
     return GetTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTask", "Required field: JobId, must not be empty");
+    return GetTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [JobId] must not be empty", false));
+  }
   if (!request.StepIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTask", "Required field: StepId, is not set");
     return GetTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [StepId]", false));
   }
+  if (request.GetStepId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTask", "Required field: StepId, must not be empty");
+    return GetTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [StepId] must not be empty", false));
+  }
   if (!request.TaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTask", "Required field: TaskId, is not set");
     return GetTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [TaskId]", false));
+  }
+  if (request.GetTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTask", "Required field: TaskId, must not be empty");
+    return GetTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [TaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1986,15 +2648,30 @@ GetVolumeOutcome DeadlineClient::GetVolume(const GetVolumeRequest& request) cons
     return GetVolumeOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVolume", "Required field: FarmId, must not be empty");
+    return GetVolumeOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetVolume", "Required field: FleetId, is not set");
     return GetVolumeOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FleetId]", false));
   }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVolume", "Required field: FleetId, must not be empty");
+    return GetVolumeOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FleetId] must not be empty", false));
+  }
   if (!request.VolumeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetVolume", "Required field: VolumeId, is not set");
     return GetVolumeOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [VolumeId]", false));
+  }
+  if (request.GetVolumeId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVolume", "Required field: VolumeId, must not be empty");
+    return GetVolumeOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [VolumeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2017,15 +2694,30 @@ GetWorkerOutcome DeadlineClient::GetWorker(const GetWorkerRequest& request) cons
     return GetWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorker", "Required field: FarmId, must not be empty");
+    return GetWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWorker", "Required field: FleetId, is not set");
     return GetWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FleetId]", false));
   }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorker", "Required field: FleetId, must not be empty");
+    return GetWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FleetId] must not be empty", false));
+  }
   if (!request.WorkerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWorker", "Required field: WorkerId, is not set");
     return GetWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [WorkerId]", false));
+  }
+  if (request.GetWorkerId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWorker", "Required field: WorkerId, must not be empty");
+    return GetWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [WorkerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2059,6 +2751,11 @@ ListBudgetsOutcome DeadlineClient::ListBudgets(const ListBudgetsRequest& request
     return ListBudgetsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBudgets", "Required field: FarmId, must not be empty");
+    return ListBudgetsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2076,6 +2773,11 @@ ListFarmMembersOutcome DeadlineClient::ListFarmMembers(const ListFarmMembersRequ
     AWS_LOGSTREAM_ERROR("ListFarmMembers", "Required field: FarmId, is not set");
     return ListFarmMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [FarmId]", false));
+  }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFarmMembers", "Required field: FarmId, must not be empty");
+    return ListFarmMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [FarmId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2106,10 +2808,20 @@ ListFleetMembersOutcome DeadlineClient::ListFleetMembers(const ListFleetMembersR
     return ListFleetMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFleetMembers", "Required field: FarmId, must not be empty");
+    return ListFleetMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListFleetMembers", "Required field: FleetId, is not set");
     return ListFleetMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [FleetId]", false));
+  }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFleetMembers", "Required field: FleetId, must not be empty");
+    return ListFleetMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [FleetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2132,6 +2844,11 @@ ListFleetsOutcome DeadlineClient::ListFleets(const ListFleetsRequest& request) c
     return ListFleetsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFleets", "Required field: FarmId, must not be empty");
+    return ListFleetsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2150,15 +2867,30 @@ ListJobMembersOutcome DeadlineClient::ListJobMembers(const ListJobMembersRequest
     return ListJobMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobMembers", "Required field: FarmId, must not be empty");
+    return ListJobMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListJobMembers", "Required field: QueueId, is not set");
     return ListJobMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobMembers", "Required field: QueueId, must not be empty");
+    return ListJobMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [QueueId] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListJobMembers", "Required field: JobId, is not set");
     return ListJobMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobMembers", "Required field: JobId, must not be empty");
+    return ListJobMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2182,15 +2914,30 @@ ListJobParameterDefinitionsOutcome DeadlineClient::ListJobParameterDefinitions(c
     return ListJobParameterDefinitionsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobParameterDefinitions", "Required field: FarmId, must not be empty");
+    return ListJobParameterDefinitionsOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListJobParameterDefinitions", "Required field: QueueId, is not set");
     return ListJobParameterDefinitionsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobParameterDefinitions", "Required field: QueueId, must not be empty");
+    return ListJobParameterDefinitionsOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListJobParameterDefinitions", "Required field: JobId, is not set");
     return ListJobParameterDefinitionsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobParameterDefinitions", "Required field: JobId, must not be empty");
+    return ListJobParameterDefinitionsOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2215,10 +2962,20 @@ ListJobsOutcome DeadlineClient::ListJobs(const ListJobsRequest& request) const {
     return ListJobsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobs", "Required field: FarmId, must not be empty");
+    return ListJobsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListJobs", "Required field: QueueId, is not set");
     return ListJobsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobs", "Required field: QueueId, must not be empty");
+    return ListJobsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [QueueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2250,6 +3007,11 @@ ListLimitsOutcome DeadlineClient::ListLimits(const ListLimitsRequest& request) c
     AWS_LOGSTREAM_ERROR("ListLimits", "Required field: FarmId, is not set");
     return ListLimitsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [FarmId]", false));
+  }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLimits", "Required field: FarmId, must not be empty");
+    return ListLimitsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [FarmId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2286,6 +3048,11 @@ ListMeteredProductsOutcome DeadlineClient::ListMeteredProducts(const ListMetered
     return ListMeteredProductsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [LicenseEndpointId]", false));
   }
+  if (request.GetLicenseEndpointId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMeteredProducts", "Required field: LicenseEndpointId, must not be empty");
+    return ListMeteredProductsOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LicenseEndpointId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2315,10 +3082,20 @@ ListQueueEnvironmentsOutcome DeadlineClient::ListQueueEnvironments(const ListQue
     return ListQueueEnvironmentsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQueueEnvironments", "Required field: FarmId, must not be empty");
+    return ListQueueEnvironmentsOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListQueueEnvironments", "Required field: QueueId, is not set");
     return ListQueueEnvironmentsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQueueEnvironments", "Required field: QueueId, must not be empty");
+    return ListQueueEnvironmentsOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2341,6 +3118,11 @@ ListQueueFleetAssociationsOutcome DeadlineClient::ListQueueFleetAssociations(con
     return ListQueueFleetAssociationsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQueueFleetAssociations", "Required field: FarmId, must not be empty");
+    return ListQueueFleetAssociationsOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2359,6 +3141,11 @@ ListQueueLimitAssociationsOutcome DeadlineClient::ListQueueLimitAssociations(con
     AWS_LOGSTREAM_ERROR("ListQueueLimitAssociations", "Required field: FarmId, is not set");
     return ListQueueLimitAssociationsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FarmId]", false));
+  }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQueueLimitAssociations", "Required field: FarmId, must not be empty");
+    return ListQueueLimitAssociationsOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2379,10 +3166,20 @@ ListQueueMembersOutcome DeadlineClient::ListQueueMembers(const ListQueueMembersR
     return ListQueueMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQueueMembers", "Required field: FarmId, must not be empty");
+    return ListQueueMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListQueueMembers", "Required field: QueueId, is not set");
     return ListQueueMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQueueMembers", "Required field: QueueId, must not be empty");
+    return ListQueueMembersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [QueueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2405,6 +3202,11 @@ ListQueuesOutcome DeadlineClient::ListQueues(const ListQueuesRequest& request) c
     return ListQueuesOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListQueues", "Required field: FarmId, must not be empty");
+    return ListQueuesOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2423,15 +3225,30 @@ ListSessionActionsOutcome DeadlineClient::ListSessionActions(const ListSessionAc
     return ListSessionActionsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessionActions", "Required field: FarmId, must not be empty");
+    return ListSessionActionsOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSessionActions", "Required field: QueueId, is not set");
     return ListSessionActionsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessionActions", "Required field: QueueId, must not be empty");
+    return ListSessionActionsOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSessionActions", "Required field: JobId, is not set");
     return ListSessionActionsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessionActions", "Required field: JobId, must not be empty");
+    return ListSessionActionsOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2456,15 +3273,30 @@ ListSessionsOutcome DeadlineClient::ListSessions(const ListSessionsRequest& requ
     return ListSessionsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessions", "Required field: FarmId, must not be empty");
+    return ListSessionsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSessions", "Required field: QueueId, is not set");
     return ListSessionsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessions", "Required field: QueueId, must not be empty");
+    return ListSessionsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [QueueId] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSessions", "Required field: JobId, is not set");
     return ListSessionsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessions", "Required field: JobId, must not be empty");
+    return ListSessionsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2488,15 +3320,30 @@ ListSessionsForWorkerOutcome DeadlineClient::ListSessionsForWorker(const ListSes
     return ListSessionsForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessionsForWorker", "Required field: FarmId, must not be empty");
+    return ListSessionsForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSessionsForWorker", "Required field: FleetId, is not set");
     return ListSessionsForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [FleetId]", false));
   }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessionsForWorker", "Required field: FleetId, must not be empty");
+    return ListSessionsForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FleetId] must not be empty", false));
+  }
   if (!request.WorkerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSessionsForWorker", "Required field: WorkerId, is not set");
     return ListSessionsForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [WorkerId]", false));
+  }
+  if (request.GetWorkerId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessionsForWorker", "Required field: WorkerId, must not be empty");
+    return ListSessionsForWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2521,20 +3368,40 @@ ListStepConsumersOutcome DeadlineClient::ListStepConsumers(const ListStepConsume
     return ListStepConsumersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListStepConsumers", "Required field: FarmId, must not be empty");
+    return ListStepConsumersOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListStepConsumers", "Required field: QueueId, is not set");
     return ListStepConsumersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListStepConsumers", "Required field: QueueId, must not be empty");
+    return ListStepConsumersOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListStepConsumers", "Required field: JobId, is not set");
     return ListStepConsumersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListStepConsumers", "Required field: JobId, must not be empty");
+    return ListStepConsumersOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
+  }
   if (!request.StepIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListStepConsumers", "Required field: StepId, is not set");
     return ListStepConsumersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [StepId]", false));
+  }
+  if (request.GetStepId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListStepConsumers", "Required field: StepId, must not be empty");
+    return ListStepConsumersOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StepId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2561,20 +3428,40 @@ ListStepDependenciesOutcome DeadlineClient::ListStepDependencies(const ListStepD
     return ListStepDependenciesOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListStepDependencies", "Required field: FarmId, must not be empty");
+    return ListStepDependenciesOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListStepDependencies", "Required field: QueueId, is not set");
     return ListStepDependenciesOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListStepDependencies", "Required field: QueueId, must not be empty");
+    return ListStepDependenciesOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListStepDependencies", "Required field: JobId, is not set");
     return ListStepDependenciesOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListStepDependencies", "Required field: JobId, must not be empty");
+    return ListStepDependenciesOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
+  }
   if (!request.StepIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListStepDependencies", "Required field: StepId, is not set");
     return ListStepDependenciesOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [StepId]", false));
+  }
+  if (request.GetStepId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListStepDependencies", "Required field: StepId, must not be empty");
+    return ListStepDependenciesOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StepId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2601,15 +3488,30 @@ ListStepsOutcome DeadlineClient::ListSteps(const ListStepsRequest& request) cons
     return ListStepsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSteps", "Required field: FarmId, must not be empty");
+    return ListStepsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSteps", "Required field: QueueId, is not set");
     return ListStepsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSteps", "Required field: QueueId, must not be empty");
+    return ListStepsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [QueueId] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSteps", "Required field: JobId, is not set");
     return ListStepsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSteps", "Required field: JobId, must not be empty");
+    return ListStepsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2633,6 +3535,11 @@ ListStorageProfilesOutcome DeadlineClient::ListStorageProfiles(const ListStorage
     return ListStorageProfilesOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListStorageProfiles", "Required field: FarmId, must not be empty");
+    return ListStorageProfilesOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2652,10 +3559,20 @@ ListStorageProfilesForQueueOutcome DeadlineClient::ListStorageProfilesForQueue(c
     return ListStorageProfilesForQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListStorageProfilesForQueue", "Required field: FarmId, must not be empty");
+    return ListStorageProfilesForQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListStorageProfilesForQueue", "Required field: QueueId, is not set");
     return ListStorageProfilesForQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListStorageProfilesForQueue", "Required field: QueueId, must not be empty");
+    return ListStorageProfilesForQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2678,6 +3595,11 @@ ListTagsForResourceOutcome DeadlineClient::ListTagsForResource(const ListTagsFor
     return ListTagsForResourceOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2696,20 +3618,40 @@ ListTasksOutcome DeadlineClient::ListTasks(const ListTasksRequest& request) cons
     return ListTasksOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTasks", "Required field: FarmId, must not be empty");
+    return ListTasksOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTasks", "Required field: QueueId, is not set");
     return ListTasksOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTasks", "Required field: QueueId, must not be empty");
+    return ListTasksOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [QueueId] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTasks", "Required field: JobId, is not set");
     return ListTasksOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTasks", "Required field: JobId, must not be empty");
+    return ListTasksOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [JobId] must not be empty", false));
+  }
   if (!request.StepIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListTasks", "Required field: StepId, is not set");
     return ListTasksOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [StepId]", false));
+  }
+  if (request.GetStepId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTasks", "Required field: StepId, must not be empty");
+    return ListTasksOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [StepId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2735,10 +3677,20 @@ ListVolumesOutcome DeadlineClient::ListVolumes(const ListVolumesRequest& request
     return ListVolumesOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVolumes", "Required field: FarmId, must not be empty");
+    return ListVolumesOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListVolumes", "Required field: FleetId, is not set");
     return ListVolumesOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FleetId]", false));
+  }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVolumes", "Required field: FleetId, must not be empty");
+    return ListVolumesOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FleetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2760,10 +3712,20 @@ ListWorkersOutcome DeadlineClient::ListWorkers(const ListWorkersRequest& request
     return ListWorkersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkers", "Required field: FarmId, must not be empty");
+    return ListWorkersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListWorkers", "Required field: FleetId, is not set");
     return ListWorkersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FleetId]", false));
+  }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWorkers", "Required field: FleetId, must not be empty");
+    return ListWorkersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FleetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2785,10 +3747,20 @@ PutMeteredProductOutcome DeadlineClient::PutMeteredProduct(const PutMeteredProdu
     return PutMeteredProductOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [LicenseEndpointId]", false));
   }
+  if (request.GetLicenseEndpointId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMeteredProduct", "Required field: LicenseEndpointId, must not be empty");
+    return PutMeteredProductOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LicenseEndpointId] must not be empty", false));
+  }
   if (!request.ProductIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutMeteredProduct", "Required field: ProductId, is not set");
     return PutMeteredProductOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMeteredProduct", "Required field: ProductId, must not be empty");
+    return PutMeteredProductOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProductId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2810,6 +3782,11 @@ SearchJobsOutcome DeadlineClient::SearchJobs(const SearchJobsRequest& request) c
     return SearchJobsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchJobs", "Required field: FarmId, must not be empty");
+    return SearchJobsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2827,6 +3804,11 @@ SearchStepsOutcome DeadlineClient::SearchSteps(const SearchStepsRequest& request
     AWS_LOGSTREAM_ERROR("SearchSteps", "Required field: FarmId, is not set");
     return SearchStepsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
+  }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchSteps", "Required field: FarmId, must not be empty");
+    return SearchStepsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2846,6 +3828,11 @@ SearchTasksOutcome DeadlineClient::SearchTasks(const SearchTasksRequest& request
     return SearchTasksOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchTasks", "Required field: FarmId, must not be empty");
+    return SearchTasksOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2863,6 +3850,11 @@ SearchWorkersOutcome DeadlineClient::SearchWorkers(const SearchWorkersRequest& r
     AWS_LOGSTREAM_ERROR("SearchWorkers", "Required field: FarmId, is not set");
     return SearchWorkersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [FarmId]", false));
+  }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchWorkers", "Required field: FarmId, must not be empty");
+    return SearchWorkersOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [FarmId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2883,6 +3875,11 @@ StartSessionsStatisticsAggregationOutcome DeadlineClient::StartSessionsStatistic
     return StartSessionsStatisticsAggregationOutcome(Aws::Client::AWSError<DeadlineErrors>(
         DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartSessionsStatisticsAggregation", "Required field: FarmId, must not be empty");
+    return StartSessionsStatisticsAggregationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2902,6 +3899,11 @@ TagResourceOutcome DeadlineClient::TagResource(const TagResourceRequest& request
     return TagResourceOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2918,6 +3920,11 @@ UntagResourceOutcome DeadlineClient::UntagResource(const UntagResourceRequest& r
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -2941,10 +3948,20 @@ UpdateBudgetOutcome DeadlineClient::UpdateBudget(const UpdateBudgetRequest& requ
     return UpdateBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBudget", "Required field: FarmId, must not be empty");
+    return UpdateBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FarmId] must not be empty", false));
+  }
   if (!request.BudgetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBudget", "Required field: BudgetId, is not set");
     return UpdateBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [BudgetId]", false));
+  }
+  if (request.GetBudgetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBudget", "Required field: BudgetId, must not be empty");
+    return UpdateBudgetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [BudgetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2965,6 +3982,11 @@ UpdateFarmOutcome DeadlineClient::UpdateFarm(const UpdateFarmRequest& request) c
     return UpdateFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFarm", "Required field: FarmId, must not be empty");
+    return UpdateFarmOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [FarmId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2982,10 +4004,20 @@ UpdateFleetOutcome DeadlineClient::UpdateFleet(const UpdateFleetRequest& request
     return UpdateFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFleet", "Required field: FarmId, must not be empty");
+    return UpdateFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateFleet", "Required field: FleetId, is not set");
     return UpdateFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FleetId]", false));
+  }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFleet", "Required field: FleetId, must not be empty");
+    return UpdateFleetOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FleetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3006,15 +4038,30 @@ UpdateJobOutcome DeadlineClient::UpdateJob(const UpdateJobRequest& request) cons
     return UpdateJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateJob", "Required field: FarmId, must not be empty");
+    return UpdateJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateJob", "Required field: QueueId, is not set");
     return UpdateJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateJob", "Required field: QueueId, must not be empty");
+    return UpdateJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [QueueId] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateJob", "Required field: JobId, is not set");
     return UpdateJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateJob", "Required field: JobId, must not be empty");
+    return UpdateJobOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3037,10 +4084,20 @@ UpdateLimitOutcome DeadlineClient::UpdateLimit(const UpdateLimitRequest& request
     return UpdateLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLimit", "Required field: FarmId, must not be empty");
+    return UpdateLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
+  }
   if (!request.LimitIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateLimit", "Required field: LimitId, is not set");
     return UpdateLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [LimitId]", false));
+  }
+  if (request.GetLimitId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLimit", "Required field: LimitId, must not be empty");
+    return UpdateLimitOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [LimitId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3061,6 +4118,11 @@ UpdateMonitorOutcome DeadlineClient::UpdateMonitor(const UpdateMonitorRequest& r
     return UpdateMonitorOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [MonitorId]", false));
   }
+  if (request.GetMonitorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMonitor", "Required field: MonitorId, must not be empty");
+    return UpdateMonitorOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [MonitorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -3077,6 +4139,11 @@ UpdateMonitorSettingsOutcome DeadlineClient::UpdateMonitorSettings(const UpdateM
     AWS_LOGSTREAM_ERROR("UpdateMonitorSettings", "Required field: MonitorId, is not set");
     return UpdateMonitorSettingsOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [MonitorId]", false));
+  }
+  if (request.GetMonitorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMonitorSettings", "Required field: MonitorId, must not be empty");
+    return UpdateMonitorSettingsOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MonitorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3097,10 +4164,20 @@ UpdateQueueOutcome DeadlineClient::UpdateQueue(const UpdateQueueRequest& request
     return UpdateQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQueue", "Required field: FarmId, must not be empty");
+    return UpdateQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateQueue", "Required field: QueueId, is not set");
     return UpdateQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQueue", "Required field: QueueId, must not be empty");
+    return UpdateQueueOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [QueueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3121,15 +4198,31 @@ UpdateQueueEnvironmentOutcome DeadlineClient::UpdateQueueEnvironment(const Updat
     return UpdateQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQueueEnvironment", "Required field: FarmId, must not be empty");
+    return UpdateQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateQueueEnvironment", "Required field: QueueId, is not set");
     return UpdateQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQueueEnvironment", "Required field: QueueId, must not be empty");
+    return UpdateQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.QueueEnvironmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateQueueEnvironment", "Required field: QueueEnvironmentId, is not set");
     return UpdateQueueEnvironmentOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [QueueEnvironmentId]", false));
+  }
+  if (request.GetQueueEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQueueEnvironment", "Required field: QueueEnvironmentId, must not be empty");
+    return UpdateQueueEnvironmentOutcome(
+        Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                              "Required field [QueueEnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3153,15 +4246,30 @@ UpdateQueueFleetAssociationOutcome DeadlineClient::UpdateQueueFleetAssociation(c
     return UpdateQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQueueFleetAssociation", "Required field: FarmId, must not be empty");
+    return UpdateQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateQueueFleetAssociation", "Required field: QueueId, is not set");
     return UpdateQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQueueFleetAssociation", "Required field: QueueId, must not be empty");
+    return UpdateQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateQueueFleetAssociation", "Required field: FleetId, is not set");
     return UpdateQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [FleetId]", false));
+  }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQueueFleetAssociation", "Required field: FleetId, must not be empty");
+    return UpdateQueueFleetAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FleetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3184,15 +4292,30 @@ UpdateQueueLimitAssociationOutcome DeadlineClient::UpdateQueueLimitAssociation(c
     return UpdateQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQueueLimitAssociation", "Required field: FarmId, must not be empty");
+    return UpdateQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateQueueLimitAssociation", "Required field: QueueId, is not set");
     return UpdateQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [QueueId]", false));
   }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQueueLimitAssociation", "Required field: QueueId, must not be empty");
+    return UpdateQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueueId] must not be empty", false));
+  }
   if (!request.LimitIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateQueueLimitAssociation", "Required field: LimitId, is not set");
     return UpdateQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [LimitId]", false));
+  }
+  if (request.GetLimitId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateQueueLimitAssociation", "Required field: LimitId, must not be empty");
+    return UpdateQueueLimitAssociationOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LimitId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3215,20 +4338,40 @@ UpdateSessionOutcome DeadlineClient::UpdateSession(const UpdateSessionRequest& r
     return UpdateSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSession", "Required field: FarmId, must not be empty");
+    return UpdateSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSession", "Required field: QueueId, is not set");
     return UpdateSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSession", "Required field: QueueId, must not be empty");
+    return UpdateSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [QueueId] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSession", "Required field: JobId, is not set");
     return UpdateSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSession", "Required field: JobId, must not be empty");
+    return UpdateSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [JobId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSession", "Required field: SessionId, is not set");
     return UpdateSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSession", "Required field: SessionId, must not be empty");
+    return UpdateSessionOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3253,20 +4396,40 @@ UpdateStepOutcome DeadlineClient::UpdateStep(const UpdateStepRequest& request) c
     return UpdateStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateStep", "Required field: FarmId, must not be empty");
+    return UpdateStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateStep", "Required field: QueueId, is not set");
     return UpdateStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateStep", "Required field: QueueId, must not be empty");
+    return UpdateStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [QueueId] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateStep", "Required field: JobId, is not set");
     return UpdateStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateStep", "Required field: JobId, must not be empty");
+    return UpdateStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [JobId] must not be empty", false));
+  }
   if (!request.StepIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateStep", "Required field: StepId, is not set");
     return UpdateStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [StepId]", false));
+  }
+  if (request.GetStepId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateStep", "Required field: StepId, must not be empty");
+    return UpdateStepOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [StepId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3291,10 +4454,20 @@ UpdateStorageProfileOutcome DeadlineClient::UpdateStorageProfile(const UpdateSto
     return UpdateStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateStorageProfile", "Required field: FarmId, must not be empty");
+    return UpdateStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.StorageProfileIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateStorageProfile", "Required field: StorageProfileId, is not set");
     return UpdateStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [StorageProfileId]", false));
+  }
+  if (request.GetStorageProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateStorageProfile", "Required field: StorageProfileId, must not be empty");
+    return UpdateStorageProfileOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StorageProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3316,25 +4489,50 @@ UpdateTaskOutcome DeadlineClient::UpdateTask(const UpdateTaskRequest& request) c
     return UpdateTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTask", "Required field: FarmId, must not be empty");
+    return UpdateTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [FarmId] must not be empty", false));
+  }
   if (!request.QueueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTask", "Required field: QueueId, is not set");
     return UpdateTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [QueueId]", false));
+  }
+  if (request.GetQueueId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTask", "Required field: QueueId, must not be empty");
+    return UpdateTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [QueueId] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTask", "Required field: JobId, is not set");
     return UpdateTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTask", "Required field: JobId, must not be empty");
+    return UpdateTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [JobId] must not be empty", false));
+  }
   if (!request.StepIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTask", "Required field: StepId, is not set");
     return UpdateTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [StepId]", false));
   }
+  if (request.GetStepId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTask", "Required field: StepId, must not be empty");
+    return UpdateTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [StepId] must not be empty", false));
+  }
   if (!request.TaskIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTask", "Required field: TaskId, is not set");
     return UpdateTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [TaskId]", false));
+  }
+  if (request.GetTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTask", "Required field: TaskId, must not be empty");
+    return UpdateTaskOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [TaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3361,15 +4559,30 @@ UpdateWorkerOutcome DeadlineClient::UpdateWorker(const UpdateWorkerRequest& requ
     return UpdateWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorker", "Required field: FarmId, must not be empty");
+    return UpdateWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWorker", "Required field: FleetId, is not set");
     return UpdateWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FleetId]", false));
   }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorker", "Required field: FleetId, must not be empty");
+    return UpdateWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FleetId] must not be empty", false));
+  }
   if (!request.WorkerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWorker", "Required field: WorkerId, is not set");
     return UpdateWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [WorkerId]", false));
+  }
+  if (request.GetWorkerId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorker", "Required field: WorkerId, must not be empty");
+    return UpdateWorkerOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [WorkerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -3392,15 +4605,30 @@ UpdateWorkerScheduleOutcome DeadlineClient::UpdateWorkerSchedule(const UpdateWor
     return UpdateWorkerScheduleOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FarmId]", false));
   }
+  if (request.GetFarmId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkerSchedule", "Required field: FarmId, must not be empty");
+    return UpdateWorkerScheduleOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FarmId] must not be empty", false));
+  }
   if (!request.FleetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWorkerSchedule", "Required field: FleetId, is not set");
     return UpdateWorkerScheduleOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FleetId]", false));
   }
+  if (request.GetFleetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkerSchedule", "Required field: FleetId, must not be empty");
+    return UpdateWorkerScheduleOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FleetId] must not be empty", false));
+  }
   if (!request.WorkerIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWorkerSchedule", "Required field: WorkerId, is not set");
     return UpdateWorkerScheduleOutcome(Aws::Client::AWSError<DeadlineErrors>(DeadlineErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [WorkerId]", false));
+  }
+  if (request.GetWorkerId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWorkerSchedule", "Required field: WorkerId, must not be empty");
+    return UpdateWorkerScheduleOutcome(Aws::Client::AWSError<DeadlineErrors>(
+        DeadlineErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WorkerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

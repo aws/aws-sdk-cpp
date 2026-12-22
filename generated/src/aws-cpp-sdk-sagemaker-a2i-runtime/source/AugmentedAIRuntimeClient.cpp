@@ -191,6 +191,12 @@ DeleteHumanLoopOutcome AugmentedAIRuntimeClient::DeleteHumanLoop(const DeleteHum
     return DeleteHumanLoopOutcome(Aws::Client::AWSError<AugmentedAIRuntimeErrors>(
         AugmentedAIRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HumanLoopName]", false));
   }
+  if (request.GetHumanLoopName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteHumanLoop", "Required field: HumanLoopName, must not be empty");
+    return DeleteHumanLoopOutcome(
+        Aws::Client::AWSError<AugmentedAIRuntimeErrors>(AugmentedAIRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [HumanLoopName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -208,6 +214,12 @@ DescribeHumanLoopOutcome AugmentedAIRuntimeClient::DescribeHumanLoop(const Descr
     AWS_LOGSTREAM_ERROR("DescribeHumanLoop", "Required field: HumanLoopName, is not set");
     return DescribeHumanLoopOutcome(Aws::Client::AWSError<AugmentedAIRuntimeErrors>(
         AugmentedAIRuntimeErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [HumanLoopName]", false));
+  }
+  if (request.GetHumanLoopName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeHumanLoop", "Required field: HumanLoopName, must not be empty");
+    return DescribeHumanLoopOutcome(
+        Aws::Client::AWSError<AugmentedAIRuntimeErrors>(AugmentedAIRuntimeErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [HumanLoopName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

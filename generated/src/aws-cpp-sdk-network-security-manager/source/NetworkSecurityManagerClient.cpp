@@ -250,6 +250,12 @@ CreateDeploymentSnapshotOutcome NetworkSecurityManagerClient::CreateDeploymentSn
     return CreateDeploymentSnapshotOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeploymentIdentifier]", false));
   }
+  if (request.GetDeploymentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDeploymentSnapshot", "Required field: DeploymentIdentifier, must not be empty");
+    return CreateDeploymentSnapshotOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [DeploymentIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -278,6 +284,12 @@ CreatePolicySnapshotOutcome NetworkSecurityManagerClient::CreatePolicySnapshot(c
     AWS_LOGSTREAM_ERROR("CreatePolicySnapshot", "Required field: PolicyIdentifier, is not set");
     return CreatePolicySnapshotOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyIdentifier]", false));
+  }
+  if (request.GetPolicyIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePolicySnapshot", "Required field: PolicyIdentifier, must not be empty");
+    return CreatePolicySnapshotOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [PolicyIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -308,6 +320,12 @@ CreateRuleSnapshotOutcome NetworkSecurityManagerClient::CreateRuleSnapshot(const
     return CreateRuleSnapshotOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleIdentifier]", false));
   }
+  if (request.GetRuleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRuleSnapshot", "Required field: RuleIdentifier, must not be empty");
+    return CreateRuleSnapshotOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [RuleIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -336,6 +354,12 @@ CreateScopeSnapshotOutcome NetworkSecurityManagerClient::CreateScopeSnapshot(con
     AWS_LOGSTREAM_ERROR("CreateScopeSnapshot", "Required field: ScopeIdentifier, is not set");
     return CreateScopeSnapshotOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeIdentifier]", false));
+  }
+  if (request.GetScopeIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateScopeSnapshot", "Required field: ScopeIdentifier, must not be empty");
+    return CreateScopeSnapshotOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ScopeIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -366,6 +390,12 @@ CreateTemplateSnapshotOutcome NetworkSecurityManagerClient::CreateTemplateSnapsh
     return CreateTemplateSnapshotOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateIdentifier]", false));
   }
+  if (request.GetTemplateIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTemplateSnapshot", "Required field: TemplateIdentifier, must not be empty");
+    return CreateTemplateSnapshotOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [TemplateIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -385,6 +415,12 @@ DeleteAdminAccountOutcome NetworkSecurityManagerClient::DeleteAdminAccount(const
     return DeleteAdminAccountOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAdminAccount", "Required field: AccountId, must not be empty");
+    return DeleteAdminAccountOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -402,6 +438,12 @@ DeleteDeploymentOutcome NetworkSecurityManagerClient::DeleteDeployment(const Del
     AWS_LOGSTREAM_ERROR("DeleteDeployment", "Required field: DeploymentIdentifier, is not set");
     return DeleteDeploymentOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeploymentIdentifier]", false));
+  }
+  if (request.GetDeploymentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDeployment", "Required field: DeploymentIdentifier, must not be empty");
+    return DeleteDeploymentOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [DeploymentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -421,6 +463,12 @@ DeletePolicyOutcome NetworkSecurityManagerClient::DeletePolicy(const DeletePolic
     return DeletePolicyOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyIdentifier]", false));
   }
+  if (request.GetPolicyIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePolicy", "Required field: PolicyIdentifier, must not be empty");
+    return DeletePolicyOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [PolicyIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -437,6 +485,12 @@ DeleteRuleOutcome NetworkSecurityManagerClient::DeleteRule(const DeleteRuleReque
     AWS_LOGSTREAM_ERROR("DeleteRule", "Required field: RuleIdentifier, is not set");
     return DeleteRuleOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleIdentifier]", false));
+  }
+  if (request.GetRuleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRule", "Required field: RuleIdentifier, must not be empty");
+    return DeleteRuleOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [RuleIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -455,6 +509,12 @@ DeleteScopeOutcome NetworkSecurityManagerClient::DeleteScope(const DeleteScopeRe
     return DeleteScopeOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeIdentifier]", false));
   }
+  if (request.GetScopeIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteScope", "Required field: ScopeIdentifier, must not be empty");
+    return DeleteScopeOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ScopeIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -471,6 +531,12 @@ DeleteTemplateOutcome NetworkSecurityManagerClient::DeleteTemplate(const DeleteT
     AWS_LOGSTREAM_ERROR("DeleteTemplate", "Required field: TemplateIdentifier, is not set");
     return DeleteTemplateOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateIdentifier]", false));
+  }
+  if (request.GetTemplateIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplate", "Required field: TemplateIdentifier, must not be empty");
+    return DeleteTemplateOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [TemplateIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -501,6 +567,12 @@ GetAdminAccountOutcome NetworkSecurityManagerClient::GetAdminAccount(const GetAd
     return GetAdminAccountOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountId]", false));
   }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAdminAccount", "Required field: AccountId, must not be empty");
+    return GetAdminAccountOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -519,6 +591,12 @@ GetDeploymentOutcome NetworkSecurityManagerClient::GetDeployment(const GetDeploy
     return GetDeploymentOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeploymentIdentifier]", false));
   }
+  if (request.GetDeploymentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeployment", "Required field: DeploymentIdentifier, must not be empty");
+    return GetDeploymentOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [DeploymentIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -535,6 +613,12 @@ GetPolicyOutcome NetworkSecurityManagerClient::GetPolicy(const GetPolicyRequest&
     AWS_LOGSTREAM_ERROR("GetPolicy", "Required field: PolicyIdentifier, is not set");
     return GetPolicyOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyIdentifier]", false));
+  }
+  if (request.GetPolicyIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPolicy", "Required field: PolicyIdentifier, must not be empty");
+    return GetPolicyOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [PolicyIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -553,6 +637,12 @@ GetRuleOutcome NetworkSecurityManagerClient::GetRule(const GetRuleRequest& reque
     return GetRuleOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleIdentifier]", false));
   }
+  if (request.GetRuleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRule", "Required field: RuleIdentifier, must not be empty");
+    return GetRuleOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [RuleIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -570,6 +660,12 @@ GetScopeOutcome NetworkSecurityManagerClient::GetScope(const GetScopeRequest& re
     return GetScopeOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeIdentifier]", false));
   }
+  if (request.GetScopeIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetScope", "Required field: ScopeIdentifier, must not be empty");
+    return GetScopeOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ScopeIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -586,6 +682,12 @@ GetTemplateOutcome NetworkSecurityManagerClient::GetTemplate(const GetTemplateRe
     AWS_LOGSTREAM_ERROR("GetTemplate", "Required field: TemplateIdentifier, is not set");
     return GetTemplateOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateIdentifier]", false));
+  }
+  if (request.GetTemplateIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTemplate", "Required field: TemplateIdentifier, must not be empty");
+    return GetTemplateOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [TemplateIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -626,6 +728,12 @@ ListDeploymentSnapshotsOutcome NetworkSecurityManagerClient::ListDeploymentSnaps
     AWS_LOGSTREAM_ERROR("ListDeploymentSnapshots", "Required field: DeploymentIdentifier, is not set");
     return ListDeploymentSnapshotsOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeploymentIdentifier]", false));
+  }
+  if (request.GetDeploymentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDeploymentSnapshots", "Required field: DeploymentIdentifier, must not be empty");
+    return ListDeploymentSnapshotsOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [DeploymentIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -683,6 +791,12 @@ ListPolicySnapshotsOutcome NetworkSecurityManagerClient::ListPolicySnapshots(con
     AWS_LOGSTREAM_ERROR("ListPolicySnapshots", "Required field: PolicyIdentifier, is not set");
     return ListPolicySnapshotsOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyIdentifier]", false));
+  }
+  if (request.GetPolicyIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPolicySnapshots", "Required field: PolicyIdentifier, must not be empty");
+    return ListPolicySnapshotsOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [PolicyIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -757,6 +871,12 @@ ListRuleSnapshotsOutcome NetworkSecurityManagerClient::ListRuleSnapshots(const L
     return ListRuleSnapshotsOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleIdentifier]", false));
   }
+  if (request.GetRuleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRuleSnapshots", "Required field: RuleIdentifier, must not be empty");
+    return ListRuleSnapshotsOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [RuleIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -785,6 +905,12 @@ ListScopeSnapshotsOutcome NetworkSecurityManagerClient::ListScopeSnapshots(const
     AWS_LOGSTREAM_ERROR("ListScopeSnapshots", "Required field: ScopeIdentifier, is not set");
     return ListScopeSnapshotsOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeIdentifier]", false));
+  }
+  if (request.GetScopeIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListScopeSnapshots", "Required field: ScopeIdentifier, must not be empty");
+    return ListScopeSnapshotsOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ScopeIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -815,6 +941,12 @@ ListTagsForResourceOutcome NetworkSecurityManagerClient::ListTagsForResource(con
     return ListTagsForResourceOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -832,6 +964,12 @@ ListTemplateSnapshotsOutcome NetworkSecurityManagerClient::ListTemplateSnapshots
     AWS_LOGSTREAM_ERROR("ListTemplateSnapshots", "Required field: TemplateIdentifier, is not set");
     return ListTemplateSnapshotsOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateIdentifier]", false));
+  }
+  if (request.GetTemplateIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTemplateSnapshots", "Required field: TemplateIdentifier, must not be empty");
+    return ListTemplateSnapshotsOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [TemplateIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -873,6 +1011,12 @@ TagResourceOutcome NetworkSecurityManagerClient::TagResource(const TagResourceRe
     return TagResourceOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -889,6 +1033,12 @@ UntagResourceOutcome NetworkSecurityManagerClient::UntagResource(const UntagReso
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty",
+        false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -912,6 +1062,12 @@ UpdateDeploymentOutcome NetworkSecurityManagerClient::UpdateDeployment(const Upd
     return UpdateDeploymentOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeploymentIdentifier]", false));
   }
+  if (request.GetDeploymentIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDeployment", "Required field: DeploymentIdentifier, must not be empty");
+    return UpdateDeploymentOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [DeploymentIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -930,6 +1086,12 @@ UpdatePolicyOutcome NetworkSecurityManagerClient::UpdatePolicy(const UpdatePolic
     return UpdatePolicyOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyIdentifier]", false));
   }
+  if (request.GetPolicyIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePolicy", "Required field: PolicyIdentifier, must not be empty");
+    return UpdatePolicyOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [PolicyIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -946,6 +1108,12 @@ UpdateRuleOutcome NetworkSecurityManagerClient::UpdateRule(const UpdateRuleReque
     AWS_LOGSTREAM_ERROR("UpdateRule", "Required field: RuleIdentifier, is not set");
     return UpdateRuleOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleIdentifier]", false));
+  }
+  if (request.GetRuleIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRule", "Required field: RuleIdentifier, must not be empty");
+    return UpdateRuleOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [RuleIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -964,6 +1132,12 @@ UpdateScopeOutcome NetworkSecurityManagerClient::UpdateScope(const UpdateScopeRe
     return UpdateScopeOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeIdentifier]", false));
   }
+  if (request.GetScopeIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateScope", "Required field: ScopeIdentifier, must not be empty");
+    return UpdateScopeOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ScopeIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -980,6 +1154,12 @@ UpdateTemplateOutcome NetworkSecurityManagerClient::UpdateTemplate(const UpdateT
     AWS_LOGSTREAM_ERROR("UpdateTemplate", "Required field: TemplateIdentifier, is not set");
     return UpdateTemplateOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
         NetworkSecurityManagerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateIdentifier]", false));
+  }
+  if (request.GetTemplateIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTemplate", "Required field: TemplateIdentifier, must not be empty");
+    return UpdateTemplateOutcome(Aws::Client::AWSError<NetworkSecurityManagerErrors>(
+        NetworkSecurityManagerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [TemplateIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

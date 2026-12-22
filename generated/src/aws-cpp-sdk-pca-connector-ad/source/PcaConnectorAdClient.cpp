@@ -230,10 +230,22 @@ CreateServicePrincipalNameOutcome PcaConnectorAdClient::CreateServicePrincipalNa
     return CreateServicePrincipalNameOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DirectoryRegistrationArn]", false));
   }
+  if (request.GetDirectoryRegistrationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateServicePrincipalName", "Required field: DirectoryRegistrationArn, must not be empty");
+    return CreateServicePrincipalNameOutcome(
+        Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [DirectoryRegistrationArn] must not be empty", false));
+  }
   if (!request.ConnectorArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateServicePrincipalName", "Required field: ConnectorArn, is not set");
     return CreateServicePrincipalNameOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectorArn]", false));
+  }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateServicePrincipalName", "Required field: ConnectorArn, must not be empty");
+    return CreateServicePrincipalNameOutcome(
+        Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ConnectorArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -266,6 +278,11 @@ CreateTemplateGroupAccessControlEntryOutcome PcaConnectorAdClient::CreateTemplat
     return CreateTemplateGroupAccessControlEntryOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTemplateGroupAccessControlEntry", "Required field: TemplateArn, must not be empty");
+    return CreateTemplateGroupAccessControlEntryOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
+        PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -284,6 +301,12 @@ DeleteConnectorOutcome PcaConnectorAdClient::DeleteConnector(const DeleteConnect
     AWS_LOGSTREAM_ERROR("DeleteConnector", "Required field: ConnectorArn, is not set");
     return DeleteConnectorOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ConnectorArn]", false));
+  }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConnector", "Required field: ConnectorArn, must not be empty");
+    return DeleteConnectorOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ConnectorArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -304,6 +327,12 @@ DeleteDirectoryRegistrationOutcome PcaConnectorAdClient::DeleteDirectoryRegistra
     return DeleteDirectoryRegistrationOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DirectoryRegistrationArn]", false));
   }
+  if (request.GetDirectoryRegistrationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDirectoryRegistration", "Required field: DirectoryRegistrationArn, must not be empty");
+    return DeleteDirectoryRegistrationOutcome(
+        Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [DirectoryRegistrationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -322,10 +351,22 @@ DeleteServicePrincipalNameOutcome PcaConnectorAdClient::DeleteServicePrincipalNa
     return DeleteServicePrincipalNameOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DirectoryRegistrationArn]", false));
   }
+  if (request.GetDirectoryRegistrationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteServicePrincipalName", "Required field: DirectoryRegistrationArn, must not be empty");
+    return DeleteServicePrincipalNameOutcome(
+        Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [DirectoryRegistrationArn] must not be empty", false));
+  }
   if (!request.ConnectorArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteServicePrincipalName", "Required field: ConnectorArn, is not set");
     return DeleteServicePrincipalNameOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectorArn]", false));
+  }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteServicePrincipalName", "Required field: ConnectorArn, must not be empty");
+    return DeleteServicePrincipalNameOutcome(
+        Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ConnectorArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -347,6 +388,11 @@ DeleteTemplateOutcome PcaConnectorAdClient::DeleteTemplate(const DeleteTemplateR
     return DeleteTemplateOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplate", "Required field: TemplateArn, must not be empty");
+    return DeleteTemplateOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
+        PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -365,10 +411,21 @@ DeleteTemplateGroupAccessControlEntryOutcome PcaConnectorAdClient::DeleteTemplat
     return DeleteTemplateGroupAccessControlEntryOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplateGroupAccessControlEntry", "Required field: TemplateArn, must not be empty");
+    return DeleteTemplateGroupAccessControlEntryOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
+        PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateArn] must not be empty", false));
+  }
   if (!request.GroupSecurityIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTemplateGroupAccessControlEntry", "Required field: GroupSecurityIdentifier, is not set");
     return DeleteTemplateGroupAccessControlEntryOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroupSecurityIdentifier]", false));
+  }
+  if (request.GetGroupSecurityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTemplateGroupAccessControlEntry", "Required field: GroupSecurityIdentifier, must not be empty");
+    return DeleteTemplateGroupAccessControlEntryOutcome(
+        Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GroupSecurityIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -390,6 +447,12 @@ GetConnectorOutcome PcaConnectorAdClient::GetConnector(const GetConnectorRequest
     return GetConnectorOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ConnectorArn]", false));
   }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConnector", "Required field: ConnectorArn, must not be empty");
+    return GetConnectorOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ConnectorArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -406,6 +469,12 @@ GetDirectoryRegistrationOutcome PcaConnectorAdClient::GetDirectoryRegistration(c
     AWS_LOGSTREAM_ERROR("GetDirectoryRegistration", "Required field: DirectoryRegistrationArn, is not set");
     return GetDirectoryRegistrationOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DirectoryRegistrationArn]", false));
+  }
+  if (request.GetDirectoryRegistrationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDirectoryRegistration", "Required field: DirectoryRegistrationArn, must not be empty");
+    return GetDirectoryRegistrationOutcome(
+        Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [DirectoryRegistrationArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -425,10 +494,22 @@ GetServicePrincipalNameOutcome PcaConnectorAdClient::GetServicePrincipalName(con
     return GetServicePrincipalNameOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DirectoryRegistrationArn]", false));
   }
+  if (request.GetDirectoryRegistrationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetServicePrincipalName", "Required field: DirectoryRegistrationArn, must not be empty");
+    return GetServicePrincipalNameOutcome(
+        Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [DirectoryRegistrationArn] must not be empty", false));
+  }
   if (!request.ConnectorArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetServicePrincipalName", "Required field: ConnectorArn, is not set");
     return GetServicePrincipalNameOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConnectorArn]", false));
+  }
+  if (request.GetConnectorArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetServicePrincipalName", "Required field: ConnectorArn, must not be empty");
+    return GetServicePrincipalNameOutcome(
+        Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ConnectorArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -450,6 +531,11 @@ GetTemplateOutcome PcaConnectorAdClient::GetTemplate(const GetTemplateRequest& r
     return GetTemplateOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTemplate", "Required field: TemplateArn, must not be empty");
+    return GetTemplateOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
+        PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -468,10 +554,21 @@ GetTemplateGroupAccessControlEntryOutcome PcaConnectorAdClient::GetTemplateGroup
     return GetTemplateGroupAccessControlEntryOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTemplateGroupAccessControlEntry", "Required field: TemplateArn, must not be empty");
+    return GetTemplateGroupAccessControlEntryOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
+        PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateArn] must not be empty", false));
+  }
   if (!request.GroupSecurityIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTemplateGroupAccessControlEntry", "Required field: GroupSecurityIdentifier, is not set");
     return GetTemplateGroupAccessControlEntryOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroupSecurityIdentifier]", false));
+  }
+  if (request.GetGroupSecurityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTemplateGroupAccessControlEntry", "Required field: GroupSecurityIdentifier, must not be empty");
+    return GetTemplateGroupAccessControlEntryOutcome(
+        Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GroupSecurityIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -514,6 +611,12 @@ ListServicePrincipalNamesOutcome PcaConnectorAdClient::ListServicePrincipalNames
     return ListServicePrincipalNamesOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DirectoryRegistrationArn]", false));
   }
+  if (request.GetDirectoryRegistrationArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListServicePrincipalNames", "Required field: DirectoryRegistrationArn, must not be empty");
+    return ListServicePrincipalNamesOutcome(
+        Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [DirectoryRegistrationArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -533,6 +636,11 @@ ListTagsForResourceOutcome PcaConnectorAdClient::ListTagsForResource(const ListT
     return ListTagsForResourceOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
+        PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -551,6 +659,11 @@ ListTemplateGroupAccessControlEntriesOutcome PcaConnectorAdClient::ListTemplateG
     AWS_LOGSTREAM_ERROR("ListTemplateGroupAccessControlEntries", "Required field: TemplateArn, is not set");
     return ListTemplateGroupAccessControlEntriesOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
+  }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTemplateGroupAccessControlEntries", "Required field: TemplateArn, must not be empty");
+    return ListTemplateGroupAccessControlEntriesOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
+        PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -587,6 +700,11 @@ TagResourceOutcome PcaConnectorAdClient::TagResource(const TagResourceRequest& r
     return TagResourceOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
+        PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -603,6 +721,11 @@ UntagResourceOutcome PcaConnectorAdClient::UntagResource(const UntagResourceRequ
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
+        PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -626,6 +749,11 @@ UpdateTemplateOutcome PcaConnectorAdClient::UpdateTemplate(const UpdateTemplateR
     return UpdateTemplateOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTemplate", "Required field: TemplateArn, must not be empty");
+    return UpdateTemplateOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
+        PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -644,10 +772,21 @@ UpdateTemplateGroupAccessControlEntryOutcome PcaConnectorAdClient::UpdateTemplat
     return UpdateTemplateGroupAccessControlEntryOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateArn]", false));
   }
+  if (request.GetTemplateArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTemplateGroupAccessControlEntry", "Required field: TemplateArn, must not be empty");
+    return UpdateTemplateGroupAccessControlEntryOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
+        PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TemplateArn] must not be empty", false));
+  }
   if (!request.GroupSecurityIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTemplateGroupAccessControlEntry", "Required field: GroupSecurityIdentifier, is not set");
     return UpdateTemplateGroupAccessControlEntryOutcome(Aws::Client::AWSError<PcaConnectorAdErrors>(
         PcaConnectorAdErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [GroupSecurityIdentifier]", false));
+  }
+  if (request.GetGroupSecurityIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTemplateGroupAccessControlEntry", "Required field: GroupSecurityIdentifier, must not be empty");
+    return UpdateTemplateGroupAccessControlEntryOutcome(
+        Aws::Client::AWSError<PcaConnectorAdErrors>(PcaConnectorAdErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [GroupSecurityIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -214,6 +214,11 @@ DeleteLexiconOutcome PollyClient::DeleteLexicon(const DeleteLexiconRequest& requ
     return DeleteLexiconOutcome(
         Aws::Client::AWSError<PollyErrors>(PollyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLexicon", "Required field: Name, must not be empty");
+    return DeleteLexiconOutcome(Aws::Client::AWSError<PollyErrors>(PollyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -230,6 +235,11 @@ DeleteVoiceOutcome PollyClient::DeleteVoice(const DeleteVoiceRequest& request) c
     AWS_LOGSTREAM_ERROR("DeleteVoice", "Required field: VoiceId, is not set");
     return DeleteVoiceOutcome(
         Aws::Client::AWSError<PollyErrors>(PollyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceId]", false));
+  }
+  if (request.GetVoiceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVoice", "Required field: VoiceId, must not be empty");
+    return DeleteVoiceOutcome(Aws::Client::AWSError<PollyErrors>(PollyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [VoiceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -258,6 +268,11 @@ GetLexiconOutcome PollyClient::GetLexicon(const GetLexiconRequest& request) cons
     return GetLexiconOutcome(
         Aws::Client::AWSError<PollyErrors>(PollyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLexicon", "Required field: Name, must not be empty");
+    return GetLexiconOutcome(Aws::Client::AWSError<PollyErrors>(PollyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -274,6 +289,11 @@ GetSpeechSynthesisTaskOutcome PollyClient::GetSpeechSynthesisTask(const GetSpeec
     AWS_LOGSTREAM_ERROR("GetSpeechSynthesisTask", "Required field: TaskId, is not set");
     return GetSpeechSynthesisTaskOutcome(
         Aws::Client::AWSError<PollyErrors>(PollyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TaskId]", false));
+  }
+  if (request.GetTaskId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSpeechSynthesisTask", "Required field: TaskId, must not be empty");
+    return GetSpeechSynthesisTaskOutcome(Aws::Client::AWSError<PollyErrors>(PollyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [TaskId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -292,6 +312,11 @@ GetVoiceOutcome PollyClient::GetVoice(const GetVoiceRequest& request) const {
     AWS_LOGSTREAM_ERROR("GetVoice", "Required field: VoiceId, is not set");
     return GetVoiceOutcome(
         Aws::Client::AWSError<PollyErrors>(PollyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VoiceId]", false));
+  }
+  if (request.GetVoiceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVoice", "Required field: VoiceId, must not be empty");
+    return GetVoiceOutcome(Aws::Client::AWSError<PollyErrors>(PollyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [VoiceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -347,6 +372,11 @@ PutLexiconOutcome PollyClient::PutLexicon(const PutLexiconRequest& request) cons
     AWS_LOGSTREAM_ERROR("PutLexicon", "Required field: Name, is not set");
     return PutLexiconOutcome(
         Aws::Client::AWSError<PollyErrors>(PollyErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutLexicon", "Required field: Name, must not be empty");
+    return PutLexiconOutcome(Aws::Client::AWSError<PollyErrors>(PollyErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

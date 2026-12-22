@@ -233,6 +233,11 @@ DeleteAttributeMappingOutcome RolesAnywhereClient::DeleteAttributeMapping(const 
     return DeleteAttributeMappingOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
         RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAttributeMapping", "Required field: ProfileId, must not be empty");
+    return DeleteAttributeMappingOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
+        RolesAnywhereErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
   if (!request.CertificateFieldHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAttributeMapping", "Required field: CertificateField, is not set");
     return DeleteAttributeMappingOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
@@ -257,6 +262,11 @@ DeleteCrlOutcome RolesAnywhereClient::DeleteCrl(const DeleteCrlRequest& request)
     return DeleteCrlOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [CrlId]", false));
   }
+  if (request.GetCrlId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCrl", "Required field: CrlId, must not be empty");
+    return DeleteCrlOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
+        RolesAnywhereErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CrlId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -274,6 +284,11 @@ DeleteProfileOutcome RolesAnywhereClient::DeleteProfile(const DeleteProfileReque
     return DeleteProfileOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProfile", "Required field: ProfileId, must not be empty");
+    return DeleteProfileOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
+        RolesAnywhereErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -290,6 +305,12 @@ DeleteTrustAnchorOutcome RolesAnywhereClient::DeleteTrustAnchor(const DeleteTrus
     AWS_LOGSTREAM_ERROR("DeleteTrustAnchor", "Required field: TrustAnchorId, is not set");
     return DeleteTrustAnchorOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [TrustAnchorId]", false));
+  }
+  if (request.GetTrustAnchorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTrustAnchor", "Required field: TrustAnchorId, must not be empty");
+    return DeleteTrustAnchorOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [TrustAnchorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -309,6 +330,11 @@ DisableCrlOutcome RolesAnywhereClient::DisableCrl(const DisableCrlRequest& reque
     return DisableCrlOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [CrlId]", false));
   }
+  if (request.GetCrlId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisableCrl", "Required field: CrlId, must not be empty");
+    return DisableCrlOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
+        RolesAnywhereErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CrlId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -327,6 +353,11 @@ DisableProfileOutcome RolesAnywhereClient::DisableProfile(const DisableProfileRe
     return DisableProfileOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisableProfile", "Required field: ProfileId, must not be empty");
+    return DisableProfileOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
+        RolesAnywhereErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -344,6 +375,12 @@ DisableTrustAnchorOutcome RolesAnywhereClient::DisableTrustAnchor(const DisableT
     AWS_LOGSTREAM_ERROR("DisableTrustAnchor", "Required field: TrustAnchorId, is not set");
     return DisableTrustAnchorOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [TrustAnchorId]", false));
+  }
+  if (request.GetTrustAnchorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisableTrustAnchor", "Required field: TrustAnchorId, must not be empty");
+    return DisableTrustAnchorOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [TrustAnchorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -364,6 +401,11 @@ EnableCrlOutcome RolesAnywhereClient::EnableCrl(const EnableCrlRequest& request)
     return EnableCrlOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [CrlId]", false));
   }
+  if (request.GetCrlId().empty()) {
+    AWS_LOGSTREAM_ERROR("EnableCrl", "Required field: CrlId, must not be empty");
+    return EnableCrlOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
+        RolesAnywhereErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CrlId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -382,6 +424,11 @@ EnableProfileOutcome RolesAnywhereClient::EnableProfile(const EnableProfileReque
     return EnableProfileOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("EnableProfile", "Required field: ProfileId, must not be empty");
+    return EnableProfileOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
+        RolesAnywhereErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -399,6 +446,12 @@ EnableTrustAnchorOutcome RolesAnywhereClient::EnableTrustAnchor(const EnableTrus
     AWS_LOGSTREAM_ERROR("EnableTrustAnchor", "Required field: TrustAnchorId, is not set");
     return EnableTrustAnchorOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [TrustAnchorId]", false));
+  }
+  if (request.GetTrustAnchorId().empty()) {
+    AWS_LOGSTREAM_ERROR("EnableTrustAnchor", "Required field: TrustAnchorId, must not be empty");
+    return EnableTrustAnchorOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [TrustAnchorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -419,6 +472,11 @@ GetCrlOutcome RolesAnywhereClient::GetCrl(const GetCrlRequest& request) const {
     return GetCrlOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [CrlId]", false));
   }
+  if (request.GetCrlId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCrl", "Required field: CrlId, must not be empty");
+    return GetCrlOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [CrlId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -435,6 +493,11 @@ GetProfileOutcome RolesAnywhereClient::GetProfile(const GetProfileRequest& reque
     AWS_LOGSTREAM_ERROR("GetProfile", "Required field: ProfileId, is not set");
     return GetProfileOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ProfileId]", false));
+  }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProfile", "Required field: ProfileId, must not be empty");
+    return GetProfileOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
+        RolesAnywhereErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -453,6 +516,11 @@ GetSubjectOutcome RolesAnywhereClient::GetSubject(const GetSubjectRequest& reque
     return GetSubjectOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [SubjectId]", false));
   }
+  if (request.GetSubjectId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubject", "Required field: SubjectId, must not be empty");
+    return GetSubjectOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
+        RolesAnywhereErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SubjectId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -469,6 +537,12 @@ GetTrustAnchorOutcome RolesAnywhereClient::GetTrustAnchor(const GetTrustAnchorRe
     AWS_LOGSTREAM_ERROR("GetTrustAnchor", "Required field: TrustAnchorId, is not set");
     return GetTrustAnchorOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [TrustAnchorId]", false));
+  }
+  if (request.GetTrustAnchorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrustAnchor", "Required field: TrustAnchorId, must not be empty");
+    return GetTrustAnchorOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [TrustAnchorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -555,6 +629,11 @@ PutAttributeMappingOutcome RolesAnywhereClient::PutAttributeMapping(const PutAtt
     return PutAttributeMappingOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
         RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutAttributeMapping", "Required field: ProfileId, must not be empty");
+    return PutAttributeMappingOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
+        RolesAnywhereErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -616,6 +695,11 @@ UpdateCrlOutcome RolesAnywhereClient::UpdateCrl(const UpdateCrlRequest& request)
     return UpdateCrlOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [CrlId]", false));
   }
+  if (request.GetCrlId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCrl", "Required field: CrlId, must not be empty");
+    return UpdateCrlOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
+        RolesAnywhereErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CrlId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -633,6 +717,11 @@ UpdateProfileOutcome RolesAnywhereClient::UpdateProfile(const UpdateProfileReque
     return UpdateProfileOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProfileId]", false));
   }
+  if (request.GetProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProfile", "Required field: ProfileId, must not be empty");
+    return UpdateProfileOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(
+        RolesAnywhereErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -649,6 +738,12 @@ UpdateTrustAnchorOutcome RolesAnywhereClient::UpdateTrustAnchor(const UpdateTrus
     AWS_LOGSTREAM_ERROR("UpdateTrustAnchor", "Required field: TrustAnchorId, is not set");
     return UpdateTrustAnchorOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [TrustAnchorId]", false));
+  }
+  if (request.GetTrustAnchorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTrustAnchor", "Required field: TrustAnchorId, must not be empty");
+    return UpdateTrustAnchorOutcome(Aws::Client::AWSError<RolesAnywhereErrors>(RolesAnywhereErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [TrustAnchorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -222,6 +222,11 @@ AssociateChannelOutcome NotificationsClient::AssociateChannel(const AssociateCha
     return AssociateChannelOutcome(Aws::Client::AWSError<NotificationsErrors>(NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateChannel", "Required field: Arn, must not be empty");
+    return AssociateChannelOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -261,6 +266,11 @@ AssociateManagedNotificationAdditionalChannelOutcome NotificationsClient::Associ
     return AssociateManagedNotificationAdditionalChannelOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateManagedNotificationAdditionalChannel", "Required field: ChannelArn, must not be empty");
+    return AssociateManagedNotificationAdditionalChannelOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -279,6 +289,12 @@ AssociateOrganizationalUnitOutcome NotificationsClient::AssociateOrganizationalU
     AWS_LOGSTREAM_ERROR("AssociateOrganizationalUnit", "Required field: OrganizationalUnitId, is not set");
     return AssociateOrganizationalUnitOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OrganizationalUnitId]", false));
+  }
+  if (request.GetOrganizationalUnitId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateOrganizationalUnit", "Required field: OrganizationalUnitId, must not be empty");
+    return AssociateOrganizationalUnitOutcome(
+        Aws::Client::AWSError<NotificationsErrors>(NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [OrganizationalUnitId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -321,6 +337,11 @@ DeleteEventRuleOutcome NotificationsClient::DeleteEventRule(const DeleteEventRul
     return DeleteEventRuleOutcome(Aws::Client::AWSError<NotificationsErrors>(NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEventRule", "Required field: Arn, must not be empty");
+    return DeleteEventRuleOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -340,6 +361,11 @@ DeleteNotificationConfigurationOutcome NotificationsClient::DeleteNotificationCo
     return DeleteNotificationConfigurationOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNotificationConfiguration", "Required field: Arn, must not be empty");
+    return DeleteNotificationConfigurationOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -357,6 +383,12 @@ DeregisterNotificationHubOutcome NotificationsClient::DeregisterNotificationHub(
     AWS_LOGSTREAM_ERROR("DeregisterNotificationHub", "Required field: NotificationHubRegion, is not set");
     return DeregisterNotificationHubOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NotificationHubRegion]", false));
+  }
+  if (request.GetNotificationHubRegion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterNotificationHub", "Required field: NotificationHubRegion, must not be empty");
+    return DeregisterNotificationHubOutcome(
+        Aws::Client::AWSError<NotificationsErrors>(NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [NotificationHubRegion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -387,6 +419,11 @@ DisassociateChannelOutcome NotificationsClient::DisassociateChannel(const Disass
     AWS_LOGSTREAM_ERROR("DisassociateChannel", "Required field: Arn, is not set");
     return DisassociateChannelOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateChannel", "Required field: Arn, must not be empty");
+    return DisassociateChannelOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -427,6 +464,11 @@ DisassociateManagedNotificationAdditionalChannelOutcome NotificationsClient::Dis
     return DisassociateManagedNotificationAdditionalChannelOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChannelArn]", false));
   }
+  if (request.GetChannelArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateManagedNotificationAdditionalChannel", "Required field: ChannelArn, must not be empty");
+    return DisassociateManagedNotificationAdditionalChannelOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ChannelArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -445,6 +487,12 @@ DisassociateOrganizationalUnitOutcome NotificationsClient::DisassociateOrganizat
     AWS_LOGSTREAM_ERROR("DisassociateOrganizationalUnit", "Required field: OrganizationalUnitId, is not set");
     return DisassociateOrganizationalUnitOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [OrganizationalUnitId]", false));
+  }
+  if (request.GetOrganizationalUnitId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateOrganizationalUnit", "Required field: OrganizationalUnitId, must not be empty");
+    return DisassociateOrganizationalUnitOutcome(
+        Aws::Client::AWSError<NotificationsErrors>(NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [OrganizationalUnitId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -476,6 +524,11 @@ GetEventRuleOutcome NotificationsClient::GetEventRule(const GetEventRuleRequest&
     return GetEventRuleOutcome(Aws::Client::AWSError<NotificationsErrors>(NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEventRule", "Required field: Arn, must not be empty");
+    return GetEventRuleOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -493,6 +546,11 @@ GetManagedNotificationChildEventOutcome NotificationsClient::GetManagedNotificat
     AWS_LOGSTREAM_ERROR("GetManagedNotificationChildEvent", "Required field: Arn, is not set");
     return GetManagedNotificationChildEventOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedNotificationChildEvent", "Required field: Arn, must not be empty");
+    return GetManagedNotificationChildEventOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -513,6 +571,11 @@ GetManagedNotificationConfigurationOutcome NotificationsClient::GetManagedNotifi
     return GetManagedNotificationConfigurationOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedNotificationConfiguration", "Required field: Arn, must not be empty");
+    return GetManagedNotificationConfigurationOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -531,6 +594,11 @@ GetManagedNotificationEventOutcome NotificationsClient::GetManagedNotificationEv
     AWS_LOGSTREAM_ERROR("GetManagedNotificationEvent", "Required field: Arn, is not set");
     return GetManagedNotificationEventOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedNotificationEvent", "Required field: Arn, must not be empty");
+    return GetManagedNotificationEventOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -551,6 +619,11 @@ GetNotificationConfigurationOutcome NotificationsClient::GetNotificationConfigur
     return GetNotificationConfigurationOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNotificationConfiguration", "Required field: Arn, must not be empty");
+    return GetNotificationConfigurationOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -568,6 +641,11 @@ GetNotificationEventOutcome NotificationsClient::GetNotificationEvent(const GetN
     AWS_LOGSTREAM_ERROR("GetNotificationEvent", "Required field: Arn, is not set");
     return GetNotificationEventOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNotificationEvent", "Required field: Arn, must not be empty");
+    return GetNotificationEventOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -651,6 +729,12 @@ ListManagedNotificationChildEventsOutcome NotificationsClient::ListManagedNotifi
     return ListManagedNotificationChildEventsOutcome(
         Aws::Client::AWSError<NotificationsErrors>(NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                    "Missing required field [AggregateManagedNotificationEventArn]", false));
+  }
+  if (request.GetAggregateManagedNotificationEventArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListManagedNotificationChildEvents", "Required field: AggregateManagedNotificationEventArn, must not be empty");
+    return ListManagedNotificationChildEventsOutcome(
+        Aws::Client::AWSError<NotificationsErrors>(NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [AggregateManagedNotificationEventArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -762,6 +846,11 @@ ListTagsForResourceOutcome NotificationsClient::ListTagsForResource(const ListTa
     return ListTagsForResourceOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: Arn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -791,6 +880,11 @@ TagResourceOutcome NotificationsClient::TagResource(const TagResourceRequest& re
     return TagResourceOutcome(Aws::Client::AWSError<NotificationsErrors>(NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: Arn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -807,6 +901,11 @@ UntagResourceOutcome NotificationsClient::UntagResource(const UntagResourceReque
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Arn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<NotificationsErrors>(NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Arn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -829,6 +928,11 @@ UpdateEventRuleOutcome NotificationsClient::UpdateEventRule(const UpdateEventRul
     AWS_LOGSTREAM_ERROR("UpdateEventRule", "Required field: Arn, is not set");
     return UpdateEventRuleOutcome(Aws::Client::AWSError<NotificationsErrors>(NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEventRule", "Required field: Arn, must not be empty");
+    return UpdateEventRuleOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -860,6 +964,11 @@ UpdateNotificationConfigurationOutcome NotificationsClient::UpdateNotificationCo
     AWS_LOGSTREAM_ERROR("UpdateNotificationConfiguration", "Required field: Arn, is not set");
     return UpdateNotificationConfigurationOutcome(Aws::Client::AWSError<NotificationsErrors>(
         NotificationsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNotificationConfiguration", "Required field: Arn, must not be empty");
+    return UpdateNotificationConfigurationOutcome(Aws::Client::AWSError<NotificationsErrors>(
+        NotificationsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

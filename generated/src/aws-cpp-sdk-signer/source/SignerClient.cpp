@@ -200,6 +200,11 @@ AddProfilePermissionOutcome SignerClient::AddProfilePermission(const AddProfileP
     return AddProfilePermissionOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProfileName]", false));
   }
+  if (request.GetProfileName().empty()) {
+    AWS_LOGSTREAM_ERROR("AddProfilePermission", "Required field: ProfileName, must not be empty");
+    return AddProfilePermissionOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ProfileName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -219,6 +224,11 @@ CancelSigningProfileOutcome SignerClient::CancelSigningProfile(const CancelSigni
     return CancelSigningProfileOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProfileName]", false));
   }
+  if (request.GetProfileName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelSigningProfile", "Required field: ProfileName, must not be empty");
+    return CancelSigningProfileOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ProfileName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -236,6 +246,11 @@ DescribeSigningJobOutcome SignerClient::DescribeSigningJob(const DescribeSigning
     AWS_LOGSTREAM_ERROR("DescribeSigningJob", "Required field: JobId, is not set");
     return DescribeSigningJobOutcome(
         Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSigningJob", "Required field: JobId, must not be empty");
+    return DescribeSigningJobOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -292,6 +307,11 @@ GetSigningPlatformOutcome SignerClient::GetSigningPlatform(const GetSigningPlatf
     return GetSigningPlatformOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [PlatformId]", false));
   }
+  if (request.GetPlatformId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSigningPlatform", "Required field: PlatformId, must not be empty");
+    return GetSigningPlatformOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [PlatformId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -310,6 +330,11 @@ GetSigningProfileOutcome SignerClient::GetSigningProfile(const GetSigningProfile
     return GetSigningProfileOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ProfileName]", false));
   }
+  if (request.GetProfileName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSigningProfile", "Required field: ProfileName, must not be empty");
+    return GetSigningProfileOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ProfileName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -327,6 +352,11 @@ ListProfilePermissionsOutcome SignerClient::ListProfilePermissions(const ListPro
     AWS_LOGSTREAM_ERROR("ListProfilePermissions", "Required field: ProfileName, is not set");
     return ListProfilePermissionsOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ProfileName]", false));
+  }
+  if (request.GetProfileName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProfilePermissions", "Required field: ProfileName, must not be empty");
+    return ListProfilePermissionsOutcome(Aws::Client::AWSError<SignerErrors>(
+        SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -380,6 +410,11 @@ ListTagsForResourceOutcome SignerClient::ListTagsForResource(const ListTagsForRe
     return ListTagsForResourceOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -397,6 +432,11 @@ PutSigningProfileOutcome SignerClient::PutSigningProfile(const PutSigningProfile
     AWS_LOGSTREAM_ERROR("PutSigningProfile", "Required field: ProfileName, is not set");
     return PutSigningProfileOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ProfileName]", false));
+  }
+  if (request.GetProfileName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutSigningProfile", "Required field: ProfileName, must not be empty");
+    return PutSigningProfileOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ProfileName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -416,6 +456,11 @@ RemoveProfilePermissionOutcome SignerClient::RemoveProfilePermission(const Remov
     return RemoveProfilePermissionOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ProfileName]", false));
   }
+  if (request.GetProfileName().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveProfilePermission", "Required field: ProfileName, must not be empty");
+    return RemoveProfilePermissionOutcome(Aws::Client::AWSError<SignerErrors>(
+        SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProfileName] must not be empty", false));
+  }
   if (!request.RevisionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveProfilePermission", "Required field: RevisionId, is not set");
     return RemoveProfilePermissionOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -425,6 +470,11 @@ RemoveProfilePermissionOutcome SignerClient::RemoveProfilePermission(const Remov
     AWS_LOGSTREAM_ERROR("RemoveProfilePermission", "Required field: StatementId, is not set");
     return RemoveProfilePermissionOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [StatementId]", false));
+  }
+  if (request.GetStatementId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveProfilePermission", "Required field: StatementId, must not be empty");
+    return RemoveProfilePermissionOutcome(Aws::Client::AWSError<SignerErrors>(
+        SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatementId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -446,6 +496,11 @@ RevokeSignatureOutcome SignerClient::RevokeSignature(const RevokeSignatureReques
     return RevokeSignatureOutcome(
         Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeSignature", "Required field: JobId, must not be empty");
+    return RevokeSignatureOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [JobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -464,6 +519,11 @@ RevokeSigningProfileOutcome SignerClient::RevokeSigningProfile(const RevokeSigni
     AWS_LOGSTREAM_ERROR("RevokeSigningProfile", "Required field: ProfileName, is not set");
     return RevokeSigningProfileOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ProfileName]", false));
+  }
+  if (request.GetProfileName().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeSigningProfile", "Required field: ProfileName, must not be empty");
+    return RevokeSigningProfileOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ProfileName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -505,6 +565,11 @@ TagResourceOutcome SignerClient::TagResource(const TagResourceRequest& request) 
     return TagResourceOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -521,6 +586,11 @@ UntagResourceOutcome SignerClient::UntagResource(const UntagResourceRequest& req
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<SignerErrors>(SignerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");

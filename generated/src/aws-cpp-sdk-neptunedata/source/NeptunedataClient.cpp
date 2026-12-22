@@ -229,6 +229,11 @@ CancelGremlinQueryOutcome NeptunedataClient::CancelGremlinQuery(const CancelGrem
     return CancelGremlinQueryOutcome(Aws::Client::AWSError<NeptunedataErrors>(NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [QueryId]", false));
   }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelGremlinQuery", "Required field: QueryId, must not be empty");
+    return CancelGremlinQueryOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -246,6 +251,11 @@ CancelIndexRebuildOutcome NeptunedataClient::CancelIndexRebuild(const CancelInde
     AWS_LOGSTREAM_ERROR("CancelIndexRebuild", "Required field: RebuildId, is not set");
     return CancelIndexRebuildOutcome(Aws::Client::AWSError<NeptunedataErrors>(NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [RebuildId]", false));
+  }
+  if (request.GetRebuildId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelIndexRebuild", "Required field: RebuildId, must not be empty");
+    return CancelIndexRebuildOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RebuildId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -266,6 +276,11 @@ CancelLoaderJobOutcome NeptunedataClient::CancelLoaderJob(const CancelLoaderJobR
     return CancelLoaderJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [LoadId]", false));
   }
+  if (request.GetLoadId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelLoaderJob", "Required field: LoadId, must not be empty");
+    return CancelLoaderJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LoadId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -283,6 +298,11 @@ CancelMLDataProcessingJobOutcome NeptunedataClient::CancelMLDataProcessingJob(co
     AWS_LOGSTREAM_ERROR("CancelMLDataProcessingJob", "Required field: Id, is not set");
     return CancelMLDataProcessingJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(
         NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelMLDataProcessingJob", "Required field: Id, must not be empty");
+    return CancelMLDataProcessingJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -302,6 +322,11 @@ CancelMLModelTrainingJobOutcome NeptunedataClient::CancelMLModelTrainingJob(cons
     return CancelMLModelTrainingJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(
         NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelMLModelTrainingJob", "Required field: Id, must not be empty");
+    return CancelMLModelTrainingJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -320,6 +345,11 @@ CancelMLModelTransformJobOutcome NeptunedataClient::CancelMLModelTransformJob(co
     return CancelMLModelTransformJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(
         NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelMLModelTransformJob", "Required field: Id, must not be empty");
+    return CancelMLModelTransformJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -337,6 +367,11 @@ CancelOpenCypherQueryOutcome NeptunedataClient::CancelOpenCypherQuery(const Canc
     AWS_LOGSTREAM_ERROR("CancelOpenCypherQuery", "Required field: QueryId, is not set");
     return CancelOpenCypherQueryOutcome(Aws::Client::AWSError<NeptunedataErrors>(NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelOpenCypherQuery", "Required field: QueryId, must not be empty");
+    return CancelOpenCypherQueryOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -366,6 +401,11 @@ DeleteMLEndpointOutcome NeptunedataClient::DeleteMLEndpoint(const DeleteMLEndpoi
     AWS_LOGSTREAM_ERROR("DeleteMLEndpoint", "Required field: Id, is not set");
     return DeleteMLEndpointOutcome(Aws::Client::AWSError<NeptunedataErrors>(NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMLEndpoint", "Required field: Id, must not be empty");
+    return DeleteMLEndpointOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -549,6 +589,11 @@ GetGremlinQueryStatusOutcome NeptunedataClient::GetGremlinQueryStatus(const GetG
     return GetGremlinQueryStatusOutcome(Aws::Client::AWSError<NeptunedataErrors>(NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [QueryId]", false));
   }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGremlinQueryStatus", "Required field: QueryId, must not be empty");
+    return GetGremlinQueryStatusOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -566,6 +611,11 @@ GetIndexRebuildStatusOutcome NeptunedataClient::GetIndexRebuildStatus(const GetI
     AWS_LOGSTREAM_ERROR("GetIndexRebuildStatus", "Required field: RebuildId, is not set");
     return GetIndexRebuildStatusOutcome(Aws::Client::AWSError<NeptunedataErrors>(NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [RebuildId]", false));
+  }
+  if (request.GetRebuildId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIndexRebuildStatus", "Required field: RebuildId, must not be empty");
+    return GetIndexRebuildStatusOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RebuildId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -585,6 +635,11 @@ GetLoaderJobStatusOutcome NeptunedataClient::GetLoaderJobStatus(const GetLoaderJ
     return GetLoaderJobStatusOutcome(Aws::Client::AWSError<NeptunedataErrors>(NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [LoadId]", false));
   }
+  if (request.GetLoadId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLoaderJobStatus", "Required field: LoadId, must not be empty");
+    return GetLoaderJobStatusOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LoadId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -602,6 +657,11 @@ GetMLDataProcessingJobOutcome NeptunedataClient::GetMLDataProcessingJob(const Ge
     AWS_LOGSTREAM_ERROR("GetMLDataProcessingJob", "Required field: Id, is not set");
     return GetMLDataProcessingJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMLDataProcessingJob", "Required field: Id, must not be empty");
+    return GetMLDataProcessingJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -621,6 +681,11 @@ GetMLEndpointOutcome NeptunedataClient::GetMLEndpoint(const GetMLEndpointRequest
     return GetMLEndpointOutcome(Aws::Client::AWSError<NeptunedataErrors>(NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMLEndpoint", "Required field: Id, must not be empty");
+    return GetMLEndpointOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -637,6 +702,11 @@ GetMLModelTrainingJobOutcome NeptunedataClient::GetMLModelTrainingJob(const GetM
     AWS_LOGSTREAM_ERROR("GetMLModelTrainingJob", "Required field: Id, is not set");
     return GetMLModelTrainingJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMLModelTrainingJob", "Required field: Id, must not be empty");
+    return GetMLModelTrainingJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -656,6 +726,11 @@ GetMLModelTransformJobOutcome NeptunedataClient::GetMLModelTransformJob(const Ge
     return GetMLModelTransformJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMLModelTransformJob", "Required field: Id, must not be empty");
+    return GetMLModelTransformJobOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -673,6 +748,11 @@ GetOpenCypherQueryStatusOutcome NeptunedataClient::GetOpenCypherQueryStatus(cons
     AWS_LOGSTREAM_ERROR("GetOpenCypherQueryStatus", "Required field: QueryId, is not set");
     return GetOpenCypherQueryStatusOutcome(Aws::Client::AWSError<NeptunedataErrors>(
         NeptunedataErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetOpenCypherQueryStatus", "Required field: QueryId, must not be empty");
+    return GetOpenCypherQueryStatusOutcome(Aws::Client::AWSError<NeptunedataErrors>(
+        NeptunedataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

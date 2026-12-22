@@ -198,6 +198,11 @@ ListDiscoverableRegistryRecordsOutcome AgentRegistryClient::ListDiscoverableRegi
     return ListDiscoverableRegistryRecordsOutcome(Aws::Client::AWSError<AgentRegistryErrors>(
         AgentRegistryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
   }
+  if (request.GetRegistryId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDiscoverableRegistryRecords", "Required field: RegistryId, must not be empty");
+    return ListDiscoverableRegistryRecordsOutcome(Aws::Client::AWSError<AgentRegistryErrors>(
+        AgentRegistryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RegistryId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;

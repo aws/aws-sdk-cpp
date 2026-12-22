@@ -217,10 +217,22 @@ CreateApplicationVersionOutcome ServerlessApplicationRepositoryClient::CreateApp
     return CreateApplicationVersionOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateApplicationVersion", "Required field: ApplicationId, must not be empty");
+    return CreateApplicationVersionOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.SemanticVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateApplicationVersion", "Required field: SemanticVersion, is not set");
     return CreateApplicationVersionOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SemanticVersion]", false));
+  }
+  if (request.GetSemanticVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateApplicationVersion", "Required field: SemanticVersion, must not be empty");
+    return CreateApplicationVersionOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [SemanticVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -243,6 +255,12 @@ CreateCloudFormationChangeSetOutcome ServerlessApplicationRepositoryClient::Crea
     return CreateCloudFormationChangeSetOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCloudFormationChangeSet", "Required field: ApplicationId, must not be empty");
+    return CreateCloudFormationChangeSetOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -263,6 +281,12 @@ CreateCloudFormationTemplateOutcome ServerlessApplicationRepositoryClient::Creat
     return CreateCloudFormationTemplateOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCloudFormationTemplate", "Required field: ApplicationId, must not be empty");
+    return CreateCloudFormationTemplateOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -282,6 +306,12 @@ DeleteApplicationOutcome ServerlessApplicationRepositoryClient::DeleteApplicatio
     return DeleteApplicationOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: ApplicationId, must not be empty");
+    return DeleteApplicationOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -300,6 +330,12 @@ GetApplicationOutcome ServerlessApplicationRepositoryClient::GetApplication(cons
     return GetApplicationOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplication", "Required field: ApplicationId, must not be empty");
+    return GetApplicationOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -316,6 +352,12 @@ GetApplicationPolicyOutcome ServerlessApplicationRepositoryClient::GetApplicatio
     AWS_LOGSTREAM_ERROR("GetApplicationPolicy", "Required field: ApplicationId, is not set");
     return GetApplicationPolicyOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplicationPolicy", "Required field: ApplicationId, must not be empty");
+    return GetApplicationPolicyOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -337,10 +379,22 @@ GetCloudFormationTemplateOutcome ServerlessApplicationRepositoryClient::GetCloud
     return GetCloudFormationTemplateOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCloudFormationTemplate", "Required field: ApplicationId, must not be empty");
+    return GetCloudFormationTemplateOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.TemplateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCloudFormationTemplate", "Required field: TemplateId, is not set");
     return GetCloudFormationTemplateOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TemplateId]", false));
+  }
+  if (request.GetTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCloudFormationTemplate", "Required field: TemplateId, must not be empty");
+    return GetCloudFormationTemplateOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [TemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -363,6 +417,12 @@ ListApplicationDependenciesOutcome ServerlessApplicationRepositoryClient::ListAp
     return ListApplicationDependenciesOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListApplicationDependencies", "Required field: ApplicationId, must not be empty");
+    return ListApplicationDependenciesOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -382,6 +442,12 @@ ListApplicationVersionsOutcome ServerlessApplicationRepositoryClient::ListApplic
     AWS_LOGSTREAM_ERROR("ListApplicationVersions", "Required field: ApplicationId, is not set");
     return ListApplicationVersionsOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListApplicationVersions", "Required field: ApplicationId, must not be empty");
+    return ListApplicationVersionsOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -413,6 +479,12 @@ PutApplicationPolicyOutcome ServerlessApplicationRepositoryClient::PutApplicatio
     return PutApplicationPolicyOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutApplicationPolicy", "Required field: ApplicationId, must not be empty");
+    return PutApplicationPolicyOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -432,6 +504,12 @@ UnshareApplicationOutcome ServerlessApplicationRepositoryClient::UnshareApplicat
     return UnshareApplicationOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UnshareApplication", "Required field: ApplicationId, must not be empty");
+    return UnshareApplicationOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -450,6 +528,12 @@ UpdateApplicationOutcome ServerlessApplicationRepositoryClient::UpdateApplicatio
     AWS_LOGSTREAM_ERROR("UpdateApplication", "Required field: ApplicationId, is not set");
     return UpdateApplicationOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
         ServerlessApplicationRepositoryErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApplication", "Required field: ApplicationId, must not be empty");
+    return UpdateApplicationOutcome(Aws::Client::AWSError<ServerlessApplicationRepositoryErrors>(
+        ServerlessApplicationRepositoryErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+        "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

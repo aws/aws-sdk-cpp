@@ -232,6 +232,11 @@ CancelPolicyGenerationOutcome AccessAnalyzerClient::CancelPolicyGeneration(const
     return CancelPolicyGenerationOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
         AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelPolicyGeneration", "Required field: JobId, must not be empty");
+    return CancelPolicyGenerationOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
+        AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -304,6 +309,12 @@ CreateArchiveRuleOutcome AccessAnalyzerClient::CreateArchiveRule(const CreateArc
     return CreateArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
         AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AnalyzerName]", false));
   }
+  if (request.GetAnalyzerName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateArchiveRule", "Required field: AnalyzerName, must not be empty");
+    return CreateArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [AnalyzerName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -335,6 +346,12 @@ DeleteAnalyzerOutcome AccessAnalyzerClient::DeleteAnalyzer(const DeleteAnalyzerR
     return DeleteAnalyzerOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AnalyzerName]", false));
   }
+  if (request.GetAnalyzerName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnalyzer", "Required field: AnalyzerName, must not be empty");
+    return DeleteAnalyzerOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [AnalyzerName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -352,10 +369,21 @@ DeleteArchiveRuleOutcome AccessAnalyzerClient::DeleteArchiveRule(const DeleteArc
     return DeleteArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
         AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AnalyzerName]", false));
   }
+  if (request.GetAnalyzerName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteArchiveRule", "Required field: AnalyzerName, must not be empty");
+    return DeleteArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [AnalyzerName] must not be empty", false));
+  }
   if (!request.RuleNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteArchiveRule", "Required field: RuleName, is not set");
     return DeleteArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
         AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleName]", false));
+  }
+  if (request.GetRuleName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteArchiveRule", "Required field: RuleName, must not be empty");
+    return DeleteArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
+        AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuleName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -377,6 +405,12 @@ DeleteServiceLinkedAnalyzerOutcome AccessAnalyzerClient::DeleteServiceLinkedAnal
     AWS_LOGSTREAM_ERROR("DeleteServiceLinkedAnalyzer", "Required field: AnalyzerName, is not set");
     return DeleteServiceLinkedAnalyzerOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
         AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AnalyzerName]", false));
+  }
+  if (request.GetAnalyzerName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteServiceLinkedAnalyzer", "Required field: AnalyzerName, must not be empty");
+    return DeleteServiceLinkedAnalyzerOutcome(
+        Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [AnalyzerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -402,6 +436,11 @@ GenerateFindingRecommendationOutcome AccessAnalyzerClient::GenerateFindingRecomm
     return GenerateFindingRecommendationOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
         AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GenerateFindingRecommendation", "Required field: Id, must not be empty");
+    return GenerateFindingRecommendationOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
+        AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -419,6 +458,12 @@ GetAccessPreviewOutcome AccessAnalyzerClient::GetAccessPreview(const GetAccessPr
     AWS_LOGSTREAM_ERROR("GetAccessPreview", "Required field: AccessPreviewId, is not set");
     return GetAccessPreviewOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AccessPreviewId]", false));
+  }
+  if (request.GetAccessPreviewId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAccessPreview", "Required field: AccessPreviewId, must not be empty");
+    return GetAccessPreviewOutcome(
+        Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [AccessPreviewId] must not be empty", false));
   }
   if (!request.AnalyzerArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAccessPreview", "Required field: AnalyzerArn, is not set");
@@ -465,6 +510,12 @@ GetAnalyzerOutcome AccessAnalyzerClient::GetAnalyzer(const GetAnalyzerRequest& r
     return GetAnalyzerOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AnalyzerName]", false));
   }
+  if (request.GetAnalyzerName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAnalyzer", "Required field: AnalyzerName, must not be empty");
+    return GetAnalyzerOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [AnalyzerName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -482,10 +533,21 @@ GetArchiveRuleOutcome AccessAnalyzerClient::GetArchiveRule(const GetArchiveRuleR
     return GetArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AnalyzerName]", false));
   }
+  if (request.GetAnalyzerName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetArchiveRule", "Required field: AnalyzerName, must not be empty");
+    return GetArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [AnalyzerName] must not be empty", false));
+  }
   if (!request.RuleNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetArchiveRule", "Required field: RuleName, is not set");
     return GetArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [RuleName]", false));
+  }
+  if (request.GetRuleName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetArchiveRule", "Required field: RuleName, must not be empty");
+    return GetArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
+        AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuleName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -511,6 +573,11 @@ GetFindingOutcome AccessAnalyzerClient::GetFinding(const GetFindingRequest& requ
     return GetFindingOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFinding", "Required field: Id, must not be empty");
+    return GetFindingOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
+        AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -532,6 +599,11 @@ GetFindingRecommendationOutcome AccessAnalyzerClient::GetFindingRecommendation(c
     AWS_LOGSTREAM_ERROR("GetFindingRecommendation", "Required field: Id, is not set");
     return GetFindingRecommendationOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
         AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFindingRecommendation", "Required field: Id, must not be empty");
+    return GetFindingRecommendationOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
+        AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -555,6 +627,11 @@ GetFindingV2Outcome AccessAnalyzerClient::GetFindingV2(const GetFindingV2Request
     AWS_LOGSTREAM_ERROR("GetFindingV2", "Required field: Id, is not set");
     return GetFindingV2Outcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFindingV2", "Required field: Id, must not be empty");
+    return GetFindingV2Outcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
+        AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -584,6 +661,11 @@ GetGeneratedPolicyOutcome AccessAnalyzerClient::GetGeneratedPolicy(const GetGene
     return GetGeneratedPolicyOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
         AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGeneratedPolicy", "Required field: JobId, must not be empty");
+    return GetGeneratedPolicyOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
+        AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -601,6 +683,12 @@ ListAccessPreviewFindingsOutcome AccessAnalyzerClient::ListAccessPreviewFindings
     AWS_LOGSTREAM_ERROR("ListAccessPreviewFindings", "Required field: AccessPreviewId, is not set");
     return ListAccessPreviewFindingsOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
         AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccessPreviewId]", false));
+  }
+  if (request.GetAccessPreviewId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAccessPreviewFindings", "Required field: AccessPreviewId, must not be empty");
+    return ListAccessPreviewFindingsOutcome(
+        Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [AccessPreviewId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -658,6 +746,12 @@ ListArchiveRulesOutcome AccessAnalyzerClient::ListArchiveRules(const ListArchive
     return ListArchiveRulesOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [AnalyzerName]", false));
   }
+  if (request.GetAnalyzerName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListArchiveRules", "Required field: AnalyzerName, must not be empty");
+    return ListArchiveRulesOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [AnalyzerName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -708,6 +802,11 @@ ListTagsForResourceOutcome AccessAnalyzerClient::ListTagsForResource(const ListT
     return ListTagsForResourceOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
         AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
+        AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -748,6 +847,11 @@ TagResourceOutcome AccessAnalyzerClient::TagResource(const TagResourceRequest& r
     return TagResourceOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
+        AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -764,6 +868,11 @@ UntagResourceOutcome AccessAnalyzerClient::UntagResource(const UntagResourceRequ
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
+        AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -787,6 +896,12 @@ UpdateAnalyzerOutcome AccessAnalyzerClient::UpdateAnalyzer(const UpdateAnalyzerR
     return UpdateAnalyzerOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AnalyzerName]", false));
   }
+  if (request.GetAnalyzerName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyzer", "Required field: AnalyzerName, must not be empty");
+    return UpdateAnalyzerOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [AnalyzerName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -804,10 +919,21 @@ UpdateArchiveRuleOutcome AccessAnalyzerClient::UpdateArchiveRule(const UpdateArc
     return UpdateArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
         AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AnalyzerName]", false));
   }
+  if (request.GetAnalyzerName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateArchiveRule", "Required field: AnalyzerName, must not be empty");
+    return UpdateArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(AccessAnalyzerErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [AnalyzerName] must not be empty", false));
+  }
   if (!request.RuleNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateArchiveRule", "Required field: RuleName, is not set");
     return UpdateArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
         AccessAnalyzerErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RuleName]", false));
+  }
+  if (request.GetRuleName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateArchiveRule", "Required field: RuleName, must not be empty");
+    return UpdateArchiveRuleOutcome(Aws::Client::AWSError<AccessAnalyzerErrors>(
+        AccessAnalyzerErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RuleName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -190,6 +190,12 @@ GetRawMessageContentOutcome WorkMailMessageFlowClient::GetRawMessageContent(cons
     return GetRawMessageContentOutcome(Aws::Client::AWSError<WorkMailMessageFlowErrors>(
         WorkMailMessageFlowErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MessageId]", false));
   }
+  if (request.GetMessageId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRawMessageContent", "Required field: MessageId, must not be empty");
+    return GetRawMessageContentOutcome(
+        Aws::Client::AWSError<WorkMailMessageFlowErrors>(WorkMailMessageFlowErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                         "Required field [MessageId] must not be empty", false));
+  }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetRawMessageContent, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
   auto meter = m_telemetryProvider->getMeter(this->GetServiceClientName(), {});
@@ -225,6 +231,12 @@ PutRawMessageContentOutcome WorkMailMessageFlowClient::PutRawMessageContent(cons
     AWS_LOGSTREAM_ERROR("PutRawMessageContent", "Required field: MessageId, is not set");
     return PutRawMessageContentOutcome(Aws::Client::AWSError<WorkMailMessageFlowErrors>(
         WorkMailMessageFlowErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MessageId]", false));
+  }
+  if (request.GetMessageId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutRawMessageContent", "Required field: MessageId, must not be empty");
+    return PutRawMessageContentOutcome(
+        Aws::Client::AWSError<WorkMailMessageFlowErrors>(WorkMailMessageFlowErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                         "Required field [MessageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

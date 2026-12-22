@@ -223,6 +223,11 @@ DeleteInsightOutcome DevOpsGuruClient::DeleteInsight(const DeleteInsightRequest&
     return DeleteInsightOutcome(Aws::Client::AWSError<DevOpsGuruErrors>(DevOpsGuruErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInsight", "Required field: Id, must not be empty");
+    return DeleteInsightOutcome(Aws::Client::AWSError<DevOpsGuruErrors>(
+        DevOpsGuruErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -261,6 +266,11 @@ DescribeAnomalyOutcome DevOpsGuruClient::DescribeAnomaly(const DescribeAnomalyRe
     AWS_LOGSTREAM_ERROR("DescribeAnomaly", "Required field: Id, is not set");
     return DescribeAnomalyOutcome(Aws::Client::AWSError<DevOpsGuruErrors>(DevOpsGuruErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAnomaly", "Required field: Id, must not be empty");
+    return DescribeAnomalyOutcome(Aws::Client::AWSError<DevOpsGuruErrors>(
+        DevOpsGuruErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -301,6 +311,11 @@ DescribeInsightOutcome DevOpsGuruClient::DescribeInsight(const DescribeInsightRe
     AWS_LOGSTREAM_ERROR("DescribeInsight", "Required field: Id, is not set");
     return DescribeInsightOutcome(Aws::Client::AWSError<DevOpsGuruErrors>(DevOpsGuruErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeInsight", "Required field: Id, must not be empty");
+    return DescribeInsightOutcome(Aws::Client::AWSError<DevOpsGuruErrors>(
+        DevOpsGuruErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -416,6 +431,11 @@ ListAnomaliesForInsightOutcome DevOpsGuruClient::ListAnomaliesForInsight(const L
     return ListAnomaliesForInsightOutcome(Aws::Client::AWSError<DevOpsGuruErrors>(DevOpsGuruErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [InsightId]", false));
   }
+  if (request.GetInsightId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAnomaliesForInsight", "Required field: InsightId, must not be empty");
+    return ListAnomaliesForInsightOutcome(Aws::Client::AWSError<DevOpsGuruErrors>(
+        DevOpsGuruErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InsightId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -518,6 +538,11 @@ RemoveNotificationChannelOutcome DevOpsGuruClient::RemoveNotificationChannel(con
     AWS_LOGSTREAM_ERROR("RemoveNotificationChannel", "Required field: Id, is not set");
     return RemoveNotificationChannelOutcome(Aws::Client::AWSError<DevOpsGuruErrors>(
         DevOpsGuruErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveNotificationChannel", "Required field: Id, must not be empty");
+    return RemoveNotificationChannelOutcome(Aws::Client::AWSError<DevOpsGuruErrors>(
+        DevOpsGuruErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

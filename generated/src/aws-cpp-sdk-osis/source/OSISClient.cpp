@@ -222,6 +222,11 @@ DeletePipelineOutcome OSISClient::DeletePipeline(const DeletePipelineRequest& re
     return DeletePipelineOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [PipelineName]", false));
   }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePipeline", "Required field: PipelineName, must not be empty");
+    return DeletePipelineOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [PipelineName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -238,6 +243,11 @@ DeletePipelineEndpointOutcome OSISClient::DeletePipelineEndpoint(const DeletePip
     AWS_LOGSTREAM_ERROR("DeletePipelineEndpoint", "Required field: EndpointId, is not set");
     return DeletePipelineEndpointOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [EndpointId]", false));
+  }
+  if (request.GetEndpointId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePipelineEndpoint", "Required field: EndpointId, must not be empty");
+    return DeletePipelineEndpointOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [EndpointId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -257,6 +267,11 @@ DeleteResourcePolicyOutcome OSISClient::DeleteResourcePolicy(const DeleteResourc
     return DeleteResourcePolicyOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return DeleteResourcePolicyOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -275,6 +290,11 @@ GetPipelineOutcome OSISClient::GetPipeline(const GetPipelineRequest& request) co
     return GetPipelineOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [PipelineName]", false));
   }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPipeline", "Required field: PipelineName, must not be empty");
+    return GetPipelineOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [PipelineName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -291,6 +311,11 @@ GetPipelineBlueprintOutcome OSISClient::GetPipelineBlueprint(const GetPipelineBl
     AWS_LOGSTREAM_ERROR("GetPipelineBlueprint", "Required field: BlueprintName, is not set");
     return GetPipelineBlueprintOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [BlueprintName]", false));
+  }
+  if (request.GetBlueprintName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPipelineBlueprint", "Required field: BlueprintName, must not be empty");
+    return GetPipelineBlueprintOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [BlueprintName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -310,6 +335,11 @@ GetPipelineChangeProgressOutcome OSISClient::GetPipelineChangeProgress(const Get
     return GetPipelineChangeProgressOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [PipelineName]", false));
   }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPipelineChangeProgress", "Required field: PipelineName, must not be empty");
+    return GetPipelineChangeProgressOutcome(Aws::Client::AWSError<OSISErrors>(
+        OSISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PipelineName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -327,6 +357,11 @@ GetResourcePolicyOutcome OSISClient::GetResourcePolicy(const GetResourcePolicyRe
     AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: ResourceArn, is not set");
     return GetResourcePolicyOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return GetResourcePolicyOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -407,6 +442,11 @@ PutResourcePolicyOutcome OSISClient::PutResourcePolicy(const PutResourcePolicyRe
     return PutResourcePolicyOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return PutResourcePolicyOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -437,6 +477,11 @@ StartPipelineOutcome OSISClient::StartPipeline(const StartPipelineRequest& reque
     return StartPipelineOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [PipelineName]", false));
   }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartPipeline", "Required field: PipelineName, must not be empty");
+    return StartPipelineOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [PipelineName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -453,6 +498,11 @@ StopPipelineOutcome OSISClient::StopPipeline(const StopPipelineRequest& request)
     AWS_LOGSTREAM_ERROR("StopPipeline", "Required field: PipelineName, is not set");
     return StopPipelineOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [PipelineName]", false));
+  }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopPipeline", "Required field: PipelineName, must not be empty");
+    return StopPipelineOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [PipelineName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -502,6 +552,11 @@ UpdatePipelineOutcome OSISClient::UpdatePipeline(const UpdatePipelineRequest& re
     AWS_LOGSTREAM_ERROR("UpdatePipeline", "Required field: PipelineName, is not set");
     return UpdatePipelineOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [PipelineName]", false));
+  }
+  if (request.GetPipelineName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePipeline", "Required field: PipelineName, must not be empty");
+    return UpdatePipelineOutcome(Aws::Client::AWSError<OSISErrors>(OSISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [PipelineName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

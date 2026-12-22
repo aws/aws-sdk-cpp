@@ -212,10 +212,21 @@ ActivateSubscriptionOutcome ConnectHealthClient::ActivateSubscription(const Acti
     return ActivateSubscriptionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("ActivateSubscription", "Required field: DomainId, must not be empty");
+    return ActivateSubscriptionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.SubscriptionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ActivateSubscription", "Required field: SubscriptionId, is not set");
     return ActivateSubscriptionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriptionId]", false));
+  }
+  if (request.GetSubscriptionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ActivateSubscription", "Required field: SubscriptionId, must not be empty");
+    return ActivateSubscriptionOutcome(
+        Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SubscriptionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -237,6 +248,11 @@ CreateDatasetOutcome ConnectHealthClient::CreateDataset(const CreateDatasetReque
     AWS_LOGSTREAM_ERROR("CreateDataset", "Required field: DomainId, is not set");
     return CreateDatasetOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainId]", false));
+  }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataset", "Required field: DomainId, must not be empty");
+    return CreateDatasetOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -266,6 +282,11 @@ CreateSubscriptionOutcome ConnectHealthClient::CreateSubscription(const CreateSu
     return CreateSubscriptionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSubscription", "Required field: DomainId, must not be empty");
+    return CreateSubscriptionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -285,10 +306,21 @@ DeactivateSubscriptionOutcome ConnectHealthClient::DeactivateSubscription(const 
     return DeactivateSubscriptionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeactivateSubscription", "Required field: DomainId, must not be empty");
+    return DeactivateSubscriptionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.SubscriptionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeactivateSubscription", "Required field: SubscriptionId, is not set");
     return DeactivateSubscriptionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriptionId]", false));
+  }
+  if (request.GetSubscriptionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeactivateSubscription", "Required field: SubscriptionId, must not be empty");
+    return DeactivateSubscriptionOutcome(
+        Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SubscriptionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -311,10 +343,20 @@ DeleteDatasetOutcome ConnectHealthClient::DeleteDataset(const DeleteDatasetReque
     return DeleteDatasetOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataset", "Required field: DomainId, must not be empty");
+    return DeleteDatasetOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.DatasetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataset", "Required field: DatasetId, is not set");
     return DeleteDatasetOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DatasetId]", false));
+  }
+  if (request.GetDatasetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataset", "Required field: DatasetId, must not be empty");
+    return DeleteDatasetOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -335,6 +377,11 @@ DeleteDomainOutcome ConnectHealthClient::DeleteDomain(const DeleteDomainRequest&
     return DeleteDomainOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDomain", "Required field: DomainId, must not be empty");
+    return DeleteDomainOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -352,10 +399,20 @@ GetDatasetOutcome ConnectHealthClient::GetDataset(const GetDatasetRequest& reque
     return GetDatasetOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataset", "Required field: DomainId, must not be empty");
+    return GetDatasetOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.DatasetIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataset", "Required field: DatasetId, is not set");
     return GetDatasetOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DatasetId]", false));
+  }
+  if (request.GetDatasetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataset", "Required field: DatasetId, must not be empty");
+    return GetDatasetOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DatasetId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -376,6 +433,11 @@ GetDomainOutcome ConnectHealthClient::GetDomain(const GetDomainRequest& request)
     return GetDomainOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDomain", "Required field: DomainId, must not be empty");
+    return GetDomainOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -393,10 +455,20 @@ GetMedicalCodingJobOutcome ConnectHealthClient::GetMedicalCodingJob(const GetMed
     return GetMedicalCodingJobOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMedicalCodingJob", "Required field: DomainId, must not be empty");
+    return GetMedicalCodingJobOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMedicalCodingJob", "Required field: JobId, is not set");
     return GetMedicalCodingJobOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMedicalCodingJob", "Required field: JobId, must not be empty");
+    return GetMedicalCodingJobOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -419,15 +491,31 @@ GetMedicalScribeListeningSessionOutcome ConnectHealthClient::GetMedicalScribeLis
     return GetMedicalScribeListeningSessionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SessionId]", false));
   }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMedicalScribeListeningSession", "Required field: SessionId, must not be empty");
+    return GetMedicalScribeListeningSessionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SessionId] must not be empty", false));
+  }
   if (!request.DomainIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMedicalScribeListeningSession", "Required field: DomainId, is not set");
     return GetMedicalScribeListeningSessionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMedicalScribeListeningSession", "Required field: DomainId, must not be empty");
+    return GetMedicalScribeListeningSessionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.SubscriptionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMedicalScribeListeningSession", "Required field: SubscriptionId, is not set");
     return GetMedicalScribeListeningSessionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SubscriptionId]", false));
+  }
+  if (request.GetSubscriptionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMedicalScribeListeningSession", "Required field: SubscriptionId, must not be empty");
+    return GetMedicalScribeListeningSessionOutcome(
+        Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SubscriptionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -451,10 +539,20 @@ GetPatientInsightsJobOutcome ConnectHealthClient::GetPatientInsightsJob(const Ge
     return GetPatientInsightsJobOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPatientInsightsJob", "Required field: DomainId, must not be empty");
+    return GetPatientInsightsJobOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPatientInsightsJob", "Required field: JobId, is not set");
     return GetPatientInsightsJobOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPatientInsightsJob", "Required field: JobId, must not be empty");
+    return GetPatientInsightsJobOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -476,10 +574,21 @@ GetSubscriptionOutcome ConnectHealthClient::GetSubscription(const GetSubscriptio
     return GetSubscriptionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscription", "Required field: DomainId, must not be empty");
+    return GetSubscriptionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
   if (!request.SubscriptionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSubscription", "Required field: SubscriptionId, is not set");
     return GetSubscriptionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [SubscriptionId]", false));
+  }
+  if (request.GetSubscriptionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSubscription", "Required field: SubscriptionId, must not be empty");
+    return GetSubscriptionOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [SubscriptionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -500,6 +609,11 @@ ListDatasetsOutcome ConnectHealthClient::ListDatasets(const ListDatasetsRequest&
     AWS_LOGSTREAM_ERROR("ListDatasets", "Required field: DomainId, is not set");
     return ListDatasetsOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DomainId]", false));
+  }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDatasets", "Required field: DomainId, must not be empty");
+    return ListDatasetsOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -529,6 +643,11 @@ ListSubscriptionsOutcome ConnectHealthClient::ListSubscriptions(const ListSubscr
     return ListSubscriptionsOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSubscriptions", "Required field: DomainId, must not be empty");
+    return ListSubscriptionsOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -548,6 +667,11 @@ ListTagsForResourceOutcome ConnectHealthClient::ListTagsForResource(const ListTa
     return ListTagsForResourceOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -565,6 +689,11 @@ StartMedicalCodingJobOutcome ConnectHealthClient::StartMedicalCodingJob(const St
     AWS_LOGSTREAM_ERROR("StartMedicalCodingJob", "Required field: DomainId, is not set");
     return StartMedicalCodingJobOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainId]", false));
+  }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartMedicalCodingJob", "Required field: DomainId, must not be empty");
+    return StartMedicalCodingJobOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -710,6 +839,11 @@ StartPatientInsightsJobOutcome ConnectHealthClient::StartPatientInsightsJob(cons
     return StartPatientInsightsJobOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
         ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartPatientInsightsJob", "Required field: DomainId, must not be empty");
+    return StartPatientInsightsJobOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -729,6 +863,11 @@ SubmitFeedbackOutcome ConnectHealthClient::SubmitFeedback(const SubmitFeedbackRe
     return SubmitFeedbackOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DomainId]", false));
   }
+  if (request.GetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("SubmitFeedback", "Required field: DomainId, must not be empty");
+    return SubmitFeedbackOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -747,6 +886,11 @@ TagResourceOutcome ConnectHealthClient::TagResource(const TagResourceRequest& re
     return TagResourceOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -763,6 +907,11 @@ UntagResourceOutcome ConnectHealthClient::UntagResource(const UntagResourceReque
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<ConnectHealthErrors>(ConnectHealthErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<ConnectHealthErrors>(
+        ConnectHealthErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");

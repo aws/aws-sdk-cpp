@@ -199,10 +199,22 @@ GetDeploymentConfigurationOutcome MarketplaceDeploymentClient::GetDeploymentConf
     return GetDeploymentConfigurationOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Catalog]", false));
   }
+  if (request.GetCatalog().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeploymentConfiguration", "Required field: Catalog, must not be empty");
+    return GetDeploymentConfigurationOutcome(
+        Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [Catalog] must not be empty", false));
+  }
   if (!request.ProductIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDeploymentConfiguration", "Required field: ProductId, is not set");
     return GetDeploymentConfigurationOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeploymentConfiguration", "Required field: ProductId, must not be empty");
+    return GetDeploymentConfigurationOutcome(
+        Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ProductId] must not be empty", false));
   }
   if (!request.DeliveryOptionTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDeploymentConfiguration", "Required field: DeliveryOptionType, is not set");
@@ -234,10 +246,22 @@ GetDeploymentConfigurationJobOutcome MarketplaceDeploymentClient::GetDeploymentC
     return GetDeploymentConfigurationJobOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Catalog]", false));
   }
+  if (request.GetCatalog().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeploymentConfigurationJob", "Required field: Catalog, must not be empty");
+    return GetDeploymentConfigurationJobOutcome(
+        Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [Catalog] must not be empty", false));
+  }
   if (!request.ProductIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDeploymentConfigurationJob", "Required field: ProductId, is not set");
     return GetDeploymentConfigurationJobOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeploymentConfigurationJob", "Required field: ProductId, must not be empty");
+    return GetDeploymentConfigurationJobOutcome(
+        Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ProductId] must not be empty", false));
   }
   if (!request.DeliveryOptionTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDeploymentConfigurationJob", "Required field: DeliveryOptionType, is not set");
@@ -248,6 +272,12 @@ GetDeploymentConfigurationJobOutcome MarketplaceDeploymentClient::GetDeploymentC
     AWS_LOGSTREAM_ERROR("GetDeploymentConfigurationJob", "Required field: JobId, is not set");
     return GetDeploymentConfigurationJobOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDeploymentConfigurationJob", "Required field: JobId, must not be empty");
+    return GetDeploymentConfigurationJobOutcome(
+        Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -275,10 +305,22 @@ ListDeploymentConfigurationJobsOutcome MarketplaceDeploymentClient::ListDeployme
     return ListDeploymentConfigurationJobsOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Catalog]", false));
   }
+  if (request.GetCatalog().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDeploymentConfigurationJobs", "Required field: Catalog, must not be empty");
+    return ListDeploymentConfigurationJobsOutcome(
+        Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [Catalog] must not be empty", false));
+  }
   if (!request.ProductIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDeploymentConfigurationJobs", "Required field: ProductId, is not set");
     return ListDeploymentConfigurationJobsOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDeploymentConfigurationJobs", "Required field: ProductId, must not be empty");
+    return ListDeploymentConfigurationJobsOutcome(
+        Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ProductId] must not be empty", false));
   }
   if (!request.DeliveryOptionTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDeploymentConfigurationJobs", "Required field: DeliveryOptionType, is not set");
@@ -309,6 +351,12 @@ ListTagsForResourceOutcome MarketplaceDeploymentClient::ListTagsForResource(cons
     return ListTagsForResourceOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -327,10 +375,22 @@ PutDeploymentParameterOutcome MarketplaceDeploymentClient::PutDeploymentParamete
     return PutDeploymentParameterOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Catalog]", false));
   }
+  if (request.GetCatalog().empty()) {
+    AWS_LOGSTREAM_ERROR("PutDeploymentParameter", "Required field: Catalog, must not be empty");
+    return PutDeploymentParameterOutcome(
+        Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [Catalog] must not be empty", false));
+  }
   if (!request.ProductIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutDeploymentParameter", "Required field: ProductId, is not set");
     return PutDeploymentParameterOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutDeploymentParameter", "Required field: ProductId, must not be empty");
+    return PutDeploymentParameterOutcome(
+        Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ProductId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -354,10 +414,22 @@ StartDeploymentConfigurationJobOutcome MarketplaceDeploymentClient::StartDeploym
     return StartDeploymentConfigurationJobOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Catalog]", false));
   }
+  if (request.GetCatalog().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDeploymentConfigurationJob", "Required field: Catalog, must not be empty");
+    return StartDeploymentConfigurationJobOutcome(
+        Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [Catalog] must not be empty", false));
+  }
   if (!request.ProductIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartDeploymentConfigurationJob", "Required field: ProductId, is not set");
     return StartDeploymentConfigurationJobOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ProductId]", false));
+  }
+  if (request.GetProductId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDeploymentConfigurationJob", "Required field: ProductId, must not be empty");
+    return StartDeploymentConfigurationJobOutcome(
+        Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ProductId] must not be empty", false));
   }
   if (!request.DeliveryOptionTypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartDeploymentConfigurationJob", "Required field: DeliveryOptionType, is not set");
@@ -388,6 +460,12 @@ TagResourceOutcome MarketplaceDeploymentClient::TagResource(const TagResourceReq
     return TagResourceOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -404,6 +482,12 @@ UntagResourceOutcome MarketplaceDeploymentClient::UntagResource(const UntagResou
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<MarketplaceDeploymentErrors>(
         MarketplaceDeploymentErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(
+        Aws::Client::AWSError<MarketplaceDeploymentErrors>(MarketplaceDeploymentErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");

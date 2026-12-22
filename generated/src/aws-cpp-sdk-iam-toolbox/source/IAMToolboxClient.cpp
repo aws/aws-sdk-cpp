@@ -185,6 +185,11 @@ GetRequestAuthorizationDetailsOutcome IAMToolboxClient::GetRequestAuthorizationD
     return GetRequestAuthorizationDetailsOutcome(Aws::Client::AWSError<IAMToolboxErrors>(
         IAMToolboxErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AuthorizationId]", false));
   }
+  if (request.GetAuthorizationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRequestAuthorizationDetails", "Required field: AuthorizationId, must not be empty");
+    return GetRequestAuthorizationDetailsOutcome(Aws::Client::AWSError<IAMToolboxErrors>(
+        IAMToolboxErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AuthorizationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -203,6 +208,11 @@ GetRequestAuthorizationPolicyOutcome IAMToolboxClient::GetRequestAuthorizationPo
     AWS_LOGSTREAM_ERROR("GetRequestAuthorizationPolicy", "Required field: AuthorizationId, is not set");
     return GetRequestAuthorizationPolicyOutcome(Aws::Client::AWSError<IAMToolboxErrors>(
         IAMToolboxErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AuthorizationId]", false));
+  }
+  if (request.GetAuthorizationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRequestAuthorizationPolicy", "Required field: AuthorizationId, must not be empty");
+    return GetRequestAuthorizationPolicyOutcome(Aws::Client::AWSError<IAMToolboxErrors>(
+        IAMToolboxErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AuthorizationId] must not be empty", false));
   }
   if (!request.PolicyUriHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRequestAuthorizationPolicy", "Required field: PolicyUri, is not set");
@@ -228,6 +238,11 @@ TestRequestAuthorizationPoliciesOutcome IAMToolboxClient::TestRequestAuthorizati
     AWS_LOGSTREAM_ERROR("TestRequestAuthorizationPolicies", "Required field: AuthorizationId, is not set");
     return TestRequestAuthorizationPoliciesOutcome(Aws::Client::AWSError<IAMToolboxErrors>(
         IAMToolboxErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AuthorizationId]", false));
+  }
+  if (request.GetAuthorizationId().empty()) {
+    AWS_LOGSTREAM_ERROR("TestRequestAuthorizationPolicies", "Required field: AuthorizationId, must not be empty");
+    return TestRequestAuthorizationPoliciesOutcome(Aws::Client::AWSError<IAMToolboxErrors>(
+        IAMToolboxErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AuthorizationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -204,6 +204,11 @@ CreateProbeOutcome NetworkMonitorClient::CreateProbe(const CreateProbeRequest& r
     return CreateProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(NetworkMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateProbe", "Required field: MonitorName, must not be empty");
+    return CreateProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
+        NetworkMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MonitorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -222,6 +227,11 @@ DeleteMonitorOutcome NetworkMonitorClient::DeleteMonitor(const DeleteMonitorRequ
     return DeleteMonitorOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(NetworkMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMonitor", "Required field: MonitorName, must not be empty");
+    return DeleteMonitorOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
+        NetworkMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MonitorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -239,10 +249,20 @@ DeleteProbeOutcome NetworkMonitorClient::DeleteProbe(const DeleteProbeRequest& r
     return DeleteProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(NetworkMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProbe", "Required field: MonitorName, must not be empty");
+    return DeleteProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
+        NetworkMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MonitorName] must not be empty", false));
+  }
   if (!request.ProbeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProbe", "Required field: ProbeId, is not set");
     return DeleteProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(NetworkMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ProbeId]", false));
+  }
+  if (request.GetProbeId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProbe", "Required field: ProbeId, must not be empty");
+    return DeleteProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
+        NetworkMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProbeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -263,6 +283,11 @@ GetMonitorOutcome NetworkMonitorClient::GetMonitor(const GetMonitorRequest& requ
     return GetMonitorOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(NetworkMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMonitor", "Required field: MonitorName, must not be empty");
+    return GetMonitorOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
+        NetworkMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MonitorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -280,10 +305,20 @@ GetProbeOutcome NetworkMonitorClient::GetProbe(const GetProbeRequest& request) c
     return GetProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(NetworkMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProbe", "Required field: MonitorName, must not be empty");
+    return GetProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
+        NetworkMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MonitorName] must not be empty", false));
+  }
   if (!request.ProbeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProbe", "Required field: ProbeId, is not set");
     return GetProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(NetworkMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ProbeId]", false));
+  }
+  if (request.GetProbeId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProbe", "Required field: ProbeId, must not be empty");
+    return GetProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
+        NetworkMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProbeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -314,6 +349,11 @@ ListTagsForResourceOutcome NetworkMonitorClient::ListTagsForResource(const ListT
     return ListTagsForResourceOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
         NetworkMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
+        NetworkMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -332,6 +372,11 @@ TagResourceOutcome NetworkMonitorClient::TagResource(const TagResourceRequest& r
     return TagResourceOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(NetworkMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
+        NetworkMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -348,6 +393,11 @@ UntagResourceOutcome NetworkMonitorClient::UntagResource(const UntagResourceRequ
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(NetworkMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
+        NetworkMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -371,6 +421,11 @@ UpdateMonitorOutcome NetworkMonitorClient::UpdateMonitor(const UpdateMonitorRequ
     return UpdateMonitorOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(NetworkMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMonitor", "Required field: MonitorName, must not be empty");
+    return UpdateMonitorOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
+        NetworkMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MonitorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -388,10 +443,20 @@ UpdateProbeOutcome NetworkMonitorClient::UpdateProbe(const UpdateProbeRequest& r
     return UpdateProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(NetworkMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProbe", "Required field: MonitorName, must not be empty");
+    return UpdateProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
+        NetworkMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MonitorName] must not be empty", false));
+  }
   if (!request.ProbeIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateProbe", "Required field: ProbeId, is not set");
     return UpdateProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(NetworkMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ProbeId]", false));
+  }
+  if (request.GetProbeId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateProbe", "Required field: ProbeId, must not be empty");
+    return UpdateProbeOutcome(Aws::Client::AWSError<NetworkMonitorErrors>(
+        NetworkMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ProbeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

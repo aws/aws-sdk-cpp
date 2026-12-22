@@ -223,6 +223,11 @@ CreateRegistryOutcome SchemasClient::CreateRegistry(const CreateRegistryRequest&
     return CreateRegistryOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRegistry", "Required field: RegistryName, must not be empty");
+    return CreateRegistryOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [RegistryName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -240,10 +245,20 @@ CreateSchemaOutcome SchemasClient::CreateSchema(const CreateSchemaRequest& reque
     return CreateSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSchema", "Required field: RegistryName, must not be empty");
+    return CreateSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [RegistryName] must not be empty", false));
+  }
   if (!request.SchemaNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateSchema", "Required field: SchemaName, is not set");
     return CreateSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [SchemaName]", false));
+  }
+  if (request.GetSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSchema", "Required field: SchemaName, must not be empty");
+    return CreateSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [SchemaName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -264,6 +279,11 @@ DeleteDiscovererOutcome SchemasClient::DeleteDiscoverer(const DeleteDiscovererRe
     return DeleteDiscovererOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DiscovererId]", false));
   }
+  if (request.GetDiscovererId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDiscoverer", "Required field: DiscovererId, must not be empty");
+    return DeleteDiscovererOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DiscovererId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -281,6 +301,11 @@ DeleteRegistryOutcome SchemasClient::DeleteRegistry(const DeleteRegistryRequest&
     AWS_LOGSTREAM_ERROR("DeleteRegistry", "Required field: RegistryName, is not set");
     return DeleteRegistryOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [RegistryName]", false));
+  }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRegistry", "Required field: RegistryName, must not be empty");
+    return DeleteRegistryOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [RegistryName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -310,10 +335,20 @@ DeleteSchemaOutcome SchemasClient::DeleteSchema(const DeleteSchemaRequest& reque
     return DeleteSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSchema", "Required field: RegistryName, must not be empty");
+    return DeleteSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [RegistryName] must not be empty", false));
+  }
   if (!request.SchemaNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSchema", "Required field: SchemaName, is not set");
     return DeleteSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [SchemaName]", false));
+  }
+  if (request.GetSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSchema", "Required field: SchemaName, must not be empty");
+    return DeleteSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [SchemaName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -334,15 +369,30 @@ DeleteSchemaVersionOutcome SchemasClient::DeleteSchemaVersion(const DeleteSchema
     return DeleteSchemaVersionOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSchemaVersion", "Required field: RegistryName, must not be empty");
+    return DeleteSchemaVersionOutcome(Aws::Client::AWSError<SchemasErrors>(
+        SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RegistryName] must not be empty", false));
+  }
   if (!request.SchemaNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSchemaVersion", "Required field: SchemaName, is not set");
     return DeleteSchemaVersionOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SchemaName]", false));
   }
+  if (request.GetSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSchemaVersion", "Required field: SchemaName, must not be empty");
+    return DeleteSchemaVersionOutcome(Aws::Client::AWSError<SchemasErrors>(
+        SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SchemaName] must not be empty", false));
+  }
   if (!request.SchemaVersionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteSchemaVersion", "Required field: SchemaVersion, is not set");
     return DeleteSchemaVersionOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SchemaVersion]", false));
+  }
+  if (request.GetSchemaVersion().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSchemaVersion", "Required field: SchemaVersion, must not be empty");
+    return DeleteSchemaVersionOutcome(Aws::Client::AWSError<SchemasErrors>(
+        SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SchemaVersion] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -366,15 +416,30 @@ DescribeCodeBindingOutcome SchemasClient::DescribeCodeBinding(const DescribeCode
     return DescribeCodeBindingOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Language]", false));
   }
+  if (request.GetLanguage().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCodeBinding", "Required field: Language, must not be empty");
+    return DescribeCodeBindingOutcome(Aws::Client::AWSError<SchemasErrors>(
+        SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Language] must not be empty", false));
+  }
   if (!request.RegistryNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeCodeBinding", "Required field: RegistryName, is not set");
     return DescribeCodeBindingOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCodeBinding", "Required field: RegistryName, must not be empty");
+    return DescribeCodeBindingOutcome(Aws::Client::AWSError<SchemasErrors>(
+        SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RegistryName] must not be empty", false));
+  }
   if (!request.SchemaNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeCodeBinding", "Required field: SchemaName, is not set");
     return DescribeCodeBindingOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SchemaName]", false));
+  }
+  if (request.GetSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCodeBinding", "Required field: SchemaName, must not be empty");
+    return DescribeCodeBindingOutcome(Aws::Client::AWSError<SchemasErrors>(
+        SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SchemaName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -398,6 +463,11 @@ DescribeDiscovererOutcome SchemasClient::DescribeDiscoverer(const DescribeDiscov
     return DescribeDiscovererOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DiscovererId]", false));
   }
+  if (request.GetDiscovererId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeDiscoverer", "Required field: DiscovererId, must not be empty");
+    return DescribeDiscovererOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [DiscovererId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -415,6 +485,11 @@ DescribeRegistryOutcome SchemasClient::DescribeRegistry(const DescribeRegistryRe
     AWS_LOGSTREAM_ERROR("DescribeRegistry", "Required field: RegistryName, is not set");
     return DescribeRegistryOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [RegistryName]", false));
+  }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeRegistry", "Required field: RegistryName, must not be empty");
+    return DescribeRegistryOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [RegistryName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -434,10 +509,20 @@ DescribeSchemaOutcome SchemasClient::DescribeSchema(const DescribeSchemaRequest&
     return DescribeSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSchema", "Required field: RegistryName, must not be empty");
+    return DescribeSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [RegistryName] must not be empty", false));
+  }
   if (!request.SchemaNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeSchema", "Required field: SchemaName, is not set");
     return DescribeSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [SchemaName]", false));
+  }
+  if (request.GetSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSchema", "Required field: SchemaName, must not be empty");
+    return DescribeSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [SchemaName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -458,10 +543,20 @@ ExportSchemaOutcome SchemasClient::ExportSchema(const ExportSchemaRequest& reque
     return ExportSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportSchema", "Required field: RegistryName, must not be empty");
+    return ExportSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [RegistryName] must not be empty", false));
+  }
   if (!request.SchemaNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ExportSchema", "Required field: SchemaName, is not set");
     return ExportSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [SchemaName]", false));
+  }
+  if (request.GetSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportSchema", "Required field: SchemaName, must not be empty");
+    return ExportSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [SchemaName] must not be empty", false));
   }
   if (!request.TypeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ExportSchema", "Required field: Type, is not set");
@@ -490,15 +585,30 @@ GetCodeBindingSourceOutcome SchemasClient::GetCodeBindingSource(const GetCodeBin
     return GetCodeBindingSourceOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Language]", false));
   }
+  if (request.GetLanguage().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodeBindingSource", "Required field: Language, must not be empty");
+    return GetCodeBindingSourceOutcome(Aws::Client::AWSError<SchemasErrors>(
+        SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Language] must not be empty", false));
+  }
   if (!request.RegistryNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCodeBindingSource", "Required field: RegistryName, is not set");
     return GetCodeBindingSourceOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodeBindingSource", "Required field: RegistryName, must not be empty");
+    return GetCodeBindingSourceOutcome(Aws::Client::AWSError<SchemasErrors>(
+        SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RegistryName] must not be empty", false));
+  }
   if (!request.SchemaNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCodeBindingSource", "Required field: SchemaName, is not set");
     return GetCodeBindingSourceOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [SchemaName]", false));
+  }
+  if (request.GetSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodeBindingSource", "Required field: SchemaName, must not be empty");
+    return GetCodeBindingSourceOutcome(Aws::Client::AWSError<SchemasErrors>(
+        SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SchemaName] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetCodeBindingSource, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -584,10 +694,20 @@ ListSchemaVersionsOutcome SchemasClient::ListSchemaVersions(const ListSchemaVers
     return ListSchemaVersionsOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSchemaVersions", "Required field: RegistryName, must not be empty");
+    return ListSchemaVersionsOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [RegistryName] must not be empty", false));
+  }
   if (!request.SchemaNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListSchemaVersions", "Required field: SchemaName, is not set");
     return ListSchemaVersionsOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [SchemaName]", false));
+  }
+  if (request.GetSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSchemaVersions", "Required field: SchemaName, must not be empty");
+    return ListSchemaVersionsOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [SchemaName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -610,6 +730,11 @@ ListSchemasOutcome SchemasClient::ListSchemas(const ListSchemasRequest& request)
     return ListSchemasOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSchemas", "Required field: RegistryName, must not be empty");
+    return ListSchemasOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [RegistryName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -627,6 +752,11 @@ ListTagsForResourceOutcome SchemasClient::ListTagsForResource(const ListTagsForR
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<SchemasErrors>(
+        SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -646,15 +776,30 @@ PutCodeBindingOutcome SchemasClient::PutCodeBinding(const PutCodeBindingRequest&
     return PutCodeBindingOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [Language]", false));
   }
+  if (request.GetLanguage().empty()) {
+    AWS_LOGSTREAM_ERROR("PutCodeBinding", "Required field: Language, must not be empty");
+    return PutCodeBindingOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Language] must not be empty", false));
+  }
   if (!request.RegistryNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutCodeBinding", "Required field: RegistryName, is not set");
     return PutCodeBindingOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutCodeBinding", "Required field: RegistryName, must not be empty");
+    return PutCodeBindingOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [RegistryName] must not be empty", false));
+  }
   if (!request.SchemaNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutCodeBinding", "Required field: SchemaName, is not set");
     return PutCodeBindingOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [SchemaName]", false));
+  }
+  if (request.GetSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutCodeBinding", "Required field: SchemaName, must not be empty");
+    return PutCodeBindingOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [SchemaName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -693,6 +838,11 @@ SearchSchemasOutcome SchemasClient::SearchSchemas(const SearchSchemasRequest& re
     return SearchSchemasOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchSchemas", "Required field: RegistryName, must not be empty");
+    return SearchSchemasOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [RegistryName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -710,6 +860,11 @@ StartDiscovererOutcome SchemasClient::StartDiscoverer(const StartDiscovererReque
     AWS_LOGSTREAM_ERROR("StartDiscoverer", "Required field: DiscovererId, is not set");
     return StartDiscovererOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DiscovererId]", false));
+  }
+  if (request.GetDiscovererId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDiscoverer", "Required field: DiscovererId, must not be empty");
+    return StartDiscovererOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DiscovererId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -730,6 +885,11 @@ StopDiscovererOutcome SchemasClient::StopDiscoverer(const StopDiscovererRequest&
     return StopDiscovererOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [DiscovererId]", false));
   }
+  if (request.GetDiscovererId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDiscoverer", "Required field: DiscovererId, must not be empty");
+    return StopDiscovererOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [DiscovererId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -748,6 +908,11 @@ TagResourceOutcome SchemasClient::TagResource(const TagResourceRequest& request)
     return TagResourceOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -764,6 +929,11 @@ UntagResourceOutcome SchemasClient::UntagResource(const UntagResourceRequest& re
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -787,6 +957,11 @@ UpdateDiscovererOutcome SchemasClient::UpdateDiscoverer(const UpdateDiscovererRe
     return UpdateDiscovererOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [DiscovererId]", false));
   }
+  if (request.GetDiscovererId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDiscoverer", "Required field: DiscovererId, must not be empty");
+    return UpdateDiscovererOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [DiscovererId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -805,6 +980,11 @@ UpdateRegistryOutcome SchemasClient::UpdateRegistry(const UpdateRegistryRequest&
     return UpdateRegistryOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRegistry", "Required field: RegistryName, must not be empty");
+    return UpdateRegistryOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [RegistryName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -822,10 +1002,20 @@ UpdateSchemaOutcome SchemasClient::UpdateSchema(const UpdateSchemaRequest& reque
     return UpdateSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [RegistryName]", false));
   }
+  if (request.GetRegistryName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSchema", "Required field: RegistryName, must not be empty");
+    return UpdateSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [RegistryName] must not be empty", false));
+  }
   if (!request.SchemaNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSchema", "Required field: SchemaName, is not set");
     return UpdateSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [SchemaName]", false));
+  }
+  if (request.GetSchemaName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSchema", "Required field: SchemaName, must not be empty");
+    return UpdateSchemaOutcome(Aws::Client::AWSError<SchemasErrors>(SchemasErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [SchemaName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

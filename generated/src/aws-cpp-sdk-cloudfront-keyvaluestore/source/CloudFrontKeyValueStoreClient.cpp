@@ -200,10 +200,22 @@ DeleteKeyOutcome CloudFrontKeyValueStoreClient::DeleteKey(const DeleteKeyRequest
     return DeleteKeyOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(
         CloudFrontKeyValueStoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KvsARN]", false));
   }
+  if (request.GetKvsARN().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKey", "Required field: KvsARN, must not be empty");
+    return DeleteKeyOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(CloudFrontKeyValueStoreErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [KvsARN] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteKey", "Required field: Key, is not set");
     return DeleteKeyOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(
         CloudFrontKeyValueStoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKey", "Required field: Key, must not be empty");
+    return DeleteKeyOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(CloudFrontKeyValueStoreErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [Key] must not be empty", false));
   }
   if (!request.IfMatchHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteKey", "Required field: IfMatch, is not set");
@@ -229,6 +241,12 @@ DescribeKeyValueStoreOutcome CloudFrontKeyValueStoreClient::DescribeKeyValueStor
     return DescribeKeyValueStoreOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(
         CloudFrontKeyValueStoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KvsARN]", false));
   }
+  if (request.GetKvsARN().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeKeyValueStore", "Required field: KvsARN, must not be empty");
+    return DescribeKeyValueStoreOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(
+        CloudFrontKeyValueStoreErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KvsARN] must not be empty",
+        false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -247,10 +265,22 @@ GetKeyOutcome CloudFrontKeyValueStoreClient::GetKey(const GetKeyRequest& request
     return GetKeyOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(
         CloudFrontKeyValueStoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KvsARN]", false));
   }
+  if (request.GetKvsARN().empty()) {
+    AWS_LOGSTREAM_ERROR("GetKey", "Required field: KvsARN, must not be empty");
+    return GetKeyOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(CloudFrontKeyValueStoreErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [KvsARN] must not be empty", false));
+  }
   if (!request.KeyHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetKey", "Required field: Key, is not set");
     return GetKeyOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(CloudFrontKeyValueStoreErrors::MISSING_PARAMETER,
                                                                               "MISSING_PARAMETER", "Missing required field [Key]", false));
+  }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("GetKey", "Required field: Key, must not be empty");
+    return GetKeyOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(CloudFrontKeyValueStoreErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [Key] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -271,6 +301,12 @@ ListKeysOutcome CloudFrontKeyValueStoreClient::ListKeys(const ListKeysRequest& r
     return ListKeysOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(
         CloudFrontKeyValueStoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KvsARN]", false));
   }
+  if (request.GetKvsARN().empty()) {
+    AWS_LOGSTREAM_ERROR("ListKeys", "Required field: KvsARN, must not be empty");
+    return ListKeysOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(CloudFrontKeyValueStoreErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [KvsARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -289,10 +325,22 @@ PutKeyOutcome CloudFrontKeyValueStoreClient::PutKey(const PutKeyRequest& request
     return PutKeyOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(CloudFrontKeyValueStoreErrors::MISSING_PARAMETER,
                                                                               "MISSING_PARAMETER", "Missing required field [Key]", false));
   }
+  if (request.GetKey().empty()) {
+    AWS_LOGSTREAM_ERROR("PutKey", "Required field: Key, must not be empty");
+    return PutKeyOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(CloudFrontKeyValueStoreErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [Key] must not be empty", false));
+  }
   if (!request.KvsARNHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutKey", "Required field: KvsARN, is not set");
     return PutKeyOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(
         CloudFrontKeyValueStoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KvsARN]", false));
+  }
+  if (request.GetKvsARN().empty()) {
+    AWS_LOGSTREAM_ERROR("PutKey", "Required field: KvsARN, must not be empty");
+    return PutKeyOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(CloudFrontKeyValueStoreErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [KvsARN] must not be empty", false));
   }
   if (!request.IfMatchHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutKey", "Required field: IfMatch, is not set");
@@ -317,6 +365,12 @@ UpdateKeysOutcome CloudFrontKeyValueStoreClient::UpdateKeys(const UpdateKeysRequ
     AWS_LOGSTREAM_ERROR("UpdateKeys", "Required field: KvsARN, is not set");
     return UpdateKeysOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(
         CloudFrontKeyValueStoreErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [KvsARN]", false));
+  }
+  if (request.GetKvsARN().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateKeys", "Required field: KvsARN, must not be empty");
+    return UpdateKeysOutcome(Aws::Client::AWSError<CloudFrontKeyValueStoreErrors>(CloudFrontKeyValueStoreErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [KvsARN] must not be empty", false));
   }
   if (!request.IfMatchHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateKeys", "Required field: IfMatch, is not set");

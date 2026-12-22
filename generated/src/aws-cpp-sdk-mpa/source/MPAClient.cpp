@@ -201,6 +201,11 @@ CancelSessionOutcome MPAClient::CancelSession(const CancelSessionRequest& reques
     return CancelSessionOutcome(
         Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SessionArn]", false));
   }
+  if (request.GetSessionArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelSession", "Required field: SessionArn, must not be empty");
+    return CancelSessionOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [SessionArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -240,6 +245,11 @@ DeleteIdentitySourceOutcome MPAClient::DeleteIdentitySource(const DeleteIdentity
     return DeleteIdentitySourceOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [IdentitySourceArn]", false));
   }
+  if (request.GetIdentitySourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIdentitySource", "Required field: IdentitySourceArn, must not be empty");
+    return DeleteIdentitySourceOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [IdentitySourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -259,10 +269,20 @@ DeleteInactiveApprovalTeamVersionOutcome MPAClient::DeleteInactiveApprovalTeamVe
     return DeleteInactiveApprovalTeamVersionOutcome(
         Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInactiveApprovalTeamVersion", "Required field: Arn, must not be empty");
+    return DeleteInactiveApprovalTeamVersionOutcome(Aws::Client::AWSError<MPAErrors>(
+        MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
   if (!request.VersionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteInactiveApprovalTeamVersion", "Required field: VersionId, is not set");
     return DeleteInactiveApprovalTeamVersionOutcome(
         Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VersionId]", false));
+  }
+  if (request.GetVersionId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInactiveApprovalTeamVersion", "Required field: VersionId, must not be empty");
+    return DeleteInactiveApprovalTeamVersionOutcome(Aws::Client::AWSError<MPAErrors>(
+        MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VersionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -283,6 +303,11 @@ GetApprovalTeamOutcome MPAClient::GetApprovalTeam(const GetApprovalTeamRequest& 
     return GetApprovalTeamOutcome(
         Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApprovalTeam", "Required field: Arn, must not be empty");
+    return GetApprovalTeamOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -301,6 +326,11 @@ GetIdentitySourceOutcome MPAClient::GetIdentitySource(const GetIdentitySourceReq
     return GetIdentitySourceOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [IdentitySourceArn]", false));
   }
+  if (request.GetIdentitySourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIdentitySource", "Required field: IdentitySourceArn, must not be empty");
+    return GetIdentitySourceOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [IdentitySourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -318,6 +348,11 @@ GetPolicyVersionOutcome MPAClient::GetPolicyVersion(const GetPolicyVersionReques
     AWS_LOGSTREAM_ERROR("GetPolicyVersion", "Required field: PolicyVersionArn, is not set");
     return GetPolicyVersionOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [PolicyVersionArn]", false));
+  }
+  if (request.GetPolicyVersionArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPolicyVersion", "Required field: PolicyVersionArn, must not be empty");
+    return GetPolicyVersionOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [PolicyVersionArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -347,6 +382,11 @@ GetSessionOutcome MPAClient::GetSession(const GetSessionRequest& request) const 
     AWS_LOGSTREAM_ERROR("GetSession", "Required field: SessionArn, is not set");
     return GetSessionOutcome(
         Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SessionArn]", false));
+  }
+  if (request.GetSessionArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: SessionArn, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [SessionArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -406,6 +446,11 @@ ListPolicyVersionsOutcome MPAClient::ListPolicyVersions(const ListPolicyVersions
     return ListPolicyVersionsOutcome(
         Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
   }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPolicyVersions", "Required field: PolicyArn, must not be empty");
+    return ListPolicyVersionsOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [PolicyArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -427,6 +472,11 @@ ListResourcePoliciesOutcome MPAClient::ListResourcePolicies(const ListResourcePo
     AWS_LOGSTREAM_ERROR("ListResourcePolicies", "Required field: ResourceArn, is not set");
     return ListResourcePoliciesOutcome(
         Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListResourcePolicies", "Required field: ResourceArn, must not be empty");
+    return ListResourcePoliciesOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -450,6 +500,11 @@ ListSessionsOutcome MPAClient::ListSessions(const ListSessionsRequest& request) 
     return ListSessionsOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [ApprovalTeamArn]", false));
   }
+  if (request.GetApprovalTeamArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessions", "Required field: ApprovalTeamArn, must not be empty");
+    return ListSessionsOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [ApprovalTeamArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -471,6 +526,11 @@ ListTagsForResourceOutcome MPAClient::ListTagsForResource(const ListTagsForResou
     return ListTagsForResourceOutcome(
         Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -489,6 +549,11 @@ StartActiveApprovalTeamDeletionOutcome MPAClient::StartActiveApprovalTeamDeletio
     AWS_LOGSTREAM_ERROR("StartActiveApprovalTeamDeletion", "Required field: Arn, is not set");
     return StartActiveApprovalTeamDeletionOutcome(
         Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartActiveApprovalTeamDeletion", "Required field: Arn, must not be empty");
+    return StartActiveApprovalTeamDeletionOutcome(Aws::Client::AWSError<MPAErrors>(
+        MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -511,6 +576,11 @@ StartApprovalTeamBaselineOutcome MPAClient::StartApprovalTeamBaseline(const Star
     return StartApprovalTeamBaselineOutcome(
         Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartApprovalTeamBaseline", "Required field: Arn, must not be empty");
+    return StartApprovalTeamBaselineOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -530,6 +600,11 @@ TagResourceOutcome MPAClient::TagResource(const TagResourceRequest& request) con
     return TagResourceOutcome(
         Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -547,6 +622,11 @@ UntagResourceOutcome MPAClient::UntagResource(const UntagResourceRequest& reques
     return UntagResourceOutcome(
         Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -563,6 +643,11 @@ UpdateApprovalTeamOutcome MPAClient::UpdateApprovalTeam(const UpdateApprovalTeam
     AWS_LOGSTREAM_ERROR("UpdateApprovalTeam", "Required field: Arn, is not set");
     return UpdateApprovalTeamOutcome(
         Aws::Client::AWSError<MPAErrors>(MPAErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApprovalTeam", "Required field: Arn, must not be empty");
+    return UpdateApprovalTeamOutcome(Aws::Client::AWSError<MPAErrors>(MPAErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

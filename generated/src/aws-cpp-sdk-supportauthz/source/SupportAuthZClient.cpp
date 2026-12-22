@@ -204,6 +204,12 @@ DeleteSupportPermitOutcome SupportAuthZClient::DeleteSupportPermit(const DeleteS
     return DeleteSupportPermitOutcome(Aws::Client::AWSError<SupportAuthZErrors>(SupportAuthZErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [SupportPermitIdentifier]", false));
   }
+  if (request.GetSupportPermitIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSupportPermit", "Required field: SupportPermitIdentifier, must not be empty");
+    return DeleteSupportPermitOutcome(
+        Aws::Client::AWSError<SupportAuthZErrors>(SupportAuthZErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [SupportPermitIdentifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -222,6 +228,11 @@ GetActionOutcome SupportAuthZClient::GetAction(const GetActionRequest& request) 
     return GetActionOutcome(Aws::Client::AWSError<SupportAuthZErrors>(SupportAuthZErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [Action]", false));
   }
+  if (request.GetAction().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAction", "Required field: Action, must not be empty");
+    return GetActionOutcome(Aws::Client::AWSError<SupportAuthZErrors>(
+        SupportAuthZErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Action] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -238,6 +249,12 @@ GetSupportPermitOutcome SupportAuthZClient::GetSupportPermit(const GetSupportPer
     AWS_LOGSTREAM_ERROR("GetSupportPermit", "Required field: SupportPermitIdentifier, is not set");
     return GetSupportPermitOutcome(Aws::Client::AWSError<SupportAuthZErrors>(SupportAuthZErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [SupportPermitIdentifier]", false));
+  }
+  if (request.GetSupportPermitIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSupportPermit", "Required field: SupportPermitIdentifier, must not be empty");
+    return GetSupportPermitOutcome(
+        Aws::Client::AWSError<SupportAuthZErrors>(SupportAuthZErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                  "Required field [SupportPermitIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -295,6 +312,11 @@ ListTagsForResourceOutcome SupportAuthZClient::ListTagsForResource(const ListTag
     return ListTagsForResourceOutcome(Aws::Client::AWSError<SupportAuthZErrors>(SupportAuthZErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<SupportAuthZErrors>(
+        SupportAuthZErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -312,6 +334,11 @@ RejectSupportPermitRequestOutcome SupportAuthZClient::RejectSupportPermitRequest
     AWS_LOGSTREAM_ERROR("RejectSupportPermitRequest", "Required field: RequestArn, is not set");
     return RejectSupportPermitRequestOutcome(Aws::Client::AWSError<SupportAuthZErrors>(
         SupportAuthZErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RequestArn]", false));
+  }
+  if (request.GetRequestArn().empty()) {
+    AWS_LOGSTREAM_ERROR("RejectSupportPermitRequest", "Required field: RequestArn, must not be empty");
+    return RejectSupportPermitRequestOutcome(Aws::Client::AWSError<SupportAuthZErrors>(
+        SupportAuthZErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RequestArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -332,6 +359,11 @@ TagResourceOutcome SupportAuthZClient::TagResource(const TagResourceRequest& req
     return TagResourceOutcome(Aws::Client::AWSError<SupportAuthZErrors>(SupportAuthZErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<SupportAuthZErrors>(
+        SupportAuthZErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -348,6 +380,11 @@ UntagResourceOutcome SupportAuthZClient::UntagResource(const UntagResourceReques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<SupportAuthZErrors>(SupportAuthZErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<SupportAuthZErrors>(
+        SupportAuthZErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");

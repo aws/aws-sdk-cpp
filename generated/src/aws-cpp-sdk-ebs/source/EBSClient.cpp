@@ -189,6 +189,11 @@ CompleteSnapshotOutcome EBSClient::CompleteSnapshot(const CompleteSnapshotReques
     return CompleteSnapshotOutcome(
         Aws::Client::AWSError<EBSErrors>(EBSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SnapshotId]", false));
   }
+  if (request.GetSnapshotId().empty()) {
+    AWS_LOGSTREAM_ERROR("CompleteSnapshot", "Required field: SnapshotId, must not be empty");
+    return CompleteSnapshotOutcome(Aws::Client::AWSError<EBSErrors>(EBSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [SnapshotId] must not be empty", false));
+  }
   if (!request.ChangedBlocksCountHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CompleteSnapshot", "Required field: ChangedBlocksCount, is not set");
     return CompleteSnapshotOutcome(Aws::Client::AWSError<EBSErrors>(EBSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -213,6 +218,11 @@ GetSnapshotBlockOutcome EBSClient::GetSnapshotBlock(const GetSnapshotBlockReques
     AWS_LOGSTREAM_ERROR("GetSnapshotBlock", "Required field: SnapshotId, is not set");
     return GetSnapshotBlockOutcome(
         Aws::Client::AWSError<EBSErrors>(EBSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SnapshotId]", false));
+  }
+  if (request.GetSnapshotId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSnapshotBlock", "Required field: SnapshotId, must not be empty");
+    return GetSnapshotBlockOutcome(Aws::Client::AWSError<EBSErrors>(EBSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [SnapshotId] must not be empty", false));
   }
   if (!request.BlockIndexHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSnapshotBlock", "Required field: BlockIndex, is not set");
@@ -262,6 +272,11 @@ ListChangedBlocksOutcome EBSClient::ListChangedBlocks(const ListChangedBlocksReq
     return ListChangedBlocksOutcome(Aws::Client::AWSError<EBSErrors>(EBSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [SecondSnapshotId]", false));
   }
+  if (request.GetSecondSnapshotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChangedBlocks", "Required field: SecondSnapshotId, must not be empty");
+    return ListChangedBlocksOutcome(Aws::Client::AWSError<EBSErrors>(EBSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [SecondSnapshotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -281,6 +296,11 @@ ListSnapshotBlocksOutcome EBSClient::ListSnapshotBlocks(const ListSnapshotBlocks
     return ListSnapshotBlocksOutcome(
         Aws::Client::AWSError<EBSErrors>(EBSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SnapshotId]", false));
   }
+  if (request.GetSnapshotId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSnapshotBlocks", "Required field: SnapshotId, must not be empty");
+    return ListSnapshotBlocksOutcome(Aws::Client::AWSError<EBSErrors>(EBSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [SnapshotId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -299,6 +319,11 @@ PutSnapshotBlockOutcome EBSClient::PutSnapshotBlock(const PutSnapshotBlockReques
     AWS_LOGSTREAM_ERROR("PutSnapshotBlock", "Required field: SnapshotId, is not set");
     return PutSnapshotBlockOutcome(
         Aws::Client::AWSError<EBSErrors>(EBSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SnapshotId]", false));
+  }
+  if (request.GetSnapshotId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutSnapshotBlock", "Required field: SnapshotId, must not be empty");
+    return PutSnapshotBlockOutcome(Aws::Client::AWSError<EBSErrors>(EBSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [SnapshotId] must not be empty", false));
   }
   if (!request.BlockIndexHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutSnapshotBlock", "Required field: BlockIndex, is not set");

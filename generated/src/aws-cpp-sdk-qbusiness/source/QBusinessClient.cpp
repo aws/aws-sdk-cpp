@@ -271,6 +271,11 @@ AssociatePermissionOutcome QBusinessClient::AssociatePermission(const AssociateP
     return AssociatePermissionOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociatePermission", "Required field: ApplicationId, must not be empty");
+    return AssociatePermissionOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -290,10 +295,20 @@ BatchDeleteDocumentOutcome QBusinessClient::BatchDeleteDocument(const BatchDelet
     return BatchDeleteDocumentOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteDocument", "Required field: ApplicationId, must not be empty");
+    return BatchDeleteDocumentOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchDeleteDocument", "Required field: IndexId, is not set");
     return BatchDeleteDocumentOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteDocument", "Required field: IndexId, must not be empty");
+    return BatchDeleteDocumentOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -316,10 +331,20 @@ BatchPutDocumentOutcome QBusinessClient::BatchPutDocument(const BatchPutDocument
     return BatchPutDocumentOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchPutDocument", "Required field: ApplicationId, must not be empty");
+    return BatchPutDocumentOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("BatchPutDocument", "Required field: IndexId, is not set");
     return BatchPutDocumentOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchPutDocument", "Required field: IndexId, must not be empty");
+    return BatchPutDocumentOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -342,10 +367,20 @@ CancelSubscriptionOutcome QBusinessClient::CancelSubscription(const CancelSubscr
     return CancelSubscriptionOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelSubscription", "Required field: ApplicationId, must not be empty");
+    return CancelSubscriptionOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.SubscriptionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelSubscription", "Required field: SubscriptionId, is not set");
     return CancelSubscriptionOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [SubscriptionId]", false));
+  }
+  if (request.GetSubscriptionId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelSubscription", "Required field: SubscriptionId, must not be empty");
+    return CancelSubscriptionOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SubscriptionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -377,6 +412,14 @@ void QBusinessClient::ChatAsync(Model::ChatRequest& request, const ChatStreamRea
     handler(this, request,
             ChatOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [ApplicationId]", false)),
+            handlerContext);
+    return;
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("Chat", "Required field: ApplicationId, must not be empty");
+    handler(this, request,
+            ChatOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [ApplicationId] must not be empty", false)),
             handlerContext);
     return;
   }
@@ -449,6 +492,11 @@ ChatSyncOutcome QBusinessClient::ChatSync(const ChatSyncRequest& request) const 
     return ChatSyncOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ChatSync", "Required field: ApplicationId, must not be empty");
+    return ChatSyncOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -470,20 +518,40 @@ CheckDocumentAccessOutcome QBusinessClient::CheckDocumentAccess(const CheckDocum
     return CheckDocumentAccessOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CheckDocumentAccess", "Required field: ApplicationId, must not be empty");
+    return CheckDocumentAccessOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CheckDocumentAccess", "Required field: IndexId, is not set");
     return CheckDocumentAccessOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("CheckDocumentAccess", "Required field: IndexId, must not be empty");
+    return CheckDocumentAccessOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexId] must not be empty", false));
   }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CheckDocumentAccess", "Required field: UserId, is not set");
     return CheckDocumentAccessOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [UserId]", false));
   }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("CheckDocumentAccess", "Required field: UserId, must not be empty");
+    return CheckDocumentAccessOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
+  }
   if (!request.DocumentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CheckDocumentAccess", "Required field: DocumentId, is not set");
     return CheckDocumentAccessOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DocumentId]", false));
+  }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("CheckDocumentAccess", "Required field: DocumentId, must not be empty");
+    return CheckDocumentAccessOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DocumentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -511,10 +579,20 @@ CreateAnonymousWebExperienceUrlOutcome QBusinessClient::CreateAnonymousWebExperi
     return CreateAnonymousWebExperienceUrlOutcome(Aws::Client::AWSError<QBusinessErrors>(
         QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAnonymousWebExperienceUrl", "Required field: ApplicationId, must not be empty");
+    return CreateAnonymousWebExperienceUrlOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.WebExperienceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAnonymousWebExperienceUrl", "Required field: WebExperienceId, is not set");
     return CreateAnonymousWebExperienceUrlOutcome(Aws::Client::AWSError<QBusinessErrors>(
         QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [WebExperienceId]", false));
+  }
+  if (request.GetWebExperienceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAnonymousWebExperienceUrl", "Required field: WebExperienceId, must not be empty");
+    return CreateAnonymousWebExperienceUrlOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WebExperienceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -549,6 +627,11 @@ CreateChatResponseConfigurationOutcome QBusinessClient::CreateChatResponseConfig
     return CreateChatResponseConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
         QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateChatResponseConfiguration", "Required field: ApplicationId, must not be empty");
+    return CreateChatResponseConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -567,6 +650,11 @@ CreateDataAccessorOutcome QBusinessClient::CreateDataAccessor(const CreateDataAc
     AWS_LOGSTREAM_ERROR("CreateDataAccessor", "Required field: ApplicationId, is not set");
     return CreateDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataAccessor", "Required field: ApplicationId, must not be empty");
+    return CreateDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -587,10 +675,20 @@ CreateDataSourceOutcome QBusinessClient::CreateDataSource(const CreateDataSource
     return CreateDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataSource", "Required field: ApplicationId, must not be empty");
+    return CreateDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateDataSource", "Required field: IndexId, is not set");
     return CreateDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataSource", "Required field: IndexId, must not be empty");
+    return CreateDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -613,6 +711,11 @@ CreateIndexOutcome QBusinessClient::CreateIndex(const CreateIndexRequest& reques
     return CreateIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateIndex", "Required field: ApplicationId, must not be empty");
+    return CreateIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -631,6 +734,11 @@ CreatePluginOutcome QBusinessClient::CreatePlugin(const CreatePluginRequest& req
     return CreatePluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePlugin", "Required field: ApplicationId, must not be empty");
+    return CreatePluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -648,6 +756,11 @@ CreateRetrieverOutcome QBusinessClient::CreateRetriever(const CreateRetrieverReq
     AWS_LOGSTREAM_ERROR("CreateRetriever", "Required field: ApplicationId, is not set");
     return CreateRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRetriever", "Required field: ApplicationId, must not be empty");
+    return CreateRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -668,6 +781,11 @@ CreateSubscriptionOutcome QBusinessClient::CreateSubscription(const CreateSubscr
     return CreateSubscriptionOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateSubscription", "Required field: ApplicationId, must not be empty");
+    return CreateSubscriptionOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -687,6 +805,11 @@ CreateUserOutcome QBusinessClient::CreateUser(const CreateUserRequest& request) 
     return CreateUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateUser", "Required field: ApplicationId, must not be empty");
+    return CreateUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -704,6 +827,11 @@ CreateWebExperienceOutcome QBusinessClient::CreateWebExperience(const CreateWebE
     AWS_LOGSTREAM_ERROR("CreateWebExperience", "Required field: ApplicationId, is not set");
     return CreateWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateWebExperience", "Required field: ApplicationId, must not be empty");
+    return CreateWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -724,6 +852,11 @@ DeleteApplicationOutcome QBusinessClient::DeleteApplication(const DeleteApplicat
     return DeleteApplicationOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: ApplicationId, must not be empty");
+    return DeleteApplicationOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -742,15 +875,30 @@ DeleteAttachmentOutcome QBusinessClient::DeleteAttachment(const DeleteAttachment
     return DeleteAttachmentOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAttachment", "Required field: ApplicationId, must not be empty");
+    return DeleteAttachmentOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ConversationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAttachment", "Required field: ConversationId, is not set");
     return DeleteAttachmentOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ConversationId]", false));
   }
+  if (request.GetConversationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAttachment", "Required field: ConversationId, must not be empty");
+    return DeleteAttachmentOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConversationId] must not be empty", false));
+  }
   if (!request.AttachmentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAttachment", "Required field: AttachmentId, is not set");
     return DeleteAttachmentOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AttachmentId]", false));
+  }
+  if (request.GetAttachmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAttachment", "Required field: AttachmentId, must not be empty");
+    return DeleteAttachmentOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AttachmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -775,6 +923,11 @@ DeleteChatControlsConfigurationOutcome QBusinessClient::DeleteChatControlsConfig
     return DeleteChatControlsConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
         QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChatControlsConfiguration", "Required field: ApplicationId, must not be empty");
+    return DeleteChatControlsConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -795,10 +948,21 @@ DeleteChatResponseConfigurationOutcome QBusinessClient::DeleteChatResponseConfig
     return DeleteChatResponseConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
         QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChatResponseConfiguration", "Required field: ApplicationId, must not be empty");
+    return DeleteChatResponseConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ChatResponseConfigurationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteChatResponseConfiguration", "Required field: ChatResponseConfigurationId, is not set");
     return DeleteChatResponseConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
         QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChatResponseConfigurationId]", false));
+  }
+  if (request.GetChatResponseConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteChatResponseConfiguration", "Required field: ChatResponseConfigurationId, must not be empty");
+    return DeleteChatResponseConfigurationOutcome(
+        Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ChatResponseConfigurationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -820,10 +984,20 @@ DeleteConversationOutcome QBusinessClient::DeleteConversation(const DeleteConver
     return DeleteConversationOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ConversationId]", false));
   }
+  if (request.GetConversationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConversation", "Required field: ConversationId, must not be empty");
+    return DeleteConversationOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConversationId] must not be empty", false));
+  }
   if (!request.ApplicationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteConversation", "Required field: ApplicationId, is not set");
     return DeleteConversationOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConversation", "Required field: ApplicationId, must not be empty");
+    return DeleteConversationOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -845,10 +1019,20 @@ DeleteDataAccessorOutcome QBusinessClient::DeleteDataAccessor(const DeleteDataAc
     return DeleteDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataAccessor", "Required field: ApplicationId, must not be empty");
+    return DeleteDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.DataAccessorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataAccessor", "Required field: DataAccessorId, is not set");
     return DeleteDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DataAccessorId]", false));
+  }
+  if (request.GetDataAccessorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataAccessor", "Required field: DataAccessorId, must not be empty");
+    return DeleteDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataAccessorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -870,15 +1054,30 @@ DeleteDataSourceOutcome QBusinessClient::DeleteDataSource(const DeleteDataSource
     return DeleteDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: ApplicationId, must not be empty");
+    return DeleteDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: IndexId, is not set");
     return DeleteDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [IndexId]", false));
   }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: IndexId, must not be empty");
+    return DeleteDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: DataSourceId, is not set");
     return DeleteDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DataSourceId]", false));
+  }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataSource", "Required field: DataSourceId, must not be empty");
+    return DeleteDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -902,15 +1101,30 @@ DeleteGroupOutcome QBusinessClient::DeleteGroup(const DeleteGroupRequest& reques
     return DeleteGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGroup", "Required field: ApplicationId, must not be empty");
+    return DeleteGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteGroup", "Required field: IndexId, is not set");
     return DeleteGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [IndexId]", false));
   }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGroup", "Required field: IndexId, must not be empty");
+    return DeleteGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [IndexId] must not be empty", false));
+  }
   if (!request.GroupNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteGroup", "Required field: GroupName, is not set");
     return DeleteGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [GroupName]", false));
+  }
+  if (request.GetGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGroup", "Required field: GroupName, must not be empty");
+    return DeleteGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [GroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -933,10 +1147,20 @@ DeleteIndexOutcome QBusinessClient::DeleteIndex(const DeleteIndexRequest& reques
     return DeleteIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIndex", "Required field: ApplicationId, must not be empty");
+    return DeleteIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteIndex", "Required field: IndexId, is not set");
     return DeleteIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIndex", "Required field: IndexId, must not be empty");
+    return DeleteIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [IndexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -957,10 +1181,20 @@ DeletePluginOutcome QBusinessClient::DeletePlugin(const DeletePluginRequest& req
     return DeletePluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePlugin", "Required field: ApplicationId, must not be empty");
+    return DeletePluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.PluginIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeletePlugin", "Required field: PluginId, is not set");
     return DeletePluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [PluginId]", false));
+  }
+  if (request.GetPluginId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePlugin", "Required field: PluginId, must not be empty");
+    return DeletePluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [PluginId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -981,10 +1215,20 @@ DeleteRetrieverOutcome QBusinessClient::DeleteRetriever(const DeleteRetrieverReq
     return DeleteRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRetriever", "Required field: ApplicationId, must not be empty");
+    return DeleteRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.RetrieverIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRetriever", "Required field: RetrieverId, is not set");
     return DeleteRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [RetrieverId]", false));
+  }
+  if (request.GetRetrieverId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRetriever", "Required field: RetrieverId, must not be empty");
+    return DeleteRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RetrieverId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1006,10 +1250,20 @@ DeleteUserOutcome QBusinessClient::DeleteUser(const DeleteUserRequest& request) 
     return DeleteUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUser", "Required field: ApplicationId, must not be empty");
+    return DeleteUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteUser", "Required field: UserId, is not set");
     return DeleteUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUser", "Required field: UserId, must not be empty");
+    return DeleteUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1030,10 +1284,20 @@ DeleteWebExperienceOutcome QBusinessClient::DeleteWebExperience(const DeleteWebE
     return DeleteWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWebExperience", "Required field: ApplicationId, must not be empty");
+    return DeleteWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.WebExperienceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteWebExperience", "Required field: WebExperienceId, is not set");
     return DeleteWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [WebExperienceId]", false));
+  }
+  if (request.GetWebExperienceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteWebExperience", "Required field: WebExperienceId, must not be empty");
+    return DeleteWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WebExperienceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1055,10 +1319,20 @@ DisassociatePermissionOutcome QBusinessClient::DisassociatePermission(const Disa
     return DisassociatePermissionOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociatePermission", "Required field: ApplicationId, must not be empty");
+    return DisassociatePermissionOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.StatementIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociatePermission", "Required field: StatementId, is not set");
     return DisassociatePermissionOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [StatementId]", false));
+  }
+  if (request.GetStatementId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociatePermission", "Required field: StatementId, must not be empty");
+    return DisassociatePermissionOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatementId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1080,6 +1354,11 @@ GetApplicationOutcome QBusinessClient::GetApplication(const GetApplicationReques
     return GetApplicationOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplication", "Required field: ApplicationId, must not be empty");
+    return GetApplicationOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1097,6 +1376,11 @@ GetChatControlsConfigurationOutcome QBusinessClient::GetChatControlsConfiguratio
     AWS_LOGSTREAM_ERROR("GetChatControlsConfiguration", "Required field: ApplicationId, is not set");
     return GetChatControlsConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
         QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChatControlsConfiguration", "Required field: ApplicationId, must not be empty");
+    return GetChatControlsConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1118,10 +1402,21 @@ GetChatResponseConfigurationOutcome QBusinessClient::GetChatResponseConfiguratio
     return GetChatResponseConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
         QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChatResponseConfiguration", "Required field: ApplicationId, must not be empty");
+    return GetChatResponseConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ChatResponseConfigurationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetChatResponseConfiguration", "Required field: ChatResponseConfigurationId, is not set");
     return GetChatResponseConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
         QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChatResponseConfigurationId]", false));
+  }
+  if (request.GetChatResponseConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetChatResponseConfiguration", "Required field: ChatResponseConfigurationId, must not be empty");
+    return GetChatResponseConfigurationOutcome(
+        Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ChatResponseConfigurationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1143,10 +1438,20 @@ GetDataAccessorOutcome QBusinessClient::GetDataAccessor(const GetDataAccessorReq
     return GetDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataAccessor", "Required field: ApplicationId, must not be empty");
+    return GetDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.DataAccessorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataAccessor", "Required field: DataAccessorId, is not set");
     return GetDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [DataAccessorId]", false));
+  }
+  if (request.GetDataAccessorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataAccessor", "Required field: DataAccessorId, must not be empty");
+    return GetDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataAccessorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1168,15 +1473,30 @@ GetDataSourceOutcome QBusinessClient::GetDataSource(const GetDataSourceRequest& 
     return GetDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: ApplicationId, must not be empty");
+    return GetDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: IndexId, is not set");
     return GetDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [IndexId]", false));
   }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: IndexId, must not be empty");
+    return GetDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [IndexId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: DataSourceId, is not set");
     return GetDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [DataSourceId]", false));
+  }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataSource", "Required field: DataSourceId, must not be empty");
+    return GetDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [DataSourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1199,15 +1519,30 @@ GetDocumentContentOutcome QBusinessClient::GetDocumentContent(const GetDocumentC
     return GetDocumentContentOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDocumentContent", "Required field: ApplicationId, must not be empty");
+    return GetDocumentContentOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDocumentContent", "Required field: IndexId, is not set");
     return GetDocumentContentOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [IndexId]", false));
   }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDocumentContent", "Required field: IndexId, must not be empty");
+    return GetDocumentContentOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexId] must not be empty", false));
+  }
   if (!request.DocumentIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDocumentContent", "Required field: DocumentId, is not set");
     return GetDocumentContentOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DocumentId]", false));
+  }
+  if (request.GetDocumentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDocumentContent", "Required field: DocumentId, must not be empty");
+    return GetDocumentContentOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DocumentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1232,15 +1567,30 @@ GetGroupOutcome QBusinessClient::GetGroup(const GetGroupRequest& request) const 
     return GetGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGroup", "Required field: ApplicationId, must not be empty");
+    return GetGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetGroup", "Required field: IndexId, is not set");
     return GetGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [IndexId]", false));
   }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGroup", "Required field: IndexId, must not be empty");
+    return GetGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [IndexId] must not be empty", false));
+  }
   if (!request.GroupNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetGroup", "Required field: GroupName, is not set");
     return GetGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [GroupName]", false));
+  }
+  if (request.GetGroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGroup", "Required field: GroupName, must not be empty");
+    return GetGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [GroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1263,10 +1613,20 @@ GetIndexOutcome QBusinessClient::GetIndex(const GetIndexRequest& request) const 
     return GetIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIndex", "Required field: ApplicationId, must not be empty");
+    return GetIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetIndex", "Required field: IndexId, is not set");
     return GetIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIndex", "Required field: IndexId, must not be empty");
+    return GetIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [IndexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1287,20 +1647,40 @@ GetMediaOutcome QBusinessClient::GetMedia(const GetMediaRequest& request) const 
     return GetMediaOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMedia", "Required field: ApplicationId, must not be empty");
+    return GetMediaOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ConversationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMedia", "Required field: ConversationId, is not set");
     return GetMediaOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ConversationId]", false));
+  }
+  if (request.GetConversationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMedia", "Required field: ConversationId, must not be empty");
+    return GetMediaOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ConversationId] must not be empty", false));
   }
   if (!request.MessageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMedia", "Required field: MessageId, is not set");
     return GetMediaOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [MessageId]", false));
   }
+  if (request.GetMessageId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMedia", "Required field: MessageId, must not be empty");
+    return GetMediaOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [MessageId] must not be empty", false));
+  }
   if (!request.MediaIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMedia", "Required field: MediaId, is not set");
     return GetMediaOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [MediaId]", false));
+  }
+  if (request.GetMediaId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMedia", "Required field: MediaId, must not be empty");
+    return GetMediaOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [MediaId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1325,10 +1705,20 @@ GetPluginOutcome QBusinessClient::GetPlugin(const GetPluginRequest& request) con
     return GetPluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPlugin", "Required field: ApplicationId, must not be empty");
+    return GetPluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.PluginIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPlugin", "Required field: PluginId, is not set");
     return GetPluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [PluginId]", false));
+  }
+  if (request.GetPluginId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPlugin", "Required field: PluginId, must not be empty");
+    return GetPluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [PluginId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1349,6 +1739,11 @@ GetPolicyOutcome QBusinessClient::GetPolicy(const GetPolicyRequest& request) con
     return GetPolicyOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPolicy", "Required field: ApplicationId, must not be empty");
+    return GetPolicyOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1367,10 +1762,20 @@ GetRetrieverOutcome QBusinessClient::GetRetriever(const GetRetrieverRequest& req
     return GetRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRetriever", "Required field: ApplicationId, must not be empty");
+    return GetRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.RetrieverIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRetriever", "Required field: RetrieverId, is not set");
     return GetRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [RetrieverId]", false));
+  }
+  if (request.GetRetrieverId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRetriever", "Required field: RetrieverId, must not be empty");
+    return GetRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [RetrieverId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1391,10 +1796,20 @@ GetUserOutcome QBusinessClient::GetUser(const GetUserRequest& request) const {
     return GetUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUser", "Required field: ApplicationId, must not be empty");
+    return GetUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetUser", "Required field: UserId, is not set");
     return GetUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                  "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUser", "Required field: UserId, must not be empty");
+    return GetUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1415,10 +1830,20 @@ GetWebExperienceOutcome QBusinessClient::GetWebExperience(const GetWebExperience
     return GetWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWebExperience", "Required field: ApplicationId, must not be empty");
+    return GetWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.WebExperienceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetWebExperience", "Required field: WebExperienceId, is not set");
     return GetWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [WebExperienceId]", false));
+  }
+  if (request.GetWebExperienceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetWebExperience", "Required field: WebExperienceId, must not be empty");
+    return GetWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WebExperienceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1451,6 +1876,11 @@ ListAttachmentsOutcome QBusinessClient::ListAttachments(const ListAttachmentsReq
     return ListAttachmentsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAttachments", "Required field: ApplicationId, must not be empty");
+    return ListAttachmentsOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1471,6 +1901,11 @@ ListChatResponseConfigurationsOutcome QBusinessClient::ListChatResponseConfigura
     return ListChatResponseConfigurationsOutcome(Aws::Client::AWSError<QBusinessErrors>(
         QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListChatResponseConfigurations", "Required field: ApplicationId, must not be empty");
+    return ListChatResponseConfigurationsOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1489,6 +1924,11 @@ ListConversationsOutcome QBusinessClient::ListConversations(const ListConversati
     AWS_LOGSTREAM_ERROR("ListConversations", "Required field: ApplicationId, is not set");
     return ListConversationsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListConversations", "Required field: ApplicationId, must not be empty");
+    return ListConversationsOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1509,6 +1949,11 @@ ListDataAccessorsOutcome QBusinessClient::ListDataAccessors(const ListDataAccess
     return ListDataAccessorsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataAccessors", "Required field: ApplicationId, must not be empty");
+    return ListDataAccessorsOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1528,15 +1973,30 @@ ListDataSourceSyncJobsOutcome QBusinessClient::ListDataSourceSyncJobs(const List
     return ListDataSourceSyncJobsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DataSourceId]", false));
   }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSourceSyncJobs", "Required field: DataSourceId, must not be empty");
+    return ListDataSourceSyncJobsOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
+  }
   if (!request.ApplicationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDataSourceSyncJobs", "Required field: ApplicationId, is not set");
     return ListDataSourceSyncJobsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSourceSyncJobs", "Required field: ApplicationId, must not be empty");
+    return ListDataSourceSyncJobsOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDataSourceSyncJobs", "Required field: IndexId, is not set");
     return ListDataSourceSyncJobsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSourceSyncJobs", "Required field: IndexId, must not be empty");
+    return ListDataSourceSyncJobsOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1561,10 +2021,20 @@ ListDataSourcesOutcome QBusinessClient::ListDataSources(const ListDataSourcesReq
     return ListDataSourcesOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSources", "Required field: ApplicationId, must not be empty");
+    return ListDataSourcesOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDataSources", "Required field: IndexId, is not set");
     return ListDataSourcesOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataSources", "Required field: IndexId, must not be empty");
+    return ListDataSourcesOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1587,10 +2057,20 @@ ListDocumentsOutcome QBusinessClient::ListDocuments(const ListDocumentsRequest& 
     return ListDocumentsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDocuments", "Required field: ApplicationId, must not be empty");
+    return ListDocumentsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDocuments", "Required field: IndexId, is not set");
     return ListDocumentsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDocuments", "Required field: IndexId, must not be empty");
+    return ListDocumentsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [IndexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1612,10 +2092,20 @@ ListGroupsOutcome QBusinessClient::ListGroups(const ListGroupsRequest& request) 
     return ListGroupsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListGroups", "Required field: ApplicationId, must not be empty");
+    return ListGroupsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListGroups", "Required field: IndexId, is not set");
     return ListGroupsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListGroups", "Required field: IndexId, must not be empty");
+    return ListGroupsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [IndexId] must not be empty", false));
   }
   if (!request.UpdatedEarlierThanHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListGroups", "Required field: UpdatedEarlierThan, is not set");
@@ -1642,6 +2132,11 @@ ListIndicesOutcome QBusinessClient::ListIndices(const ListIndicesRequest& reques
     return ListIndicesOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIndices", "Required field: ApplicationId, must not be empty");
+    return ListIndicesOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1660,10 +2155,20 @@ ListMessagesOutcome QBusinessClient::ListMessages(const ListMessagesRequest& req
     return ListMessagesOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ConversationId]", false));
   }
+  if (request.GetConversationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMessages", "Required field: ConversationId, must not be empty");
+    return ListMessagesOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ConversationId] must not be empty", false));
+  }
   if (!request.ApplicationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListMessages", "Required field: ApplicationId, is not set");
     return ListMessagesOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListMessages", "Required field: ApplicationId, must not be empty");
+    return ListMessagesOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1684,10 +2189,20 @@ ListPluginActionsOutcome QBusinessClient::ListPluginActions(const ListPluginActi
     return ListPluginActionsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPluginActions", "Required field: ApplicationId, must not be empty");
+    return ListPluginActionsOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.PluginIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListPluginActions", "Required field: PluginId, is not set");
     return ListPluginActionsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [PluginId]", false));
+  }
+  if (request.GetPluginId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPluginActions", "Required field: PluginId, must not be empty");
+    return ListPluginActionsOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PluginId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1740,6 +2255,11 @@ ListPluginsOutcome QBusinessClient::ListPlugins(const ListPluginsRequest& reques
     return ListPluginsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPlugins", "Required field: ApplicationId, must not be empty");
+    return ListPluginsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1758,6 +2278,11 @@ ListRetrieversOutcome QBusinessClient::ListRetrievers(const ListRetrieversReques
     return ListRetrieversOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRetrievers", "Required field: ApplicationId, must not be empty");
+    return ListRetrieversOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1775,6 +2300,11 @@ ListSubscriptionsOutcome QBusinessClient::ListSubscriptions(const ListSubscripti
     AWS_LOGSTREAM_ERROR("ListSubscriptions", "Required field: ApplicationId, is not set");
     return ListSubscriptionsOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSubscriptions", "Required field: ApplicationId, must not be empty");
+    return ListSubscriptionsOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1795,6 +2325,11 @@ ListTagsForResourceOutcome QBusinessClient::ListTagsForResource(const ListTagsFo
     return ListTagsForResourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceARN]", false));
   }
+  if (request.GetResourceARN().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceARN, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1812,6 +2347,11 @@ ListWebExperiencesOutcome QBusinessClient::ListWebExperiences(const ListWebExper
     AWS_LOGSTREAM_ERROR("ListWebExperiences", "Required field: ApplicationId, is not set");
     return ListWebExperiencesOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListWebExperiences", "Required field: ApplicationId, must not be empty");
+    return ListWebExperiencesOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1832,15 +2372,30 @@ PutFeedbackOutcome QBusinessClient::PutFeedback(const PutFeedbackRequest& reques
     return PutFeedbackOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutFeedback", "Required field: ApplicationId, must not be empty");
+    return PutFeedbackOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ConversationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutFeedback", "Required field: ConversationId, is not set");
     return PutFeedbackOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ConversationId]", false));
   }
+  if (request.GetConversationId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutFeedback", "Required field: ConversationId, must not be empty");
+    return PutFeedbackOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ConversationId] must not be empty", false));
+  }
   if (!request.MessageIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutFeedback", "Required field: MessageId, is not set");
     return PutFeedbackOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [MessageId]", false));
+  }
+  if (request.GetMessageId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutFeedback", "Required field: MessageId, must not be empty");
+    return PutFeedbackOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [MessageId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1864,10 +2419,20 @@ PutGroupOutcome QBusinessClient::PutGroup(const PutGroupRequest& request) const 
     return PutGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutGroup", "Required field: ApplicationId, must not be empty");
+    return PutGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutGroup", "Required field: IndexId, is not set");
     return PutGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutGroup", "Required field: IndexId, must not be empty");
+    return PutGroupOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [IndexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1889,6 +2454,11 @@ SearchRelevantContentOutcome QBusinessClient::SearchRelevantContent(const Search
     return SearchRelevantContentOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchRelevantContent", "Required field: ApplicationId, must not be empty");
+    return SearchRelevantContentOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1908,15 +2478,30 @@ StartDataSourceSyncJobOutcome QBusinessClient::StartDataSourceSyncJob(const Star
     return StartDataSourceSyncJobOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [DataSourceId]", false));
   }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDataSourceSyncJob", "Required field: DataSourceId, must not be empty");
+    return StartDataSourceSyncJobOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
+  }
   if (!request.ApplicationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartDataSourceSyncJob", "Required field: ApplicationId, is not set");
     return StartDataSourceSyncJobOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDataSourceSyncJob", "Required field: ApplicationId, must not be empty");
+    return StartDataSourceSyncJobOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartDataSourceSyncJob", "Required field: IndexId, is not set");
     return StartDataSourceSyncJobOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartDataSourceSyncJob", "Required field: IndexId, must not be empty");
+    return StartDataSourceSyncJobOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1941,15 +2526,30 @@ StopDataSourceSyncJobOutcome QBusinessClient::StopDataSourceSyncJob(const StopDa
     return StopDataSourceSyncJobOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DataSourceId]", false));
   }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDataSourceSyncJob", "Required field: DataSourceId, must not be empty");
+    return StopDataSourceSyncJobOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
+  }
   if (!request.ApplicationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopDataSourceSyncJob", "Required field: ApplicationId, is not set");
     return StopDataSourceSyncJobOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDataSourceSyncJob", "Required field: ApplicationId, must not be empty");
+    return StopDataSourceSyncJobOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopDataSourceSyncJob", "Required field: IndexId, is not set");
     return StopDataSourceSyncJobOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDataSourceSyncJob", "Required field: IndexId, must not be empty");
+    return StopDataSourceSyncJobOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1974,6 +2574,11 @@ TagResourceOutcome QBusinessClient::TagResource(const TagResourceRequest& reques
     return TagResourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ResourceARN]", false));
   }
+  if (request.GetResourceARN().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceARN, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ResourceARN] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1990,6 +2595,11 @@ UntagResourceOutcome QBusinessClient::UntagResource(const UntagResourceRequest& 
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceARN, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceARN]", false));
+  }
+  if (request.GetResourceARN().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceARN, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResourceARN] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -2013,6 +2623,11 @@ UpdateApplicationOutcome QBusinessClient::UpdateApplication(const UpdateApplicat
     return UpdateApplicationOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApplication", "Required field: ApplicationId, must not be empty");
+    return UpdateApplicationOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2031,6 +2646,11 @@ UpdateChatControlsConfigurationOutcome QBusinessClient::UpdateChatControlsConfig
     AWS_LOGSTREAM_ERROR("UpdateChatControlsConfiguration", "Required field: ApplicationId, is not set");
     return UpdateChatControlsConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
         QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
+  }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChatControlsConfiguration", "Required field: ApplicationId, must not be empty");
+    return UpdateChatControlsConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2052,10 +2672,21 @@ UpdateChatResponseConfigurationOutcome QBusinessClient::UpdateChatResponseConfig
     return UpdateChatResponseConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
         QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChatResponseConfiguration", "Required field: ApplicationId, must not be empty");
+    return UpdateChatResponseConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.ChatResponseConfigurationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateChatResponseConfiguration", "Required field: ChatResponseConfigurationId, is not set");
     return UpdateChatResponseConfigurationOutcome(Aws::Client::AWSError<QBusinessErrors>(
         QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ChatResponseConfigurationId]", false));
+  }
+  if (request.GetChatResponseConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateChatResponseConfiguration", "Required field: ChatResponseConfigurationId, must not be empty");
+    return UpdateChatResponseConfigurationOutcome(
+        Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [ChatResponseConfigurationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2077,10 +2708,20 @@ UpdateDataAccessorOutcome QBusinessClient::UpdateDataAccessor(const UpdateDataAc
     return UpdateDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataAccessor", "Required field: ApplicationId, must not be empty");
+    return UpdateDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.DataAccessorIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDataAccessor", "Required field: DataAccessorId, is not set");
     return UpdateDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DataAccessorId]", false));
+  }
+  if (request.GetDataAccessorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataAccessor", "Required field: DataAccessorId, must not be empty");
+    return UpdateDataAccessorOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataAccessorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2102,15 +2743,30 @@ UpdateDataSourceOutcome QBusinessClient::UpdateDataSource(const UpdateDataSource
     return UpdateDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: ApplicationId, must not be empty");
+    return UpdateDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: IndexId, is not set");
     return UpdateDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [IndexId]", false));
   }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: IndexId, must not be empty");
+    return UpdateDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexId] must not be empty", false));
+  }
   if (!request.DataSourceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: DataSourceId, is not set");
     return UpdateDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DataSourceId]", false));
+  }
+  if (request.GetDataSourceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataSource", "Required field: DataSourceId, must not be empty");
+    return UpdateDataSourceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DataSourceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2134,10 +2790,20 @@ UpdateIndexOutcome QBusinessClient::UpdateIndex(const UpdateIndexRequest& reques
     return UpdateIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIndex", "Required field: ApplicationId, must not be empty");
+    return UpdateIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.IndexIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateIndex", "Required field: IndexId, is not set");
     return UpdateIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [IndexId]", false));
+  }
+  if (request.GetIndexId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIndex", "Required field: IndexId, must not be empty");
+    return UpdateIndexOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [IndexId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2158,10 +2824,20 @@ UpdatePluginOutcome QBusinessClient::UpdatePlugin(const UpdatePluginRequest& req
     return UpdatePluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePlugin", "Required field: ApplicationId, must not be empty");
+    return UpdatePluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.PluginIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdatePlugin", "Required field: PluginId, is not set");
     return UpdatePluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [PluginId]", false));
+  }
+  if (request.GetPluginId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePlugin", "Required field: PluginId, must not be empty");
+    return UpdatePluginOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [PluginId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2182,10 +2858,20 @@ UpdateRetrieverOutcome QBusinessClient::UpdateRetriever(const UpdateRetrieverReq
     return UpdateRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRetriever", "Required field: ApplicationId, must not be empty");
+    return UpdateRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.RetrieverIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRetriever", "Required field: RetrieverId, is not set");
     return UpdateRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [RetrieverId]", false));
+  }
+  if (request.GetRetrieverId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRetriever", "Required field: RetrieverId, must not be empty");
+    return UpdateRetrieverOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RetrieverId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2207,10 +2893,20 @@ UpdateSubscriptionOutcome QBusinessClient::UpdateSubscription(const UpdateSubscr
     return UpdateSubscriptionOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSubscription", "Required field: ApplicationId, must not be empty");
+    return UpdateSubscriptionOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.SubscriptionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateSubscription", "Required field: SubscriptionId, is not set");
     return UpdateSubscriptionOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [SubscriptionId]", false));
+  }
+  if (request.GetSubscriptionId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSubscription", "Required field: SubscriptionId, must not be empty");
+    return UpdateSubscriptionOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SubscriptionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2232,10 +2928,20 @@ UpdateUserOutcome QBusinessClient::UpdateUser(const UpdateUserRequest& request) 
     return UpdateUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUser", "Required field: ApplicationId, must not be empty");
+    return UpdateUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.UserIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateUser", "Required field: UserId, is not set");
     return UpdateUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [UserId]", false));
+  }
+  if (request.GetUserId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUser", "Required field: UserId, must not be empty");
+    return UpdateUserOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [UserId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2256,10 +2962,20 @@ UpdateWebExperienceOutcome QBusinessClient::UpdateWebExperience(const UpdateWebE
     return UpdateWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ApplicationId]", false));
   }
+  if (request.GetApplicationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWebExperience", "Required field: ApplicationId, must not be empty");
+    return UpdateWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ApplicationId] must not be empty", false));
+  }
   if (!request.WebExperienceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateWebExperience", "Required field: WebExperienceId, is not set");
     return UpdateWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(QBusinessErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [WebExperienceId]", false));
+  }
+  if (request.GetWebExperienceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateWebExperience", "Required field: WebExperienceId, must not be empty");
+    return UpdateWebExperienceOutcome(Aws::Client::AWSError<QBusinessErrors>(
+        QBusinessErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WebExperienceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -257,6 +257,11 @@ AssociateBrowserSettingsOutcome WorkSpacesWebClient::AssociateBrowserSettings(co
     return AssociateBrowserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
   }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateBrowserSettings", "Required field: PortalArn, must not be empty");
+    return AssociateBrowserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
+  }
   if (!request.BrowserSettingsArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateBrowserSettings", "Required field: BrowserSettingsArn, is not set");
     return AssociateBrowserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
@@ -282,6 +287,11 @@ AssociateDataProtectionSettingsOutcome WorkSpacesWebClient::AssociateDataProtect
     return AssociateDataProtectionSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
   }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateDataProtectionSettings", "Required field: PortalArn, must not be empty");
+    return AssociateDataProtectionSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
+  }
   if (!request.DataProtectionSettingsArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateDataProtectionSettings", "Required field: DataProtectionSettingsArn, is not set");
     return AssociateDataProtectionSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
@@ -305,6 +315,11 @@ AssociateIpAccessSettingsOutcome WorkSpacesWebClient::AssociateIpAccessSettings(
     AWS_LOGSTREAM_ERROR("AssociateIpAccessSettings", "Required field: PortalArn, is not set");
     return AssociateIpAccessSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
+  }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateIpAccessSettings", "Required field: PortalArn, must not be empty");
+    return AssociateIpAccessSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
   }
   if (!request.IpAccessSettingsArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateIpAccessSettings", "Required field: IpAccessSettingsArn, is not set");
@@ -330,6 +345,11 @@ AssociateNetworkSettingsOutcome WorkSpacesWebClient::AssociateNetworkSettings(co
     return AssociateNetworkSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
   }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateNetworkSettings", "Required field: PortalArn, must not be empty");
+    return AssociateNetworkSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
+  }
   if (!request.NetworkSettingsArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateNetworkSettings", "Required field: NetworkSettingsArn, is not set");
     return AssociateNetworkSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
@@ -354,6 +374,11 @@ AssociateSessionLoggerOutcome WorkSpacesWebClient::AssociateSessionLogger(const 
     return AssociateSessionLoggerOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
   }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateSessionLogger", "Required field: PortalArn, must not be empty");
+    return AssociateSessionLoggerOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
+  }
   if (!request.SessionLoggerArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateSessionLogger", "Required field: SessionLoggerArn, is not set");
     return AssociateSessionLoggerOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
@@ -377,6 +402,11 @@ AssociateTrustStoreOutcome WorkSpacesWebClient::AssociateTrustStore(const Associ
     AWS_LOGSTREAM_ERROR("AssociateTrustStore", "Required field: PortalArn, is not set");
     return AssociateTrustStoreOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
+  }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateTrustStore", "Required field: PortalArn, must not be empty");
+    return AssociateTrustStoreOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
   }
   if (!request.TrustStoreArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateTrustStore", "Required field: TrustStoreArn, is not set");
@@ -403,6 +433,11 @@ AssociateUserAccessLoggingSettingsOutcome WorkSpacesWebClient::AssociateUserAcce
     return AssociateUserAccessLoggingSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
   }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateUserAccessLoggingSettings", "Required field: PortalArn, must not be empty");
+    return AssociateUserAccessLoggingSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
+  }
   if (!request.UserAccessLoggingSettingsArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateUserAccessLoggingSettings", "Required field: UserAccessLoggingSettingsArn, is not set");
     return AssociateUserAccessLoggingSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
@@ -426,6 +461,11 @@ AssociateUserSettingsOutcome WorkSpacesWebClient::AssociateUserSettings(const As
     AWS_LOGSTREAM_ERROR("AssociateUserSettings", "Required field: PortalArn, is not set");
     return AssociateUserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
+  }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateUserSettings", "Required field: PortalArn, must not be empty");
+    return AssociateUserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
   }
   if (!request.UserSettingsArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateUserSettings", "Required field: UserSettingsArn, is not set");
@@ -562,6 +602,12 @@ DeleteBrowserSettingsOutcome WorkSpacesWebClient::DeleteBrowserSettings(const De
     return DeleteBrowserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrowserSettingsArn]", false));
   }
+  if (request.GetBrowserSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBrowserSettings", "Required field: BrowserSettingsArn, must not be empty");
+    return DeleteBrowserSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [BrowserSettingsArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -581,6 +627,12 @@ DeleteDataProtectionSettingsOutcome WorkSpacesWebClient::DeleteDataProtectionSet
     return DeleteDataProtectionSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataProtectionSettingsArn]", false));
   }
+  if (request.GetDataProtectionSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataProtectionSettings", "Required field: DataProtectionSettingsArn, must not be empty");
+    return DeleteDataProtectionSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [DataProtectionSettingsArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -598,6 +650,12 @@ DeleteIdentityProviderOutcome WorkSpacesWebClient::DeleteIdentityProvider(const 
     AWS_LOGSTREAM_ERROR("DeleteIdentityProvider", "Required field: IdentityProviderArn, is not set");
     return DeleteIdentityProviderOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdentityProviderArn]", false));
+  }
+  if (request.GetIdentityProviderArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIdentityProvider", "Required field: IdentityProviderArn, must not be empty");
+    return DeleteIdentityProviderOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [IdentityProviderArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -617,6 +675,12 @@ DeleteIpAccessSettingsOutcome WorkSpacesWebClient::DeleteIpAccessSettings(const 
     return DeleteIpAccessSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IpAccessSettingsArn]", false));
   }
+  if (request.GetIpAccessSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIpAccessSettings", "Required field: IpAccessSettingsArn, must not be empty");
+    return DeleteIpAccessSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [IpAccessSettingsArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -634,6 +698,12 @@ DeleteNetworkSettingsOutcome WorkSpacesWebClient::DeleteNetworkSettings(const De
     AWS_LOGSTREAM_ERROR("DeleteNetworkSettings", "Required field: NetworkSettingsArn, is not set");
     return DeleteNetworkSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkSettingsArn]", false));
+  }
+  if (request.GetNetworkSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNetworkSettings", "Required field: NetworkSettingsArn, must not be empty");
+    return DeleteNetworkSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [NetworkSettingsArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -653,6 +723,11 @@ DeletePortalOutcome WorkSpacesWebClient::DeletePortal(const DeletePortalRequest&
     return DeletePortalOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [PortalArn]", false));
   }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePortal", "Required field: PortalArn, must not be empty");
+    return DeletePortalOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -669,6 +744,12 @@ DeleteSessionLoggerOutcome WorkSpacesWebClient::DeleteSessionLogger(const Delete
     AWS_LOGSTREAM_ERROR("DeleteSessionLogger", "Required field: SessionLoggerArn, is not set");
     return DeleteSessionLoggerOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SessionLoggerArn]", false));
+  }
+  if (request.GetSessionLoggerArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSessionLogger", "Required field: SessionLoggerArn, must not be empty");
+    return DeleteSessionLoggerOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SessionLoggerArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -687,6 +768,12 @@ DeleteTrustStoreOutcome WorkSpacesWebClient::DeleteTrustStore(const DeleteTrustS
     AWS_LOGSTREAM_ERROR("DeleteTrustStore", "Required field: TrustStoreArn, is not set");
     return DeleteTrustStoreOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [TrustStoreArn]", false));
+  }
+  if (request.GetTrustStoreArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTrustStore", "Required field: TrustStoreArn, must not be empty");
+    return DeleteTrustStoreOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [TrustStoreArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -707,6 +794,12 @@ DeleteUserAccessLoggingSettingsOutcome WorkSpacesWebClient::DeleteUserAccessLogg
     return DeleteUserAccessLoggingSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserAccessLoggingSettingsArn]", false));
   }
+  if (request.GetUserAccessLoggingSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUserAccessLoggingSettings", "Required field: UserAccessLoggingSettingsArn, must not be empty");
+    return DeleteUserAccessLoggingSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [UserAccessLoggingSettingsArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -724,6 +817,12 @@ DeleteUserSettingsOutcome WorkSpacesWebClient::DeleteUserSettings(const DeleteUs
     AWS_LOGSTREAM_ERROR("DeleteUserSettings", "Required field: UserSettingsArn, is not set");
     return DeleteUserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [UserSettingsArn]", false));
+  }
+  if (request.GetUserSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUserSettings", "Required field: UserSettingsArn, must not be empty");
+    return DeleteUserSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [UserSettingsArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -743,6 +842,11 @@ DisassociateBrowserSettingsOutcome WorkSpacesWebClient::DisassociateBrowserSetti
     AWS_LOGSTREAM_ERROR("DisassociateBrowserSettings", "Required field: PortalArn, is not set");
     return DisassociateBrowserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
+  }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateBrowserSettings", "Required field: PortalArn, must not be empty");
+    return DisassociateBrowserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -764,6 +868,11 @@ DisassociateDataProtectionSettingsOutcome WorkSpacesWebClient::DisassociateDataP
     return DisassociateDataProtectionSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
   }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateDataProtectionSettings", "Required field: PortalArn, must not be empty");
+    return DisassociateDataProtectionSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -783,6 +892,11 @@ DisassociateIpAccessSettingsOutcome WorkSpacesWebClient::DisassociateIpAccessSet
     AWS_LOGSTREAM_ERROR("DisassociateIpAccessSettings", "Required field: PortalArn, is not set");
     return DisassociateIpAccessSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
+  }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateIpAccessSettings", "Required field: PortalArn, must not be empty");
+    return DisassociateIpAccessSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -804,6 +918,11 @@ DisassociateNetworkSettingsOutcome WorkSpacesWebClient::DisassociateNetworkSetti
     return DisassociateNetworkSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
   }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateNetworkSettings", "Required field: PortalArn, must not be empty");
+    return DisassociateNetworkSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -823,6 +942,11 @@ DisassociateSessionLoggerOutcome WorkSpacesWebClient::DisassociateSessionLogger(
     return DisassociateSessionLoggerOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
   }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateSessionLogger", "Required field: PortalArn, must not be empty");
+    return DisassociateSessionLoggerOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -841,6 +965,11 @@ DisassociateTrustStoreOutcome WorkSpacesWebClient::DisassociateTrustStore(const 
     AWS_LOGSTREAM_ERROR("DisassociateTrustStore", "Required field: PortalArn, is not set");
     return DisassociateTrustStoreOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
+  }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateTrustStore", "Required field: PortalArn, must not be empty");
+    return DisassociateTrustStoreOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -862,6 +991,11 @@ DisassociateUserAccessLoggingSettingsOutcome WorkSpacesWebClient::DisassociateUs
     return DisassociateUserAccessLoggingSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
   }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateUserAccessLoggingSettings", "Required field: PortalArn, must not be empty");
+    return DisassociateUserAccessLoggingSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -880,6 +1014,11 @@ DisassociateUserSettingsOutcome WorkSpacesWebClient::DisassociateUserSettings(co
     AWS_LOGSTREAM_ERROR("DisassociateUserSettings", "Required field: PortalArn, is not set");
     return DisassociateUserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
+  }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateUserSettings", "Required field: PortalArn, must not be empty");
+    return DisassociateUserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -900,10 +1039,20 @@ ExpireSessionOutcome WorkSpacesWebClient::ExpireSession(const ExpireSessionReque
     return ExpireSessionOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("ExpireSession", "Required field: PortalId, must not be empty");
+    return ExpireSessionOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ExpireSession", "Required field: SessionId, is not set");
     return ExpireSessionOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ExpireSession", "Required field: SessionId, must not be empty");
+    return ExpireSessionOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -924,6 +1073,12 @@ GetBrowserSettingsOutcome WorkSpacesWebClient::GetBrowserSettings(const GetBrows
     return GetBrowserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [BrowserSettingsArn]", false));
   }
+  if (request.GetBrowserSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBrowserSettings", "Required field: BrowserSettingsArn, must not be empty");
+    return GetBrowserSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [BrowserSettingsArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -941,6 +1096,12 @@ GetDataProtectionSettingsOutcome WorkSpacesWebClient::GetDataProtectionSettings(
     AWS_LOGSTREAM_ERROR("GetDataProtectionSettings", "Required field: DataProtectionSettingsArn, is not set");
     return GetDataProtectionSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataProtectionSettingsArn]", false));
+  }
+  if (request.GetDataProtectionSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataProtectionSettings", "Required field: DataProtectionSettingsArn, must not be empty");
+    return GetDataProtectionSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [DataProtectionSettingsArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -960,6 +1121,12 @@ GetIdentityProviderOutcome WorkSpacesWebClient::GetIdentityProvider(const GetIde
     return GetIdentityProviderOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdentityProviderArn]", false));
   }
+  if (request.GetIdentityProviderArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIdentityProvider", "Required field: IdentityProviderArn, must not be empty");
+    return GetIdentityProviderOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [IdentityProviderArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -977,6 +1144,12 @@ GetIpAccessSettingsOutcome WorkSpacesWebClient::GetIpAccessSettings(const GetIpA
     AWS_LOGSTREAM_ERROR("GetIpAccessSettings", "Required field: IpAccessSettingsArn, is not set");
     return GetIpAccessSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IpAccessSettingsArn]", false));
+  }
+  if (request.GetIpAccessSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIpAccessSettings", "Required field: IpAccessSettingsArn, must not be empty");
+    return GetIpAccessSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [IpAccessSettingsArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -996,6 +1169,12 @@ GetNetworkSettingsOutcome WorkSpacesWebClient::GetNetworkSettings(const GetNetwo
     return GetNetworkSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [NetworkSettingsArn]", false));
   }
+  if (request.GetNetworkSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNetworkSettings", "Required field: NetworkSettingsArn, must not be empty");
+    return GetNetworkSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [NetworkSettingsArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1013,6 +1192,11 @@ GetPortalOutcome WorkSpacesWebClient::GetPortal(const GetPortalRequest& request)
     AWS_LOGSTREAM_ERROR("GetPortal", "Required field: PortalArn, is not set");
     return GetPortalOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [PortalArn]", false));
+  }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPortal", "Required field: PortalArn, must not be empty");
+    return GetPortalOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1032,6 +1216,11 @@ GetPortalServiceProviderMetadataOutcome WorkSpacesWebClient::GetPortalServicePro
     return GetPortalServiceProviderMetadataOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
   }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPortalServiceProviderMetadata", "Required field: PortalArn, must not be empty");
+    return GetPortalServiceProviderMetadataOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1050,10 +1239,20 @@ GetSessionOutcome WorkSpacesWebClient::GetSession(const GetSessionRequest& reque
     return GetSessionOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: PortalId, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
+  }
   if (!request.SessionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetSession", "Required field: SessionId, is not set");
     return GetSessionOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [SessionId]", false));
+  }
+  if (request.GetSessionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSession", "Required field: SessionId, must not be empty");
+    return GetSessionOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [SessionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1074,6 +1273,12 @@ GetSessionLoggerOutcome WorkSpacesWebClient::GetSessionLogger(const GetSessionLo
     return GetSessionLoggerOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [SessionLoggerArn]", false));
   }
+  if (request.GetSessionLoggerArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSessionLogger", "Required field: SessionLoggerArn, must not be empty");
+    return GetSessionLoggerOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SessionLoggerArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1092,6 +1297,12 @@ GetTrustStoreOutcome WorkSpacesWebClient::GetTrustStore(const GetTrustStoreReque
     return GetTrustStoreOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [TrustStoreArn]", false));
   }
+  if (request.GetTrustStoreArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrustStore", "Required field: TrustStoreArn, must not be empty");
+    return GetTrustStoreOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [TrustStoreArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1108,6 +1319,12 @@ GetTrustStoreCertificateOutcome WorkSpacesWebClient::GetTrustStoreCertificate(co
     AWS_LOGSTREAM_ERROR("GetTrustStoreCertificate", "Required field: TrustStoreArn, is not set");
     return GetTrustStoreCertificateOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrustStoreArn]", false));
+  }
+  if (request.GetTrustStoreArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTrustStoreCertificate", "Required field: TrustStoreArn, must not be empty");
+    return GetTrustStoreCertificateOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [TrustStoreArn] must not be empty", false));
   }
   if (!request.ThumbprintHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTrustStoreCertificate", "Required field: Thumbprint, is not set");
@@ -1134,6 +1351,12 @@ GetUserAccessLoggingSettingsOutcome WorkSpacesWebClient::GetUserAccessLoggingSet
     return GetUserAccessLoggingSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserAccessLoggingSettingsArn]", false));
   }
+  if (request.GetUserAccessLoggingSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUserAccessLoggingSettings", "Required field: UserAccessLoggingSettingsArn, must not be empty");
+    return GetUserAccessLoggingSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [UserAccessLoggingSettingsArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1151,6 +1374,12 @@ GetUserSettingsOutcome WorkSpacesWebClient::GetUserSettings(const GetUserSetting
     AWS_LOGSTREAM_ERROR("GetUserSettings", "Required field: UserSettingsArn, is not set");
     return GetUserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [UserSettingsArn]", false));
+  }
+  if (request.GetUserSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetUserSettings", "Required field: UserSettingsArn, must not be empty");
+    return GetUserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [UserSettingsArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1191,6 +1420,11 @@ ListIdentityProvidersOutcome WorkSpacesWebClient::ListIdentityProviders(const Li
     AWS_LOGSTREAM_ERROR("ListIdentityProviders", "Required field: PortalArn, is not set");
     return ListIdentityProvidersOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PortalArn]", false));
+  }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIdentityProviders", "Required field: PortalArn, must not be empty");
+    return ListIdentityProvidersOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1254,6 +1488,11 @@ ListSessionsOutcome WorkSpacesWebClient::ListSessions(const ListSessionsRequest&
     return ListSessionsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [PortalId]", false));
   }
+  if (request.GetPortalId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListSessions", "Required field: PortalId, must not be empty");
+    return ListSessionsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1271,6 +1510,11 @@ ListTagsForResourceOutcome WorkSpacesWebClient::ListTagsForResource(const ListTa
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1290,6 +1534,12 @@ ListTrustStoreCertificatesOutcome WorkSpacesWebClient::ListTrustStoreCertificate
     AWS_LOGSTREAM_ERROR("ListTrustStoreCertificates", "Required field: TrustStoreArn, is not set");
     return ListTrustStoreCertificatesOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrustStoreArn]", false));
+  }
+  if (request.GetTrustStoreArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTrustStoreCertificates", "Required field: TrustStoreArn, must not be empty");
+    return ListTrustStoreCertificatesOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [TrustStoreArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1344,6 +1594,11 @@ TagResourceOutcome WorkSpacesWebClient::TagResource(const TagResourceRequest& re
     return TagResourceOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1361,6 +1616,11 @@ UntagResourceOutcome WorkSpacesWebClient::UntagResource(const UntagResourceReque
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1385,6 +1645,12 @@ UpdateBrowserSettingsOutcome WorkSpacesWebClient::UpdateBrowserSettings(const Up
     return UpdateBrowserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrowserSettingsArn]", false));
   }
+  if (request.GetBrowserSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBrowserSettings", "Required field: BrowserSettingsArn, must not be empty");
+    return UpdateBrowserSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [BrowserSettingsArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1404,6 +1670,12 @@ UpdateDataProtectionSettingsOutcome WorkSpacesWebClient::UpdateDataProtectionSet
     return UpdateDataProtectionSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DataProtectionSettingsArn]", false));
   }
+  if (request.GetDataProtectionSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataProtectionSettings", "Required field: DataProtectionSettingsArn, must not be empty");
+    return UpdateDataProtectionSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [DataProtectionSettingsArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1421,6 +1693,12 @@ UpdateIdentityProviderOutcome WorkSpacesWebClient::UpdateIdentityProvider(const 
     AWS_LOGSTREAM_ERROR("UpdateIdentityProvider", "Required field: IdentityProviderArn, is not set");
     return UpdateIdentityProviderOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IdentityProviderArn]", false));
+  }
+  if (request.GetIdentityProviderArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIdentityProvider", "Required field: IdentityProviderArn, must not be empty");
+    return UpdateIdentityProviderOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [IdentityProviderArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1440,6 +1718,12 @@ UpdateIpAccessSettingsOutcome WorkSpacesWebClient::UpdateIpAccessSettings(const 
     return UpdateIpAccessSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IpAccessSettingsArn]", false));
   }
+  if (request.GetIpAccessSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIpAccessSettings", "Required field: IpAccessSettingsArn, must not be empty");
+    return UpdateIpAccessSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [IpAccessSettingsArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1457,6 +1741,12 @@ UpdateNetworkSettingsOutcome WorkSpacesWebClient::UpdateNetworkSettings(const Up
     AWS_LOGSTREAM_ERROR("UpdateNetworkSettings", "Required field: NetworkSettingsArn, is not set");
     return UpdateNetworkSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NetworkSettingsArn]", false));
+  }
+  if (request.GetNetworkSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNetworkSettings", "Required field: NetworkSettingsArn, must not be empty");
+    return UpdateNetworkSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [NetworkSettingsArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1476,6 +1766,11 @@ UpdatePortalOutcome WorkSpacesWebClient::UpdatePortal(const UpdatePortalRequest&
     return UpdatePortalOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [PortalArn]", false));
   }
+  if (request.GetPortalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePortal", "Required field: PortalArn, must not be empty");
+    return UpdatePortalOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
+        WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PortalArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1492,6 +1787,12 @@ UpdateSessionLoggerOutcome WorkSpacesWebClient::UpdateSessionLogger(const Update
     AWS_LOGSTREAM_ERROR("UpdateSessionLogger", "Required field: SessionLoggerArn, is not set");
     return UpdateSessionLoggerOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [SessionLoggerArn]", false));
+  }
+  if (request.GetSessionLoggerArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSessionLogger", "Required field: SessionLoggerArn, must not be empty");
+    return UpdateSessionLoggerOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [SessionLoggerArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1510,6 +1811,12 @@ UpdateTrustStoreOutcome WorkSpacesWebClient::UpdateTrustStore(const UpdateTrustS
     AWS_LOGSTREAM_ERROR("UpdateTrustStore", "Required field: TrustStoreArn, is not set");
     return UpdateTrustStoreOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [TrustStoreArn]", false));
+  }
+  if (request.GetTrustStoreArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTrustStore", "Required field: TrustStoreArn, must not be empty");
+    return UpdateTrustStoreOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [TrustStoreArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1530,6 +1837,12 @@ UpdateUserAccessLoggingSettingsOutcome WorkSpacesWebClient::UpdateUserAccessLogg
     return UpdateUserAccessLoggingSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(
         WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UserAccessLoggingSettingsArn]", false));
   }
+  if (request.GetUserAccessLoggingSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUserAccessLoggingSettings", "Required field: UserAccessLoggingSettingsArn, must not be empty");
+    return UpdateUserAccessLoggingSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [UserAccessLoggingSettingsArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1547,6 +1860,12 @@ UpdateUserSettingsOutcome WorkSpacesWebClient::UpdateUserSettings(const UpdateUs
     AWS_LOGSTREAM_ERROR("UpdateUserSettings", "Required field: UserSettingsArn, is not set");
     return UpdateUserSettingsOutcome(Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [UserSettingsArn]", false));
+  }
+  if (request.GetUserSettingsArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUserSettings", "Required field: UserSettingsArn, must not be empty");
+    return UpdateUserSettingsOutcome(
+        Aws::Client::AWSError<WorkSpacesWebErrors>(WorkSpacesWebErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [UserSettingsArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

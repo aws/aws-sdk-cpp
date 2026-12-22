@@ -243,6 +243,12 @@ CreateBrandProfileAttributesOutcome EndUserMessagingClient::CreateBrandProfileAt
     return CreateBrandProfileAttributesOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrandProfileId]", false));
   }
+  if (request.GetBrandProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBrandProfileAttributes", "Required field: BrandProfileId, must not be empty");
+    return CreateBrandProfileAttributesOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [BrandProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -287,6 +293,12 @@ CreateRegistrationsFromBrandProfileOutcome EndUserMessagingClient::CreateRegistr
     return CreateRegistrationsFromBrandProfileOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrandProfileId]", false));
   }
+  if (request.GetBrandProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRegistrationsFromBrandProfile", "Required field: BrandProfileId, must not be empty");
+    return CreateRegistrationsFromBrandProfileOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [BrandProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -306,6 +318,12 @@ DeleteAgreementAcceptanceOutcome EndUserMessagingClient::DeleteAgreementAcceptan
     return DeleteAgreementAcceptanceOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AcceptanceId]", false));
   }
+  if (request.GetAcceptanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAgreementAcceptance", "Required field: AcceptanceId, must not be empty");
+    return DeleteAgreementAcceptanceOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [AcceptanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -323,6 +341,12 @@ DeleteBrandProfileOutcome EndUserMessagingClient::DeleteBrandProfile(const Delet
     AWS_LOGSTREAM_ERROR("DeleteBrandProfile", "Required field: BrandProfileId, is not set");
     return DeleteBrandProfileOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrandProfileId]", false));
+  }
+  if (request.GetBrandProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBrandProfile", "Required field: BrandProfileId, must not be empty");
+    return DeleteBrandProfileOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [BrandProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -343,10 +367,22 @@ DeleteBrandProfileAttributeOutcome EndUserMessagingClient::DeleteBrandProfileAtt
     return DeleteBrandProfileAttributeOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrandProfileId]", false));
   }
+  if (request.GetBrandProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBrandProfileAttribute", "Required field: BrandProfileId, must not be empty");
+    return DeleteBrandProfileAttributeOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [BrandProfileId] must not be empty", false));
+  }
   if (!request.AttributeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteBrandProfileAttribute", "Required field: AttributeName, is not set");
     return DeleteBrandProfileAttributeOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttributeName]", false));
+  }
+  if (request.GetAttributeName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBrandProfileAttribute", "Required field: AttributeName, must not be empty");
+    return DeleteBrandProfileAttributeOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [AttributeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -369,6 +405,12 @@ DeleteNotifyCodeConfigurationOutcome EndUserMessagingClient::DeleteNotifyCodeCon
     return DeleteNotifyCodeConfigurationOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NotifyCodeConfigurationId]", false));
   }
+  if (request.GetNotifyCodeConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNotifyCodeConfiguration", "Required field: NotifyCodeConfigurationId, must not be empty");
+    return DeleteNotifyCodeConfigurationOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [NotifyCodeConfigurationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -387,6 +429,12 @@ GetAgreementOutcome EndUserMessagingClient::GetAgreement(const GetAgreementReque
     return GetAgreementOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AgreementName]", false));
   }
+  if (request.GetAgreementName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgreement", "Required field: AgreementName, must not be empty");
+    return GetAgreementOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [AgreementName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -403,6 +451,12 @@ GetAgreementAcceptanceOutcome EndUserMessagingClient::GetAgreementAcceptance(con
     AWS_LOGSTREAM_ERROR("GetAgreementAcceptance", "Required field: AcceptanceId, is not set");
     return GetAgreementAcceptanceOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AcceptanceId]", false));
+  }
+  if (request.GetAcceptanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgreementAcceptance", "Required field: AcceptanceId, must not be empty");
+    return GetAgreementAcceptanceOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [AcceptanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -422,6 +476,12 @@ GetBrandProfileOutcome EndUserMessagingClient::GetBrandProfile(const GetBrandPro
     return GetBrandProfileOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrandProfileId]", false));
   }
+  if (request.GetBrandProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBrandProfile", "Required field: BrandProfileId, must not be empty");
+    return GetBrandProfileOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [BrandProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -440,10 +500,22 @@ GetBrandProfileAttributeOutcome EndUserMessagingClient::GetBrandProfileAttribute
     return GetBrandProfileAttributeOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrandProfileId]", false));
   }
+  if (request.GetBrandProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBrandProfileAttribute", "Required field: BrandProfileId, must not be empty");
+    return GetBrandProfileAttributeOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [BrandProfileId] must not be empty", false));
+  }
   if (!request.AttributeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBrandProfileAttribute", "Required field: AttributeName, is not set");
     return GetBrandProfileAttributeOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttributeName]", false));
+  }
+  if (request.GetAttributeName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBrandProfileAttribute", "Required field: AttributeName, must not be empty");
+    return GetBrandProfileAttributeOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [AttributeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -465,6 +537,11 @@ GetJobOutcome EndUserMessagingClient::GetJob(const GetJobRequest& request) const
     return GetJobOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJob", "Required field: JobId, must not be empty");
+    return GetJobOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
+        EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -482,6 +559,12 @@ GetNotifyCodeConfigurationOutcome EndUserMessagingClient::GetNotifyCodeConfigura
     AWS_LOGSTREAM_ERROR("GetNotifyCodeConfiguration", "Required field: NotifyCodeConfigurationId, is not set");
     return GetNotifyCodeConfigurationOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NotifyCodeConfigurationId]", false));
+  }
+  if (request.GetNotifyCodeConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNotifyCodeConfiguration", "Required field: NotifyCodeConfigurationId, must not be empty");
+    return GetNotifyCodeConfigurationOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [NotifyCodeConfigurationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -522,6 +605,12 @@ ListBrandProfileAttributesOutcome EndUserMessagingClient::ListBrandProfileAttrib
     AWS_LOGSTREAM_ERROR("ListBrandProfileAttributes", "Required field: BrandProfileId, is not set");
     return ListBrandProfileAttributesOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrandProfileId]", false));
+  }
+  if (request.GetBrandProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBrandProfileAttributes", "Required field: BrandProfileId, must not be empty");
+    return ListBrandProfileAttributesOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [BrandProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -576,6 +665,12 @@ ListRegistrationsFromBrandProfileOutcome EndUserMessagingClient::ListRegistratio
     return ListRegistrationsFromBrandProfileOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrandProfileId]", false));
   }
+  if (request.GetBrandProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRegistrationsFromBrandProfile", "Required field: BrandProfileId, must not be empty");
+    return ListRegistrationsFromBrandProfileOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [BrandProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -594,6 +689,12 @@ ListTagsForResourceOutcome EndUserMessagingClient::ListTagsForResource(const Lis
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -625,6 +726,12 @@ TagResourceOutcome EndUserMessagingClient::TagResource(const TagResourceRequest&
     return TagResourceOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -641,6 +748,12 @@ UntagResourceOutcome EndUserMessagingClient::UntagResource(const UntagResourceRe
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -664,6 +777,12 @@ UpdateAgreementAcceptanceOutcome EndUserMessagingClient::UpdateAgreementAcceptan
     return UpdateAgreementAcceptanceOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AcceptanceId]", false));
   }
+  if (request.GetAcceptanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAgreementAcceptance", "Required field: AcceptanceId, must not be empty");
+    return UpdateAgreementAcceptanceOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [AcceptanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -681,6 +800,12 @@ UpdateBrandProfileOutcome EndUserMessagingClient::UpdateBrandProfile(const Updat
     AWS_LOGSTREAM_ERROR("UpdateBrandProfile", "Required field: BrandProfileId, is not set");
     return UpdateBrandProfileOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrandProfileId]", false));
+  }
+  if (request.GetBrandProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBrandProfile", "Required field: BrandProfileId, must not be empty");
+    return UpdateBrandProfileOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [BrandProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -701,10 +826,22 @@ UpdateBrandProfileAttributeOutcome EndUserMessagingClient::UpdateBrandProfileAtt
     return UpdateBrandProfileAttributeOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrandProfileId]", false));
   }
+  if (request.GetBrandProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBrandProfileAttribute", "Required field: BrandProfileId, must not be empty");
+    return UpdateBrandProfileAttributeOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [BrandProfileId] must not be empty", false));
+  }
   if (!request.AttributeNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateBrandProfileAttribute", "Required field: AttributeName, is not set");
     return UpdateBrandProfileAttributeOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AttributeName]", false));
+  }
+  if (request.GetAttributeName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBrandProfileAttribute", "Required field: AttributeName, must not be empty");
+    return UpdateBrandProfileAttributeOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [AttributeName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -727,6 +864,12 @@ UpdateBrandProfileFromRegistrationOutcome EndUserMessagingClient::UpdateBrandPro
     return UpdateBrandProfileFromRegistrationOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrandProfileId]", false));
   }
+  if (request.GetBrandProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBrandProfileFromRegistration", "Required field: BrandProfileId, must not be empty");
+    return UpdateBrandProfileFromRegistrationOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [BrandProfileId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -747,6 +890,12 @@ UpdateNotifyCodeConfigurationOutcome EndUserMessagingClient::UpdateNotifyCodeCon
     return UpdateNotifyCodeConfigurationOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [NotifyCodeConfigurationId]", false));
   }
+  if (request.GetNotifyCodeConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNotifyCodeConfiguration", "Required field: NotifyCodeConfigurationId, must not be empty");
+    return UpdateNotifyCodeConfigurationOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [NotifyCodeConfigurationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -765,6 +914,12 @@ UpdateRegistrationsFromBrandProfileOutcome EndUserMessagingClient::UpdateRegistr
     AWS_LOGSTREAM_ERROR("UpdateRegistrationsFromBrandProfile", "Required field: BrandProfileId, is not set");
     return UpdateRegistrationsFromBrandProfileOutcome(Aws::Client::AWSError<EndUserMessagingErrors>(
         EndUserMessagingErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrandProfileId]", false));
+  }
+  if (request.GetBrandProfileId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRegistrationsFromBrandProfile", "Required field: BrandProfileId, must not be empty");
+    return UpdateRegistrationsFromBrandProfileOutcome(
+        Aws::Client::AWSError<EndUserMessagingErrors>(EndUserMessagingErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [BrandProfileId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -249,10 +249,20 @@ ActivateCertificateAuthorityOutcome EKSClient::ActivateCertificateAuthority(cons
     return ActivateCertificateAuthorityOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("ActivateCertificateAuthority", "Required field: ClusterName, must not be empty");
+    return ActivateCertificateAuthorityOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.CertificateAuthorityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ActivateCertificateAuthority", "Required field: CertificateAuthorityId, is not set");
     return ActivateCertificateAuthorityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [CertificateAuthorityId]", false));
+  }
+  if (request.GetCertificateAuthorityId().empty()) {
+    AWS_LOGSTREAM_ERROR("ActivateCertificateAuthority", "Required field: CertificateAuthorityId, must not be empty");
+    return ActivateCertificateAuthorityOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CertificateAuthorityId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -275,10 +285,20 @@ AssociateAccessPolicyOutcome EKSClient::AssociateAccessPolicy(const AssociateAcc
     return AssociateAccessPolicyOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateAccessPolicy", "Required field: ClusterName, must not be empty");
+    return AssociateAccessPolicyOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.PrincipalArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateAccessPolicy", "Required field: PrincipalArn, is not set");
     return AssociateAccessPolicyOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [PrincipalArn]", false));
+  }
+  if (request.GetPrincipalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateAccessPolicy", "Required field: PrincipalArn, must not be empty");
+    return AssociateAccessPolicyOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [PrincipalArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -301,6 +321,11 @@ AssociateEncryptionConfigOutcome EKSClient::AssociateEncryptionConfig(const Asso
     return AssociateEncryptionConfigOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateEncryptionConfig", "Required field: ClusterName, must not be empty");
+    return AssociateEncryptionConfigOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -321,6 +346,11 @@ AssociateIdentityProviderConfigOutcome EKSClient::AssociateIdentityProviderConfi
     return AssociateIdentityProviderConfigOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateIdentityProviderConfig", "Required field: ClusterName, must not be empty");
+    return AssociateIdentityProviderConfigOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -340,10 +370,20 @@ CancelUpdateOutcome EKSClient::CancelUpdate(const CancelUpdateRequest& request) 
     return CancelUpdateOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelUpdate", "Required field: Name, must not be empty");
+    return CancelUpdateOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [Name] must not be empty", false));
+  }
   if (!request.UpdateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelUpdate", "Required field: UpdateId, is not set");
     return CancelUpdateOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UpdateId]", false));
+  }
+  if (request.GetUpdateId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelUpdate", "Required field: UpdateId, must not be empty");
+    return CancelUpdateOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [UpdateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -365,6 +405,11 @@ CreateAccessEntryOutcome EKSClient::CreateAccessEntry(const CreateAccessEntryReq
     return CreateAccessEntryOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAccessEntry", "Required field: ClusterName, must not be empty");
+    return CreateAccessEntryOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -384,6 +429,11 @@ CreateAddonOutcome EKSClient::CreateAddon(const CreateAddonRequest& request) con
     return CreateAddonOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAddon", "Required field: ClusterName, must not be empty");
+    return CreateAddonOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -401,6 +451,11 @@ CreateCapabilityOutcome EKSClient::CreateCapability(const CreateCapabilityReques
     AWS_LOGSTREAM_ERROR("CreateCapability", "Required field: ClusterName, is not set");
     return CreateCapabilityOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
+  }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCapability", "Required field: ClusterName, must not be empty");
+    return CreateCapabilityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ClusterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -420,6 +475,11 @@ CreateCertificateAuthorityOutcome EKSClient::CreateCertificateAuthority(const Cr
     AWS_LOGSTREAM_ERROR("CreateCertificateAuthority", "Required field: ClusterName, is not set");
     return CreateCertificateAuthorityOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
+  }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCertificateAuthority", "Required field: ClusterName, must not be empty");
+    return CreateCertificateAuthorityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ClusterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -461,6 +521,11 @@ CreateFargateProfileOutcome EKSClient::CreateFargateProfile(const CreateFargateP
     return CreateFargateProfileOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFargateProfile", "Required field: ClusterName, must not be empty");
+    return CreateFargateProfileOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -479,6 +544,11 @@ CreateNodegroupOutcome EKSClient::CreateNodegroup(const CreateNodegroupRequest& 
     AWS_LOGSTREAM_ERROR("CreateNodegroup", "Required field: ClusterName, is not set");
     return CreateNodegroupOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
+  }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateNodegroup", "Required field: ClusterName, must not be empty");
+    return CreateNodegroupOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ClusterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -499,6 +569,11 @@ CreatePodIdentityAssociationOutcome EKSClient::CreatePodIdentityAssociation(cons
     return CreatePodIdentityAssociationOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreatePodIdentityAssociation", "Required field: ClusterName, must not be empty");
+    return CreatePodIdentityAssociationOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -518,10 +593,20 @@ DeleteAccessEntryOutcome EKSClient::DeleteAccessEntry(const DeleteAccessEntryReq
     return DeleteAccessEntryOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessEntry", "Required field: ClusterName, must not be empty");
+    return DeleteAccessEntryOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.PrincipalArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAccessEntry", "Required field: PrincipalArn, is not set");
     return DeleteAccessEntryOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [PrincipalArn]", false));
+  }
+  if (request.GetPrincipalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAccessEntry", "Required field: PrincipalArn, must not be empty");
+    return DeleteAccessEntryOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [PrincipalArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -543,10 +628,20 @@ DeleteAddonOutcome EKSClient::DeleteAddon(const DeleteAddonRequest& request) con
     return DeleteAddonOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAddon", "Required field: ClusterName, must not be empty");
+    return DeleteAddonOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.AddonNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAddon", "Required field: AddonName, is not set");
     return DeleteAddonOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AddonName]", false));
+  }
+  if (request.GetAddonName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAddon", "Required field: AddonName, must not be empty");
+    return DeleteAddonOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [AddonName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -567,10 +662,20 @@ DeleteCapabilityOutcome EKSClient::DeleteCapability(const DeleteCapabilityReques
     return DeleteCapabilityOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCapability", "Required field: ClusterName, must not be empty");
+    return DeleteCapabilityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.CapabilityNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteCapability", "Required field: CapabilityName, is not set");
     return DeleteCapabilityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [CapabilityName]", false));
+  }
+  if (request.GetCapabilityName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCapability", "Required field: CapabilityName, must not be empty");
+    return DeleteCapabilityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [CapabilityName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -592,10 +697,20 @@ DeleteCertificateAuthorityOutcome EKSClient::DeleteCertificateAuthority(const De
     return DeleteCertificateAuthorityOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCertificateAuthority", "Required field: ClusterName, must not be empty");
+    return DeleteCertificateAuthorityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.CertificateAuthorityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteCertificateAuthority", "Required field: CertificateAuthorityId, is not set");
     return DeleteCertificateAuthorityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [CertificateAuthorityId]", false));
+  }
+  if (request.GetCertificateAuthorityId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCertificateAuthority", "Required field: CertificateAuthorityId, must not be empty");
+    return DeleteCertificateAuthorityOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CertificateAuthorityId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -617,6 +732,11 @@ DeleteClusterOutcome EKSClient::DeleteCluster(const DeleteClusterRequest& reques
     return DeleteClusterOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCluster", "Required field: Name, must not be empty");
+    return DeleteClusterOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -633,6 +753,11 @@ DeleteEksAnywhereSubscriptionOutcome EKSClient::DeleteEksAnywhereSubscription(co
     AWS_LOGSTREAM_ERROR("DeleteEksAnywhereSubscription", "Required field: Id, is not set");
     return DeleteEksAnywhereSubscriptionOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEksAnywhereSubscription", "Required field: Id, must not be empty");
+    return DeleteEksAnywhereSubscriptionOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -652,10 +777,20 @@ DeleteFargateProfileOutcome EKSClient::DeleteFargateProfile(const DeleteFargateP
     return DeleteFargateProfileOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFargateProfile", "Required field: ClusterName, must not be empty");
+    return DeleteFargateProfileOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.FargateProfileNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteFargateProfile", "Required field: FargateProfileName, is not set");
     return DeleteFargateProfileOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [FargateProfileName]", false));
+  }
+  if (request.GetFargateProfileName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFargateProfile", "Required field: FargateProfileName, must not be empty");
+    return DeleteFargateProfileOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [FargateProfileName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -677,10 +812,20 @@ DeleteNodegroupOutcome EKSClient::DeleteNodegroup(const DeleteNodegroupRequest& 
     return DeleteNodegroupOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNodegroup", "Required field: ClusterName, must not be empty");
+    return DeleteNodegroupOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.NodegroupNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteNodegroup", "Required field: NodegroupName, is not set");
     return DeleteNodegroupOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                    "Missing required field [NodegroupName]", false));
+  }
+  if (request.GetNodegroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNodegroup", "Required field: NodegroupName, must not be empty");
+    return DeleteNodegroupOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [NodegroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -702,10 +847,20 @@ DeletePodIdentityAssociationOutcome EKSClient::DeletePodIdentityAssociation(cons
     return DeletePodIdentityAssociationOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePodIdentityAssociation", "Required field: ClusterName, must not be empty");
+    return DeletePodIdentityAssociationOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeletePodIdentityAssociation", "Required field: AssociationId, is not set");
     return DeletePodIdentityAssociationOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePodIdentityAssociation", "Required field: AssociationId, must not be empty");
+    return DeletePodIdentityAssociationOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -727,6 +882,11 @@ DeregisterClusterOutcome EKSClient::DeregisterCluster(const DeregisterClusterReq
     return DeregisterClusterOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeregisterCluster", "Required field: Name, must not be empty");
+    return DeregisterClusterOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -745,10 +905,20 @@ DescribeAccessEntryOutcome EKSClient::DescribeAccessEntry(const DescribeAccessEn
     return DescribeAccessEntryOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAccessEntry", "Required field: ClusterName, must not be empty");
+    return DescribeAccessEntryOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.PrincipalArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeAccessEntry", "Required field: PrincipalArn, is not set");
     return DescribeAccessEntryOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [PrincipalArn]", false));
+  }
+  if (request.GetPrincipalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAccessEntry", "Required field: PrincipalArn, must not be empty");
+    return DescribeAccessEntryOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [PrincipalArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -770,10 +940,20 @@ DescribeAddonOutcome EKSClient::DescribeAddon(const DescribeAddonRequest& reques
     return DescribeAddonOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAddon", "Required field: ClusterName, must not be empty");
+    return DescribeAddonOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.AddonNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeAddon", "Required field: AddonName, is not set");
     return DescribeAddonOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AddonName]", false));
+  }
+  if (request.GetAddonName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeAddon", "Required field: AddonName, must not be empty");
+    return DescribeAddonOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [AddonName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -827,10 +1007,20 @@ DescribeCapabilityOutcome EKSClient::DescribeCapability(const DescribeCapability
     return DescribeCapabilityOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCapability", "Required field: ClusterName, must not be empty");
+    return DescribeCapabilityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.CapabilityNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeCapability", "Required field: CapabilityName, is not set");
     return DescribeCapabilityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [CapabilityName]", false));
+  }
+  if (request.GetCapabilityName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCapability", "Required field: CapabilityName, must not be empty");
+    return DescribeCapabilityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [CapabilityName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -852,10 +1042,20 @@ DescribeCertificateAuthorityOutcome EKSClient::DescribeCertificateAuthority(cons
     return DescribeCertificateAuthorityOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCertificateAuthority", "Required field: ClusterName, must not be empty");
+    return DescribeCertificateAuthorityOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.CertificateAuthorityIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeCertificateAuthority", "Required field: CertificateAuthorityId, is not set");
     return DescribeCertificateAuthorityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [CertificateAuthorityId]", false));
+  }
+  if (request.GetCertificateAuthorityId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCertificateAuthority", "Required field: CertificateAuthorityId, must not be empty");
+    return DescribeCertificateAuthorityOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CertificateAuthorityId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -876,6 +1076,11 @@ DescribeClusterOutcome EKSClient::DescribeCluster(const DescribeClusterRequest& 
     AWS_LOGSTREAM_ERROR("DescribeCluster", "Required field: Name, is not set");
     return DescribeClusterOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeCluster", "Required field: Name, must not be empty");
+    return DescribeClusterOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -907,6 +1112,11 @@ DescribeEksAnywhereSubscriptionOutcome EKSClient::DescribeEksAnywhereSubscriptio
     return DescribeEksAnywhereSubscriptionOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeEksAnywhereSubscription", "Required field: Id, must not be empty");
+    return DescribeEksAnywhereSubscriptionOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -925,10 +1135,20 @@ DescribeFargateProfileOutcome EKSClient::DescribeFargateProfile(const DescribeFa
     return DescribeFargateProfileOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeFargateProfile", "Required field: ClusterName, must not be empty");
+    return DescribeFargateProfileOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.FargateProfileNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeFargateProfile", "Required field: FargateProfileName, is not set");
     return DescribeFargateProfileOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [FargateProfileName]", false));
+  }
+  if (request.GetFargateProfileName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeFargateProfile", "Required field: FargateProfileName, must not be empty");
+    return DescribeFargateProfileOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [FargateProfileName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -951,6 +1171,11 @@ DescribeIdentityProviderConfigOutcome EKSClient::DescribeIdentityProviderConfig(
     return DescribeIdentityProviderConfigOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeIdentityProviderConfig", "Required field: ClusterName, must not be empty");
+    return DescribeIdentityProviderConfigOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -970,10 +1195,20 @@ DescribeInsightOutcome EKSClient::DescribeInsight(const DescribeInsightRequest& 
     return DescribeInsightOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeInsight", "Required field: ClusterName, must not be empty");
+    return DescribeInsightOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeInsight", "Required field: Id, is not set");
     return DescribeInsightOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeInsight", "Required field: Id, must not be empty");
+    return DescribeInsightOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                   "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -995,6 +1230,11 @@ DescribeInsightsRefreshOutcome EKSClient::DescribeInsightsRefresh(const Describe
     return DescribeInsightsRefreshOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeInsightsRefresh", "Required field: ClusterName, must not be empty");
+    return DescribeInsightsRefreshOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1014,10 +1254,20 @@ DescribeNodegroupOutcome EKSClient::DescribeNodegroup(const DescribeNodegroupReq
     return DescribeNodegroupOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeNodegroup", "Required field: ClusterName, must not be empty");
+    return DescribeNodegroupOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.NodegroupNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeNodegroup", "Required field: NodegroupName, is not set");
     return DescribeNodegroupOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [NodegroupName]", false));
+  }
+  if (request.GetNodegroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeNodegroup", "Required field: NodegroupName, must not be empty");
+    return DescribeNodegroupOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [NodegroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1040,10 +1290,20 @@ DescribePodIdentityAssociationOutcome EKSClient::DescribePodIdentityAssociation(
     return DescribePodIdentityAssociationOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePodIdentityAssociation", "Required field: ClusterName, must not be empty");
+    return DescribePodIdentityAssociationOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribePodIdentityAssociation", "Required field: AssociationId, is not set");
     return DescribePodIdentityAssociationOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePodIdentityAssociation", "Required field: AssociationId, must not be empty");
+    return DescribePodIdentityAssociationOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1065,10 +1325,20 @@ DescribeUpdateOutcome EKSClient::DescribeUpdate(const DescribeUpdateRequest& req
     return DescribeUpdateOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeUpdate", "Required field: Name, must not be empty");
+    return DescribeUpdateOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Name] must not be empty", false));
+  }
   if (!request.UpdateIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeUpdate", "Required field: UpdateId, is not set");
     return DescribeUpdateOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UpdateId]", false));
+  }
+  if (request.GetUpdateId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeUpdate", "Required field: UpdateId, must not be empty");
+    return DescribeUpdateOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [UpdateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1089,15 +1359,30 @@ DisassociateAccessPolicyOutcome EKSClient::DisassociateAccessPolicy(const Disass
     return DisassociateAccessPolicyOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateAccessPolicy", "Required field: ClusterName, must not be empty");
+    return DisassociateAccessPolicyOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.PrincipalArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateAccessPolicy", "Required field: PrincipalArn, is not set");
     return DisassociateAccessPolicyOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [PrincipalArn]", false));
   }
+  if (request.GetPrincipalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateAccessPolicy", "Required field: PrincipalArn, must not be empty");
+    return DisassociateAccessPolicyOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [PrincipalArn] must not be empty", false));
+  }
   if (!request.PolicyArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateAccessPolicy", "Required field: PolicyArn, is not set");
     return DisassociateAccessPolicyOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PolicyArn]", false));
+  }
+  if (request.GetPolicyArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateAccessPolicy", "Required field: PolicyArn, must not be empty");
+    return DisassociateAccessPolicyOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [PolicyArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1122,6 +1407,11 @@ DisassociateIdentityProviderConfigOutcome EKSClient::DisassociateIdentityProvide
     return DisassociateIdentityProviderConfigOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateIdentityProviderConfig", "Required field: ClusterName, must not be empty");
+    return DisassociateIdentityProviderConfigOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1140,6 +1430,11 @@ ListAccessEntriesOutcome EKSClient::ListAccessEntries(const ListAccessEntriesReq
     AWS_LOGSTREAM_ERROR("ListAccessEntries", "Required field: ClusterName, is not set");
     return ListAccessEntriesOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
+  }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAccessEntries", "Required field: ClusterName, must not be empty");
+    return ListAccessEntriesOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ClusterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1171,6 +1466,11 @@ ListAddonsOutcome EKSClient::ListAddons(const ListAddonsRequest& request) const 
     return ListAddonsOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAddons", "Required field: ClusterName, must not be empty");
+    return ListAddonsOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                              "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1189,10 +1489,20 @@ ListAssociatedAccessPoliciesOutcome EKSClient::ListAssociatedAccessPolicies(cons
     return ListAssociatedAccessPoliciesOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssociatedAccessPolicies", "Required field: ClusterName, must not be empty");
+    return ListAssociatedAccessPoliciesOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.PrincipalArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListAssociatedAccessPolicies", "Required field: PrincipalArn, is not set");
     return ListAssociatedAccessPoliciesOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [PrincipalArn]", false));
+  }
+  if (request.GetPrincipalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssociatedAccessPolicies", "Required field: PrincipalArn, must not be empty");
+    return ListAssociatedAccessPoliciesOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PrincipalArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1215,6 +1525,11 @@ ListCapabilitiesOutcome EKSClient::ListCapabilities(const ListCapabilitiesReques
     return ListCapabilitiesOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCapabilities", "Required field: ClusterName, must not be empty");
+    return ListCapabilitiesOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1233,6 +1548,11 @@ ListCertificateAuthoritiesOutcome EKSClient::ListCertificateAuthorities(const Li
     AWS_LOGSTREAM_ERROR("ListCertificateAuthorities", "Required field: ClusterName, is not set");
     return ListCertificateAuthoritiesOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
+  }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCertificateAuthorities", "Required field: ClusterName, must not be empty");
+    return ListCertificateAuthoritiesOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ClusterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1274,6 +1594,11 @@ ListFargateProfilesOutcome EKSClient::ListFargateProfiles(const ListFargateProfi
     return ListFargateProfilesOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFargateProfiles", "Required field: ClusterName, must not be empty");
+    return ListFargateProfilesOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1292,6 +1617,11 @@ ListIdentityProviderConfigsOutcome EKSClient::ListIdentityProviderConfigs(const 
     AWS_LOGSTREAM_ERROR("ListIdentityProviderConfigs", "Required field: ClusterName, is not set");
     return ListIdentityProviderConfigsOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
+  }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListIdentityProviderConfigs", "Required field: ClusterName, must not be empty");
+    return ListIdentityProviderConfigsOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1312,6 +1642,11 @@ ListInsightsOutcome EKSClient::ListInsights(const ListInsightsRequest& request) 
     return ListInsightsOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListInsights", "Required field: ClusterName, must not be empty");
+    return ListInsightsOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1330,6 +1665,11 @@ ListNodegroupsOutcome EKSClient::ListNodegroups(const ListNodegroupsRequest& req
     return ListNodegroupsOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNodegroups", "Required field: ClusterName, must not be empty");
+    return ListNodegroupsOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1347,6 +1687,11 @@ ListPodIdentityAssociationsOutcome EKSClient::ListPodIdentityAssociations(const 
     AWS_LOGSTREAM_ERROR("ListPodIdentityAssociations", "Required field: ClusterName, is not set");
     return ListPodIdentityAssociationsOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
+  }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPodIdentityAssociations", "Required field: ClusterName, must not be empty");
+    return ListPodIdentityAssociationsOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1367,6 +1712,11 @@ ListTagsForResourceOutcome EKSClient::ListTagsForResource(const ListTagsForResou
     return ListTagsForResourceOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1384,6 +1734,11 @@ ListUpdatesOutcome EKSClient::ListUpdates(const ListUpdatesRequest& request) con
     AWS_LOGSTREAM_ERROR("ListUpdates", "Required field: Name, is not set");
     return ListUpdatesOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUpdates", "Required field: Name, must not be empty");
+    return ListUpdatesOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1414,6 +1769,11 @@ StartInsightsRefreshOutcome EKSClient::StartInsightsRefresh(const StartInsightsR
     return StartInsightsRefreshOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartInsightsRefresh", "Required field: ClusterName, must not be empty");
+    return StartInsightsRefreshOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ClusterName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1433,6 +1793,11 @@ TagResourceOutcome EKSClient::TagResource(const TagResourceRequest& request) con
     return TagResourceOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1449,6 +1814,11 @@ UntagResourceOutcome EKSClient::UntagResource(const UntagResourceRequest& reques
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1472,10 +1842,20 @@ UpdateAccessEntryOutcome EKSClient::UpdateAccessEntry(const UpdateAccessEntryReq
     return UpdateAccessEntryOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAccessEntry", "Required field: ClusterName, must not be empty");
+    return UpdateAccessEntryOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.PrincipalArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAccessEntry", "Required field: PrincipalArn, is not set");
     return UpdateAccessEntryOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [PrincipalArn]", false));
+  }
+  if (request.GetPrincipalArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAccessEntry", "Required field: PrincipalArn, must not be empty");
+    return UpdateAccessEntryOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [PrincipalArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1497,10 +1877,20 @@ UpdateAddonOutcome EKSClient::UpdateAddon(const UpdateAddonRequest& request) con
     return UpdateAddonOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAddon", "Required field: ClusterName, must not be empty");
+    return UpdateAddonOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.AddonNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAddon", "Required field: AddonName, is not set");
     return UpdateAddonOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AddonName]", false));
+  }
+  if (request.GetAddonName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAddon", "Required field: AddonName, must not be empty");
+    return UpdateAddonOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [AddonName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1522,10 +1912,20 @@ UpdateCapabilityOutcome EKSClient::UpdateCapability(const UpdateCapabilityReques
     return UpdateCapabilityOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCapability", "Required field: ClusterName, must not be empty");
+    return UpdateCapabilityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.CapabilityNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateCapability", "Required field: CapabilityName, is not set");
     return UpdateCapabilityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [CapabilityName]", false));
+  }
+  if (request.GetCapabilityName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCapability", "Required field: CapabilityName, must not be empty");
+    return UpdateCapabilityOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [CapabilityName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1547,6 +1947,11 @@ UpdateClusterConfigOutcome EKSClient::UpdateClusterConfig(const UpdateClusterCon
     return UpdateClusterConfigOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
   }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateClusterConfig", "Required field: Name, must not be empty");
+    return UpdateClusterConfigOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [Name] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1565,6 +1970,11 @@ UpdateClusterVersionOutcome EKSClient::UpdateClusterVersion(const UpdateClusterV
     AWS_LOGSTREAM_ERROR("UpdateClusterVersion", "Required field: Name, is not set");
     return UpdateClusterVersionOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateClusterVersion", "Required field: Name, must not be empty");
+    return UpdateClusterVersionOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1585,6 +1995,11 @@ UpdateEksAnywhereSubscriptionOutcome EKSClient::UpdateEksAnywhereSubscription(co
     return UpdateEksAnywhereSubscriptionOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEksAnywhereSubscription", "Required field: Id, must not be empty");
+    return UpdateEksAnywhereSubscriptionOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1603,10 +2018,20 @@ UpdateNodegroupConfigOutcome EKSClient::UpdateNodegroupConfig(const UpdateNodegr
     return UpdateNodegroupConfigOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNodegroupConfig", "Required field: ClusterName, must not be empty");
+    return UpdateNodegroupConfigOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.NodegroupNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateNodegroupConfig", "Required field: NodegroupName, is not set");
     return UpdateNodegroupConfigOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [NodegroupName]", false));
+  }
+  if (request.GetNodegroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNodegroupConfig", "Required field: NodegroupName, must not be empty");
+    return UpdateNodegroupConfigOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [NodegroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1629,10 +2054,20 @@ UpdateNodegroupVersionOutcome EKSClient::UpdateNodegroupVersion(const UpdateNode
     return UpdateNodegroupVersionOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNodegroupVersion", "Required field: ClusterName, must not be empty");
+    return UpdateNodegroupVersionOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.NodegroupNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateNodegroupVersion", "Required field: NodegroupName, is not set");
     return UpdateNodegroupVersionOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [NodegroupName]", false));
+  }
+  if (request.GetNodegroupName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateNodegroupVersion", "Required field: NodegroupName, must not be empty");
+    return UpdateNodegroupVersionOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [NodegroupName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1655,10 +2090,20 @@ UpdatePodIdentityAssociationOutcome EKSClient::UpdatePodIdentityAssociation(cons
     return UpdatePodIdentityAssociationOutcome(
         Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ClusterName]", false));
   }
+  if (request.GetClusterName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePodIdentityAssociation", "Required field: ClusterName, must not be empty");
+    return UpdatePodIdentityAssociationOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ClusterName] must not be empty", false));
+  }
   if (!request.AssociationIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdatePodIdentityAssociation", "Required field: AssociationId, is not set");
     return UpdatePodIdentityAssociationOutcome(Aws::Client::AWSError<EKSErrors>(EKSErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [AssociationId]", false));
+  }
+  if (request.GetAssociationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePodIdentityAssociation", "Required field: AssociationId, must not be empty");
+    return UpdatePodIdentityAssociationOutcome(Aws::Client::AWSError<EKSErrors>(
+        EKSErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AssociationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

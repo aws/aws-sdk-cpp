@@ -225,6 +225,11 @@ CreateTagsOutcome MQClient::CreateTags(const CreateTagsRequest& request) const {
     return CreateTagsOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTags", "Required field: ResourceArn, must not be empty");
+    return CreateTagsOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -242,10 +247,20 @@ CreateUserOutcome MQClient::CreateUser(const CreateUserRequest& request) const {
     return CreateUserOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrokerId]", false));
   }
+  if (request.GetBrokerId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateUser", "Required field: BrokerId, must not be empty");
+    return CreateUserOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [BrokerId] must not be empty", false));
+  }
   if (!request.UsernameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateUser", "Required field: Username, is not set");
     return CreateUserOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Username]", false));
+  }
+  if (request.GetUsername().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateUser", "Required field: Username, must not be empty");
+    return CreateUserOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [Username] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -266,6 +281,11 @@ DeleteBrokerOutcome MQClient::DeleteBroker(const DeleteBrokerRequest& request) c
     return DeleteBrokerOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrokerId]", false));
   }
+  if (request.GetBrokerId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteBroker", "Required field: BrokerId, must not be empty");
+    return DeleteBrokerOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [BrokerId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -282,6 +302,11 @@ DeleteConfigurationOutcome MQClient::DeleteConfiguration(const DeleteConfigurati
     AWS_LOGSTREAM_ERROR("DeleteConfiguration", "Required field: ConfigurationId, is not set");
     return DeleteConfigurationOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ConfigurationId]", false));
+  }
+  if (request.GetConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfiguration", "Required field: ConfigurationId, must not be empty");
+    return DeleteConfigurationOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ConfigurationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -300,6 +325,11 @@ DeleteTagsOutcome MQClient::DeleteTags(const DeleteTagsRequest& request) const {
     AWS_LOGSTREAM_ERROR("DeleteTags", "Required field: ResourceArn, is not set");
     return DeleteTagsOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTags", "Required field: ResourceArn, must not be empty");
+    return DeleteTagsOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTags", "Required field: TagKeys, is not set");
@@ -323,10 +353,20 @@ DeleteUserOutcome MQClient::DeleteUser(const DeleteUserRequest& request) const {
     return DeleteUserOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrokerId]", false));
   }
+  if (request.GetBrokerId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUser", "Required field: BrokerId, must not be empty");
+    return DeleteUserOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [BrokerId] must not be empty", false));
+  }
   if (!request.UsernameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteUser", "Required field: Username, is not set");
     return DeleteUserOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Username]", false));
+  }
+  if (request.GetUsername().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteUser", "Required field: Username, must not be empty");
+    return DeleteUserOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [Username] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -346,6 +386,11 @@ DescribeBrokerOutcome MQClient::DescribeBroker(const DescribeBrokerRequest& requ
     AWS_LOGSTREAM_ERROR("DescribeBroker", "Required field: BrokerId, is not set");
     return DescribeBrokerOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrokerId]", false));
+  }
+  if (request.GetBrokerId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeBroker", "Required field: BrokerId, must not be empty");
+    return DescribeBrokerOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [BrokerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -386,6 +431,11 @@ DescribeConfigurationOutcome MQClient::DescribeConfiguration(const DescribeConfi
     return DescribeConfigurationOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ConfigurationId]", false));
   }
+  if (request.GetConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeConfiguration", "Required field: ConfigurationId, must not be empty");
+    return DescribeConfigurationOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ConfigurationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -404,10 +454,20 @@ DescribeConfigurationRevisionOutcome MQClient::DescribeConfigurationRevision(con
     return DescribeConfigurationRevisionOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ConfigurationId]", false));
   }
+  if (request.GetConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeConfigurationRevision", "Required field: ConfigurationId, must not be empty");
+    return DescribeConfigurationRevisionOutcome(Aws::Client::AWSError<MQErrors>(
+        MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConfigurationId] must not be empty", false));
+  }
   if (!request.ConfigurationRevisionHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeConfigurationRevision", "Required field: ConfigurationRevision, is not set");
     return DescribeConfigurationRevisionOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [ConfigurationRevision]", false));
+  }
+  if (request.GetConfigurationRevision().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeConfigurationRevision", "Required field: ConfigurationRevision, must not be empty");
+    return DescribeConfigurationRevisionOutcome(Aws::Client::AWSError<MQErrors>(
+        MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ConfigurationRevision] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -429,6 +489,11 @@ DescribeSharedResourcesOutcome MQClient::DescribeSharedResources(const DescribeS
     return DescribeSharedResourcesOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrokerId]", false));
   }
+  if (request.GetBrokerId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSharedResources", "Required field: BrokerId, must not be empty");
+    return DescribeSharedResourcesOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [BrokerId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -448,10 +513,20 @@ DescribeUserOutcome MQClient::DescribeUser(const DescribeUserRequest& request) c
     return DescribeUserOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrokerId]", false));
   }
+  if (request.GetBrokerId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeUser", "Required field: BrokerId, must not be empty");
+    return DescribeUserOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [BrokerId] must not be empty", false));
+  }
   if (!request.UsernameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeUser", "Required field: Username, is not set");
     return DescribeUserOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Username]", false));
+  }
+  if (request.GetUsername().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeUser", "Required field: Username, must not be empty");
+    return DescribeUserOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [Username] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -481,6 +556,11 @@ ListConfigurationRevisionsOutcome MQClient::ListConfigurationRevisions(const Lis
     AWS_LOGSTREAM_ERROR("ListConfigurationRevisions", "Required field: ConfigurationId, is not set");
     return ListConfigurationRevisionsOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ConfigurationId]", false));
+  }
+  if (request.GetConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListConfigurationRevisions", "Required field: ConfigurationId, must not be empty");
+    return ListConfigurationRevisionsOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ConfigurationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -512,6 +592,11 @@ ListTagsOutcome MQClient::ListTags(const ListTagsRequest& request) const {
     return ListTagsOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTags", "Required field: ResourceArn, must not be empty");
+    return ListTagsOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                           "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -528,6 +613,11 @@ ListUsersOutcome MQClient::ListUsers(const ListUsersRequest& request) const {
     AWS_LOGSTREAM_ERROR("ListUsers", "Required field: BrokerId, is not set");
     return ListUsersOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrokerId]", false));
+  }
+  if (request.GetBrokerId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListUsers", "Required field: BrokerId, must not be empty");
+    return ListUsersOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                            "Required field [BrokerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -547,6 +637,11 @@ PromoteOutcome MQClient::Promote(const PromoteRequest& request) const {
     return PromoteOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrokerId]", false));
   }
+  if (request.GetBrokerId().empty()) {
+    AWS_LOGSTREAM_ERROR("Promote", "Required field: BrokerId, must not be empty");
+    return PromoteOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [BrokerId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -564,6 +659,11 @@ RebootBrokerOutcome MQClient::RebootBroker(const RebootBrokerRequest& request) c
     AWS_LOGSTREAM_ERROR("RebootBroker", "Required field: BrokerId, is not set");
     return RebootBrokerOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrokerId]", false));
+  }
+  if (request.GetBrokerId().empty()) {
+    AWS_LOGSTREAM_ERROR("RebootBroker", "Required field: BrokerId, must not be empty");
+    return RebootBrokerOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [BrokerId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -583,6 +683,11 @@ UpdateBrokerOutcome MQClient::UpdateBroker(const UpdateBrokerRequest& request) c
     return UpdateBrokerOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrokerId]", false));
   }
+  if (request.GetBrokerId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateBroker", "Required field: BrokerId, must not be empty");
+    return UpdateBrokerOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [BrokerId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -599,6 +704,11 @@ UpdateConfigurationOutcome MQClient::UpdateConfiguration(const UpdateConfigurati
     AWS_LOGSTREAM_ERROR("UpdateConfiguration", "Required field: ConfigurationId, is not set");
     return UpdateConfigurationOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ConfigurationId]", false));
+  }
+  if (request.GetConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfiguration", "Required field: ConfigurationId, must not be empty");
+    return UpdateConfigurationOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ConfigurationId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -618,10 +728,20 @@ UpdateUserOutcome MQClient::UpdateUser(const UpdateUserRequest& request) const {
     return UpdateUserOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [BrokerId]", false));
   }
+  if (request.GetBrokerId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUser", "Required field: BrokerId, must not be empty");
+    return UpdateUserOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [BrokerId] must not be empty", false));
+  }
   if (!request.UsernameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateUser", "Required field: Username, is not set");
     return UpdateUserOutcome(
         Aws::Client::AWSError<MQErrors>(MQErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Username]", false));
+  }
+  if (request.GetUsername().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateUser", "Required field: Username, must not be empty");
+    return UpdateUserOutcome(Aws::Client::AWSError<MQErrors>(MQErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [Username] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

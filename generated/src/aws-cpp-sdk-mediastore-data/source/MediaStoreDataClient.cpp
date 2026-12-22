@@ -191,6 +191,11 @@ DeleteObjectOutcome MediaStoreDataClient::DeleteObject(const DeleteObjectRequest
     return DeleteObjectOutcome(Aws::Client::AWSError<MediaStoreDataErrors>(MediaStoreDataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Path]", false));
   }
+  if (request.GetPath().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteObject", "Required field: Path, must not be empty");
+    return DeleteObjectOutcome(Aws::Client::AWSError<MediaStoreDataErrors>(
+        MediaStoreDataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Path] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -206,6 +211,11 @@ DescribeObjectOutcome MediaStoreDataClient::DescribeObject(const DescribeObjectR
     AWS_LOGSTREAM_ERROR("DescribeObject", "Required field: Path, is not set");
     return DescribeObjectOutcome(Aws::Client::AWSError<MediaStoreDataErrors>(MediaStoreDataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Path]", false));
+  }
+  if (request.GetPath().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeObject", "Required field: Path, must not be empty");
+    return DescribeObjectOutcome(Aws::Client::AWSError<MediaStoreDataErrors>(
+        MediaStoreDataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Path] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -224,6 +234,11 @@ GetObjectOutcome MediaStoreDataClient::GetObject(const GetObjectRequest& request
     AWS_LOGSTREAM_ERROR("GetObject", "Required field: Path, is not set");
     return GetObjectOutcome(Aws::Client::AWSError<MediaStoreDataErrors>(MediaStoreDataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Path]", false));
+  }
+  if (request.GetPath().empty()) {
+    AWS_LOGSTREAM_ERROR("GetObject", "Required field: Path, must not be empty");
+    return GetObjectOutcome(Aws::Client::AWSError<MediaStoreDataErrors>(
+        MediaStoreDataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Path] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetObject, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -265,6 +280,11 @@ PutObjectOutcome MediaStoreDataClient::PutObject(const PutObjectRequest& request
     AWS_LOGSTREAM_ERROR("PutObject", "Required field: Path, is not set");
     return PutObjectOutcome(Aws::Client::AWSError<MediaStoreDataErrors>(MediaStoreDataErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Path]", false));
+  }
+  if (request.GetPath().empty()) {
+    AWS_LOGSTREAM_ERROR("PutObject", "Required field: Path, must not be empty");
+    return PutObjectOutcome(Aws::Client::AWSError<MediaStoreDataErrors>(
+        MediaStoreDataErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Path] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

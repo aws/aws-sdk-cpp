@@ -249,6 +249,12 @@ AssociateTrackerConsumerOutcome LocationServiceClient::AssociateTrackerConsumer(
     return AssociateTrackerConsumerOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrackerName]", false));
   }
+  if (request.GetTrackerName().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateTrackerConsumer", "Required field: TrackerName, must not be empty");
+    return AssociateTrackerConsumerOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TrackerName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -269,6 +275,12 @@ BatchDeleteDevicePositionHistoryOutcome LocationServiceClient::BatchDeleteDevice
     return BatchDeleteDevicePositionHistoryOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrackerName]", false));
   }
+  if (request.GetTrackerName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteDevicePositionHistory", "Required field: TrackerName, must not be empty");
+    return BatchDeleteDevicePositionHistoryOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TrackerName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -287,6 +299,12 @@ BatchDeleteGeofenceOutcome LocationServiceClient::BatchDeleteGeofence(const Batc
     AWS_LOGSTREAM_ERROR("BatchDeleteGeofence", "Required field: CollectionName, is not set");
     return BatchDeleteGeofenceOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollectionName]", false));
+  }
+  if (request.GetCollectionName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchDeleteGeofence", "Required field: CollectionName, must not be empty");
+    return BatchDeleteGeofenceOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [CollectionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -307,6 +325,12 @@ BatchEvaluateGeofencesOutcome LocationServiceClient::BatchEvaluateGeofences(cons
     return BatchEvaluateGeofencesOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollectionName]", false));
   }
+  if (request.GetCollectionName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchEvaluateGeofences", "Required field: CollectionName, must not be empty");
+    return BatchEvaluateGeofencesOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [CollectionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -325,6 +349,12 @@ BatchGetDevicePositionOutcome LocationServiceClient::BatchGetDevicePosition(cons
     AWS_LOGSTREAM_ERROR("BatchGetDevicePosition", "Required field: TrackerName, is not set");
     return BatchGetDevicePositionOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrackerName]", false));
+  }
+  if (request.GetTrackerName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchGetDevicePosition", "Required field: TrackerName, must not be empty");
+    return BatchGetDevicePositionOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TrackerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -345,6 +375,12 @@ BatchPutGeofenceOutcome LocationServiceClient::BatchPutGeofence(const BatchPutGe
     return BatchPutGeofenceOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollectionName]", false));
   }
+  if (request.GetCollectionName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchPutGeofence", "Required field: CollectionName, must not be empty");
+    return BatchPutGeofenceOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [CollectionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -363,6 +399,12 @@ BatchUpdateDevicePositionOutcome LocationServiceClient::BatchUpdateDevicePositio
     AWS_LOGSTREAM_ERROR("BatchUpdateDevicePosition", "Required field: TrackerName, is not set");
     return BatchUpdateDevicePositionOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrackerName]", false));
+  }
+  if (request.GetTrackerName().empty()) {
+    AWS_LOGSTREAM_ERROR("BatchUpdateDevicePosition", "Required field: TrackerName, must not be empty");
+    return BatchUpdateDevicePositionOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TrackerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -383,6 +425,12 @@ CalculateRouteOutcome LocationServiceClient::CalculateRoute(const CalculateRoute
     return CalculateRouteOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [CalculatorName]", false));
   }
+  if (request.GetCalculatorName().empty()) {
+    AWS_LOGSTREAM_ERROR("CalculateRoute", "Required field: CalculatorName, must not be empty");
+    return CalculateRouteOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [CalculatorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -400,6 +448,12 @@ CalculateRouteMatrixOutcome LocationServiceClient::CalculateRouteMatrix(const Ca
     AWS_LOGSTREAM_ERROR("CalculateRouteMatrix", "Required field: CalculatorName, is not set");
     return CalculateRouteMatrixOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculatorName]", false));
+  }
+  if (request.GetCalculatorName().empty()) {
+    AWS_LOGSTREAM_ERROR("CalculateRouteMatrix", "Required field: CalculatorName, must not be empty");
+    return CalculateRouteMatrixOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [CalculatorName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -493,6 +547,12 @@ DeleteGeofenceCollectionOutcome LocationServiceClient::DeleteGeofenceCollection(
     return DeleteGeofenceCollectionOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollectionName]", false));
   }
+  if (request.GetCollectionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteGeofenceCollection", "Required field: CollectionName, must not be empty");
+    return DeleteGeofenceCollectionOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [CollectionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -511,6 +571,11 @@ DeleteKeyOutcome LocationServiceClient::DeleteKey(const DeleteKeyRequest& reques
     return DeleteKeyOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [KeyName]", false));
   }
+  if (request.GetKeyName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteKey", "Required field: KeyName, must not be empty");
+    return DeleteKeyOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KeyName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -528,6 +593,11 @@ DeleteMapOutcome LocationServiceClient::DeleteMap(const DeleteMapRequest& reques
     return DeleteMapOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MapName]", false));
   }
+  if (request.GetMapName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMap", "Required field: MapName, must not be empty");
+    return DeleteMapOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MapName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -544,6 +614,11 @@ DeletePlaceIndexOutcome LocationServiceClient::DeletePlaceIndex(const DeletePlac
     AWS_LOGSTREAM_ERROR("DeletePlaceIndex", "Required field: IndexName, is not set");
     return DeletePlaceIndexOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IndexName]", false));
+  }
+  if (request.GetIndexName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePlaceIndex", "Required field: IndexName, must not be empty");
+    return DeletePlaceIndexOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -563,6 +638,12 @@ DeleteRouteCalculatorOutcome LocationServiceClient::DeleteRouteCalculator(const 
     return DeleteRouteCalculatorOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculatorName]", false));
   }
+  if (request.GetCalculatorName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRouteCalculator", "Required field: CalculatorName, must not be empty");
+    return DeleteRouteCalculatorOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [CalculatorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -580,6 +661,12 @@ DeleteTrackerOutcome LocationServiceClient::DeleteTracker(const DeleteTrackerReq
     AWS_LOGSTREAM_ERROR("DeleteTracker", "Required field: TrackerName, is not set");
     return DeleteTrackerOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [TrackerName]", false));
+  }
+  if (request.GetTrackerName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTracker", "Required field: TrackerName, must not be empty");
+    return DeleteTrackerOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [TrackerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -599,6 +686,12 @@ DescribeGeofenceCollectionOutcome LocationServiceClient::DescribeGeofenceCollect
     return DescribeGeofenceCollectionOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollectionName]", false));
   }
+  if (request.GetCollectionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeGeofenceCollection", "Required field: CollectionName, must not be empty");
+    return DescribeGeofenceCollectionOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [CollectionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -617,6 +710,11 @@ DescribeKeyOutcome LocationServiceClient::DescribeKey(const DescribeKeyRequest& 
     return DescribeKeyOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [KeyName]", false));
   }
+  if (request.GetKeyName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeKey", "Required field: KeyName, must not be empty");
+    return DescribeKeyOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KeyName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -634,6 +732,11 @@ DescribeMapOutcome LocationServiceClient::DescribeMap(const DescribeMapRequest& 
     return DescribeMapOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [MapName]", false));
   }
+  if (request.GetMapName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeMap", "Required field: MapName, must not be empty");
+    return DescribeMapOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MapName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -650,6 +753,11 @@ DescribePlaceIndexOutcome LocationServiceClient::DescribePlaceIndex(const Descri
     AWS_LOGSTREAM_ERROR("DescribePlaceIndex", "Required field: IndexName, is not set");
     return DescribePlaceIndexOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IndexName]", false));
+  }
+  if (request.GetIndexName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribePlaceIndex", "Required field: IndexName, must not be empty");
+    return DescribePlaceIndexOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -669,6 +777,12 @@ DescribeRouteCalculatorOutcome LocationServiceClient::DescribeRouteCalculator(co
     return DescribeRouteCalculatorOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculatorName]", false));
   }
+  if (request.GetCalculatorName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeRouteCalculator", "Required field: CalculatorName, must not be empty");
+    return DescribeRouteCalculatorOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [CalculatorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -686,6 +800,12 @@ DescribeTrackerOutcome LocationServiceClient::DescribeTracker(const DescribeTrac
     AWS_LOGSTREAM_ERROR("DescribeTracker", "Required field: TrackerName, is not set");
     return DescribeTrackerOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrackerName]", false));
+  }
+  if (request.GetTrackerName().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeTracker", "Required field: TrackerName, must not be empty");
+    return DescribeTrackerOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [TrackerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -706,10 +826,22 @@ DisassociateTrackerConsumerOutcome LocationServiceClient::DisassociateTrackerCon
     return DisassociateTrackerConsumerOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrackerName]", false));
   }
+  if (request.GetTrackerName().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateTrackerConsumer", "Required field: TrackerName, must not be empty");
+    return DisassociateTrackerConsumerOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TrackerName] must not be empty", false));
+  }
   if (!request.ConsumerArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DisassociateTrackerConsumer", "Required field: ConsumerArn, is not set");
     return DisassociateTrackerConsumerOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ConsumerArn]", false));
+  }
+  if (request.GetConsumerArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateTrackerConsumer", "Required field: ConsumerArn, must not be empty");
+    return DisassociateTrackerConsumerOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ConsumerArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -731,6 +863,12 @@ ForecastGeofenceEventsOutcome LocationServiceClient::ForecastGeofenceEvents(cons
     return ForecastGeofenceEventsOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollectionName]", false));
   }
+  if (request.GetCollectionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ForecastGeofenceEvents", "Required field: CollectionName, must not be empty");
+    return ForecastGeofenceEventsOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [CollectionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -750,10 +888,21 @@ GetDevicePositionOutcome LocationServiceClient::GetDevicePosition(const GetDevic
     return GetDevicePositionOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrackerName]", false));
   }
+  if (request.GetTrackerName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDevicePosition", "Required field: TrackerName, must not be empty");
+    return GetDevicePositionOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [TrackerName] must not be empty", false));
+  }
   if (!request.DeviceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDevicePosition", "Required field: DeviceId, is not set");
     return GetDevicePositionOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeviceId]", false));
+  }
+  if (request.GetDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDevicePosition", "Required field: DeviceId, must not be empty");
+    return GetDevicePositionOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -776,10 +925,21 @@ GetDevicePositionHistoryOutcome LocationServiceClient::GetDevicePositionHistory(
     return GetDevicePositionHistoryOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrackerName]", false));
   }
+  if (request.GetTrackerName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDevicePositionHistory", "Required field: TrackerName, must not be empty");
+    return GetDevicePositionHistoryOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TrackerName] must not be empty", false));
+  }
   if (!request.DeviceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDevicePositionHistory", "Required field: DeviceId, is not set");
     return GetDevicePositionHistoryOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DeviceId]", false));
+  }
+  if (request.GetDeviceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDevicePositionHistory", "Required field: DeviceId, must not be empty");
+    return GetDevicePositionHistoryOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DeviceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -802,10 +962,21 @@ GetGeofenceOutcome LocationServiceClient::GetGeofence(const GetGeofenceRequest& 
     return GetGeofenceOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [CollectionName]", false));
   }
+  if (request.GetCollectionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGeofence", "Required field: CollectionName, must not be empty");
+    return GetGeofenceOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [CollectionName] must not be empty", false));
+  }
   if (!request.GeofenceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetGeofence", "Required field: GeofenceId, is not set");
     return GetGeofenceOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [GeofenceId]", false));
+  }
+  if (request.GetGeofenceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetGeofence", "Required field: GeofenceId, must not be empty");
+    return GetGeofenceOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GeofenceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -826,6 +997,11 @@ GetJobOutcome LocationServiceClient::GetJob(const GetJobRequest& request) const 
     return GetJobOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [JobId]", false));
   }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetJob", "Required field: JobId, must not be empty");
+    return GetJobOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -845,15 +1021,31 @@ GetMapGlyphsOutcome LocationServiceClient::GetMapGlyphs(const GetMapGlyphsReques
     return GetMapGlyphsOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [MapName]", false));
   }
+  if (request.GetMapName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMapGlyphs", "Required field: MapName, must not be empty");
+    return GetMapGlyphsOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MapName] must not be empty", false));
+  }
   if (!request.FontStackHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMapGlyphs", "Required field: FontStack, is not set");
     return GetMapGlyphsOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [FontStack]", false));
   }
+  if (request.GetFontStack().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMapGlyphs", "Required field: FontStack, must not be empty");
+    return GetMapGlyphsOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FontStack] must not be empty", false));
+  }
   if (!request.FontUnicodeRangeHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMapGlyphs", "Required field: FontUnicodeRange, is not set");
     return GetMapGlyphsOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [FontUnicodeRange]", false));
+  }
+  if (request.GetFontUnicodeRange().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMapGlyphs", "Required field: FontUnicodeRange, must not be empty");
+    return GetMapGlyphsOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [FontUnicodeRange] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetMapGlyphs, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -898,10 +1090,20 @@ GetMapSpritesOutcome LocationServiceClient::GetMapSprites(const GetMapSpritesReq
     return GetMapSpritesOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [MapName]", false));
   }
+  if (request.GetMapName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMapSprites", "Required field: MapName, must not be empty");
+    return GetMapSpritesOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MapName] must not be empty", false));
+  }
   if (!request.FileNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMapSprites", "Required field: FileName, is not set");
     return GetMapSpritesOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FileName]", false));
+  }
+  if (request.GetFileName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMapSprites", "Required field: FileName, must not be empty");
+    return GetMapSpritesOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FileName] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetMapSprites, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -945,6 +1147,11 @@ GetMapStyleDescriptorOutcome LocationServiceClient::GetMapStyleDescriptor(const 
     return GetMapStyleDescriptorOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MapName]", false));
   }
+  if (request.GetMapName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMapStyleDescriptor", "Required field: MapName, must not be empty");
+    return GetMapStyleDescriptorOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MapName] must not be empty", false));
+  }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetMapStyleDescriptor, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
   auto meter = m_telemetryProvider->getMeter(this->GetServiceClientName(), {});
@@ -986,20 +1193,40 @@ GetMapTileOutcome LocationServiceClient::GetMapTile(const GetMapTileRequest& req
     return GetMapTileOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [MapName]", false));
   }
+  if (request.GetMapName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMapTile", "Required field: MapName, must not be empty");
+    return GetMapTileOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MapName] must not be empty", false));
+  }
   if (!request.ZHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMapTile", "Required field: Z, is not set");
     return GetMapTileOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Z]", false));
+  }
+  if (request.GetZ().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMapTile", "Required field: Z, must not be empty");
+    return GetMapTileOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Z] must not be empty", false));
   }
   if (!request.XHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMapTile", "Required field: X, is not set");
     return GetMapTileOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [X]", false));
   }
+  if (request.GetX().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMapTile", "Required field: X, must not be empty");
+    return GetMapTileOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [X] must not be empty", false));
+  }
   if (!request.YHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMapTile", "Required field: Y, is not set");
     return GetMapTileOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Y]", false));
+  }
+  if (request.GetY().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMapTile", "Required field: Y, must not be empty");
+    return GetMapTileOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Y] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, GetMapTile, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -1042,10 +1269,20 @@ GetPlaceOutcome LocationServiceClient::GetPlace(const GetPlaceRequest& request) 
     return GetPlaceOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [IndexName]", false));
   }
+  if (request.GetIndexName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPlace", "Required field: IndexName, must not be empty");
+    return GetPlaceOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexName] must not be empty", false));
+  }
   if (!request.PlaceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetPlace", "Required field: PlaceId, is not set");
     return GetPlaceOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [PlaceId]", false));
+  }
+  if (request.GetPlaceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPlace", "Required field: PlaceId, must not be empty");
+    return GetPlaceOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PlaceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1065,6 +1302,12 @@ ListDevicePositionsOutcome LocationServiceClient::ListDevicePositions(const List
     AWS_LOGSTREAM_ERROR("ListDevicePositions", "Required field: TrackerName, is not set");
     return ListDevicePositionsOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrackerName]", false));
+  }
+  if (request.GetTrackerName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDevicePositions", "Required field: TrackerName, must not be empty");
+    return ListDevicePositionsOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TrackerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1095,6 +1338,12 @@ ListGeofencesOutcome LocationServiceClient::ListGeofences(const ListGeofencesReq
     AWS_LOGSTREAM_ERROR("ListGeofences", "Required field: CollectionName, is not set");
     return ListGeofencesOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [CollectionName]", false));
+  }
+  if (request.GetCollectionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListGeofences", "Required field: CollectionName, must not be empty");
+    return ListGeofencesOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [CollectionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1166,6 +1415,12 @@ ListTagsForResourceOutcome LocationServiceClient::ListTagsForResource(const List
     return ListTagsForResourceOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1183,6 +1438,12 @@ ListTrackerConsumersOutcome LocationServiceClient::ListTrackerConsumers(const Li
     AWS_LOGSTREAM_ERROR("ListTrackerConsumers", "Required field: TrackerName, is not set");
     return ListTrackerConsumersOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrackerName]", false));
+  }
+  if (request.GetTrackerName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTrackerConsumers", "Required field: TrackerName, must not be empty");
+    return ListTrackerConsumersOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TrackerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1213,10 +1474,21 @@ PutGeofenceOutcome LocationServiceClient::PutGeofence(const PutGeofenceRequest& 
     return PutGeofenceOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [CollectionName]", false));
   }
+  if (request.GetCollectionName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutGeofence", "Required field: CollectionName, must not be empty");
+    return PutGeofenceOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [CollectionName] must not be empty", false));
+  }
   if (!request.GeofenceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutGeofence", "Required field: GeofenceId, is not set");
     return PutGeofenceOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [GeofenceId]", false));
+  }
+  if (request.GetGeofenceId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutGeofence", "Required field: GeofenceId, must not be empty");
+    return PutGeofenceOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [GeofenceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1238,6 +1510,11 @@ SearchPlaceIndexForPositionOutcome LocationServiceClient::SearchPlaceIndexForPos
     return SearchPlaceIndexForPositionOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IndexName]", false));
   }
+  if (request.GetIndexName().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchPlaceIndexForPosition", "Required field: IndexName, must not be empty");
+    return SearchPlaceIndexForPositionOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1258,6 +1535,11 @@ SearchPlaceIndexForSuggestionsOutcome LocationServiceClient::SearchPlaceIndexFor
     return SearchPlaceIndexForSuggestionsOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IndexName]", false));
   }
+  if (request.GetIndexName().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchPlaceIndexForSuggestions", "Required field: IndexName, must not be empty");
+    return SearchPlaceIndexForSuggestionsOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1276,6 +1558,11 @@ SearchPlaceIndexForTextOutcome LocationServiceClient::SearchPlaceIndexForText(co
     AWS_LOGSTREAM_ERROR("SearchPlaceIndexForText", "Required field: IndexName, is not set");
     return SearchPlaceIndexForTextOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IndexName]", false));
+  }
+  if (request.GetIndexName().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchPlaceIndexForText", "Required field: IndexName, must not be empty");
+    return SearchPlaceIndexForTextOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1306,6 +1593,12 @@ TagResourceOutcome LocationServiceClient::TagResource(const TagResourceRequest& 
     return TagResourceOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1322,6 +1615,12 @@ UntagResourceOutcome LocationServiceClient::UntagResource(const UntagResourceReq
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1345,6 +1644,12 @@ UpdateGeofenceCollectionOutcome LocationServiceClient::UpdateGeofenceCollection(
     return UpdateGeofenceCollectionOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollectionName]", false));
   }
+  if (request.GetCollectionName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateGeofenceCollection", "Required field: CollectionName, must not be empty");
+    return UpdateGeofenceCollectionOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [CollectionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1363,6 +1668,11 @@ UpdateKeyOutcome LocationServiceClient::UpdateKey(const UpdateKeyRequest& reques
     return UpdateKeyOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [KeyName]", false));
   }
+  if (request.GetKeyName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateKey", "Required field: KeyName, must not be empty");
+    return UpdateKeyOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [KeyName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1380,6 +1690,11 @@ UpdateMapOutcome LocationServiceClient::UpdateMap(const UpdateMapRequest& reques
     return UpdateMapOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [MapName]", false));
   }
+  if (request.GetMapName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMap", "Required field: MapName, must not be empty");
+    return UpdateMapOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [MapName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1396,6 +1711,11 @@ UpdatePlaceIndexOutcome LocationServiceClient::UpdatePlaceIndex(const UpdatePlac
     AWS_LOGSTREAM_ERROR("UpdatePlaceIndex", "Required field: IndexName, is not set");
     return UpdatePlaceIndexOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [IndexName]", false));
+  }
+  if (request.GetIndexName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePlaceIndex", "Required field: IndexName, must not be empty");
+    return UpdatePlaceIndexOutcome(Aws::Client::AWSError<LocationServiceErrors>(
+        LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IndexName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1415,6 +1735,12 @@ UpdateRouteCalculatorOutcome LocationServiceClient::UpdateRouteCalculator(const 
     return UpdateRouteCalculatorOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CalculatorName]", false));
   }
+  if (request.GetCalculatorName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRouteCalculator", "Required field: CalculatorName, must not be empty");
+    return UpdateRouteCalculatorOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [CalculatorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1433,6 +1759,12 @@ UpdateTrackerOutcome LocationServiceClient::UpdateTracker(const UpdateTrackerReq
     return UpdateTrackerOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [TrackerName]", false));
   }
+  if (request.GetTrackerName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTracker", "Required field: TrackerName, must not be empty");
+    return UpdateTrackerOutcome(Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [TrackerName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1449,6 +1781,12 @@ VerifyDevicePositionOutcome LocationServiceClient::VerifyDevicePosition(const Ve
     AWS_LOGSTREAM_ERROR("VerifyDevicePosition", "Required field: TrackerName, is not set");
     return VerifyDevicePositionOutcome(Aws::Client::AWSError<LocationServiceErrors>(
         LocationServiceErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [TrackerName]", false));
+  }
+  if (request.GetTrackerName().empty()) {
+    AWS_LOGSTREAM_ERROR("VerifyDevicePosition", "Required field: TrackerName, must not be empty");
+    return VerifyDevicePositionOutcome(
+        Aws::Client::AWSError<LocationServiceErrors>(LocationServiceErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [TrackerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

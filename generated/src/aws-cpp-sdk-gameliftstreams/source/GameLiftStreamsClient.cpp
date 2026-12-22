@@ -215,6 +215,11 @@ AddStreamGroupLocationsOutcome GameLiftStreamsClient::AddStreamGroupLocations(co
     return AddStreamGroupLocationsOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AddStreamGroupLocations", "Required field: Identifier, must not be empty");
+    return AddStreamGroupLocationsOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -233,6 +238,11 @@ AssociateApplicationsOutcome GameLiftStreamsClient::AssociateApplications(const 
     AWS_LOGSTREAM_ERROR("AssociateApplications", "Required field: Identifier, is not set");
     return AssociateApplicationsOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateApplications", "Required field: Identifier, must not be empty");
+    return AssociateApplicationsOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -276,10 +286,21 @@ CreateStreamSessionAdminShellOutcome GameLiftStreamsClient::CreateStreamSessionA
     return CreateStreamSessionAdminShellOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateStreamSessionAdminShell", "Required field: Identifier, must not be empty");
+    return CreateStreamSessionAdminShellOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
   if (!request.StreamSessionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateStreamSessionAdminShell", "Required field: StreamSessionIdentifier, is not set");
     return CreateStreamSessionAdminShellOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StreamSessionIdentifier]", false));
+  }
+  if (request.GetStreamSessionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateStreamSessionAdminShell", "Required field: StreamSessionIdentifier, must not be empty");
+    return CreateStreamSessionAdminShellOutcome(
+        Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [StreamSessionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -303,10 +324,21 @@ CreateStreamSessionConnectionOutcome GameLiftStreamsClient::CreateStreamSessionC
     return CreateStreamSessionConnectionOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateStreamSessionConnection", "Required field: Identifier, must not be empty");
+    return CreateStreamSessionConnectionOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
   if (!request.StreamSessionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateStreamSessionConnection", "Required field: StreamSessionIdentifier, is not set");
     return CreateStreamSessionConnectionOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StreamSessionIdentifier]", false));
+  }
+  if (request.GetStreamSessionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateStreamSessionConnection", "Required field: StreamSessionIdentifier, must not be empty");
+    return CreateStreamSessionConnectionOutcome(
+        Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [StreamSessionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -329,6 +361,11 @@ CreateStreamUrlOutcome GameLiftStreamsClient::CreateStreamUrl(const CreateStream
     return CreateStreamUrlOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateStreamUrl", "Required field: Identifier, must not be empty");
+    return CreateStreamUrlOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -348,6 +385,11 @@ DeleteApplicationOutcome GameLiftStreamsClient::DeleteApplication(const DeleteAp
     return DeleteApplicationOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteApplication", "Required field: Identifier, must not be empty");
+    return DeleteApplicationOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -366,6 +408,11 @@ DeleteStreamGroupOutcome GameLiftStreamsClient::DeleteStreamGroup(const DeleteSt
     return DeleteStreamGroupOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteStreamGroup", "Required field: Identifier, must not be empty");
+    return DeleteStreamGroupOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -383,6 +430,11 @@ DisassociateApplicationsOutcome GameLiftStreamsClient::DisassociateApplications(
     AWS_LOGSTREAM_ERROR("DisassociateApplications", "Required field: Identifier, is not set");
     return DisassociateApplicationsOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateApplications", "Required field: Identifier, must not be empty");
+    return DisassociateApplicationsOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -403,10 +455,21 @@ ExportStreamSessionFilesOutcome GameLiftStreamsClient::ExportStreamSessionFiles(
     return ExportStreamSessionFilesOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportStreamSessionFiles", "Required field: Identifier, must not be empty");
+    return ExportStreamSessionFilesOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
   if (!request.StreamSessionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ExportStreamSessionFiles", "Required field: StreamSessionIdentifier, is not set");
     return ExportStreamSessionFilesOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StreamSessionIdentifier]", false));
+  }
+  if (request.GetStreamSessionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportStreamSessionFiles", "Required field: StreamSessionIdentifier, must not be empty");
+    return ExportStreamSessionFilesOutcome(
+        Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [StreamSessionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -429,6 +492,11 @@ GetApplicationOutcome GameLiftStreamsClient::GetApplication(const GetApplication
     return GetApplicationOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetApplication", "Required field: Identifier, must not be empty");
+    return GetApplicationOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -445,6 +513,11 @@ GetStreamGroupOutcome GameLiftStreamsClient::GetStreamGroup(const GetStreamGroup
     AWS_LOGSTREAM_ERROR("GetStreamGroup", "Required field: Identifier, is not set");
     return GetStreamGroupOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStreamGroup", "Required field: Identifier, must not be empty");
+    return GetStreamGroupOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -463,10 +536,21 @@ GetStreamSessionOutcome GameLiftStreamsClient::GetStreamSession(const GetStreamS
     return GetStreamSessionOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStreamSession", "Required field: Identifier, must not be empty");
+    return GetStreamSessionOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
   if (!request.StreamSessionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetStreamSession", "Required field: StreamSessionIdentifier, is not set");
     return GetStreamSessionOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StreamSessionIdentifier]", false));
+  }
+  if (request.GetStreamSessionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStreamSession", "Required field: StreamSessionIdentifier, must not be empty");
+    return GetStreamSessionOutcome(
+        Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [StreamSessionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -488,10 +572,21 @@ GetStreamUrlOutcome GameLiftStreamsClient::GetStreamUrl(const GetStreamUrlReques
     return GetStreamUrlOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStreamUrl", "Required field: Identifier, must not be empty");
+    return GetStreamUrlOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
   if (!request.StreamUrlIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetStreamUrl", "Required field: StreamUrlIdentifier, is not set");
     return GetStreamUrlOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [StreamUrlIdentifier]", false));
+  }
+  if (request.GetStreamUrlIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetStreamUrl", "Required field: StreamUrlIdentifier, must not be empty");
+    return GetStreamUrlOutcome(
+        Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [StreamUrlIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -512,6 +607,11 @@ ListApplicationShaderCachesOutcome GameLiftStreamsClient::ListApplicationShaderC
     AWS_LOGSTREAM_ERROR("ListApplicationShaderCaches", "Required field: Identifier, is not set");
     return ListApplicationShaderCachesOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListApplicationShaderCaches", "Required field: Identifier, must not be empty");
+    return ListApplicationShaderCachesOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -554,6 +654,11 @@ ListStreamSessionsOutcome GameLiftStreamsClient::ListStreamSessions(const ListSt
     return ListStreamSessionsOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("ListStreamSessions", "Required field: Identifier, must not be empty");
+    return ListStreamSessionsOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -595,6 +700,12 @@ ListTagsForResourceOutcome GameLiftStreamsClient::ListTagsForResource(const List
     return ListTagsForResourceOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -613,6 +724,11 @@ RemoveStreamGroupLocationsOutcome GameLiftStreamsClient::RemoveStreamGroupLocati
     AWS_LOGSTREAM_ERROR("RemoveStreamGroupLocations", "Required field: Identifier, is not set");
     return RemoveStreamGroupLocationsOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveStreamGroupLocations", "Required field: Identifier, must not be empty");
+    return RemoveStreamGroupLocationsOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
   if (!request.LocationsHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveStreamGroupLocations", "Required field: Locations, is not set");
@@ -638,10 +754,21 @@ RevokeStreamUrlOutcome GameLiftStreamsClient::RevokeStreamUrl(const RevokeStream
     return RevokeStreamUrlOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeStreamUrl", "Required field: Identifier, must not be empty");
+    return RevokeStreamUrlOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
   if (!request.StreamUrlIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RevokeStreamUrl", "Required field: StreamUrlIdentifier, is not set");
     return RevokeStreamUrlOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StreamUrlIdentifier]", false));
+  }
+  if (request.GetStreamUrlIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("RevokeStreamUrl", "Required field: StreamUrlIdentifier, must not be empty");
+    return RevokeStreamUrlOutcome(
+        Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [StreamUrlIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -664,6 +791,11 @@ StartStreamSessionOutcome GameLiftStreamsClient::StartStreamSession(const StartS
     return StartStreamSessionOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("StartStreamSession", "Required field: Identifier, must not be empty");
+    return StartStreamSessionOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -683,6 +815,12 @@ TagResourceOutcome GameLiftStreamsClient::TagResource(const TagResourceRequest& 
     return TagResourceOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -700,10 +838,21 @@ TerminateStreamSessionOutcome GameLiftStreamsClient::TerminateStreamSession(cons
     return TerminateStreamSessionOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("TerminateStreamSession", "Required field: Identifier, must not be empty");
+    return TerminateStreamSessionOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
   if (!request.StreamSessionIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("TerminateStreamSession", "Required field: StreamSessionIdentifier, is not set");
     return TerminateStreamSessionOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [StreamSessionIdentifier]", false));
+  }
+  if (request.GetStreamSessionIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("TerminateStreamSession", "Required field: StreamSessionIdentifier, must not be empty");
+    return TerminateStreamSessionOutcome(
+        Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                     "Required field [StreamSessionIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -724,6 +873,12 @@ UntagResourceOutcome GameLiftStreamsClient::UntagResource(const UntagResourceReq
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(GameLiftStreamsErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -747,6 +902,11 @@ UpdateApplicationOutcome GameLiftStreamsClient::UpdateApplication(const UpdateAp
     return UpdateApplicationOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
   }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateApplication", "Required field: Identifier, must not be empty");
+    return UpdateApplicationOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -764,6 +924,11 @@ UpdateStreamGroupOutcome GameLiftStreamsClient::UpdateStreamGroup(const UpdateSt
     AWS_LOGSTREAM_ERROR("UpdateStreamGroup", "Required field: Identifier, is not set");
     return UpdateStreamGroupOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
         GameLiftStreamsErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Identifier]", false));
+  }
+  if (request.GetIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateStreamGroup", "Required field: Identifier, must not be empty");
+    return UpdateStreamGroupOutcome(Aws::Client::AWSError<GameLiftStreamsErrors>(
+        GameLiftStreamsErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Identifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

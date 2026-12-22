@@ -264,6 +264,11 @@ AssociateCollectorOutcome ContinuumClient::AssociateCollector(const AssociateCol
     return AssociateCollectorOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [EnvironmentId]", false));
   }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateCollector", "Required field: EnvironmentId, must not be empty");
+    return AssociateCollectorOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -372,6 +377,11 @@ CreateCodeFindingOutcome ContinuumClient::CreateCodeFinding(const CreateCodeFind
     return CreateCodeFindingOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [EnvironmentId]", false));
   }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCodeFinding", "Required field: EnvironmentId, must not be empty");
+    return CreateCodeFindingOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -390,6 +400,11 @@ CreateCodeScanOutcome ContinuumClient::CreateCodeScan(const CreateCodeScanReques
     AWS_LOGSTREAM_ERROR("CreateCodeScan", "Required field: EnvironmentId, is not set");
     return CreateCodeScanOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateCodeScan", "Required field: EnvironmentId, must not be empty");
+    return CreateCodeScanOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -497,6 +512,11 @@ DeleteCollectorOutcome ContinuumClient::DeleteCollector(const DeleteCollectorReq
     return DeleteCollectorOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [CollectorId]", false));
   }
+  if (request.GetCollectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCollector", "Required field: CollectorId, must not be empty");
+    return DeleteCollectorOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CollectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -514,6 +534,11 @@ DeleteEnvironmentOutcome ContinuumClient::DeleteEnvironment(const DeleteEnvironm
     AWS_LOGSTREAM_ERROR("DeleteEnvironment", "Required field: EnvironmentId, is not set");
     return DeleteEnvironmentOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEnvironment", "Required field: EnvironmentId, must not be empty");
+    return DeleteEnvironmentOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -533,6 +558,11 @@ DeleteIntegrationOutcome ContinuumClient::DeleteIntegration(const DeleteIntegrat
     return DeleteIntegrationOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [IntegrationId]", false));
   }
+  if (request.GetIntegrationId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteIntegration", "Required field: IntegrationId, must not be empty");
+    return DeleteIntegrationOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntegrationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -550,6 +580,11 @@ DeleteSupplyChainPolicyOutcome ContinuumClient::DeleteSupplyChainPolicy(const De
     AWS_LOGSTREAM_ERROR("DeleteSupplyChainPolicy", "Required field: Id, is not set");
     return DeleteSupplyChainPolicyOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSupplyChainPolicy", "Required field: Id, must not be empty");
+    return DeleteSupplyChainPolicyOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -570,6 +605,11 @@ DeleteSupplyChainPolicyExceptionOutcome ContinuumClient::DeleteSupplyChainPolicy
     return DeleteSupplyChainPolicyExceptionOutcome(Aws::Client::AWSError<ContinuumErrors>(
         ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSupplyChainPolicyException", "Required field: Id, must not be empty");
+    return DeleteSupplyChainPolicyExceptionOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -588,6 +628,11 @@ DeleteTargetDomainOutcome ContinuumClient::DeleteTargetDomain(const DeleteTarget
     return DeleteTargetDomainOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [TargetDomainId]", false));
   }
+  if (request.GetTargetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTargetDomain", "Required field: TargetDomainId, must not be empty");
+    return DeleteTargetDomainOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TargetDomainId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -605,6 +650,11 @@ DisassociateCollectorOutcome ContinuumClient::DisassociateCollector(const Disass
     AWS_LOGSTREAM_ERROR("DisassociateCollector", "Required field: EnvironmentId, is not set");
     return DisassociateCollectorOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociateCollector", "Required field: EnvironmentId, must not be empty");
+    return DisassociateCollectorOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -625,10 +675,20 @@ GetCodeFindingOutcome ContinuumClient::GetCodeFinding(const GetCodeFindingReques
     return GetCodeFindingOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [EnvironmentId]", false));
   }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodeFinding", "Required field: EnvironmentId, must not be empty");
+    return GetCodeFindingOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [EnvironmentId] must not be empty", false));
+  }
   if (!request.FindingIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCodeFinding", "Required field: FindingId, is not set");
     return GetCodeFindingOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [FindingId]", false));
+  }
+  if (request.GetFindingId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodeFinding", "Required field: FindingId, must not be empty");
+    return GetCodeFindingOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [FindingId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -649,10 +709,20 @@ GetCodeIssueOutcome ContinuumClient::GetCodeIssue(const GetCodeIssueRequest& req
     return GetCodeIssueOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [EnvironmentId]", false));
   }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodeIssue", "Required field: EnvironmentId, must not be empty");
+    return GetCodeIssueOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [EnvironmentId] must not be empty", false));
+  }
   if (!request.IssueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCodeIssue", "Required field: IssueId, is not set");
     return GetCodeIssueOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [IssueId]", false));
+  }
+  if (request.GetIssueId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodeIssue", "Required field: IssueId, must not be empty");
+    return GetCodeIssueOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [IssueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -673,15 +743,30 @@ GetCodeIssueArtifactOutcome ContinuumClient::GetCodeIssueArtifact(const GetCodeI
     return GetCodeIssueArtifactOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [EnvironmentId]", false));
   }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodeIssueArtifact", "Required field: EnvironmentId, must not be empty");
+    return GetCodeIssueArtifactOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentId] must not be empty", false));
+  }
   if (!request.IssueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCodeIssueArtifact", "Required field: IssueId, is not set");
     return GetCodeIssueArtifactOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [IssueId]", false));
   }
+  if (request.GetIssueId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodeIssueArtifact", "Required field: IssueId, must not be empty");
+    return GetCodeIssueArtifactOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IssueId] must not be empty", false));
+  }
   if (!request.ArtifactIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCodeIssueArtifact", "Required field: ArtifactId, is not set");
     return GetCodeIssueArtifactOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ArtifactId]", false));
+  }
+  if (request.GetArtifactId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodeIssueArtifact", "Required field: ArtifactId, must not be empty");
+    return GetCodeIssueArtifactOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ArtifactId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -705,10 +790,20 @@ GetCodeScanOutcome ContinuumClient::GetCodeScan(const GetCodeScanRequest& reques
     return GetCodeScanOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [EnvironmentId]", false));
   }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodeScan", "Required field: EnvironmentId, must not be empty");
+    return GetCodeScanOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [EnvironmentId] must not be empty", false));
+  }
   if (!request.ScanRunIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCodeScan", "Required field: ScanRunId, is not set");
     return GetCodeScanOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ScanRunId]", false));
+  }
+  if (request.GetScanRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodeScan", "Required field: ScanRunId, must not be empty");
+    return GetCodeScanOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ScanRunId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -728,6 +823,11 @@ GetCollectorOutcome ContinuumClient::GetCollector(const GetCollectorRequest& req
     AWS_LOGSTREAM_ERROR("GetCollector", "Required field: CollectorId, is not set");
     return GetCollectorOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [CollectorId]", false));
+  }
+  if (request.GetCollectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollector", "Required field: CollectorId, must not be empty");
+    return GetCollectorOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [CollectorId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -752,6 +852,11 @@ GetCollectorDataAccessAuthorizationOutcome ContinuumClient::GetCollectorDataAcce
     return GetCollectorDataAccessAuthorizationOutcome(Aws::Client::AWSError<ContinuumErrors>(
         ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CollectorId]", false));
   }
+  if (request.GetCollectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCollectorDataAccessAuthorization", "Required field: CollectorId, must not be empty");
+    return GetCollectorDataAccessAuthorizationOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CollectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -771,6 +876,11 @@ GetEnvironmentOutcome ContinuumClient::GetEnvironment(const GetEnvironmentReques
     return GetEnvironmentOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [EnvironmentId]", false));
   }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEnvironment", "Required field: EnvironmentId, must not be empty");
+    return GetEnvironmentOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [EnvironmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -788,6 +898,11 @@ GetIntegrationOutcome ContinuumClient::GetIntegration(const GetIntegrationReques
     return GetIntegrationOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [IntegrationId]", false));
   }
+  if (request.GetIntegrationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetIntegration", "Required field: IntegrationId, must not be empty");
+    return GetIntegrationOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [IntegrationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -804,6 +919,11 @@ GetPackageDecisionOutcome ContinuumClient::GetPackageDecision(const GetPackageDe
     AWS_LOGSTREAM_ERROR("GetPackageDecision", "Required field: DecisionId, is not set");
     return GetPackageDecisionOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DecisionId]", false));
+  }
+  if (request.GetDecisionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPackageDecision", "Required field: DecisionId, must not be empty");
+    return GetPackageDecisionOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DecisionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -840,6 +960,11 @@ GetSupplyChainManagedPolicyOutcome ContinuumClient::GetSupplyChainManagedPolicy(
     return GetSupplyChainManagedPolicyOutcome(Aws::Client::AWSError<ContinuumErrors>(
         ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSupplyChainManagedPolicy", "Required field: Id, must not be empty");
+    return GetSupplyChainManagedPolicyOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -857,6 +982,11 @@ GetSupplyChainPolicyOutcome ContinuumClient::GetSupplyChainPolicy(const GetSuppl
     AWS_LOGSTREAM_ERROR("GetSupplyChainPolicy", "Required field: Id, is not set");
     return GetSupplyChainPolicyOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSupplyChainPolicy", "Required field: Id, must not be empty");
+    return GetSupplyChainPolicyOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -877,6 +1007,11 @@ GetSupplyChainPolicyExceptionOutcome ContinuumClient::GetSupplyChainPolicyExcept
     return GetSupplyChainPolicyExceptionOutcome(Aws::Client::AWSError<ContinuumErrors>(
         ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSupplyChainPolicyException", "Required field: Id, must not be empty");
+    return GetSupplyChainPolicyExceptionOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -895,6 +1030,11 @@ GetVulnerabilityOutcome ContinuumClient::GetVulnerability(const GetVulnerability
     return GetVulnerabilityOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [VulnerabilityId]", false));
   }
+  if (request.GetVulnerabilityId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetVulnerability", "Required field: VulnerabilityId, must not be empty");
+    return GetVulnerabilityOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [VulnerabilityId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -912,6 +1052,11 @@ ListAssociatedCollectorsOutcome ContinuumClient::ListAssociatedCollectors(const 
     AWS_LOGSTREAM_ERROR("ListAssociatedCollectors", "Required field: EnvironmentId, is not set");
     return ListAssociatedCollectorsOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssociatedCollectors", "Required field: EnvironmentId, must not be empty");
+    return ListAssociatedCollectorsOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -932,6 +1077,11 @@ ListAssociatedEnvironmentsOutcome ContinuumClient::ListAssociatedEnvironments(co
     return ListAssociatedEnvironmentsOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [CollectorId]", false));
   }
+  if (request.GetCollectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssociatedEnvironments", "Required field: CollectorId, must not be empty");
+    return ListAssociatedEnvironmentsOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CollectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -950,6 +1100,11 @@ ListCodeFindingsOutcome ContinuumClient::ListCodeFindings(const ListCodeFindings
     AWS_LOGSTREAM_ERROR("ListCodeFindings", "Required field: EnvironmentId, is not set");
     return ListCodeFindingsOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCodeFindings", "Required field: EnvironmentId, must not be empty");
+    return ListCodeFindingsOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -970,10 +1125,20 @@ ListCodeIssueArtifactsOutcome ContinuumClient::ListCodeIssueArtifacts(const List
     return ListCodeIssueArtifactsOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [EnvironmentId]", false));
   }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCodeIssueArtifacts", "Required field: EnvironmentId, must not be empty");
+    return ListCodeIssueArtifactsOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentId] must not be empty", false));
+  }
   if (!request.IssueIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListCodeIssueArtifacts", "Required field: IssueId, is not set");
     return ListCodeIssueArtifactsOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [IssueId]", false));
+  }
+  if (request.GetIssueId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCodeIssueArtifacts", "Required field: IssueId, must not be empty");
+    return ListCodeIssueArtifactsOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IssueId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -996,6 +1161,11 @@ ListCodeIssuesOutcome ContinuumClient::ListCodeIssues(const ListCodeIssuesReques
     return ListCodeIssuesOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [EnvironmentId]", false));
   }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCodeIssues", "Required field: EnvironmentId, must not be empty");
+    return ListCodeIssuesOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [EnvironmentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1013,6 +1183,11 @@ ListCodeScansOutcome ContinuumClient::ListCodeScans(const ListCodeScansRequest& 
     AWS_LOGSTREAM_ERROR("ListCodeScans", "Required field: EnvironmentId, is not set");
     return ListCodeScansOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCodeScans", "Required field: EnvironmentId, must not be empty");
+    return ListCodeScansOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1041,6 +1216,11 @@ ListDecisionEvidenceOutcome ContinuumClient::ListDecisionEvidence(const ListDeci
     AWS_LOGSTREAM_ERROR("ListDecisionEvidence", "Required field: DecisionId, is not set");
     return ListDecisionEvidenceOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [DecisionId]", false));
+  }
+  if (request.GetDecisionId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDecisionEvidence", "Required field: DecisionId, must not be empty");
+    return ListDecisionEvidenceOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DecisionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1098,6 +1278,11 @@ ListPentestActorMessagesOutcome ContinuumClient::ListPentestActorMessages(const 
     AWS_LOGSTREAM_ERROR("ListPentestActorMessages", "Required field: PentestId, is not set");
     return ListPentestActorMessagesOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [PentestId]", false));
+  }
+  if (request.GetPentestId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPentestActorMessages", "Required field: PentestId, must not be empty");
+    return ListPentestActorMessagesOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PentestId] must not be empty", false));
   }
   if (!request.ActorIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListPentestActorMessages", "Required field: ActorIdentifier, is not set");
@@ -1185,6 +1370,11 @@ ListPentestJobTasksOutcome ContinuumClient::ListPentestJobTasks(const ListPentes
     AWS_LOGSTREAM_ERROR("ListPentestJobTasks", "Required field: PentestJobId, is not set");
     return ListPentestJobTasksOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [PentestJobId]", false));
+  }
+  if (request.GetPentestJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListPentestJobTasks", "Required field: PentestJobId, must not be empty");
+    return ListPentestJobTasksOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PentestJobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1310,6 +1500,11 @@ ListTagsForResourceOutcome ContinuumClient::ListTagsForResource(const ListTagsFo
     return ListTagsForResourceOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1373,6 +1568,11 @@ StartPentestJobOutcome ContinuumClient::StartPentestJob(const StartPentestJobReq
     return StartPentestJobOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [PentestId]", false));
   }
+  if (request.GetPentestId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartPentestJob", "Required field: PentestId, must not be empty");
+    return StartPentestJobOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PentestId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1391,6 +1591,11 @@ StartPentestThreatModelRunOutcome ContinuumClient::StartPentestThreatModelRun(co
     AWS_LOGSTREAM_ERROR("StartPentestThreatModelRun", "Required field: PentestId, is not set");
     return StartPentestThreatModelRunOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                     "Missing required field [PentestId]", false));
+  }
+  if (request.GetPentestId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartPentestThreatModelRun", "Required field: PentestId, must not be empty");
+    return StartPentestThreatModelRunOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [PentestId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1411,6 +1616,11 @@ StopPentestJobOutcome ContinuumClient::StopPentestJob(const StopPentestJobReques
     return StopPentestJobOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [PentestJobId]", false));
   }
+  if (request.GetPentestJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopPentestJob", "Required field: PentestJobId, must not be empty");
+    return StopPentestJobOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [PentestJobId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1428,6 +1638,12 @@ StopPentestThreatModelRunOutcome ContinuumClient::StopPentestThreatModelRun(cons
     AWS_LOGSTREAM_ERROR("StopPentestThreatModelRun", "Required field: PentestThreatModelRunId, is not set");
     return StopPentestThreatModelRunOutcome(Aws::Client::AWSError<ContinuumErrors>(
         ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PentestThreatModelRunId]", false));
+  }
+  if (request.GetPentestThreatModelRunId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopPentestThreatModelRun", "Required field: PentestThreatModelRunId, must not be empty");
+    return StopPentestThreatModelRunOutcome(
+        Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                               "Required field [PentestThreatModelRunId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1448,6 +1664,11 @@ TagResourceOutcome ContinuumClient::TagResource(const TagResourceRequest& reques
     return TagResourceOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1464,6 +1685,11 @@ UntagResourceOutcome ContinuumClient::UntagResource(const UntagResourceRequest& 
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -1487,6 +1713,11 @@ UpdateCollectorOutcome ContinuumClient::UpdateCollector(const UpdateCollectorReq
     return UpdateCollectorOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [CollectorId]", false));
   }
+  if (request.GetCollectorId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCollector", "Required field: CollectorId, must not be empty");
+    return UpdateCollectorOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CollectorId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1504,6 +1735,11 @@ UpdateEnvironmentOutcome ContinuumClient::UpdateEnvironment(const UpdateEnvironm
     AWS_LOGSTREAM_ERROR("UpdateEnvironment", "Required field: EnvironmentId, is not set");
     return UpdateEnvironmentOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [EnvironmentId]", false));
+  }
+  if (request.GetEnvironmentId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEnvironment", "Required field: EnvironmentId, must not be empty");
+    return UpdateEnvironmentOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EnvironmentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1523,6 +1759,11 @@ UpdateIntegrationOutcome ContinuumClient::UpdateIntegration(const UpdateIntegrat
     return UpdateIntegrationOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [IntegrationId]", false));
   }
+  if (request.GetIntegrationId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateIntegration", "Required field: IntegrationId, must not be empty");
+    return UpdateIntegrationOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [IntegrationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1541,6 +1782,11 @@ UpdatePentestOutcome ContinuumClient::UpdatePentest(const UpdatePentestRequest& 
     return UpdatePentestOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [PentestId]", false));
   }
+  if (request.GetPentestId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePentest", "Required field: PentestId, must not be empty");
+    return UpdatePentestOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [PentestId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1557,6 +1803,11 @@ UpdatePentestFindingOutcome ContinuumClient::UpdatePentestFinding(const UpdatePe
     AWS_LOGSTREAM_ERROR("UpdatePentestFinding", "Required field: FindingId, is not set");
     return UpdatePentestFindingOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [FindingId]", false));
+  }
+  if (request.GetFindingId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePentestFinding", "Required field: FindingId, must not be empty");
+    return UpdatePentestFindingOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FindingId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1588,6 +1839,11 @@ UpdateSupplyChainPolicyOutcome ContinuumClient::UpdateSupplyChainPolicy(const Up
     return UpdateSupplyChainPolicyOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSupplyChainPolicy", "Required field: Id, must not be empty");
+    return UpdateSupplyChainPolicyOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1607,6 +1863,11 @@ UpdateSupplyChainPolicyExceptionOutcome ContinuumClient::UpdateSupplyChainPolicy
     return UpdateSupplyChainPolicyExceptionOutcome(Aws::Client::AWSError<ContinuumErrors>(
         ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSupplyChainPolicyException", "Required field: Id, must not be empty");
+    return UpdateSupplyChainPolicyExceptionOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1624,6 +1885,11 @@ UpdateTargetDomainOutcome ContinuumClient::UpdateTargetDomain(const UpdateTarget
     AWS_LOGSTREAM_ERROR("UpdateTargetDomain", "Required field: TargetDomainId, is not set");
     return UpdateTargetDomainOutcome(Aws::Client::AWSError<ContinuumErrors>(ContinuumErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [TargetDomainId]", false));
+  }
+  if (request.GetTargetDomainId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTargetDomain", "Required field: TargetDomainId, must not be empty");
+    return UpdateTargetDomainOutcome(Aws::Client::AWSError<ContinuumErrors>(
+        ContinuumErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [TargetDomainId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

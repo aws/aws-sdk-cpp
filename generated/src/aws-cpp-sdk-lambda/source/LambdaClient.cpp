@@ -284,6 +284,11 @@ AddLayerVersionPermissionOutcome LambdaClient::AddLayerVersionPermission(const A
     return AddLayerVersionPermissionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [LayerName]", false));
   }
+  if (request.GetLayerName().empty()) {
+    AWS_LOGSTREAM_ERROR("AddLayerVersionPermission", "Required field: LayerName, must not be empty");
+    return AddLayerVersionPermissionOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LayerName] must not be empty", false));
+  }
   if (!request.VersionNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AddLayerVersionPermission", "Required field: VersionNumber, is not set");
     return AddLayerVersionPermissionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -310,6 +315,11 @@ AddPermissionOutcome LambdaClient::AddPermission(const AddPermissionRequest& req
     return AddPermissionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("AddPermission", "Required field: FunctionName, must not be empty");
+    return AddPermissionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -327,6 +337,11 @@ CancelDurableExecutionJobOutcome LambdaClient::CancelDurableExecutionJob(const C
     AWS_LOGSTREAM_ERROR("CancelDurableExecutionJob", "Required field: FunctionName, is not set");
     return CancelDurableExecutionJobOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelDurableExecutionJob", "Required field: FunctionName, must not be empty");
+    return CancelDurableExecutionJobOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelDurableExecutionJob", "Required field: JobId, is not set");
@@ -352,6 +367,11 @@ CheckpointDurableExecutionOutcome LambdaClient::CheckpointDurableExecution(const
     return CheckpointDurableExecutionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DurableExecutionArn]", false));
   }
+  if (request.GetDurableExecutionArn().empty()) {
+    AWS_LOGSTREAM_ERROR("CheckpointDurableExecution", "Required field: DurableExecutionArn, must not be empty");
+    return CheckpointDurableExecutionOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DurableExecutionArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -370,6 +390,11 @@ CreateAliasOutcome LambdaClient::CreateAlias(const CreateAliasRequest& request) 
     AWS_LOGSTREAM_ERROR("CreateAlias", "Required field: FunctionName, is not set");
     return CreateAliasOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAlias", "Required field: FunctionName, must not be empty");
+    return CreateAliasOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -432,6 +457,11 @@ CreateFunctionUrlConfigOutcome LambdaClient::CreateFunctionUrlConfig(const Creat
     return CreateFunctionUrlConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateFunctionUrlConfig", "Required field: FunctionName, must not be empty");
+    return CreateFunctionUrlConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -461,10 +491,20 @@ DeleteAliasOutcome LambdaClient::DeleteAlias(const DeleteAliasRequest& request) 
     return DeleteAliasOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAlias", "Required field: FunctionName, must not be empty");
+    return DeleteAliasOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FunctionName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAlias", "Required field: Name, is not set");
     return DeleteAliasOutcome(
         Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAlias", "Required field: Name, must not be empty");
+    return DeleteAliasOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -485,6 +525,12 @@ DeleteCapacityProviderOutcome LambdaClient::DeleteCapacityProvider(const DeleteC
     return DeleteCapacityProviderOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [CapacityProviderName]", false));
   }
+  if (request.GetCapacityProviderName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCapacityProvider", "Required field: CapacityProviderName, must not be empty");
+    return DeleteCapacityProviderOutcome(
+        Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [CapacityProviderName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -502,6 +548,12 @@ DeleteCodeSigningConfigOutcome LambdaClient::DeleteCodeSigningConfig(const Delet
     AWS_LOGSTREAM_ERROR("DeleteCodeSigningConfig", "Required field: CodeSigningConfigArn, is not set");
     return DeleteCodeSigningConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [CodeSigningConfigArn]", false));
+  }
+  if (request.GetCodeSigningConfigArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteCodeSigningConfig", "Required field: CodeSigningConfigArn, must not be empty");
+    return DeleteCodeSigningConfigOutcome(
+        Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [CodeSigningConfigArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -521,6 +573,11 @@ DeleteDurableExecutionOutcome LambdaClient::DeleteDurableExecution(const DeleteD
     return DeleteDurableExecutionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DurableExecutionArn]", false));
   }
+  if (request.GetDurableExecutionArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDurableExecution", "Required field: DurableExecutionArn, must not be empty");
+    return DeleteDurableExecutionOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DurableExecutionArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -538,6 +595,11 @@ DeleteEventSourceMappingOutcome LambdaClient::DeleteEventSourceMapping(const Del
     AWS_LOGSTREAM_ERROR("DeleteEventSourceMapping", "Required field: UUID, is not set");
     return DeleteEventSourceMappingOutcome(
         Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UUID]", false));
+  }
+  if (request.GetUUID().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteEventSourceMapping", "Required field: UUID, must not be empty");
+    return DeleteEventSourceMappingOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UUID] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -557,6 +619,11 @@ DeleteFunctionOutcome LambdaClient::DeleteFunction(const DeleteFunctionRequest& 
     return DeleteFunctionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFunction", "Required field: FunctionName, must not be empty");
+    return DeleteFunctionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -574,6 +641,11 @@ DeleteFunctionCodeSigningConfigOutcome LambdaClient::DeleteFunctionCodeSigningCo
     AWS_LOGSTREAM_ERROR("DeleteFunctionCodeSigningConfig", "Required field: FunctionName, is not set");
     return DeleteFunctionCodeSigningConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFunctionCodeSigningConfig", "Required field: FunctionName, must not be empty");
+    return DeleteFunctionCodeSigningConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -593,6 +665,11 @@ DeleteFunctionConcurrencyOutcome LambdaClient::DeleteFunctionConcurrency(const D
     AWS_LOGSTREAM_ERROR("DeleteFunctionConcurrency", "Required field: FunctionName, is not set");
     return DeleteFunctionConcurrencyOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFunctionConcurrency", "Required field: FunctionName, must not be empty");
+    return DeleteFunctionConcurrencyOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -614,6 +691,11 @@ DeleteFunctionEventInvokeConfigOutcome LambdaClient::DeleteFunctionEventInvokeCo
     return DeleteFunctionEventInvokeConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFunctionEventInvokeConfig", "Required field: FunctionName, must not be empty");
+    return DeleteFunctionEventInvokeConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -632,6 +714,11 @@ DeleteFunctionUrlConfigOutcome LambdaClient::DeleteFunctionUrlConfig(const Delet
     AWS_LOGSTREAM_ERROR("DeleteFunctionUrlConfig", "Required field: FunctionName, is not set");
     return DeleteFunctionUrlConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteFunctionUrlConfig", "Required field: FunctionName, must not be empty");
+    return DeleteFunctionUrlConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -652,6 +739,11 @@ DeleteLayerOutcome LambdaClient::DeleteLayer(const DeleteLayerRequest& request) 
     return DeleteLayerOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [LayerName]", false));
   }
+  if (request.GetLayerName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLayer", "Required field: LayerName, must not be empty");
+    return DeleteLayerOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [LayerName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -668,6 +760,11 @@ DeleteLayerVersionOutcome LambdaClient::DeleteLayerVersion(const DeleteLayerVers
     AWS_LOGSTREAM_ERROR("DeleteLayerVersion", "Required field: LayerName, is not set");
     return DeleteLayerVersionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [LayerName]", false));
+  }
+  if (request.GetLayerName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteLayerVersion", "Required field: LayerName, must not be empty");
+    return DeleteLayerVersionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [LayerName] must not be empty", false));
   }
   if (!request.VersionNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteLayerVersion", "Required field: VersionNumber, is not set");
@@ -695,6 +792,11 @@ DeleteProvisionedConcurrencyConfigOutcome LambdaClient::DeleteProvisionedConcurr
     return DeleteProvisionedConcurrencyConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
         LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteProvisionedConcurrencyConfig", "Required field: FunctionName, must not be empty");
+    return DeleteProvisionedConcurrencyConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
   if (!request.QualifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteProvisionedConcurrencyConfig", "Required field: Qualifier, is not set");
     return DeleteProvisionedConcurrencyConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
@@ -718,6 +820,11 @@ DeleteResourcePolicyOutcome LambdaClient::DeleteResourcePolicy(const DeleteResou
     AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: ResourceArn, is not set");
     return DeleteResourcePolicyOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return DeleteResourcePolicyOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -748,10 +855,20 @@ GetAliasOutcome LambdaClient::GetAlias(const GetAliasRequest& request) const {
     return GetAliasOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAlias", "Required field: FunctionName, must not be empty");
+    return GetAliasOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [FunctionName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAlias", "Required field: Name, is not set");
     return GetAliasOutcome(
         Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAlias", "Required field: Name, must not be empty");
+    return GetAliasOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -772,6 +889,12 @@ GetCapacityProviderOutcome LambdaClient::GetCapacityProvider(const GetCapacityPr
     return GetCapacityProviderOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [CapacityProviderName]", false));
   }
+  if (request.GetCapacityProviderName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCapacityProvider", "Required field: CapacityProviderName, must not be empty");
+    return GetCapacityProviderOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [CapacityProviderName] must not be empty",
+                                                                          false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -789,6 +912,12 @@ GetCodeSigningConfigOutcome LambdaClient::GetCodeSigningConfig(const GetCodeSign
     AWS_LOGSTREAM_ERROR("GetCodeSigningConfig", "Required field: CodeSigningConfigArn, is not set");
     return GetCodeSigningConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [CodeSigningConfigArn]", false));
+  }
+  if (request.GetCodeSigningConfigArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodeSigningConfig", "Required field: CodeSigningConfigArn, must not be empty");
+    return GetCodeSigningConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [CodeSigningConfigArn] must not be empty",
+                                                                           false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -808,6 +937,11 @@ GetDurableExecutionOutcome LambdaClient::GetDurableExecution(const GetDurableExe
     return GetDurableExecutionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [DurableExecutionArn]", false));
   }
+  if (request.GetDurableExecutionArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDurableExecution", "Required field: DurableExecutionArn, must not be empty");
+    return GetDurableExecutionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [DurableExecutionArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -825,6 +959,11 @@ GetDurableExecutionHistoryOutcome LambdaClient::GetDurableExecutionHistory(const
     AWS_LOGSTREAM_ERROR("GetDurableExecutionHistory", "Required field: DurableExecutionArn, is not set");
     return GetDurableExecutionHistoryOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [DurableExecutionArn]", false));
+  }
+  if (request.GetDurableExecutionArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDurableExecutionHistory", "Required field: DurableExecutionArn, must not be empty");
+    return GetDurableExecutionHistoryOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DurableExecutionArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -844,6 +983,11 @@ GetDurableExecutionJobOutcome LambdaClient::GetDurableExecutionJob(const GetDura
     AWS_LOGSTREAM_ERROR("GetDurableExecutionJob", "Required field: FunctionName, is not set");
     return GetDurableExecutionJobOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDurableExecutionJob", "Required field: FunctionName, must not be empty");
+    return GetDurableExecutionJobOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDurableExecutionJob", "Required field: JobId, is not set");
@@ -869,6 +1013,11 @@ GetDurableExecutionStateOutcome LambdaClient::GetDurableExecutionState(const Get
     return GetDurableExecutionStateOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [DurableExecutionArn]", false));
   }
+  if (request.GetDurableExecutionArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDurableExecutionState", "Required field: DurableExecutionArn, must not be empty");
+    return GetDurableExecutionStateOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DurableExecutionArn] must not be empty", false));
+  }
   if (!request.CheckpointTokenHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDurableExecutionState", "Required field: CheckpointToken, is not set");
     return GetDurableExecutionStateOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -893,6 +1042,11 @@ GetEventSourceMappingOutcome LambdaClient::GetEventSourceMapping(const GetEventS
     return GetEventSourceMappingOutcome(
         Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UUID]", false));
   }
+  if (request.GetUUID().empty()) {
+    AWS_LOGSTREAM_ERROR("GetEventSourceMapping", "Required field: UUID, must not be empty");
+    return GetEventSourceMappingOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UUID] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -911,6 +1065,11 @@ GetFunctionOutcome LambdaClient::GetFunction(const GetFunctionRequest& request) 
     return GetFunctionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunction", "Required field: FunctionName, must not be empty");
+    return GetFunctionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -927,6 +1086,11 @@ GetFunctionCodeSigningConfigOutcome LambdaClient::GetFunctionCodeSigningConfig(c
     AWS_LOGSTREAM_ERROR("GetFunctionCodeSigningConfig", "Required field: FunctionName, is not set");
     return GetFunctionCodeSigningConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunctionCodeSigningConfig", "Required field: FunctionName, must not be empty");
+    return GetFunctionCodeSigningConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -947,6 +1111,11 @@ GetFunctionConcurrencyOutcome LambdaClient::GetFunctionConcurrency(const GetFunc
     return GetFunctionConcurrencyOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunctionConcurrency", "Required field: FunctionName, must not be empty");
+    return GetFunctionConcurrencyOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -965,6 +1134,11 @@ GetFunctionConfigurationOutcome LambdaClient::GetFunctionConfiguration(const Get
     AWS_LOGSTREAM_ERROR("GetFunctionConfiguration", "Required field: FunctionName, is not set");
     return GetFunctionConfigurationOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunctionConfiguration", "Required field: FunctionName, must not be empty");
+    return GetFunctionConfigurationOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -985,6 +1159,11 @@ GetFunctionEventInvokeConfigOutcome LambdaClient::GetFunctionEventInvokeConfig(c
     return GetFunctionEventInvokeConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunctionEventInvokeConfig", "Required field: FunctionName, must not be empty");
+    return GetFunctionEventInvokeConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1004,6 +1183,11 @@ GetFunctionRecursionConfigOutcome LambdaClient::GetFunctionRecursionConfig(const
     return GetFunctionRecursionConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunctionRecursionConfig", "Required field: FunctionName, must not be empty");
+    return GetFunctionRecursionConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1022,6 +1206,11 @@ GetFunctionScalingConfigOutcome LambdaClient::GetFunctionScalingConfig(const Get
     AWS_LOGSTREAM_ERROR("GetFunctionScalingConfig", "Required field: FunctionName, is not set");
     return GetFunctionScalingConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunctionScalingConfig", "Required field: FunctionName, must not be empty");
+    return GetFunctionScalingConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
   if (!request.QualifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetFunctionScalingConfig", "Required field: Qualifier, is not set");
@@ -1047,6 +1236,11 @@ GetFunctionUrlConfigOutcome LambdaClient::GetFunctionUrlConfig(const GetFunction
     return GetFunctionUrlConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetFunctionUrlConfig", "Required field: FunctionName, must not be empty");
+    return GetFunctionUrlConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1066,6 +1260,11 @@ GetLayerOutcome LambdaClient::GetLayer(const GetLayerRequest& request) const {
     return GetLayerOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [LayerName]", false));
   }
+  if (request.GetLayerName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLayer", "Required field: LayerName, must not be empty");
+    return GetLayerOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [LayerName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1082,6 +1281,11 @@ GetLayerVersionOutcome LambdaClient::GetLayerVersion(const GetLayerVersionReques
     AWS_LOGSTREAM_ERROR("GetLayerVersion", "Required field: LayerName, is not set");
     return GetLayerVersionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [LayerName]", false));
+  }
+  if (request.GetLayerName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLayerVersion", "Required field: LayerName, must not be empty");
+    return GetLayerVersionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [LayerName] must not be empty", false));
   }
   if (!request.VersionNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetLayerVersion", "Required field: VersionNumber, is not set");
@@ -1128,6 +1332,11 @@ GetLayerVersionPolicyOutcome LambdaClient::GetLayerVersionPolicy(const GetLayerV
     return GetLayerVersionPolicyOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [LayerName]", false));
   }
+  if (request.GetLayerName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetLayerVersionPolicy", "Required field: LayerName, must not be empty");
+    return GetLayerVersionPolicyOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LayerName] must not be empty", false));
+  }
   if (!request.VersionNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetLayerVersionPolicy", "Required field: VersionNumber, is not set");
     return GetLayerVersionPolicyOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -1154,6 +1363,11 @@ GetPolicyOutcome LambdaClient::GetPolicy(const GetPolicyRequest& request) const 
     return GetPolicyOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                 "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPolicy", "Required field: FunctionName, must not be empty");
+    return GetPolicyOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1172,6 +1386,11 @@ GetProvisionedConcurrencyConfigOutcome LambdaClient::GetProvisionedConcurrencyCo
     AWS_LOGSTREAM_ERROR("GetProvisionedConcurrencyConfig", "Required field: FunctionName, is not set");
     return GetProvisionedConcurrencyConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetProvisionedConcurrencyConfig", "Required field: FunctionName, must not be empty");
+    return GetProvisionedConcurrencyConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
   if (!request.QualifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetProvisionedConcurrencyConfig", "Required field: Qualifier, is not set");
@@ -1197,6 +1416,11 @@ GetResourcePolicyOutcome LambdaClient::GetResourcePolicy(const GetResourcePolicy
     return GetResourcePolicyOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return GetResourcePolicyOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1214,6 +1438,11 @@ GetRuntimeManagementConfigOutcome LambdaClient::GetRuntimeManagementConfig(const
     AWS_LOGSTREAM_ERROR("GetRuntimeManagementConfig", "Required field: FunctionName, is not set");
     return GetRuntimeManagementConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRuntimeManagementConfig", "Required field: FunctionName, must not be empty");
+    return GetRuntimeManagementConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1235,6 +1464,11 @@ InvokeOutcome LambdaClient::Invoke(const InvokeRequest& request) const {
     AWS_LOGSTREAM_ERROR("Invoke", "Required field: FunctionName, is not set");
     return InvokeOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                              "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("Invoke", "Required field: FunctionName, must not be empty");
+    return InvokeOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [FunctionName] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, Invoke, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -1273,6 +1507,11 @@ InvokeWithResponseStreamOutcome LambdaClient::InvokeWithResponseStream(InvokeWit
     AWS_LOGSTREAM_ERROR("InvokeWithResponseStream", "Required field: FunctionName, is not set");
     return InvokeWithResponseStreamOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("InvokeWithResponseStream", "Required field: FunctionName, must not be empty");
+    return InvokeWithResponseStreamOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
   AWS_OPERATION_CHECK_PTR(m_telemetryProvider, InvokeWithResponseStream, CoreErrors, CoreErrors::NOT_INITIALIZED);
   auto tracer = m_telemetryProvider->getTracer(this->GetServiceClientName(), {});
@@ -1323,6 +1562,11 @@ ListAliasesOutcome LambdaClient::ListAliases(const ListAliasesRequest& request) 
     return ListAliasesOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAliases", "Required field: FunctionName, must not be empty");
+    return ListAliasesOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1363,6 +1607,11 @@ ListDurableExecutionJobsOutcome LambdaClient::ListDurableExecutionJobs(const Lis
     return ListDurableExecutionJobsOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDurableExecutionJobs", "Required field: FunctionName, must not be empty");
+    return ListDurableExecutionJobsOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1382,6 +1631,11 @@ ListDurableExecutionsByFunctionOutcome LambdaClient::ListDurableExecutionsByFunc
     AWS_LOGSTREAM_ERROR("ListDurableExecutionsByFunction", "Required field: FunctionName, is not set");
     return ListDurableExecutionsByFunctionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDurableExecutionsByFunction", "Required field: FunctionName, must not be empty");
+    return ListDurableExecutionsByFunctionOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1414,6 +1668,11 @@ ListFunctionEventInvokeConfigsOutcome LambdaClient::ListFunctionEventInvokeConfi
     return ListFunctionEventInvokeConfigsOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                      "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFunctionEventInvokeConfigs", "Required field: FunctionName, must not be empty");
+    return ListFunctionEventInvokeConfigsOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1432,6 +1691,11 @@ ListFunctionUrlConfigsOutcome LambdaClient::ListFunctionUrlConfigs(const ListFun
     AWS_LOGSTREAM_ERROR("ListFunctionUrlConfigs", "Required field: FunctionName, is not set");
     return ListFunctionUrlConfigsOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFunctionUrlConfigs", "Required field: FunctionName, must not be empty");
+    return ListFunctionUrlConfigsOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1452,6 +1716,12 @@ ListFunctionVersionsByCapacityProviderOutcome LambdaClient::ListFunctionVersions
     AWS_LOGSTREAM_ERROR("ListFunctionVersionsByCapacityProvider", "Required field: CapacityProviderName, is not set");
     return ListFunctionVersionsByCapacityProviderOutcome(Aws::Client::AWSError<LambdaErrors>(
         LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CapacityProviderName]", false));
+  }
+  if (request.GetCapacityProviderName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFunctionVersionsByCapacityProvider", "Required field: CapacityProviderName, must not be empty");
+    return ListFunctionVersionsByCapacityProviderOutcome(
+        Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [CapacityProviderName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1483,6 +1753,12 @@ ListFunctionsByCodeSigningConfigOutcome LambdaClient::ListFunctionsByCodeSigning
     return ListFunctionsByCodeSigningConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
         LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CodeSigningConfigArn]", false));
   }
+  if (request.GetCodeSigningConfigArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListFunctionsByCodeSigningConfig", "Required field: CodeSigningConfigArn, must not be empty");
+    return ListFunctionsByCodeSigningConfigOutcome(
+        Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [CodeSigningConfigArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1501,6 +1777,11 @@ ListLayerVersionsOutcome LambdaClient::ListLayerVersions(const ListLayerVersions
     AWS_LOGSTREAM_ERROR("ListLayerVersions", "Required field: LayerName, is not set");
     return ListLayerVersionsOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [LayerName]", false));
+  }
+  if (request.GetLayerName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListLayerVersions", "Required field: LayerName, must not be empty");
+    return ListLayerVersionsOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [LayerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1532,6 +1813,11 @@ ListProvisionedConcurrencyConfigsOutcome LambdaClient::ListProvisionedConcurrenc
     return ListProvisionedConcurrencyConfigsOutcome(Aws::Client::AWSError<LambdaErrors>(
         LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListProvisionedConcurrencyConfigs", "Required field: FunctionName, must not be empty");
+    return ListProvisionedConcurrencyConfigsOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1554,6 +1840,11 @@ ListTagsOutcome LambdaClient::ListTags(const ListTagsRequest& request) const {
     return ListTagsOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                "Missing required field [Resource]", false));
   }
+  if (request.GetResource().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTags", "Required field: Resource, must not be empty");
+    return ListTagsOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [Resource] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1570,6 +1861,11 @@ ListVersionsByFunctionOutcome LambdaClient::ListVersionsByFunction(const ListVer
     AWS_LOGSTREAM_ERROR("ListVersionsByFunction", "Required field: FunctionName, is not set");
     return ListVersionsByFunctionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListVersionsByFunction", "Required field: FunctionName, must not be empty");
+    return ListVersionsByFunctionOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1590,6 +1886,11 @@ PauseDurableExecutionOutcome LambdaClient::PauseDurableExecution(const PauseDura
     return PauseDurableExecutionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [DurableExecutionArn]", false));
   }
+  if (request.GetDurableExecutionArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PauseDurableExecution", "Required field: DurableExecutionArn, must not be empty");
+    return PauseDurableExecutionOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DurableExecutionArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1608,6 +1909,11 @@ PublishLayerVersionOutcome LambdaClient::PublishLayerVersion(const PublishLayerV
     AWS_LOGSTREAM_ERROR("PublishLayerVersion", "Required field: LayerName, is not set");
     return PublishLayerVersionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [LayerName]", false));
+  }
+  if (request.GetLayerName().empty()) {
+    AWS_LOGSTREAM_ERROR("PublishLayerVersion", "Required field: LayerName, must not be empty");
+    return PublishLayerVersionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [LayerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1628,6 +1934,11 @@ PublishVersionOutcome LambdaClient::PublishVersion(const PublishVersionRequest& 
     return PublishVersionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                      "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("PublishVersion", "Required field: FunctionName, must not be empty");
+    return PublishVersionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                     "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1645,6 +1956,11 @@ PutFunctionCodeSigningConfigOutcome LambdaClient::PutFunctionCodeSigningConfig(c
     AWS_LOGSTREAM_ERROR("PutFunctionCodeSigningConfig", "Required field: FunctionName, is not set");
     return PutFunctionCodeSigningConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutFunctionCodeSigningConfig", "Required field: FunctionName, must not be empty");
+    return PutFunctionCodeSigningConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1665,6 +1981,11 @@ PutFunctionConcurrencyOutcome LambdaClient::PutFunctionConcurrency(const PutFunc
     return PutFunctionConcurrencyOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutFunctionConcurrency", "Required field: FunctionName, must not be empty");
+    return PutFunctionConcurrencyOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1683,6 +2004,11 @@ PutFunctionEventInvokeConfigOutcome LambdaClient::PutFunctionEventInvokeConfig(c
     AWS_LOGSTREAM_ERROR("PutFunctionEventInvokeConfig", "Required field: FunctionName, is not set");
     return PutFunctionEventInvokeConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutFunctionEventInvokeConfig", "Required field: FunctionName, must not be empty");
+    return PutFunctionEventInvokeConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1703,6 +2029,11 @@ PutFunctionRecursionConfigOutcome LambdaClient::PutFunctionRecursionConfig(const
     return PutFunctionRecursionConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutFunctionRecursionConfig", "Required field: FunctionName, must not be empty");
+    return PutFunctionRecursionConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1721,6 +2052,11 @@ PutFunctionScalingConfigOutcome LambdaClient::PutFunctionScalingConfig(const Put
     AWS_LOGSTREAM_ERROR("PutFunctionScalingConfig", "Required field: FunctionName, is not set");
     return PutFunctionScalingConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutFunctionScalingConfig", "Required field: FunctionName, must not be empty");
+    return PutFunctionScalingConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
   if (!request.QualifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutFunctionScalingConfig", "Required field: Qualifier, is not set");
@@ -1747,6 +2083,11 @@ PutProvisionedConcurrencyConfigOutcome LambdaClient::PutProvisionedConcurrencyCo
     return PutProvisionedConcurrencyConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutProvisionedConcurrencyConfig", "Required field: FunctionName, must not be empty");
+    return PutProvisionedConcurrencyConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
   if (!request.QualifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutProvisionedConcurrencyConfig", "Required field: Qualifier, is not set");
     return PutProvisionedConcurrencyConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -1771,6 +2112,11 @@ PutResourcePolicyOutcome LambdaClient::PutResourcePolicy(const PutResourcePolicy
     return PutResourcePolicyOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutResourcePolicy", "Required field: ResourceArn, must not be empty");
+    return PutResourcePolicyOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1788,6 +2134,11 @@ PutRuntimeManagementConfigOutcome LambdaClient::PutRuntimeManagementConfig(const
     AWS_LOGSTREAM_ERROR("PutRuntimeManagementConfig", "Required field: FunctionName, is not set");
     return PutRuntimeManagementConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutRuntimeManagementConfig", "Required field: FunctionName, must not be empty");
+    return PutRuntimeManagementConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1808,6 +2159,11 @@ RemoveLayerVersionPermissionOutcome LambdaClient::RemoveLayerVersionPermission(c
     return RemoveLayerVersionPermissionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [LayerName]", false));
   }
+  if (request.GetLayerName().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveLayerVersionPermission", "Required field: LayerName, must not be empty");
+    return RemoveLayerVersionPermissionOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [LayerName] must not be empty", false));
+  }
   if (!request.VersionNumberHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemoveLayerVersionPermission", "Required field: VersionNumber, is not set");
     return RemoveLayerVersionPermissionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
@@ -1817,6 +2173,11 @@ RemoveLayerVersionPermissionOutcome LambdaClient::RemoveLayerVersionPermission(c
     AWS_LOGSTREAM_ERROR("RemoveLayerVersionPermission", "Required field: StatementId, is not set");
     return RemoveLayerVersionPermissionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [StatementId]", false));
+  }
+  if (request.GetStatementId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemoveLayerVersionPermission", "Required field: StatementId, must not be empty");
+    return RemoveLayerVersionPermissionOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [StatementId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1840,10 +2201,20 @@ RemovePermissionOutcome LambdaClient::RemovePermission(const RemovePermissionReq
     return RemovePermissionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("RemovePermission", "Required field: FunctionName, must not be empty");
+    return RemovePermissionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [FunctionName] must not be empty", false));
+  }
   if (!request.StatementIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("RemovePermission", "Required field: StatementId, is not set");
     return RemovePermissionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [StatementId]", false));
+  }
+  if (request.GetStatementId().empty()) {
+    AWS_LOGSTREAM_ERROR("RemovePermission", "Required field: StatementId, must not be empty");
+    return RemovePermissionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [StatementId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1865,6 +2236,11 @@ ResumeDurableExecutionOutcome LambdaClient::ResumeDurableExecution(const ResumeD
     return ResumeDurableExecutionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [DurableExecutionArn]", false));
   }
+  if (request.GetDurableExecutionArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ResumeDurableExecution", "Required field: DurableExecutionArn, must not be empty");
+    return ResumeDurableExecutionOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DurableExecutionArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1884,6 +2260,11 @@ SendDurableExecutionCallbackFailureOutcome LambdaClient::SendDurableExecutionCal
     AWS_LOGSTREAM_ERROR("SendDurableExecutionCallbackFailure", "Required field: CallbackId, is not set");
     return SendDurableExecutionCallbackFailureOutcome(Aws::Client::AWSError<LambdaErrors>(
         LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CallbackId]", false));
+  }
+  if (request.GetCallbackId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendDurableExecutionCallbackFailure", "Required field: CallbackId, must not be empty");
+    return SendDurableExecutionCallbackFailureOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CallbackId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1905,6 +2286,11 @@ SendDurableExecutionCallbackHeartbeatOutcome LambdaClient::SendDurableExecutionC
     return SendDurableExecutionCallbackHeartbeatOutcome(Aws::Client::AWSError<LambdaErrors>(
         LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CallbackId]", false));
   }
+  if (request.GetCallbackId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendDurableExecutionCallbackHeartbeat", "Required field: CallbackId, must not be empty");
+    return SendDurableExecutionCallbackHeartbeatOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CallbackId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1925,6 +2311,11 @@ SendDurableExecutionCallbackSuccessOutcome LambdaClient::SendDurableExecutionCal
     return SendDurableExecutionCallbackSuccessOutcome(Aws::Client::AWSError<LambdaErrors>(
         LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [CallbackId]", false));
   }
+  if (request.GetCallbackId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendDurableExecutionCallbackSuccess", "Required field: CallbackId, must not be empty");
+    return SendDurableExecutionCallbackSuccessOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [CallbackId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1943,6 +2334,11 @@ StopDurableExecutionOutcome LambdaClient::StopDurableExecution(const StopDurable
     AWS_LOGSTREAM_ERROR("StopDurableExecution", "Required field: DurableExecutionArn, is not set");
     return StopDurableExecutionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [DurableExecutionArn]", false));
+  }
+  if (request.GetDurableExecutionArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDurableExecution", "Required field: DurableExecutionArn, must not be empty");
+    return StopDurableExecutionOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DurableExecutionArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -1964,6 +2360,11 @@ StopDurableExecutionsByFunctionOutcome LambdaClient::StopDurableExecutionsByFunc
     return StopDurableExecutionsByFunctionOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopDurableExecutionsByFunction", "Required field: FunctionName, must not be empty");
+    return StopDurableExecutionsByFunctionOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1983,6 +2384,11 @@ TagResourceOutcome LambdaClient::TagResource(const TagResourceRequest& request) 
     return TagResourceOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [Resource]", false));
   }
+  if (request.GetResource().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: Resource, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Resource] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -1999,6 +2405,11 @@ UntagResourceOutcome LambdaClient::UntagResource(const UntagResourceRequest& req
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Resource, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                     "Missing required field [Resource]", false));
+  }
+  if (request.GetResource().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: Resource, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                    "Required field [Resource] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -2022,10 +2433,20 @@ UpdateAliasOutcome LambdaClient::UpdateAlias(const UpdateAliasRequest& request) 
     return UpdateAliasOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAlias", "Required field: FunctionName, must not be empty");
+    return UpdateAliasOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [FunctionName] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateAlias", "Required field: Name, is not set");
     return UpdateAliasOutcome(
         Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAlias", "Required field: Name, must not be empty");
+    return UpdateAliasOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2046,6 +2467,12 @@ UpdateCapacityProviderOutcome LambdaClient::UpdateCapacityProvider(const UpdateC
     return UpdateCapacityProviderOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [CapacityProviderName]", false));
   }
+  if (request.GetCapacityProviderName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCapacityProvider", "Required field: CapacityProviderName, must not be empty");
+    return UpdateCapacityProviderOutcome(
+        Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [CapacityProviderName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2063,6 +2490,12 @@ UpdateCodeSigningConfigOutcome LambdaClient::UpdateCodeSigningConfig(const Updat
     AWS_LOGSTREAM_ERROR("UpdateCodeSigningConfig", "Required field: CodeSigningConfigArn, is not set");
     return UpdateCodeSigningConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [CodeSigningConfigArn]", false));
+  }
+  if (request.GetCodeSigningConfigArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateCodeSigningConfig", "Required field: CodeSigningConfigArn, must not be empty");
+    return UpdateCodeSigningConfigOutcome(
+        Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                            "Required field [CodeSigningConfigArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2082,6 +2515,11 @@ UpdateEventSourceMappingOutcome LambdaClient::UpdateEventSourceMapping(const Upd
     return UpdateEventSourceMappingOutcome(
         Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [UUID]", false));
   }
+  if (request.GetUUID().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateEventSourceMapping", "Required field: UUID, must not be empty");
+    return UpdateEventSourceMappingOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UUID] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2099,6 +2537,11 @@ UpdateFunctionCodeOutcome LambdaClient::UpdateFunctionCode(const UpdateFunctionC
     AWS_LOGSTREAM_ERROR("UpdateFunctionCode", "Required field: FunctionName, is not set");
     return UpdateFunctionCodeOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFunctionCode", "Required field: FunctionName, must not be empty");
+    return UpdateFunctionCodeOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2118,6 +2561,11 @@ UpdateFunctionConfigurationOutcome LambdaClient::UpdateFunctionConfiguration(con
     AWS_LOGSTREAM_ERROR("UpdateFunctionConfiguration", "Required field: FunctionName, is not set");
     return UpdateFunctionConfigurationOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [FunctionName]", false));
+  }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFunctionConfiguration", "Required field: FunctionName, must not be empty");
+    return UpdateFunctionConfigurationOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -2139,6 +2587,11 @@ UpdateFunctionEventInvokeConfigOutcome LambdaClient::UpdateFunctionEventInvokeCo
     return UpdateFunctionEventInvokeConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                       "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFunctionEventInvokeConfig", "Required field: FunctionName, must not be empty");
+    return UpdateFunctionEventInvokeConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2158,6 +2611,11 @@ UpdateFunctionUrlConfigOutcome LambdaClient::UpdateFunctionUrlConfig(const Updat
     return UpdateFunctionUrlConfigOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [FunctionName]", false));
   }
+  if (request.GetFunctionName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateFunctionUrlConfig", "Required field: FunctionName, must not be empty");
+    return UpdateFunctionUrlConfigOutcome(Aws::Client::AWSError<LambdaErrors>(
+        LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FunctionName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2176,6 +2634,11 @@ UpdateLayerOutcome LambdaClient::UpdateLayer(const UpdateLayerRequest& request) 
     AWS_LOGSTREAM_ERROR("UpdateLayer", "Required field: LayerName, is not set");
     return UpdateLayerOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                   "Missing required field [LayerName]", false));
+  }
+  if (request.GetLayerName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateLayer", "Required field: LayerName, must not be empty");
+    return UpdateLayerOutcome(Aws::Client::AWSError<LambdaErrors>(LambdaErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [LayerName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

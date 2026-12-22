@@ -213,10 +213,21 @@ AssociateDiskOutcome BackupExternalClient::AssociateDisk(const AssociateDiskRequ
     return AssociateDiskOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ApplianceArn]", false));
   }
+  if (request.GetApplianceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateDisk", "Required field: ApplianceArn, must not be empty");
+    return AssociateDiskOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ApplianceArn] must not be empty", false));
+  }
   if (!request.NodeArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("AssociateDisk", "Required field: NodeArn, is not set");
     return AssociateDiskOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [NodeArn]", false));
+  }
+  if (request.GetNodeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("AssociateDisk", "Required field: NodeArn, must not be empty");
+    return AssociateDiskOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NodeArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -260,6 +271,12 @@ DeleteApplianceOutcome BackupExternalClient::DeleteAppliance(const DeleteApplian
     return DeleteApplianceOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ApplianceArn]", false));
   }
+  if (request.GetApplianceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAppliance", "Required field: ApplianceArn, must not be empty");
+    return DeleteApplianceOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ApplianceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -278,10 +295,21 @@ DeleteNodeOutcome BackupExternalClient::DeleteNode(const DeleteNodeRequest& requ
     return DeleteNodeOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ApplianceArn]", false));
   }
+  if (request.GetApplianceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNode", "Required field: ApplianceArn, must not be empty");
+    return DeleteNodeOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ApplianceArn] must not be empty", false));
+  }
   if (!request.NodeArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteNode", "Required field: NodeArn, is not set");
     return DeleteNodeOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [NodeArn]", false));
+  }
+  if (request.GetNodeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteNode", "Required field: NodeArn, must not be empty");
+    return DeleteNodeOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NodeArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -302,6 +330,11 @@ DeleteResourceProviderOutcome BackupExternalClient::DeleteResourceProvider(const
     return DeleteResourceProviderOutcome(Aws::Client::AWSError<BackupExternalErrors>(
         BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourceProvider", "Required field: Arn, must not be empty");
+    return DeleteResourceProviderOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -319,6 +352,11 @@ DeleteResourceTargetOutcome BackupExternalClient::DeleteResourceTarget(const Del
     AWS_LOGSTREAM_ERROR("DeleteResourceTarget", "Required field: Arn, is not set");
     return DeleteResourceTargetOutcome(Aws::Client::AWSError<BackupExternalErrors>(
         BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteResourceTarget", "Required field: Arn, must not be empty");
+    return DeleteResourceTargetOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -338,6 +376,12 @@ GetActivationCredentialsOutcome BackupExternalClient::GetActivationCredentials(c
     return GetActivationCredentialsOutcome(Aws::Client::AWSError<BackupExternalErrors>(
         BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplianceArn]", false));
   }
+  if (request.GetApplianceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetActivationCredentials", "Required field: ApplianceArn, must not be empty");
+    return GetActivationCredentialsOutcome(
+        Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ApplianceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -355,6 +399,12 @@ GetAgentDownloadOutcome BackupExternalClient::GetAgentDownload(const GetAgentDow
     AWS_LOGSTREAM_ERROR("GetAgentDownload", "Required field: ApplianceArn, is not set");
     return GetAgentDownloadOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ApplianceArn]", false));
+  }
+  if (request.GetApplianceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentDownload", "Required field: ApplianceArn, must not be empty");
+    return GetAgentDownloadOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::INVALID_PARAMETER_VALUE,
+                                                                               "INVALID_PARAMETER_VALUE",
+                                                                               "Required field [ApplianceArn] must not be empty", false));
   }
   if (!request.PlatformHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetAgentDownload", "Required field: Platform, is not set");
@@ -380,6 +430,12 @@ GetAgentUpgradeSettingsOutcome BackupExternalClient::GetAgentUpgradeSettings(con
     return GetAgentUpgradeSettingsOutcome(Aws::Client::AWSError<BackupExternalErrors>(
         BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplianceArn]", false));
   }
+  if (request.GetApplianceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAgentUpgradeSettings", "Required field: ApplianceArn, must not be empty");
+    return GetAgentUpgradeSettingsOutcome(
+        Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ApplianceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -398,6 +454,12 @@ GetApplianceOutcome BackupExternalClient::GetAppliance(const GetApplianceRequest
     AWS_LOGSTREAM_ERROR("GetAppliance", "Required field: ApplianceArn, is not set");
     return GetApplianceOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ApplianceArn]", false));
+  }
+  if (request.GetApplianceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAppliance", "Required field: ApplianceArn, must not be empty");
+    return GetApplianceOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [ApplianceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -428,10 +490,21 @@ GetNodeOutcome BackupExternalClient::GetNode(const GetNodeRequest& request) cons
     return GetNodeOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [ApplianceArn]", false));
   }
+  if (request.GetApplianceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNode", "Required field: ApplianceArn, must not be empty");
+    return GetNodeOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::INVALID_PARAMETER_VALUE,
+                                                                      "INVALID_PARAMETER_VALUE",
+                                                                      "Required field [ApplianceArn] must not be empty", false));
+  }
   if (!request.NodeArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetNode", "Required field: NodeArn, is not set");
     return GetNodeOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                       "Missing required field [NodeArn]", false));
+  }
+  if (request.GetNodeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetNode", "Required field: NodeArn, must not be empty");
+    return GetNodeOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NodeArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -452,6 +525,11 @@ GetResourceProviderOutcome BackupExternalClient::GetResourceProvider(const GetRe
     return GetResourceProviderOutcome(Aws::Client::AWSError<BackupExternalErrors>(
         BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourceProvider", "Required field: Arn, must not be empty");
+    return GetResourceProviderOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -469,6 +547,11 @@ GetResourceTargetOutcome BackupExternalClient::GetResourceTarget(const GetResour
     AWS_LOGSTREAM_ERROR("GetResourceTarget", "Required field: Arn, is not set");
     return GetResourceTargetOutcome(Aws::Client::AWSError<BackupExternalErrors>(
         BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetResourceTarget", "Required field: Arn, must not be empty");
+    return GetResourceTargetOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -498,10 +581,21 @@ ListDisksOutcome BackupExternalClient::ListDisks(const ListDisksRequest& request
     return ListDisksOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApplianceArn]", false));
   }
+  if (request.GetApplianceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDisks", "Required field: ApplianceArn, must not be empty");
+    return ListDisksOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::INVALID_PARAMETER_VALUE,
+                                                                        "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ApplianceArn] must not be empty", false));
+  }
   if (!request.NodeArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDisks", "Required field: NodeArn, is not set");
     return ListDisksOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [NodeArn]", false));
+  }
+  if (request.GetNodeArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDisks", "Required field: NodeArn, must not be empty");
+    return ListDisksOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NodeArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -522,6 +616,12 @@ ListNodesOutcome BackupExternalClient::ListNodes(const ListNodesRequest& request
     AWS_LOGSTREAM_ERROR("ListNodes", "Required field: ApplianceArn, is not set");
     return ListNodesOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [ApplianceArn]", false));
+  }
+  if (request.GetApplianceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListNodes", "Required field: ApplianceArn, must not be empty");
+    return ListNodesOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::INVALID_PARAMETER_VALUE,
+                                                                        "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [ApplianceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -563,6 +663,11 @@ ListTagsOutcome BackupExternalClient::ListTags(const ListTagsRequest& request) c
     return ListTagsOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTags", "Required field: ResourceArn, must not be empty");
+    return ListTagsOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -579,6 +684,12 @@ PutAgentUpgradeSettingsOutcome BackupExternalClient::PutAgentUpgradeSettings(con
     AWS_LOGSTREAM_ERROR("PutAgentUpgradeSettings", "Required field: ApplianceArn, is not set");
     return PutAgentUpgradeSettingsOutcome(Aws::Client::AWSError<BackupExternalErrors>(
         BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ApplianceArn]", false));
+  }
+  if (request.GetApplianceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("PutAgentUpgradeSettings", "Required field: ApplianceArn, must not be empty");
+    return PutAgentUpgradeSettingsOutcome(
+        Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                    "Required field [ApplianceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -600,6 +711,11 @@ StartResourceProviderAgentUpgradeOutcome BackupExternalClient::StartResourceProv
     return StartResourceProviderAgentUpgradeOutcome(Aws::Client::AWSError<BackupExternalErrors>(
         BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartResourceProviderAgentUpgrade", "Required field: Arn, must not be empty");
+    return StartResourceProviderAgentUpgradeOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -620,6 +736,11 @@ StartResourceProviderMigrationOutcome BackupExternalClient::StartResourceProvide
     return StartResourceProviderMigrationOutcome(Aws::Client::AWSError<BackupExternalErrors>(
         BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartResourceProviderMigration", "Required field: Arn, must not be empty");
+    return StartResourceProviderMigrationOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -638,6 +759,11 @@ StartResourceProviderSyncOutcome BackupExternalClient::StartResourceProviderSync
     AWS_LOGSTREAM_ERROR("StartResourceProviderSync", "Required field: Arn, is not set");
     return StartResourceProviderSyncOutcome(Aws::Client::AWSError<BackupExternalErrors>(
         BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("StartResourceProviderSync", "Required field: Arn, must not be empty");
+    return StartResourceProviderSyncOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -658,6 +784,11 @@ TagResourceOutcome BackupExternalClient::TagResource(const TagResourceRequest& r
     return TagResourceOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -675,6 +806,11 @@ UntagResourceOutcome BackupExternalClient::UntagResource(const UntagResourceRequ
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -694,6 +830,12 @@ UpdateApplianceOutcome BackupExternalClient::UpdateAppliance(const UpdateApplian
     return UpdateApplianceOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ApplianceArn]", false));
   }
+  if (request.GetApplianceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAppliance", "Required field: ApplianceArn, must not be empty");
+    return UpdateApplianceOutcome(Aws::Client::AWSError<BackupExternalErrors>(BackupExternalErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ApplianceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -712,6 +854,11 @@ UpdateResourceProviderOutcome BackupExternalClient::UpdateResourceProvider(const
     return UpdateResourceProviderOutcome(Aws::Client::AWSError<BackupExternalErrors>(
         BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
   }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateResourceProvider", "Required field: Arn, must not be empty");
+    return UpdateResourceProviderOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -729,6 +876,11 @@ UpdateResourceTargetOutcome BackupExternalClient::UpdateResourceTarget(const Upd
     AWS_LOGSTREAM_ERROR("UpdateResourceTarget", "Required field: Arn, is not set");
     return UpdateResourceTargetOutcome(Aws::Client::AWSError<BackupExternalErrors>(
         BackupExternalErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Arn]", false));
+  }
+  if (request.GetArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateResourceTarget", "Required field: Arn, must not be empty");
+    return UpdateResourceTargetOutcome(Aws::Client::AWSError<BackupExternalErrors>(
+        BackupExternalErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Arn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

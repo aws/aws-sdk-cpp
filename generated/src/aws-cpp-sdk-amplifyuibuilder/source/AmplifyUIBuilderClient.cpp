@@ -214,10 +214,21 @@ CreateComponentOutcome AmplifyUIBuilderClient::CreateComponent(const CreateCompo
     return CreateComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateComponent", "Required field: AppId, must not be empty");
+    return CreateComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateComponent", "Required field: EnvironmentName, is not set");
     return CreateComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateComponent", "Required field: EnvironmentName, must not be empty");
+    return CreateComponentOutcome(
+        Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -240,10 +251,21 @@ CreateFormOutcome AmplifyUIBuilderClient::CreateForm(const CreateFormRequest& re
     return CreateFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateForm", "Required field: AppId, must not be empty");
+    return CreateFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateForm", "Required field: EnvironmentName, is not set");
     return CreateFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateForm", "Required field: EnvironmentName, must not be empty");
+    return CreateFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -265,10 +287,21 @@ CreateThemeOutcome AmplifyUIBuilderClient::CreateTheme(const CreateThemeRequest&
     return CreateThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTheme", "Required field: AppId, must not be empty");
+    return CreateThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateTheme", "Required field: EnvironmentName, is not set");
     return CreateThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTheme", "Required field: EnvironmentName, must not be empty");
+    return CreateThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -290,15 +323,31 @@ DeleteComponentOutcome AmplifyUIBuilderClient::DeleteComponent(const DeleteCompo
     return DeleteComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteComponent", "Required field: AppId, must not be empty");
+    return DeleteComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteComponent", "Required field: EnvironmentName, is not set");
     return DeleteComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentName]", false));
   }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteComponent", "Required field: EnvironmentName, must not be empty");
+    return DeleteComponentOutcome(
+        Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EnvironmentName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteComponent", "Required field: Id, is not set");
     return DeleteComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER,
                                                                                 "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteComponent", "Required field: Id, must not be empty");
+    return DeleteComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -322,15 +371,31 @@ DeleteFormOutcome AmplifyUIBuilderClient::DeleteForm(const DeleteFormRequest& re
     return DeleteFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteForm", "Required field: AppId, must not be empty");
+    return DeleteFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteForm", "Required field: EnvironmentName, is not set");
     return DeleteFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [EnvironmentName]", false));
   }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteForm", "Required field: EnvironmentName, must not be empty");
+    return DeleteFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [EnvironmentName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteForm", "Required field: Id, is not set");
     return DeleteFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteForm", "Required field: Id, must not be empty");
+    return DeleteFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -353,15 +418,31 @@ DeleteThemeOutcome AmplifyUIBuilderClient::DeleteTheme(const DeleteThemeRequest&
     return DeleteThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTheme", "Required field: AppId, must not be empty");
+    return DeleteThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTheme", "Required field: EnvironmentName, is not set");
     return DeleteThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [EnvironmentName]", false));
   }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTheme", "Required field: EnvironmentName, must not be empty");
+    return DeleteThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [EnvironmentName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTheme", "Required field: Id, is not set");
     return DeleteThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTheme", "Required field: Id, must not be empty");
+    return DeleteThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -402,10 +483,21 @@ ExportComponentsOutcome AmplifyUIBuilderClient::ExportComponents(const ExportCom
     return ExportComponentsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportComponents", "Required field: AppId, must not be empty");
+    return ExportComponentsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ExportComponents", "Required field: EnvironmentName, is not set");
     return ExportComponentsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportComponents", "Required field: EnvironmentName, must not be empty");
+    return ExportComponentsOutcome(
+        Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -428,10 +520,21 @@ ExportFormsOutcome AmplifyUIBuilderClient::ExportForms(const ExportFormsRequest&
     return ExportFormsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportForms", "Required field: AppId, must not be empty");
+    return ExportFormsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ExportForms", "Required field: EnvironmentName, is not set");
     return ExportFormsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportForms", "Required field: EnvironmentName, must not be empty");
+    return ExportFormsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -453,10 +556,21 @@ ExportThemesOutcome AmplifyUIBuilderClient::ExportThemes(const ExportThemesReque
     return ExportThemesOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportThemes", "Required field: AppId, must not be empty");
+    return ExportThemesOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ExportThemes", "Required field: EnvironmentName, is not set");
     return ExportThemesOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("ExportThemes", "Required field: EnvironmentName, must not be empty");
+    return ExportThemesOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -478,15 +592,31 @@ GetCodegenJobOutcome AmplifyUIBuilderClient::GetCodegenJob(const GetCodegenJobRe
     return GetCodegenJobOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodegenJob", "Required field: AppId, must not be empty");
+    return GetCodegenJobOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCodegenJob", "Required field: EnvironmentName, is not set");
     return GetCodegenJobOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentName]", false));
   }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodegenJob", "Required field: EnvironmentName, must not be empty");
+    return GetCodegenJobOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [EnvironmentName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetCodegenJob", "Required field: Id, is not set");
     return GetCodegenJobOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER,
                                                                               "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetCodegenJob", "Required field: Id, must not be empty");
+    return GetCodegenJobOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -509,15 +639,31 @@ GetComponentOutcome AmplifyUIBuilderClient::GetComponent(const GetComponentReque
     return GetComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetComponent", "Required field: AppId, must not be empty");
+    return GetComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetComponent", "Required field: EnvironmentName, is not set");
     return GetComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [EnvironmentName]", false));
   }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetComponent", "Required field: EnvironmentName, must not be empty");
+    return GetComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [EnvironmentName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetComponent", "Required field: Id, is not set");
     return GetComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                              "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetComponent", "Required field: Id, must not be empty");
+    return GetComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -540,15 +686,31 @@ GetFormOutcome AmplifyUIBuilderClient::GetForm(const GetFormRequest& request) co
     return GetFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetForm", "Required field: AppId, must not be empty");
+    return GetFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetForm", "Required field: EnvironmentName, is not set");
     return GetFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [EnvironmentName]", false));
   }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetForm", "Required field: EnvironmentName, must not be empty");
+    return GetFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                        "INVALID_PARAMETER_VALUE",
+                                                                        "Required field [EnvironmentName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetForm", "Required field: Id, is not set");
     return GetFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                         "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetForm", "Required field: Id, must not be empty");
+    return GetFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -571,10 +733,21 @@ GetMetadataOutcome AmplifyUIBuilderClient::GetMetadata(const GetMetadataRequest&
     return GetMetadataOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMetadata", "Required field: AppId, must not be empty");
+    return GetMetadataOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetMetadata", "Required field: EnvironmentName, is not set");
     return GetMetadataOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMetadata", "Required field: EnvironmentName, must not be empty");
+    return GetMetadataOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -596,15 +769,31 @@ GetThemeOutcome AmplifyUIBuilderClient::GetTheme(const GetThemeRequest& request)
     return GetThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTheme", "Required field: AppId, must not be empty");
+    return GetThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTheme", "Required field: EnvironmentName, is not set");
     return GetThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [EnvironmentName]", false));
   }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTheme", "Required field: EnvironmentName, must not be empty");
+    return GetThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [EnvironmentName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTheme", "Required field: Id, is not set");
     return GetThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTheme", "Required field: Id, must not be empty");
+    return GetThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -627,10 +816,21 @@ ListCodegenJobsOutcome AmplifyUIBuilderClient::ListCodegenJobs(const ListCodegen
     return ListCodegenJobsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCodegenJobs", "Required field: AppId, must not be empty");
+    return ListCodegenJobsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListCodegenJobs", "Required field: EnvironmentName, is not set");
     return ListCodegenJobsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListCodegenJobs", "Required field: EnvironmentName, must not be empty");
+    return ListCodegenJobsOutcome(
+        Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -653,10 +853,21 @@ ListComponentsOutcome AmplifyUIBuilderClient::ListComponents(const ListComponent
     return ListComponentsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListComponents", "Required field: AppId, must not be empty");
+    return ListComponentsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListComponents", "Required field: EnvironmentName, is not set");
     return ListComponentsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListComponents", "Required field: EnvironmentName, must not be empty");
+    return ListComponentsOutcome(
+        Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -678,10 +889,21 @@ ListFormsOutcome AmplifyUIBuilderClient::ListForms(const ListFormsRequest& reque
     return ListFormsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListForms", "Required field: AppId, must not be empty");
+    return ListFormsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListForms", "Required field: EnvironmentName, is not set");
     return ListFormsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListForms", "Required field: EnvironmentName, must not be empty");
+    return ListFormsOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -703,6 +925,12 @@ ListTagsForResourceOutcome AmplifyUIBuilderClient::ListTagsForResource(const Lis
     return ListTagsForResourceOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -721,10 +949,21 @@ ListThemesOutcome AmplifyUIBuilderClient::ListThemes(const ListThemesRequest& re
     return ListThemesOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListThemes", "Required field: AppId, must not be empty");
+    return ListThemesOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListThemes", "Required field: EnvironmentName, is not set");
     return ListThemesOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListThemes", "Required field: EnvironmentName, must not be empty");
+    return ListThemesOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -746,15 +985,32 @@ PutMetadataFlagOutcome AmplifyUIBuilderClient::PutMetadataFlag(const PutMetadata
     return PutMetadataFlagOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMetadataFlag", "Required field: AppId, must not be empty");
+    return PutMetadataFlagOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutMetadataFlag", "Required field: EnvironmentName, is not set");
     return PutMetadataFlagOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentName]", false));
   }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMetadataFlag", "Required field: EnvironmentName, must not be empty");
+    return PutMetadataFlagOutcome(
+        Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EnvironmentName] must not be empty", false));
+  }
   if (!request.FeatureNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("PutMetadataFlag", "Required field: FeatureName, is not set");
     return PutMetadataFlagOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FeatureName]", false));
+  }
+  if (request.GetFeatureName().empty()) {
+    AWS_LOGSTREAM_ERROR("PutMetadataFlag", "Required field: FeatureName, must not be empty");
+    return PutMetadataFlagOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [FeatureName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -796,10 +1052,21 @@ StartCodegenJobOutcome AmplifyUIBuilderClient::StartCodegenJob(const StartCodege
     return StartCodegenJobOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartCodegenJob", "Required field: AppId, must not be empty");
+    return StartCodegenJobOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StartCodegenJob", "Required field: EnvironmentName, is not set");
     return StartCodegenJobOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentName]", false));
+  }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartCodegenJob", "Required field: EnvironmentName, must not be empty");
+    return StartCodegenJobOutcome(
+        Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EnvironmentName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -822,6 +1089,12 @@ TagResourceOutcome AmplifyUIBuilderClient::TagResource(const TagResourceRequest&
     return TagResourceOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -838,6 +1111,12 @@ UntagResourceOutcome AmplifyUIBuilderClient::UntagResource(const UntagResourceRe
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -861,15 +1140,31 @@ UpdateComponentOutcome AmplifyUIBuilderClient::UpdateComponent(const UpdateCompo
     return UpdateComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateComponent", "Required field: AppId, must not be empty");
+    return UpdateComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateComponent", "Required field: EnvironmentName, is not set");
     return UpdateComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
         AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EnvironmentName]", false));
   }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateComponent", "Required field: EnvironmentName, must not be empty");
+    return UpdateComponentOutcome(
+        Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                      "Required field [EnvironmentName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateComponent", "Required field: Id, is not set");
     return UpdateComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER,
                                                                                 "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateComponent", "Required field: Id, must not be empty");
+    return UpdateComponentOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -893,15 +1188,31 @@ UpdateFormOutcome AmplifyUIBuilderClient::UpdateForm(const UpdateFormRequest& re
     return UpdateFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateForm", "Required field: AppId, must not be empty");
+    return UpdateFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateForm", "Required field: EnvironmentName, is not set");
     return UpdateFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [EnvironmentName]", false));
   }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateForm", "Required field: EnvironmentName, must not be empty");
+    return UpdateFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                           "INVALID_PARAMETER_VALUE",
+                                                                           "Required field [EnvironmentName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateForm", "Required field: Id, is not set");
     return UpdateFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateForm", "Required field: Id, must not be empty");
+    return UpdateFormOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -924,15 +1235,31 @@ UpdateThemeOutcome AmplifyUIBuilderClient::UpdateTheme(const UpdateThemeRequest&
     return UpdateThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [AppId]", false));
   }
+  if (request.GetAppId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTheme", "Required field: AppId, must not be empty");
+    return UpdateThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AppId] must not be empty", false));
+  }
   if (!request.EnvironmentNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTheme", "Required field: EnvironmentName, is not set");
     return UpdateThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [EnvironmentName]", false));
   }
+  if (request.GetEnvironmentName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTheme", "Required field: EnvironmentName, must not be empty");
+    return UpdateThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [EnvironmentName] must not be empty", false));
+  }
   if (!request.IdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTheme", "Required field: Id, is not set");
     return UpdateThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(AmplifyUIBuilderErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTheme", "Required field: Id, must not be empty");
+    return UpdateThemeOutcome(Aws::Client::AWSError<AmplifyUIBuilderErrors>(
+        AmplifyUIBuilderErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

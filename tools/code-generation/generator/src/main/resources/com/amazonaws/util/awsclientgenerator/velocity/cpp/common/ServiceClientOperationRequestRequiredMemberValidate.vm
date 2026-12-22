@@ -23,24 +23,34 @@
 #foreach($memberEntry in $operation.request.shape.members.entrySet())
 #if($memberEntry.value.validationNeeded && !$memberEntry.value.streaming && !$memberEntry.value.usedForPayload && !($operation.arnEndpointAllowed && $memberEntry.value.shape.name.equals($operation.accountIdMemberName)))
 #set($memberKeyWithFirstLetterCapitalized = $CppViewHelper.capitalizeFirstChar($memberEntry.key))
-  if (!request.${memberKeyWithFirstLetterCapitalized}HasBeenSet())
+## Each check: [condition, log message, error code, error message]
+#set($requiredMemberChecks = [["!request.${memberKeyWithFirstLetterCapitalized}HasBeenSet()", "is not set", "MISSING_PARAMETER", "Missing required field [${memberKeyWithFirstLetterCapitalized}]"]])
+## An empty URI label collapses the request path (e.g. /{Bucket}/{Key+} with Key="" is sent as /bucket/), so reject it.
+#if($memberEntry.value.usedForUri && $memberEntry.value.shape.string)
+#set($ignored = $requiredMemberChecks.add(["request.Get${memberKeyWithFirstLetterCapitalized}().empty()", "must not be empty", "INVALID_PARAMETER_VALUE", "Required field [${memberKeyWithFirstLetterCapitalized}] must not be empty"]))
+#end
+#foreach($requiredMemberCheck in $requiredMemberChecks)
+#set($checkErrorCode = $requiredMemberCheck.get(2))
+#set($checkErrorMessage = $requiredMemberCheck.get(3))
+  if (${requiredMemberCheck.get(0)})
   {
-    AWS_LOGSTREAM_ERROR("${operation.name}", "Required field: ${memberKeyWithFirstLetterCapitalized}, is not set");
+    AWS_LOGSTREAM_ERROR("${operation.name}", "Required field: ${memberKeyWithFirstLetterCapitalized}, ${requiredMemberCheck.get(1)}");
 #if(!$operation.request.shape.hasEventStreamMembers())
 #if($serviceNamespace == "S3Crt"&& $operation.s3CrtEnabled)
 #if($operation.request)
-    return handler(this, request, ${operation.name}Outcome(Aws::Client::AWSError<${metadata.classNamePrefix}Errors>(${metadata.classNamePrefix}Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [${memberKeyWithFirstLetterCapitalized}]", false)), handlerContext);
+    return handler(this, request, ${operation.name}Outcome(Aws::Client::AWSError<${metadata.classNamePrefix}Errors>(${metadata.classNamePrefix}Errors::${checkErrorCode}, "${checkErrorCode}", "${checkErrorMessage}", false)), handlerContext);
 #else
-    return handler(this, ${operation.name}Outcome(Aws::Client::AWSError<${metadata.classNamePrefix}Errors>(${metadata.classNamePrefix}Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [${memberKeyWithFirstLetterCapitalized}]", false)), handlerContext);
+    return handler(this, ${operation.name}Outcome(Aws::Client::AWSError<${metadata.classNamePrefix}Errors>(${metadata.classNamePrefix}Errors::${checkErrorCode}, "${checkErrorCode}", "${checkErrorMessage}", false)), handlerContext);
 #end
 #else
-    return ${operation.name}Outcome(Aws::Client::AWSError<${metadata.classNamePrefix}Errors>(${metadata.classNamePrefix}Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [${memberKeyWithFirstLetterCapitalized}]", false));
+    return ${operation.name}Outcome(Aws::Client::AWSError<${metadata.classNamePrefix}Errors>(${metadata.classNamePrefix}Errors::${checkErrorCode}, "${checkErrorCode}", "${checkErrorMessage}", false));
 #end
 #else
-    handler(this, request, ${operation.name}Outcome(Aws::Client::AWSError<${metadata.classNamePrefix}Errors>(${metadata.classNamePrefix}Errors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [${memberKeyWithFirstLetterCapitalized}]", false)), handlerContext);
+    handler(this, request, ${operation.name}Outcome(Aws::Client::AWSError<${metadata.classNamePrefix}Errors>(${metadata.classNamePrefix}Errors::${checkErrorCode}, "${checkErrorCode}", "${checkErrorMessage}", false)), handlerContext);
     return;
 #end
   }
+#end
 #end
 #end
 #if($operation.arnEndpointAllowed && $operation.hasAccountIdMember && !$serviceModel.endpointRules)

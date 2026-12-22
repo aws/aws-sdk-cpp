@@ -217,10 +217,20 @@ CreateTargetAccountConfigurationOutcome FISClient::CreateTargetAccountConfigurat
     return CreateTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
         FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentTemplateId]", false));
   }
+  if (request.GetExperimentTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTargetAccountConfiguration", "Required field: ExperimentTemplateId, must not be empty");
+    return CreateTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
+        FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExperimentTemplateId] must not be empty", false));
+  }
   if (!request.AccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateTargetAccountConfiguration", "Required field: AccountId, is not set");
     return CreateTargetAccountConfigurationOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateTargetAccountConfiguration", "Required field: AccountId, must not be empty");
+    return CreateTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
+        FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -242,6 +252,11 @@ DeleteExperimentTemplateOutcome FISClient::DeleteExperimentTemplate(const Delete
     return DeleteExperimentTemplateOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteExperimentTemplate", "Required field: Id, must not be empty");
+    return DeleteExperimentTemplateOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -261,10 +276,20 @@ DeleteTargetAccountConfigurationOutcome FISClient::DeleteTargetAccountConfigurat
     return DeleteTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
         FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentTemplateId]", false));
   }
+  if (request.GetExperimentTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTargetAccountConfiguration", "Required field: ExperimentTemplateId, must not be empty");
+    return DeleteTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
+        FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExperimentTemplateId] must not be empty", false));
+  }
   if (!request.AccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteTargetAccountConfiguration", "Required field: AccountId, is not set");
     return DeleteTargetAccountConfigurationOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteTargetAccountConfiguration", "Required field: AccountId, must not be empty");
+    return DeleteTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
+        FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -286,6 +311,11 @@ GetActionOutcome FISClient::GetAction(const GetActionRequest& request) const {
     return GetActionOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetAction", "Required field: Id, must not be empty");
+    return GetActionOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                             "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -302,6 +332,11 @@ GetExperimentOutcome FISClient::GetExperiment(const GetExperimentRequest& reques
     AWS_LOGSTREAM_ERROR("GetExperiment", "Required field: Id, is not set");
     return GetExperimentOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExperiment", "Required field: Id, must not be empty");
+    return GetExperimentOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -321,10 +356,20 @@ GetExperimentTargetAccountConfigurationOutcome FISClient::GetExperimentTargetAcc
     return GetExperimentTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
         FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentId]", false));
   }
+  if (request.GetExperimentId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExperimentTargetAccountConfiguration", "Required field: ExperimentId, must not be empty");
+    return GetExperimentTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
+        FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExperimentId] must not be empty", false));
+  }
   if (!request.AccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetExperimentTargetAccountConfiguration", "Required field: AccountId, is not set");
     return GetExperimentTargetAccountConfigurationOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExperimentTargetAccountConfiguration", "Required field: AccountId, must not be empty");
+    return GetExperimentTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
+        FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -346,6 +391,11 @@ GetExperimentTemplateOutcome FISClient::GetExperimentTemplate(const GetExperimen
     return GetExperimentTemplateOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetExperimentTemplate", "Required field: Id, must not be empty");
+    return GetExperimentTemplateOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -364,6 +414,11 @@ GetSafetyLeverOutcome FISClient::GetSafetyLever(const GetSafetyLeverRequest& req
     return GetSafetyLeverOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetSafetyLever", "Required field: Id, must not be empty");
+    return GetSafetyLeverOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -381,10 +436,20 @@ GetTargetAccountConfigurationOutcome FISClient::GetTargetAccountConfiguration(co
     return GetTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ExperimentTemplateId]", false));
   }
+  if (request.GetExperimentTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTargetAccountConfiguration", "Required field: ExperimentTemplateId, must not be empty");
+    return GetTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
+        FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExperimentTemplateId] must not be empty", false));
+  }
   if (!request.AccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetTargetAccountConfiguration", "Required field: AccountId, is not set");
     return GetTargetAccountConfigurationOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTargetAccountConfiguration", "Required field: AccountId, must not be empty");
+    return GetTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
+        FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -405,6 +470,11 @@ GetTargetResourceTypeOutcome FISClient::GetTargetResourceType(const GetTargetRes
     AWS_LOGSTREAM_ERROR("GetTargetResourceType", "Required field: ResourceType, is not set");
     return GetTargetResourceTypeOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceType]", false));
+  }
+  if (request.GetResourceType().empty()) {
+    AWS_LOGSTREAM_ERROR("GetTargetResourceType", "Required field: ResourceType, must not be empty");
+    return GetTargetResourceTypeOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [ResourceType] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -434,6 +504,11 @@ ListExperimentResolvedTargetsOutcome FISClient::ListExperimentResolvedTargets(co
     return ListExperimentResolvedTargetsOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [ExperimentId]", false));
   }
+  if (request.GetExperimentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListExperimentResolvedTargets", "Required field: ExperimentId, must not be empty");
+    return ListExperimentResolvedTargetsOutcome(Aws::Client::AWSError<FISErrors>(
+        FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExperimentId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -453,6 +528,11 @@ ListExperimentTargetAccountConfigurationsOutcome FISClient::ListExperimentTarget
     AWS_LOGSTREAM_ERROR("ListExperimentTargetAccountConfigurations", "Required field: ExperimentId, is not set");
     return ListExperimentTargetAccountConfigurationsOutcome(Aws::Client::AWSError<FISErrors>(
         FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentId]", false));
+  }
+  if (request.GetExperimentId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListExperimentTargetAccountConfigurations", "Required field: ExperimentId, must not be empty");
+    return ListExperimentTargetAccountConfigurationsOutcome(Aws::Client::AWSError<FISErrors>(
+        FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExperimentId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -495,6 +575,11 @@ ListTagsForResourceOutcome FISClient::ListTagsForResource(const ListTagsForResou
     return ListTagsForResourceOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                       "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -513,6 +598,11 @@ ListTargetAccountConfigurationsOutcome FISClient::ListTargetAccountConfiguration
     AWS_LOGSTREAM_ERROR("ListTargetAccountConfigurations", "Required field: ExperimentTemplateId, is not set");
     return ListTargetAccountConfigurationsOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                    "Missing required field [ExperimentTemplateId]", false));
+  }
+  if (request.GetExperimentTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTargetAccountConfigurations", "Required field: ExperimentTemplateId, must not be empty");
+    return ListTargetAccountConfigurationsOutcome(Aws::Client::AWSError<FISErrors>(
+        FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExperimentTemplateId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -555,6 +645,11 @@ StopExperimentOutcome FISClient::StopExperiment(const StopExperimentRequest& req
     return StopExperimentOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopExperiment", "Required field: Id, must not be empty");
+    return StopExperimentOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                  "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -571,6 +666,11 @@ TagResourceOutcome FISClient::TagResource(const TagResourceRequest& request) con
     AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, is not set");
     return TagResourceOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                               "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -589,6 +689,11 @@ UntagResourceOutcome FISClient::UntagResource(const UntagResourceRequest& reques
     return UntagResourceOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                 "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -605,6 +710,11 @@ UpdateExperimentTemplateOutcome FISClient::UpdateExperimentTemplate(const Update
     AWS_LOGSTREAM_ERROR("UpdateExperimentTemplate", "Required field: Id, is not set");
     return UpdateExperimentTemplateOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateExperimentTemplate", "Required field: Id, must not be empty");
+    return UpdateExperimentTemplateOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -623,6 +733,11 @@ UpdateSafetyLeverStateOutcome FISClient::UpdateSafetyLeverState(const UpdateSafe
     AWS_LOGSTREAM_ERROR("UpdateSafetyLeverState", "Required field: Id, is not set");
     return UpdateSafetyLeverStateOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateSafetyLeverState", "Required field: Id, must not be empty");
+    return UpdateSafetyLeverStateOutcome(Aws::Client::AWSError<FISErrors>(FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -644,10 +759,20 @@ UpdateTargetAccountConfigurationOutcome FISClient::UpdateTargetAccountConfigurat
     return UpdateTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
         FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExperimentTemplateId]", false));
   }
+  if (request.GetExperimentTemplateId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTargetAccountConfiguration", "Required field: ExperimentTemplateId, must not be empty");
+    return UpdateTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
+        FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExperimentTemplateId] must not be empty", false));
+  }
   if (!request.AccountIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateTargetAccountConfiguration", "Required field: AccountId, is not set");
     return UpdateTargetAccountConfigurationOutcome(
         Aws::Client::AWSError<FISErrors>(FISErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [AccountId]", false));
+  }
+  if (request.GetAccountId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateTargetAccountConfiguration", "Required field: AccountId, must not be empty");
+    return UpdateTargetAccountConfigurationOutcome(Aws::Client::AWSError<FISErrors>(
+        FISErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [AccountId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

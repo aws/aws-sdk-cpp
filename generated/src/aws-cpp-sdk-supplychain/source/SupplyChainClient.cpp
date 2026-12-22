@@ -212,6 +212,11 @@ CreateBillOfMaterialsImportJobOutcome SupplyChainClient::CreateBillOfMaterialsIm
     return CreateBillOfMaterialsImportJobOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateBillOfMaterialsImportJob", "Required field: InstanceId, must not be empty");
+    return CreateBillOfMaterialsImportJobOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -231,10 +236,20 @@ CreateDataIntegrationFlowOutcome SupplyChainClient::CreateDataIntegrationFlow(co
     return CreateDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataIntegrationFlow", "Required field: InstanceId, must not be empty");
+    return CreateDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateDataIntegrationFlow", "Required field: Name, is not set");
     return CreateDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataIntegrationFlow", "Required field: Name, must not be empty");
+    return CreateDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -256,15 +271,30 @@ CreateDataLakeDatasetOutcome SupplyChainClient::CreateDataLakeDataset(const Crea
     return CreateDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataLakeDataset", "Required field: InstanceId, must not be empty");
+    return CreateDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateDataLakeDataset", "Required field: Namespace, is not set");
     return CreateDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataLakeDataset", "Required field: Namespace, must not be empty");
+    return CreateDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateDataLakeDataset", "Required field: Name, is not set");
     return CreateDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataLakeDataset", "Required field: Name, must not be empty");
+    return CreateDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -288,10 +318,20 @@ CreateDataLakeNamespaceOutcome SupplyChainClient::CreateDataLakeNamespace(const 
     return CreateDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataLakeNamespace", "Required field: InstanceId, must not be empty");
+    return CreateDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateDataLakeNamespace", "Required field: Name, is not set");
     return CreateDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateDataLakeNamespace", "Required field: Name, must not be empty");
+    return CreateDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -323,10 +363,20 @@ DeleteDataIntegrationFlowOutcome SupplyChainClient::DeleteDataIntegrationFlow(co
     return DeleteDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataIntegrationFlow", "Required field: InstanceId, must not be empty");
+    return DeleteDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataIntegrationFlow", "Required field: Name, is not set");
     return DeleteDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataIntegrationFlow", "Required field: Name, must not be empty");
+    return DeleteDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -348,15 +398,30 @@ DeleteDataLakeDatasetOutcome SupplyChainClient::DeleteDataLakeDataset(const Dele
     return DeleteDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataLakeDataset", "Required field: InstanceId, must not be empty");
+    return DeleteDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataLakeDataset", "Required field: Namespace, is not set");
     return DeleteDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataLakeDataset", "Required field: Namespace, must not be empty");
+    return DeleteDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataLakeDataset", "Required field: Name, is not set");
     return DeleteDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataLakeDataset", "Required field: Name, must not be empty");
+    return DeleteDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -380,10 +445,20 @@ DeleteDataLakeNamespaceOutcome SupplyChainClient::DeleteDataLakeNamespace(const 
     return DeleteDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataLakeNamespace", "Required field: InstanceId, must not be empty");
+    return DeleteDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteDataLakeNamespace", "Required field: Name, is not set");
     return DeleteDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteDataLakeNamespace", "Required field: Name, must not be empty");
+    return DeleteDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -405,6 +480,11 @@ DeleteInstanceOutcome SupplyChainClient::DeleteInstance(const DeleteInstanceRequ
     return DeleteInstanceOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteInstance", "Required field: InstanceId, must not be empty");
+    return DeleteInstanceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -422,10 +502,20 @@ GetBillOfMaterialsImportJobOutcome SupplyChainClient::GetBillOfMaterialsImportJo
     return GetBillOfMaterialsImportJobOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBillOfMaterialsImportJob", "Required field: InstanceId, must not be empty");
+    return GetBillOfMaterialsImportJobOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.JobIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetBillOfMaterialsImportJob", "Required field: JobId, is not set");
     return GetBillOfMaterialsImportJobOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [JobId]", false));
+  }
+  if (request.GetJobId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetBillOfMaterialsImportJob", "Required field: JobId, must not be empty");
+    return GetBillOfMaterialsImportJobOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [JobId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -447,10 +537,20 @@ GetDataIntegrationEventOutcome SupplyChainClient::GetDataIntegrationEvent(const 
     return GetDataIntegrationEventOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataIntegrationEvent", "Required field: InstanceId, must not be empty");
+    return GetDataIntegrationEventOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.EventIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataIntegrationEvent", "Required field: EventId, is not set");
     return GetDataIntegrationEventOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EventId]", false));
+  }
+  if (request.GetEventId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataIntegrationEvent", "Required field: EventId, must not be empty");
+    return GetDataIntegrationEventOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [EventId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -472,10 +572,20 @@ GetDataIntegrationFlowOutcome SupplyChainClient::GetDataIntegrationFlow(const Ge
     return GetDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataIntegrationFlow", "Required field: InstanceId, must not be empty");
+    return GetDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataIntegrationFlow", "Required field: Name, is not set");
     return GetDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataIntegrationFlow", "Required field: Name, must not be empty");
+    return GetDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -498,15 +608,30 @@ GetDataIntegrationFlowExecutionOutcome SupplyChainClient::GetDataIntegrationFlow
     return GetDataIntegrationFlowExecutionOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataIntegrationFlowExecution", "Required field: InstanceId, must not be empty");
+    return GetDataIntegrationFlowExecutionOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.FlowNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataIntegrationFlowExecution", "Required field: FlowName, is not set");
     return GetDataIntegrationFlowExecutionOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FlowName]", false));
   }
+  if (request.GetFlowName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataIntegrationFlowExecution", "Required field: FlowName, must not be empty");
+    return GetDataIntegrationFlowExecutionOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowName] must not be empty", false));
+  }
   if (!request.ExecutionIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataIntegrationFlowExecution", "Required field: ExecutionId, is not set");
     return GetDataIntegrationFlowExecutionOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ExecutionId]", false));
+  }
+  if (request.GetExecutionId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataIntegrationFlowExecution", "Required field: ExecutionId, must not be empty");
+    return GetDataIntegrationFlowExecutionOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ExecutionId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -530,15 +655,30 @@ GetDataLakeDatasetOutcome SupplyChainClient::GetDataLakeDataset(const GetDataLak
     return GetDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataLakeDataset", "Required field: InstanceId, must not be empty");
+    return GetDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataLakeDataset", "Required field: Namespace, is not set");
     return GetDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataLakeDataset", "Required field: Namespace, must not be empty");
+    return GetDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataLakeDataset", "Required field: Name, is not set");
     return GetDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataLakeDataset", "Required field: Name, must not be empty");
+    return GetDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -562,10 +702,20 @@ GetDataLakeNamespaceOutcome SupplyChainClient::GetDataLakeNamespace(const GetDat
     return GetDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataLakeNamespace", "Required field: InstanceId, must not be empty");
+    return GetDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetDataLakeNamespace", "Required field: Name, is not set");
     return GetDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetDataLakeNamespace", "Required field: Name, must not be empty");
+    return GetDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -587,6 +737,11 @@ GetInstanceOutcome SupplyChainClient::GetInstance(const GetInstanceRequest& requ
     return GetInstanceOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetInstance", "Required field: InstanceId, must not be empty");
+    return GetInstanceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -603,6 +758,11 @@ ListDataIntegrationEventsOutcome SupplyChainClient::ListDataIntegrationEvents(co
     AWS_LOGSTREAM_ERROR("ListDataIntegrationEvents", "Required field: InstanceId, is not set");
     return ListDataIntegrationEventsOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataIntegrationEvents", "Required field: InstanceId, must not be empty");
+    return ListDataIntegrationEventsOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -624,10 +784,20 @@ ListDataIntegrationFlowExecutionsOutcome SupplyChainClient::ListDataIntegrationF
     return ListDataIntegrationFlowExecutionsOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataIntegrationFlowExecutions", "Required field: InstanceId, must not be empty");
+    return ListDataIntegrationFlowExecutionsOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.FlowNameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDataIntegrationFlowExecutions", "Required field: FlowName, is not set");
     return ListDataIntegrationFlowExecutionsOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [FlowName]", false));
+  }
+  if (request.GetFlowName().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataIntegrationFlowExecutions", "Required field: FlowName, must not be empty");
+    return ListDataIntegrationFlowExecutionsOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [FlowName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -650,6 +820,11 @@ ListDataIntegrationFlowsOutcome SupplyChainClient::ListDataIntegrationFlows(cons
     return ListDataIntegrationFlowsOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataIntegrationFlows", "Required field: InstanceId, must not be empty");
+    return ListDataIntegrationFlowsOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -669,10 +844,20 @@ ListDataLakeDatasetsOutcome SupplyChainClient::ListDataLakeDatasets(const ListDa
     return ListDataLakeDatasetsOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataLakeDatasets", "Required field: InstanceId, must not be empty");
+    return ListDataLakeDatasetsOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("ListDataLakeDatasets", "Required field: Namespace, is not set");
     return ListDataLakeDatasetsOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                 "Missing required field [Namespace]", false));
+  }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataLakeDatasets", "Required field: Namespace, must not be empty");
+    return ListDataLakeDatasetsOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -694,6 +879,11 @@ ListDataLakeNamespacesOutcome SupplyChainClient::ListDataLakeNamespaces(const Li
     AWS_LOGSTREAM_ERROR("ListDataLakeNamespaces", "Required field: InstanceId, is not set");
     return ListDataLakeNamespacesOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                   "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListDataLakeNamespaces", "Required field: InstanceId, must not be empty");
+    return ListDataLakeNamespacesOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -724,6 +914,11 @@ ListTagsForResourceOutcome SupplyChainClient::ListTagsForResource(const ListTags
     return ListTagsForResourceOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -741,6 +936,11 @@ SendDataIntegrationEventOutcome SupplyChainClient::SendDataIntegrationEvent(cons
     AWS_LOGSTREAM_ERROR("SendDataIntegrationEvent", "Required field: InstanceId, is not set");
     return SendDataIntegrationEventOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("SendDataIntegrationEvent", "Required field: InstanceId, must not be empty");
+    return SendDataIntegrationEventOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -761,6 +961,11 @@ TagResourceOutcome SupplyChainClient::TagResource(const TagResourceRequest& requ
     return TagResourceOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                        "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -777,6 +982,11 @@ UntagResourceOutcome SupplyChainClient::UntagResource(const UntagResourceRequest
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -800,10 +1010,20 @@ UpdateDataIntegrationFlowOutcome SupplyChainClient::UpdateDataIntegrationFlow(co
     return UpdateDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataIntegrationFlow", "Required field: InstanceId, must not be empty");
+    return UpdateDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDataIntegrationFlow", "Required field: Name, is not set");
     return UpdateDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataIntegrationFlow", "Required field: Name, must not be empty");
+    return UpdateDataIntegrationFlowOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -825,15 +1045,30 @@ UpdateDataLakeDatasetOutcome SupplyChainClient::UpdateDataLakeDataset(const Upda
     return UpdateDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataLakeDataset", "Required field: InstanceId, must not be empty");
+    return UpdateDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.NamespaceHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDataLakeDataset", "Required field: Namespace, is not set");
     return UpdateDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Namespace]", false));
   }
+  if (request.GetNamespace().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataLakeDataset", "Required field: Namespace, must not be empty");
+    return UpdateDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Namespace] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDataLakeDataset", "Required field: Name, is not set");
     return UpdateDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                  "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataLakeDataset", "Required field: Name, must not be empty");
+    return UpdateDataLakeDatasetOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -857,10 +1092,20 @@ UpdateDataLakeNamespaceOutcome SupplyChainClient::UpdateDataLakeNamespace(const 
     return UpdateDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
   }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataLakeNamespace", "Required field: InstanceId, must not be empty");
+    return UpdateDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
   if (!request.NameHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateDataLakeNamespace", "Required field: Name, is not set");
     return UpdateDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
         SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Name]", false));
+  }
+  if (request.GetName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateDataLakeNamespace", "Required field: Name, must not be empty");
+    return UpdateDataLakeNamespaceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -881,6 +1126,11 @@ UpdateInstanceOutcome SupplyChainClient::UpdateInstance(const UpdateInstanceRequ
     AWS_LOGSTREAM_ERROR("UpdateInstance", "Required field: InstanceId, is not set");
     return UpdateInstanceOutcome(Aws::Client::AWSError<SupplyChainErrors>(SupplyChainErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateInstance", "Required field: InstanceId, must not be empty");
+    return UpdateInstanceOutcome(Aws::Client::AWSError<SupplyChainErrors>(
+        SupplyChainErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

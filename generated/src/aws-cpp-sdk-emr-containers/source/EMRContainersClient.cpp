@@ -207,10 +207,21 @@ CancelJobRunOutcome EMRContainersClient::CancelJobRun(const CancelJobRunRequest&
     return CancelJobRunOutcome(Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelJobRun", "Required field: Id, must not be empty");
+    return CancelJobRunOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
   if (!request.VirtualClusterIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CancelJobRun", "Required field: VirtualClusterId, is not set");
     return CancelJobRunOutcome(Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                           "Missing required field [VirtualClusterId]", false));
+  }
+  if (request.GetVirtualClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("CancelJobRun", "Required field: VirtualClusterId, must not be empty");
+    return CancelJobRunOutcome(Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::INVALID_PARAMETER_VALUE,
+                                                                          "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [VirtualClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -241,6 +252,12 @@ CreateManagedEndpointOutcome EMRContainersClient::CreateManagedEndpoint(const Cr
     AWS_LOGSTREAM_ERROR("CreateManagedEndpoint", "Required field: VirtualClusterId, is not set");
     return CreateManagedEndpointOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VirtualClusterId]", false));
+  }
+  if (request.GetVirtualClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateManagedEndpoint", "Required field: VirtualClusterId, must not be empty");
+    return CreateManagedEndpointOutcome(
+        Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VirtualClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -284,6 +301,11 @@ DeleteJobTemplateOutcome EMRContainersClient::DeleteJobTemplate(const DeleteJobT
     return DeleteJobTemplateOutcome(Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                                "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteJobTemplate", "Required field: Id, must not be empty");
+    return DeleteJobTemplateOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -302,10 +324,21 @@ DeleteManagedEndpointOutcome EMRContainersClient::DeleteManagedEndpoint(const De
     return DeleteManagedEndpointOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteManagedEndpoint", "Required field: Id, must not be empty");
+    return DeleteManagedEndpointOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
   if (!request.VirtualClusterIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteManagedEndpoint", "Required field: VirtualClusterId, is not set");
     return DeleteManagedEndpointOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VirtualClusterId]", false));
+  }
+  if (request.GetVirtualClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteManagedEndpoint", "Required field: VirtualClusterId, must not be empty");
+    return DeleteManagedEndpointOutcome(
+        Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VirtualClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -328,6 +361,11 @@ DeleteSecurityConfigurationOutcome EMRContainersClient::DeleteSecurityConfigurat
     return DeleteSecurityConfigurationOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteSecurityConfiguration", "Required field: Id, must not be empty");
+    return DeleteSecurityConfigurationOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -345,6 +383,11 @@ DeleteVirtualClusterOutcome EMRContainersClient::DeleteVirtualCluster(const Dele
     AWS_LOGSTREAM_ERROR("DeleteVirtualCluster", "Required field: Id, is not set");
     return DeleteVirtualClusterOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteVirtualCluster", "Required field: Id, must not be empty");
+    return DeleteVirtualClusterOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -364,10 +407,21 @@ DescribeJobRunOutcome EMRContainersClient::DescribeJobRun(const DescribeJobRunRe
     return DescribeJobRunOutcome(Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeJobRun", "Required field: Id, must not be empty");
+    return DescribeJobRunOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
   if (!request.VirtualClusterIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeJobRun", "Required field: VirtualClusterId, is not set");
     return DescribeJobRunOutcome(Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                             "Missing required field [VirtualClusterId]", false));
+  }
+  if (request.GetVirtualClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeJobRun", "Required field: VirtualClusterId, must not be empty");
+    return DescribeJobRunOutcome(Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::INVALID_PARAMETER_VALUE,
+                                                                            "INVALID_PARAMETER_VALUE",
+                                                                            "Required field [VirtualClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -388,6 +442,11 @@ DescribeJobTemplateOutcome EMRContainersClient::DescribeJobTemplate(const Descri
     return DescribeJobTemplateOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeJobTemplate", "Required field: Id, must not be empty");
+    return DescribeJobTemplateOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -406,10 +465,21 @@ DescribeManagedEndpointOutcome EMRContainersClient::DescribeManagedEndpoint(cons
     return DescribeManagedEndpointOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeManagedEndpoint", "Required field: Id, must not be empty");
+    return DescribeManagedEndpointOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
   if (!request.VirtualClusterIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DescribeManagedEndpoint", "Required field: VirtualClusterId, is not set");
     return DescribeManagedEndpointOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VirtualClusterId]", false));
+  }
+  if (request.GetVirtualClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeManagedEndpoint", "Required field: VirtualClusterId, must not be empty");
+    return DescribeManagedEndpointOutcome(
+        Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VirtualClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -432,6 +502,11 @@ DescribeSecurityConfigurationOutcome EMRContainersClient::DescribeSecurityConfig
     return DescribeSecurityConfigurationOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeSecurityConfiguration", "Required field: Id, must not be empty");
+    return DescribeSecurityConfigurationOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -449,6 +524,11 @@ DescribeVirtualClusterOutcome EMRContainersClient::DescribeVirtualCluster(const 
     AWS_LOGSTREAM_ERROR("DescribeVirtualCluster", "Required field: Id, is not set");
     return DescribeVirtualClusterOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DescribeVirtualCluster", "Required field: Id, must not be empty");
+    return DescribeVirtualClusterOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -469,10 +549,22 @@ GetManagedEndpointSessionCredentialsOutcome EMRContainersClient::GetManagedEndpo
     return GetManagedEndpointSessionCredentialsOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [EndpointIdentifier]", false));
   }
+  if (request.GetEndpointIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedEndpointSessionCredentials", "Required field: EndpointIdentifier, must not be empty");
+    return GetManagedEndpointSessionCredentialsOutcome(
+        Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [EndpointIdentifier] must not be empty", false));
+  }
   if (!request.VirtualClusterIdentifierHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetManagedEndpointSessionCredentials", "Required field: VirtualClusterIdentifier, is not set");
     return GetManagedEndpointSessionCredentialsOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VirtualClusterIdentifier]", false));
+  }
+  if (request.GetVirtualClusterIdentifier().empty()) {
+    AWS_LOGSTREAM_ERROR("GetManagedEndpointSessionCredentials", "Required field: VirtualClusterIdentifier, must not be empty");
+    return GetManagedEndpointSessionCredentialsOutcome(
+        Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VirtualClusterIdentifier] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -494,6 +586,12 @@ ListJobRunsOutcome EMRContainersClient::ListJobRuns(const ListJobRunsRequest& re
     AWS_LOGSTREAM_ERROR("ListJobRuns", "Required field: VirtualClusterId, is not set");
     return ListJobRunsOutcome(Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [VirtualClusterId]", false));
+  }
+  if (request.GetVirtualClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListJobRuns", "Required field: VirtualClusterId, must not be empty");
+    return ListJobRunsOutcome(Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [VirtualClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -523,6 +621,12 @@ ListManagedEndpointsOutcome EMRContainersClient::ListManagedEndpoints(const List
     AWS_LOGSTREAM_ERROR("ListManagedEndpoints", "Required field: VirtualClusterId, is not set");
     return ListManagedEndpointsOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [VirtualClusterId]", false));
+  }
+  if (request.GetVirtualClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListManagedEndpoints", "Required field: VirtualClusterId, must not be empty");
+    return ListManagedEndpointsOutcome(
+        Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                   "Required field [VirtualClusterId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -554,6 +658,11 @@ ListTagsForResourceOutcome EMRContainersClient::ListTagsForResource(const ListTa
     return ListTagsForResourceOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -583,6 +692,12 @@ StartJobRunOutcome EMRContainersClient::StartJobRun(const StartJobRunRequest& re
     return StartJobRunOutcome(Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [VirtualClusterId]", false));
   }
+  if (request.GetVirtualClusterId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartJobRun", "Required field: VirtualClusterId, must not be empty");
+    return StartJobRunOutcome(Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::INVALID_PARAMETER_VALUE,
+                                                                         "INVALID_PARAMETER_VALUE",
+                                                                         "Required field [VirtualClusterId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -601,6 +716,11 @@ TagResourceOutcome EMRContainersClient::TagResource(const TagResourceRequest& re
     return TagResourceOutcome(Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -617,6 +737,11 @@ UntagResourceOutcome EMRContainersClient::UntagResource(const UntagResourceReque
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<EMRContainersErrors>(EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -639,6 +764,11 @@ UpdateVirtualClusterOutcome EMRContainersClient::UpdateVirtualCluster(const Upda
     AWS_LOGSTREAM_ERROR("UpdateVirtualCluster", "Required field: Id, is not set");
     return UpdateVirtualClusterOutcome(Aws::Client::AWSError<EMRContainersErrors>(
         EMRContainersErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
+  }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateVirtualCluster", "Required field: Id, must not be empty");
+    return UpdateVirtualClusterOutcome(Aws::Client::AWSError<EMRContainersErrors>(
+        EMRContainersErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

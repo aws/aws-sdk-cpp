@@ -248,6 +248,12 @@ CreateRegistryRecordOutcome AgentRegistryControlClient::CreateRegistryRecord(con
     return CreateRegistryRecordOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
   }
+  if (request.GetRegistryId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateRegistryRecord", "Required field: RegistryId, must not be empty");
+    return CreateRegistryRecordOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RegistryId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -267,6 +273,12 @@ DeletePublisherOutcome AgentRegistryControlClient::DeletePublisher(const DeleteP
     return DeletePublisherOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PublisherArn]", false));
   }
+  if (request.GetPublisherArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePublisher", "Required field: PublisherArn, must not be empty");
+    return DeletePublisherOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [PublisherArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -285,6 +297,12 @@ DeleteRegistryOutcome AgentRegistryControlClient::DeleteRegistry(const DeleteReg
     return DeleteRegistryOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
   }
+  if (request.GetRegistryId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRegistry", "Required field: RegistryId, must not be empty");
+    return DeleteRegistryOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [RegistryId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -302,10 +320,22 @@ DeleteRegistryRecordOutcome AgentRegistryControlClient::DeleteRegistryRecord(con
     return DeleteRegistryRecordOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
   }
+  if (request.GetRegistryId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRegistryRecord", "Required field: RegistryId, must not be empty");
+    return DeleteRegistryRecordOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RegistryId] must not be empty", false));
+  }
   if (!request.RecordIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteRegistryRecord", "Required field: RecordId, is not set");
     return DeleteRegistryRecordOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecordId]", false));
+  }
+  if (request.GetRecordId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteRegistryRecord", "Required field: RecordId, must not be empty");
+    return DeleteRegistryRecordOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RecordId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -327,6 +357,12 @@ DisassociatePublisherOutcome AgentRegistryControlClient::DisassociatePublisher(c
     return DisassociatePublisherOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecordArn]", false));
   }
+  if (request.GetRecordArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DisassociatePublisher", "Required field: RecordArn, must not be empty");
+    return DisassociatePublisherOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RecordArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -345,6 +381,12 @@ GetPublisherOutcome AgentRegistryControlClient::GetPublisher(const GetPublisherR
     return GetPublisherOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PublisherArn]", false));
   }
+  if (request.GetPublisherArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPublisher", "Required field: PublisherArn, must not be empty");
+    return GetPublisherOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE,
+                                                                                 "INVALID_PARAMETER_VALUE",
+                                                                                 "Required field [PublisherArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -361,6 +403,12 @@ GetRegistryOutcome AgentRegistryControlClient::GetRegistry(const GetRegistryRequ
     AWS_LOGSTREAM_ERROR("GetRegistry", "Required field: RegistryId, is not set");
     return GetRegistryOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
+  }
+  if (request.GetRegistryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRegistry", "Required field: RegistryId, must not be empty");
+    return GetRegistryOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [RegistryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -379,10 +427,22 @@ GetRegistryRecordOutcome AgentRegistryControlClient::GetRegistryRecord(const Get
     return GetRegistryRecordOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
   }
+  if (request.GetRegistryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRegistryRecord", "Required field: RegistryId, must not be empty");
+    return GetRegistryRecordOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RegistryId] must not be empty", false));
+  }
   if (!request.RecordIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetRegistryRecord", "Required field: RecordId, is not set");
     return GetRegistryRecordOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecordId]", false));
+  }
+  if (request.GetRecordId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetRegistryRecord", "Required field: RecordId, must not be empty");
+    return GetRegistryRecordOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RecordId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -436,6 +496,12 @@ ListRegistryRecordsOutcome AgentRegistryControlClient::ListRegistryRecords(const
     return ListRegistryRecordsOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
   }
+  if (request.GetRegistryId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListRegistryRecords", "Required field: RegistryId, must not be empty");
+    return ListRegistryRecordsOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RegistryId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -454,6 +520,12 @@ ListTagsForResourceOutcome AgentRegistryControlClient::ListTagsForResource(const
     AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, is not set");
     return ListTagsForResourceOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [ResourceArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -475,10 +547,22 @@ QuarantineRegisteredWorkloadOutcome AgentRegistryControlClient::QuarantineRegist
     return QuarantineRegisteredWorkloadOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
   }
+  if (request.GetRegistryId().empty()) {
+    AWS_LOGSTREAM_ERROR("QuarantineRegisteredWorkload", "Required field: RegistryId, must not be empty");
+    return QuarantineRegisteredWorkloadOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RegistryId] must not be empty", false));
+  }
   if (!request.RecordIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("QuarantineRegisteredWorkload", "Required field: RecordId, is not set");
     return QuarantineRegisteredWorkloadOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecordId]", false));
+  }
+  if (request.GetRecordId().empty()) {
+    AWS_LOGSTREAM_ERROR("QuarantineRegisteredWorkload", "Required field: RecordId, must not be empty");
+    return QuarantineRegisteredWorkloadOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RecordId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -502,10 +586,22 @@ SubmitRegistryRecordForApprovalOutcome AgentRegistryControlClient::SubmitRegistr
     return SubmitRegistryRecordForApprovalOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
   }
+  if (request.GetRegistryId().empty()) {
+    AWS_LOGSTREAM_ERROR("SubmitRegistryRecordForApproval", "Required field: RegistryId, must not be empty");
+    return SubmitRegistryRecordForApprovalOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RegistryId] must not be empty", false));
+  }
   if (!request.RecordIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("SubmitRegistryRecordForApproval", "Required field: RecordId, is not set");
     return SubmitRegistryRecordForApprovalOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecordId]", false));
+  }
+  if (request.GetRecordId().empty()) {
+    AWS_LOGSTREAM_ERROR("SubmitRegistryRecordForApproval", "Required field: RecordId, must not be empty");
+    return SubmitRegistryRecordForApprovalOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RecordId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -528,6 +624,12 @@ TagResourceOutcome AgentRegistryControlClient::TagResource(const TagResourceRequ
     return TagResourceOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -547,10 +649,22 @@ UnquarantineRegisteredWorkloadOutcome AgentRegistryControlClient::UnquarantineRe
     return UnquarantineRegisteredWorkloadOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
   }
+  if (request.GetRegistryId().empty()) {
+    AWS_LOGSTREAM_ERROR("UnquarantineRegisteredWorkload", "Required field: RegistryId, must not be empty");
+    return UnquarantineRegisteredWorkloadOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RegistryId] must not be empty", false));
+  }
   if (!request.RecordIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UnquarantineRegisteredWorkload", "Required field: RecordId, is not set");
     return UnquarantineRegisteredWorkloadOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecordId]", false));
+  }
+  if (request.GetRecordId().empty()) {
+    AWS_LOGSTREAM_ERROR("UnquarantineRegisteredWorkload", "Required field: RecordId, must not be empty");
+    return UnquarantineRegisteredWorkloadOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RecordId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -572,6 +686,12 @@ UntagResourceOutcome AgentRegistryControlClient::UntagResource(const UntagResour
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE,
+                                                                                  "INVALID_PARAMETER_VALUE",
+                                                                                  "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -597,6 +717,12 @@ UpdatePublisherAssociationApprovalStatusOutcome AgentRegistryControlClient::Upda
     return UpdatePublisherAssociationApprovalStatusOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecordArn]", false));
   }
+  if (request.GetRecordArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePublisherAssociationApprovalStatus", "Required field: RecordArn, must not be empty");
+    return UpdatePublisherAssociationApprovalStatusOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RecordArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -615,6 +741,12 @@ UpdateRegistryOutcome AgentRegistryControlClient::UpdateRegistry(const UpdateReg
     return UpdateRegistryOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
   }
+  if (request.GetRegistryId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRegistry", "Required field: RegistryId, must not be empty");
+    return UpdateRegistryOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE,
+                                                                                   "INVALID_PARAMETER_VALUE",
+                                                                                   "Required field [RegistryId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -632,10 +764,22 @@ UpdateRegistryRecordOutcome AgentRegistryControlClient::UpdateRegistryRecord(con
     return UpdateRegistryRecordOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
   }
+  if (request.GetRegistryId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRegistryRecord", "Required field: RegistryId, must not be empty");
+    return UpdateRegistryRecordOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RegistryId] must not be empty", false));
+  }
   if (!request.RecordIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRegistryRecord", "Required field: RecordId, is not set");
     return UpdateRegistryRecordOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecordId]", false));
+  }
+  if (request.GetRecordId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRegistryRecord", "Required field: RecordId, must not be empty");
+    return UpdateRegistryRecordOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RecordId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -658,10 +802,22 @@ UpdateRegistryRecordStatusOutcome AgentRegistryControlClient::UpdateRegistryReco
     return UpdateRegistryRecordStatusOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistryId]", false));
   }
+  if (request.GetRegistryId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRegistryRecordStatus", "Required field: RegistryId, must not be empty");
+    return UpdateRegistryRecordStatusOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RegistryId] must not be empty", false));
+  }
   if (!request.RecordIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateRegistryRecordStatus", "Required field: RecordId, is not set");
     return UpdateRegistryRecordStatusOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RecordId]", false));
+  }
+  if (request.GetRecordId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateRegistryRecordStatus", "Required field: RecordId, must not be empty");
+    return UpdateRegistryRecordStatusOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [RecordId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -683,6 +839,12 @@ ValidatePublisherOutcome AgentRegistryControlClient::ValidatePublisher(const Val
     AWS_LOGSTREAM_ERROR("ValidatePublisher", "Required field: PublisherArn, is not set");
     return ValidatePublisherOutcome(Aws::Client::AWSError<AgentRegistryControlErrors>(
         AgentRegistryControlErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [PublisherArn]", false));
+  }
+  if (request.GetPublisherArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ValidatePublisher", "Required field: PublisherArn, must not be empty");
+    return ValidatePublisherOutcome(
+        Aws::Client::AWSError<AgentRegistryControlErrors>(AgentRegistryControlErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                          "Required field [PublisherArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

@@ -207,6 +207,11 @@ DeleteConfigurationManagerOutcome SSMQuickSetupClient::DeleteConfigurationManage
     return DeleteConfigurationManagerOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
         SSMQuickSetupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ManagerArn]", false));
   }
+  if (request.GetManagerArn().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteConfigurationManager", "Required field: ManagerArn, must not be empty");
+    return DeleteConfigurationManagerOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
+        SSMQuickSetupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ManagerArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -225,6 +230,12 @@ GetConfigurationOutcome SSMQuickSetupClient::GetConfiguration(const GetConfigura
     return GetConfigurationOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(SSMQuickSetupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                               "Missing required field [ConfigurationId]", false));
   }
+  if (request.GetConfigurationId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfiguration", "Required field: ConfigurationId, must not be empty");
+    return GetConfigurationOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(SSMQuickSetupErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ConfigurationId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -242,6 +253,11 @@ GetConfigurationManagerOutcome SSMQuickSetupClient::GetConfigurationManager(cons
     AWS_LOGSTREAM_ERROR("GetConfigurationManager", "Required field: ManagerArn, is not set");
     return GetConfigurationManagerOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
         SSMQuickSetupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ManagerArn]", false));
+  }
+  if (request.GetManagerArn().empty()) {
+    AWS_LOGSTREAM_ERROR("GetConfigurationManager", "Required field: ManagerArn, must not be empty");
+    return GetConfigurationManagerOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
+        SSMQuickSetupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ManagerArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -305,6 +321,11 @@ ListTagsForResourceOutcome SSMQuickSetupClient::ListTagsForResource(const ListTa
     return ListTagsForResourceOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
         SSMQuickSetupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
+        SSMQuickSetupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -323,6 +344,11 @@ TagResourceOutcome SSMQuickSetupClient::TagResource(const TagResourceRequest& re
     return TagResourceOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(SSMQuickSetupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                          "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
+        SSMQuickSetupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -339,6 +365,11 @@ UntagResourceOutcome SSMQuickSetupClient::UntagResource(const UntagResourceReque
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(SSMQuickSetupErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
+        SSMQuickSetupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -363,10 +394,20 @@ UpdateConfigurationDefinitionOutcome SSMQuickSetupClient::UpdateConfigurationDef
     return UpdateConfigurationDefinitionOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
         SSMQuickSetupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
   }
+  if (request.GetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfigurationDefinition", "Required field: Id, must not be empty");
+    return UpdateConfigurationDefinitionOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
+        SSMQuickSetupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
+  }
   if (!request.ManagerArnHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UpdateConfigurationDefinition", "Required field: ManagerArn, is not set");
     return UpdateConfigurationDefinitionOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
         SSMQuickSetupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ManagerArn]", false));
+  }
+  if (request.GetManagerArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfigurationDefinition", "Required field: ManagerArn, must not be empty");
+    return UpdateConfigurationDefinitionOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
+        SSMQuickSetupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ManagerArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -386,6 +427,11 @@ UpdateConfigurationManagerOutcome SSMQuickSetupClient::UpdateConfigurationManage
     AWS_LOGSTREAM_ERROR("UpdateConfigurationManager", "Required field: ManagerArn, is not set");
     return UpdateConfigurationManagerOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
         SSMQuickSetupErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ManagerArn]", false));
+  }
+  if (request.GetManagerArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateConfigurationManager", "Required field: ManagerArn, must not be empty");
+    return UpdateConfigurationManagerOutcome(Aws::Client::AWSError<SSMQuickSetupErrors>(
+        SSMQuickSetupErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ManagerArn] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {

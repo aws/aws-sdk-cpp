@@ -252,6 +252,12 @@ DeleteMonitorOutcome NetworkFlowMonitorClient::DeleteMonitor(const DeleteMonitor
     return DeleteMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteMonitor", "Required field: MonitorName, must not be empty");
+    return DeleteMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [MonitorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -268,6 +274,12 @@ DeletePerformanceMonitorOutcome NetworkFlowMonitorClient::DeletePerformanceMonit
     AWS_LOGSTREAM_ERROR("DeletePerformanceMonitor", "Required field: MonitorName, is not set");
     return DeletePerformanceMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
+  }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("DeletePerformanceMonitor", "Required field: MonitorName, must not be empty");
+    return DeletePerformanceMonitorOutcome(
+        Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [MonitorName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -287,6 +299,11 @@ DeleteScopeOutcome NetworkFlowMonitorClient::DeleteScope(const DeleteScopeReques
     return DeleteScopeOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeId]", false));
   }
+  if (request.GetScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteScope", "Required field: ScopeId, must not be empty");
+    return DeleteScopeOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ScopeId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -303,6 +320,12 @@ GetMonitorOutcome NetworkFlowMonitorClient::GetMonitor(const GetMonitorRequest& 
     AWS_LOGSTREAM_ERROR("GetMonitor", "Required field: MonitorName, is not set");
     return GetMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
+  }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetMonitor", "Required field: MonitorName, must not be empty");
+    return GetMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                             "INVALID_PARAMETER_VALUE",
+                                                                             "Required field [MonitorName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -339,6 +362,12 @@ GetPerformanceMonitorOutcome NetworkFlowMonitorClient::GetPerformanceMonitor(con
     return GetPerformanceMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetPerformanceMonitor", "Required field: MonitorName, must not be empty");
+    return GetPerformanceMonitorOutcome(
+        Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [MonitorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -358,10 +387,21 @@ GetQueryResultsMonitorTopContributorsOutcome NetworkFlowMonitorClient::GetQueryR
     return GetQueryResultsMonitorTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResultsMonitorTopContributors", "Required field: MonitorName, must not be empty");
+    return GetQueryResultsMonitorTopContributorsOutcome(
+        Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [MonitorName] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueryResultsMonitorTopContributors", "Required field: QueryId, is not set");
     return GetQueryResultsMonitorTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResultsMonitorTopContributors", "Required field: QueryId, must not be empty");
+    return GetQueryResultsMonitorTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -385,10 +425,21 @@ GetQueryResultsPerformanceMonitorOutcome NetworkFlowMonitorClient::GetQueryResul
     return GetQueryResultsPerformanceMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResultsPerformanceMonitor", "Required field: MonitorName, must not be empty");
+    return GetQueryResultsPerformanceMonitorOutcome(
+        Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [MonitorName] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueryResultsPerformanceMonitor", "Required field: QueryId, is not set");
     return GetQueryResultsPerformanceMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResultsPerformanceMonitor", "Required field: QueryId, must not be empty");
+    return GetQueryResultsPerformanceMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -412,10 +463,20 @@ GetQueryResultsWorkloadInsightsTopContributorsOutcome NetworkFlowMonitorClient::
     return GetQueryResultsWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeId]", false));
   }
+  if (request.GetScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResultsWorkloadInsightsTopContributors", "Required field: ScopeId, must not be empty");
+    return GetQueryResultsWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ScopeId] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueryResultsWorkloadInsightsTopContributors", "Required field: QueryId, is not set");
     return GetQueryResultsWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResultsWorkloadInsightsTopContributors", "Required field: QueryId, must not be empty");
+    return GetQueryResultsWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -439,10 +500,20 @@ GetQueryResultsWorkloadInsightsTopContributorsDataOutcome NetworkFlowMonitorClie
     return GetQueryResultsWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeId]", false));
   }
+  if (request.GetScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResultsWorkloadInsightsTopContributorsData", "Required field: ScopeId, must not be empty");
+    return GetQueryResultsWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ScopeId] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueryResultsWorkloadInsightsTopContributorsData", "Required field: QueryId, is not set");
     return GetQueryResultsWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryResultsWorkloadInsightsTopContributorsData", "Required field: QueryId, must not be empty");
+    return GetQueryResultsWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -466,10 +537,21 @@ GetQueryStatusMonitorTopContributorsOutcome NetworkFlowMonitorClient::GetQuerySt
     return GetQueryStatusMonitorTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryStatusMonitorTopContributors", "Required field: MonitorName, must not be empty");
+    return GetQueryStatusMonitorTopContributorsOutcome(
+        Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [MonitorName] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueryStatusMonitorTopContributors", "Required field: QueryId, is not set");
     return GetQueryStatusMonitorTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryStatusMonitorTopContributors", "Required field: QueryId, must not be empty");
+    return GetQueryStatusMonitorTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -493,10 +575,21 @@ GetQueryStatusPerformanceMonitorOutcome NetworkFlowMonitorClient::GetQueryStatus
     return GetQueryStatusPerformanceMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryStatusPerformanceMonitor", "Required field: MonitorName, must not be empty");
+    return GetQueryStatusPerformanceMonitorOutcome(
+        Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [MonitorName] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueryStatusPerformanceMonitor", "Required field: QueryId, is not set");
     return GetQueryStatusPerformanceMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryStatusPerformanceMonitor", "Required field: QueryId, must not be empty");
+    return GetQueryStatusPerformanceMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -520,10 +613,20 @@ GetQueryStatusWorkloadInsightsTopContributorsOutcome NetworkFlowMonitorClient::G
     return GetQueryStatusWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeId]", false));
   }
+  if (request.GetScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryStatusWorkloadInsightsTopContributors", "Required field: ScopeId, must not be empty");
+    return GetQueryStatusWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ScopeId] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueryStatusWorkloadInsightsTopContributors", "Required field: QueryId, is not set");
     return GetQueryStatusWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryStatusWorkloadInsightsTopContributors", "Required field: QueryId, must not be empty");
+    return GetQueryStatusWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -547,10 +650,20 @@ GetQueryStatusWorkloadInsightsTopContributorsDataOutcome NetworkFlowMonitorClien
     return GetQueryStatusWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeId]", false));
   }
+  if (request.GetScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryStatusWorkloadInsightsTopContributorsData", "Required field: ScopeId, must not be empty");
+    return GetQueryStatusWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ScopeId] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("GetQueryStatusWorkloadInsightsTopContributorsData", "Required field: QueryId, is not set");
     return GetQueryStatusWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetQueryStatusWorkloadInsightsTopContributorsData", "Required field: QueryId, must not be empty");
+    return GetQueryStatusWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -572,6 +685,11 @@ GetScopeOutcome NetworkFlowMonitorClient::GetScope(const GetScopeRequest& reques
     AWS_LOGSTREAM_ERROR("GetScope", "Required field: ScopeId, is not set");
     return GetScopeOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
                                                                            "Missing required field [ScopeId]", false));
+  }
+  if (request.GetScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("GetScope", "Required field: ScopeId, must not be empty");
+    return GetScopeOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ScopeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -621,6 +739,12 @@ ListTagsForResourceOutcome NetworkFlowMonitorClient::ListTagsForResource(const L
     return ListTagsForResourceOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("ListTagsForResource", "Required field: ResourceArn, must not be empty");
+    return ListTagsForResourceOutcome(
+        Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -639,6 +763,12 @@ StartQueryMonitorTopContributorsOutcome NetworkFlowMonitorClient::StartQueryMoni
     AWS_LOGSTREAM_ERROR("StartQueryMonitorTopContributors", "Required field: MonitorName, is not set");
     return StartQueryMonitorTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
+  }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartQueryMonitorTopContributors", "Required field: MonitorName, must not be empty");
+    return StartQueryMonitorTopContributorsOutcome(
+        Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [MonitorName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -660,6 +790,12 @@ StartQueryPerformanceMonitorOutcome NetworkFlowMonitorClient::StartQueryPerforma
     return StartQueryPerformanceMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("StartQueryPerformanceMonitor", "Required field: MonitorName, must not be empty");
+    return StartQueryPerformanceMonitorOutcome(
+        Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [MonitorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -679,6 +815,11 @@ StartQueryWorkloadInsightsTopContributorsOutcome NetworkFlowMonitorClient::Start
     AWS_LOGSTREAM_ERROR("StartQueryWorkloadInsightsTopContributors", "Required field: ScopeId, is not set");
     return StartQueryWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeId]", false));
+  }
+  if (request.GetScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartQueryWorkloadInsightsTopContributors", "Required field: ScopeId, must not be empty");
+    return StartQueryWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ScopeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -700,6 +841,11 @@ StartQueryWorkloadInsightsTopContributorsDataOutcome NetworkFlowMonitorClient::S
     return StartQueryWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeId]", false));
   }
+  if (request.GetScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("StartQueryWorkloadInsightsTopContributorsData", "Required field: ScopeId, must not be empty");
+    return StartQueryWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ScopeId] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -720,10 +866,21 @@ StopQueryMonitorTopContributorsOutcome NetworkFlowMonitorClient::StopQueryMonito
     return StopQueryMonitorTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopQueryMonitorTopContributors", "Required field: MonitorName, must not be empty");
+    return StopQueryMonitorTopContributorsOutcome(
+        Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [MonitorName] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopQueryMonitorTopContributors", "Required field: QueryId, is not set");
     return StopQueryMonitorTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopQueryMonitorTopContributors", "Required field: QueryId, must not be empty");
+    return StopQueryMonitorTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -746,10 +903,21 @@ StopQueryPerformanceMonitorOutcome NetworkFlowMonitorClient::StopQueryPerformanc
     return StopQueryPerformanceMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("StopQueryPerformanceMonitor", "Required field: MonitorName, must not be empty");
+    return StopQueryPerformanceMonitorOutcome(
+        Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [MonitorName] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopQueryPerformanceMonitor", "Required field: QueryId, is not set");
     return StopQueryPerformanceMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopQueryPerformanceMonitor", "Required field: QueryId, must not be empty");
+    return StopQueryPerformanceMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -772,10 +940,20 @@ StopQueryWorkloadInsightsTopContributorsOutcome NetworkFlowMonitorClient::StopQu
     return StopQueryWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeId]", false));
   }
+  if (request.GetScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopQueryWorkloadInsightsTopContributors", "Required field: ScopeId, must not be empty");
+    return StopQueryWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ScopeId] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopQueryWorkloadInsightsTopContributors", "Required field: QueryId, is not set");
     return StopQueryWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopQueryWorkloadInsightsTopContributors", "Required field: QueryId, must not be empty");
+    return StopQueryWorkloadInsightsTopContributorsOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -798,10 +976,20 @@ StopQueryWorkloadInsightsTopContributorsDataOutcome NetworkFlowMonitorClient::St
     return StopQueryWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeId]", false));
   }
+  if (request.GetScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopQueryWorkloadInsightsTopContributorsData", "Required field: ScopeId, must not be empty");
+    return StopQueryWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ScopeId] must not be empty", false));
+  }
   if (!request.QueryIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("StopQueryWorkloadInsightsTopContributorsData", "Required field: QueryId, is not set");
     return StopQueryWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [QueryId]", false));
+  }
+  if (request.GetQueryId().empty()) {
+    AWS_LOGSTREAM_ERROR("StopQueryWorkloadInsightsTopContributorsData", "Required field: QueryId, must not be empty");
+    return StopQueryWorkloadInsightsTopContributorsDataOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [QueryId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -823,6 +1011,12 @@ TagResourceOutcome NetworkFlowMonitorClient::TagResource(const TagResourceReques
     return TagResourceOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
   }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("TagResource", "Required field: ResourceArn, must not be empty");
+    return TagResourceOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                              "INVALID_PARAMETER_VALUE",
+                                                                              "Required field [ResourceArn] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -839,6 +1033,12 @@ UntagResourceOutcome NetworkFlowMonitorClient::UntagResource(const UntagResource
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, is not set");
     return UntagResourceOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ResourceArn]", false));
+  }
+  if (request.GetResourceArn().empty()) {
+    AWS_LOGSTREAM_ERROR("UntagResource", "Required field: ResourceArn, must not be empty");
+    return UntagResourceOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [ResourceArn] must not be empty", false));
   }
   if (!request.TagKeysHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("UntagResource", "Required field: TagKeys, is not set");
@@ -862,6 +1062,12 @@ UpdateMonitorOutcome NetworkFlowMonitorClient::UpdateMonitor(const UpdateMonitor
     return UpdateMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
   }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateMonitor", "Required field: MonitorName, must not be empty");
+    return UpdateMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE,
+                                                                                "INVALID_PARAMETER_VALUE",
+                                                                                "Required field [MonitorName] must not be empty", false));
+  }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -878,6 +1084,12 @@ UpdatePerformanceMonitorOutcome NetworkFlowMonitorClient::UpdatePerformanceMonit
     AWS_LOGSTREAM_ERROR("UpdatePerformanceMonitor", "Required field: MonitorName, is not set");
     return UpdatePerformanceMonitorOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [MonitorName]", false));
+  }
+  if (request.GetMonitorName().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdatePerformanceMonitor", "Required field: MonitorName, must not be empty");
+    return UpdatePerformanceMonitorOutcome(
+        Aws::Client::AWSError<NetworkFlowMonitorErrors>(NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                        "Required field [MonitorName] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -896,6 +1108,11 @@ UpdateScopeOutcome NetworkFlowMonitorClient::UpdateScope(const UpdateScopeReques
     AWS_LOGSTREAM_ERROR("UpdateScope", "Required field: ScopeId, is not set");
     return UpdateScopeOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
         NetworkFlowMonitorErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ScopeId]", false));
+  }
+  if (request.GetScopeId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateScope", "Required field: ScopeId, must not be empty");
+    return UpdateScopeOutcome(Aws::Client::AWSError<NetworkFlowMonitorErrors>(
+        NetworkFlowMonitorErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [ScopeId] must not be empty", false));
   }
 
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
