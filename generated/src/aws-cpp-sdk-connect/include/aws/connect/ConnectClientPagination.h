@@ -11,6 +11,8 @@
 #include <aws/connect/model/GetMetricDataPaginationTraits.h>
 #include <aws/connect/model/GetMetricDataV2PaginationTraits.h>
 #include <aws/connect/model/ListAgentStatusesPaginationTraits.h>
+#include <aws/connect/model/ListAnalyticsDashboardsPaginationTraits.h>
+#include <aws/connect/model/ListAnalyticsWidgetsPaginationTraits.h>
 #include <aws/connect/model/ListApprovedOriginsPaginationTraits.h>
 #include <aws/connect/model/ListAttachedFilesConfigurationsPaginationTraits.h>
 #include <aws/connect/model/ListAuthenticationProfilesPaginationTraits.h>
@@ -76,6 +78,8 @@
 #include <aws/connect/model/ListWorkspacePagesPaginationTraits.h>
 #include <aws/connect/model/ListWorkspacesPaginationTraits.h>
 #include <aws/connect/model/SearchAgentStatusesPaginationTraits.h>
+#include <aws/connect/model/SearchAnalyticsDashboardsPaginationTraits.h>
+#include <aws/connect/model/SearchAnalyticsWidgetsPaginationTraits.h>
 #include <aws/connect/model/SearchAvailablePhoneNumbersPaginationTraits.h>
 #include <aws/connect/model/SearchContactFlowModulesPaginationTraits.h>
 #include <aws/connect/model/SearchContactFlowsPaginationTraits.h>
@@ -117,6 +121,11 @@ using GetMetricDataV2Paginator = Aws::Utils::Pagination::Paginator<ConnectClient
                                                                    Pagination::GetMetricDataV2PaginationTraits<ConnectClient>>;
 using ListAgentStatusesPaginator = Aws::Utils::Pagination::Paginator<ConnectClient, Model::ListAgentStatusesRequest,
                                                                      Pagination::ListAgentStatusesPaginationTraits<ConnectClient>>;
+using ListAnalyticsDashboardsPaginator =
+    Aws::Utils::Pagination::Paginator<ConnectClient, Model::ListAnalyticsDashboardsRequest,
+                                      Pagination::ListAnalyticsDashboardsPaginationTraits<ConnectClient>>;
+using ListAnalyticsWidgetsPaginator = Aws::Utils::Pagination::Paginator<ConnectClient, Model::ListAnalyticsWidgetsRequest,
+                                                                        Pagination::ListAnalyticsWidgetsPaginationTraits<ConnectClient>>;
 using ListApprovedOriginsPaginator = Aws::Utils::Pagination::Paginator<ConnectClient, Model::ListApprovedOriginsRequest,
                                                                        Pagination::ListApprovedOriginsPaginationTraits<ConnectClient>>;
 using ListAttachedFilesConfigurationsPaginator =
@@ -280,6 +289,12 @@ using ListWorkspacesPaginator = Aws::Utils::Pagination::Paginator<ConnectClient,
                                                                   Pagination::ListWorkspacesPaginationTraits<ConnectClient>>;
 using SearchAgentStatusesPaginator = Aws::Utils::Pagination::Paginator<ConnectClient, Model::SearchAgentStatusesRequest,
                                                                        Pagination::SearchAgentStatusesPaginationTraits<ConnectClient>>;
+using SearchAnalyticsDashboardsPaginator =
+    Aws::Utils::Pagination::Paginator<ConnectClient, Model::SearchAnalyticsDashboardsRequest,
+                                      Pagination::SearchAnalyticsDashboardsPaginationTraits<ConnectClient>>;
+using SearchAnalyticsWidgetsPaginator =
+    Aws::Utils::Pagination::Paginator<ConnectClient, Model::SearchAnalyticsWidgetsRequest,
+                                      Pagination::SearchAnalyticsWidgetsPaginationTraits<ConnectClient>>;
 using SearchAvailablePhoneNumbersPaginator =
     Aws::Utils::Pagination::Paginator<ConnectClient, Model::SearchAvailablePhoneNumbersRequest,
                                       Pagination::SearchAvailablePhoneNumbersPaginationTraits<ConnectClient>>;

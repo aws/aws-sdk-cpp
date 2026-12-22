@@ -41,6 +41,8 @@
 #include <aws/connect/model/ClaimPhoneNumberResult.h>
 #include <aws/connect/model/CompleteAttachedFileUploadResult.h>
 #include <aws/connect/model/CreateAgentStatusResult.h>
+#include <aws/connect/model/CreateAnalyticsDashboardResult.h>
+#include <aws/connect/model/CreateAnalyticsWidgetResult.h>
 #include <aws/connect/model/CreateAttachedFileResult.h>
 #include <aws/connect/model/CreateAuthCodeResult.h>
 #include <aws/connect/model/CreateContactFlowAliasResult.h>
@@ -83,6 +85,8 @@
 #include <aws/connect/model/CreateWorkspaceResult.h>
 #include <aws/connect/model/DeactivateEvaluationFormResult.h>
 #include <aws/connect/model/DeleteAllEntitySessionsResult.h>
+#include <aws/connect/model/DeleteAnalyticsDashboardResult.h>
+#include <aws/connect/model/DeleteAnalyticsWidgetResult.h>
 #include <aws/connect/model/DeleteAttachedFileResult.h>
 #include <aws/connect/model/DeleteContactDataResult.h>
 #include <aws/connect/model/DeleteContactFlowAliasResult.h>
@@ -109,6 +113,8 @@
 #include <aws/connect/model/DeleteWorkspacePageResult.h>
 #include <aws/connect/model/DeleteWorkspaceResult.h>
 #include <aws/connect/model/DescribeAgentStatusResult.h>
+#include <aws/connect/model/DescribeAnalyticsDashboardResult.h>
+#include <aws/connect/model/DescribeAnalyticsWidgetResult.h>
 #include <aws/connect/model/DescribeAttachedFilesConfigurationResult.h>
 #include <aws/connect/model/DescribeAuthenticationProfileResult.h>
 #include <aws/connect/model/DescribeContactEvaluationResult.h>
@@ -170,8 +176,10 @@
 #include <aws/connect/model/ImportPhoneNumberResult.h>
 #include <aws/connect/model/ImportWorkspaceMediaResult.h>
 #include <aws/connect/model/ListAgentStatusesResult.h>
+#include <aws/connect/model/ListAnalyticsDashboardsResult.h>
 #include <aws/connect/model/ListAnalyticsDataAssociationsResult.h>
 #include <aws/connect/model/ListAnalyticsDataLakeDataSetsResult.h>
+#include <aws/connect/model/ListAnalyticsWidgetsResult.h>
 #include <aws/connect/model/ListApprovedOriginsResult.h>
 #include <aws/connect/model/ListAssociatedContactsResult.h>
 #include <aws/connect/model/ListAttachedFilesConfigurationsResult.h>
@@ -254,6 +262,8 @@
 #include <aws/connect/model/ResumeContactRecordingResult.h>
 #include <aws/connect/model/ResumeContactResult.h>
 #include <aws/connect/model/SearchAgentStatusesResult.h>
+#include <aws/connect/model/SearchAnalyticsDashboardsResult.h>
+#include <aws/connect/model/SearchAnalyticsWidgetsResult.h>
 #include <aws/connect/model/SearchAvailablePhoneNumbersResult.h>
 #include <aws/connect/model/SearchContactEvaluationsResult.h>
 #include <aws/connect/model/SearchContactFlowModulesResult.h>
@@ -313,6 +323,10 @@
 #include <aws/connect/model/TagContactResult.h>
 #include <aws/connect/model/TransferContactResult.h>
 #include <aws/connect/model/UntagContactResult.h>
+#include <aws/connect/model/UpdateAnalyticsDashboardContentResult.h>
+#include <aws/connect/model/UpdateAnalyticsDashboardMetadataResult.h>
+#include <aws/connect/model/UpdateAnalyticsWidgetContentResult.h>
+#include <aws/connect/model/UpdateAnalyticsWidgetMetadataResult.h>
 #include <aws/connect/model/UpdateAttachedFilesConfigurationResult.h>
 #include <aws/connect/model/UpdateContactAttributesResult.h>
 #include <aws/connect/model/UpdateContactEvaluationResult.h>
@@ -419,6 +433,8 @@ class BatchUpdateDataTableValueRequest;
 class ClaimPhoneNumberRequest;
 class CompleteAttachedFileUploadRequest;
 class CreateAgentStatusRequest;
+class CreateAnalyticsDashboardRequest;
+class CreateAnalyticsWidgetRequest;
 class CreateAttachedFileRequest;
 class CreateAuthCodeRequest;
 class CreateContactRequest;
@@ -462,6 +478,8 @@ class CreateWorkspaceRequest;
 class CreateWorkspacePageRequest;
 class DeactivateEvaluationFormRequest;
 class DeleteAllEntitySessionsRequest;
+class DeleteAnalyticsDashboardRequest;
+class DeleteAnalyticsWidgetRequest;
 class DeleteAttachedFileRequest;
 class DeleteContactDataRequest;
 class DeleteContactEvaluationRequest;
@@ -504,6 +522,8 @@ class DeleteWorkspaceRequest;
 class DeleteWorkspaceMediaRequest;
 class DeleteWorkspacePageRequest;
 class DescribeAgentStatusRequest;
+class DescribeAnalyticsDashboardRequest;
+class DescribeAnalyticsWidgetRequest;
 class DescribeAttachedFilesConfigurationRequest;
 class DescribeAuthenticationProfileRequest;
 class DescribeContactRequest;
@@ -579,8 +599,10 @@ class GetTrafficDistributionRequest;
 class ImportPhoneNumberRequest;
 class ImportWorkspaceMediaRequest;
 class ListAgentStatusesRequest;
+class ListAnalyticsDashboardsRequest;
 class ListAnalyticsDataAssociationsRequest;
 class ListAnalyticsDataLakeDataSetsRequest;
+class ListAnalyticsWidgetsRequest;
 class ListApprovedOriginsRequest;
 class ListAssociatedContactsRequest;
 class ListAttachedFilesConfigurationsRequest;
@@ -661,6 +683,8 @@ class ReplicateInstanceRequest;
 class ResumeContactRequest;
 class ResumeContactRecordingRequest;
 class SearchAgentStatusesRequest;
+class SearchAnalyticsDashboardsRequest;
+class SearchAnalyticsWidgetsRequest;
 class SearchAvailablePhoneNumbersRequest;
 class SearchContactEvaluationsRequest;
 class SearchContactFlowModulesRequest;
@@ -721,6 +745,10 @@ class TransferContactRequest;
 class UntagContactRequest;
 class UntagResourceRequest;
 class UpdateAgentStatusRequest;
+class UpdateAnalyticsDashboardContentRequest;
+class UpdateAnalyticsDashboardMetadataRequest;
+class UpdateAnalyticsWidgetContentRequest;
+class UpdateAnalyticsWidgetMetadataRequest;
 class UpdateAttachedFilesConfigurationRequest;
 class UpdateAuthenticationProfileRequest;
 class UpdateContactRequest;
@@ -827,6 +855,8 @@ typedef Aws::Utils::Outcome<BatchUpdateDataTableValueResult, ConnectError> Batch
 typedef Aws::Utils::Outcome<ClaimPhoneNumberResult, ConnectError> ClaimPhoneNumberOutcome;
 typedef Aws::Utils::Outcome<CompleteAttachedFileUploadResult, ConnectError> CompleteAttachedFileUploadOutcome;
 typedef Aws::Utils::Outcome<CreateAgentStatusResult, ConnectError> CreateAgentStatusOutcome;
+typedef Aws::Utils::Outcome<CreateAnalyticsDashboardResult, ConnectError> CreateAnalyticsDashboardOutcome;
+typedef Aws::Utils::Outcome<CreateAnalyticsWidgetResult, ConnectError> CreateAnalyticsWidgetOutcome;
 typedef Aws::Utils::Outcome<CreateAttachedFileResult, ConnectError> CreateAttachedFileOutcome;
 typedef Aws::Utils::Outcome<CreateAuthCodeResult, ConnectError> CreateAuthCodeOutcome;
 typedef Aws::Utils::Outcome<CreateContactResult, ConnectError> CreateContactOutcome;
@@ -870,6 +900,8 @@ typedef Aws::Utils::Outcome<CreateWorkspaceResult, ConnectError> CreateWorkspace
 typedef Aws::Utils::Outcome<CreateWorkspacePageResult, ConnectError> CreateWorkspacePageOutcome;
 typedef Aws::Utils::Outcome<DeactivateEvaluationFormResult, ConnectError> DeactivateEvaluationFormOutcome;
 typedef Aws::Utils::Outcome<DeleteAllEntitySessionsResult, ConnectError> DeleteAllEntitySessionsOutcome;
+typedef Aws::Utils::Outcome<DeleteAnalyticsDashboardResult, ConnectError> DeleteAnalyticsDashboardOutcome;
+typedef Aws::Utils::Outcome<DeleteAnalyticsWidgetResult, ConnectError> DeleteAnalyticsWidgetOutcome;
 typedef Aws::Utils::Outcome<DeleteAttachedFileResult, ConnectError> DeleteAttachedFileOutcome;
 typedef Aws::Utils::Outcome<DeleteContactDataResult, ConnectError> DeleteContactDataOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ConnectError> DeleteContactEvaluationOutcome;
@@ -912,6 +944,8 @@ typedef Aws::Utils::Outcome<DeleteWorkspaceResult, ConnectError> DeleteWorkspace
 typedef Aws::Utils::Outcome<DeleteWorkspaceMediaResult, ConnectError> DeleteWorkspaceMediaOutcome;
 typedef Aws::Utils::Outcome<DeleteWorkspacePageResult, ConnectError> DeleteWorkspacePageOutcome;
 typedef Aws::Utils::Outcome<DescribeAgentStatusResult, ConnectError> DescribeAgentStatusOutcome;
+typedef Aws::Utils::Outcome<DescribeAnalyticsDashboardResult, ConnectError> DescribeAnalyticsDashboardOutcome;
+typedef Aws::Utils::Outcome<DescribeAnalyticsWidgetResult, ConnectError> DescribeAnalyticsWidgetOutcome;
 typedef Aws::Utils::Outcome<DescribeAttachedFilesConfigurationResult, ConnectError> DescribeAttachedFilesConfigurationOutcome;
 typedef Aws::Utils::Outcome<DescribeAuthenticationProfileResult, ConnectError> DescribeAuthenticationProfileOutcome;
 typedef Aws::Utils::Outcome<DescribeContactResult, ConnectError> DescribeContactOutcome;
@@ -987,8 +1021,10 @@ typedef Aws::Utils::Outcome<GetTrafficDistributionResult, ConnectError> GetTraff
 typedef Aws::Utils::Outcome<ImportPhoneNumberResult, ConnectError> ImportPhoneNumberOutcome;
 typedef Aws::Utils::Outcome<ImportWorkspaceMediaResult, ConnectError> ImportWorkspaceMediaOutcome;
 typedef Aws::Utils::Outcome<ListAgentStatusesResult, ConnectError> ListAgentStatusesOutcome;
+typedef Aws::Utils::Outcome<ListAnalyticsDashboardsResult, ConnectError> ListAnalyticsDashboardsOutcome;
 typedef Aws::Utils::Outcome<ListAnalyticsDataAssociationsResult, ConnectError> ListAnalyticsDataAssociationsOutcome;
 typedef Aws::Utils::Outcome<ListAnalyticsDataLakeDataSetsResult, ConnectError> ListAnalyticsDataLakeDataSetsOutcome;
+typedef Aws::Utils::Outcome<ListAnalyticsWidgetsResult, ConnectError> ListAnalyticsWidgetsOutcome;
 typedef Aws::Utils::Outcome<ListApprovedOriginsResult, ConnectError> ListApprovedOriginsOutcome;
 typedef Aws::Utils::Outcome<ListAssociatedContactsResult, ConnectError> ListAssociatedContactsOutcome;
 typedef Aws::Utils::Outcome<ListAttachedFilesConfigurationsResult, ConnectError> ListAttachedFilesConfigurationsOutcome;
@@ -1069,6 +1105,8 @@ typedef Aws::Utils::Outcome<ReplicateInstanceResult, ConnectError> ReplicateInst
 typedef Aws::Utils::Outcome<ResumeContactResult, ConnectError> ResumeContactOutcome;
 typedef Aws::Utils::Outcome<ResumeContactRecordingResult, ConnectError> ResumeContactRecordingOutcome;
 typedef Aws::Utils::Outcome<SearchAgentStatusesResult, ConnectError> SearchAgentStatusesOutcome;
+typedef Aws::Utils::Outcome<SearchAnalyticsDashboardsResult, ConnectError> SearchAnalyticsDashboardsOutcome;
+typedef Aws::Utils::Outcome<SearchAnalyticsWidgetsResult, ConnectError> SearchAnalyticsWidgetsOutcome;
 typedef Aws::Utils::Outcome<SearchAvailablePhoneNumbersResult, ConnectError> SearchAvailablePhoneNumbersOutcome;
 typedef Aws::Utils::Outcome<SearchContactEvaluationsResult, ConnectError> SearchContactEvaluationsOutcome;
 typedef Aws::Utils::Outcome<SearchContactFlowModulesResult, ConnectError> SearchContactFlowModulesOutcome;
@@ -1129,6 +1167,10 @@ typedef Aws::Utils::Outcome<TransferContactResult, ConnectError> TransferContact
 typedef Aws::Utils::Outcome<UntagContactResult, ConnectError> UntagContactOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ConnectError> UntagResourceOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ConnectError> UpdateAgentStatusOutcome;
+typedef Aws::Utils::Outcome<UpdateAnalyticsDashboardContentResult, ConnectError> UpdateAnalyticsDashboardContentOutcome;
+typedef Aws::Utils::Outcome<UpdateAnalyticsDashboardMetadataResult, ConnectError> UpdateAnalyticsDashboardMetadataOutcome;
+typedef Aws::Utils::Outcome<UpdateAnalyticsWidgetContentResult, ConnectError> UpdateAnalyticsWidgetContentOutcome;
+typedef Aws::Utils::Outcome<UpdateAnalyticsWidgetMetadataResult, ConnectError> UpdateAnalyticsWidgetMetadataOutcome;
 typedef Aws::Utils::Outcome<UpdateAttachedFilesConfigurationResult, ConnectError> UpdateAttachedFilesConfigurationOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, ConnectError> UpdateAuthenticationProfileOutcome;
 typedef Aws::Utils::Outcome<UpdateContactResult, ConnectError> UpdateContactOutcome;
@@ -1235,6 +1277,8 @@ typedef std::future<BatchUpdateDataTableValueOutcome> BatchUpdateDataTableValueO
 typedef std::future<ClaimPhoneNumberOutcome> ClaimPhoneNumberOutcomeCallable;
 typedef std::future<CompleteAttachedFileUploadOutcome> CompleteAttachedFileUploadOutcomeCallable;
 typedef std::future<CreateAgentStatusOutcome> CreateAgentStatusOutcomeCallable;
+typedef std::future<CreateAnalyticsDashboardOutcome> CreateAnalyticsDashboardOutcomeCallable;
+typedef std::future<CreateAnalyticsWidgetOutcome> CreateAnalyticsWidgetOutcomeCallable;
 typedef std::future<CreateAttachedFileOutcome> CreateAttachedFileOutcomeCallable;
 typedef std::future<CreateAuthCodeOutcome> CreateAuthCodeOutcomeCallable;
 typedef std::future<CreateContactOutcome> CreateContactOutcomeCallable;
@@ -1278,6 +1322,8 @@ typedef std::future<CreateWorkspaceOutcome> CreateWorkspaceOutcomeCallable;
 typedef std::future<CreateWorkspacePageOutcome> CreateWorkspacePageOutcomeCallable;
 typedef std::future<DeactivateEvaluationFormOutcome> DeactivateEvaluationFormOutcomeCallable;
 typedef std::future<DeleteAllEntitySessionsOutcome> DeleteAllEntitySessionsOutcomeCallable;
+typedef std::future<DeleteAnalyticsDashboardOutcome> DeleteAnalyticsDashboardOutcomeCallable;
+typedef std::future<DeleteAnalyticsWidgetOutcome> DeleteAnalyticsWidgetOutcomeCallable;
 typedef std::future<DeleteAttachedFileOutcome> DeleteAttachedFileOutcomeCallable;
 typedef std::future<DeleteContactDataOutcome> DeleteContactDataOutcomeCallable;
 typedef std::future<DeleteContactEvaluationOutcome> DeleteContactEvaluationOutcomeCallable;
@@ -1320,6 +1366,8 @@ typedef std::future<DeleteWorkspaceOutcome> DeleteWorkspaceOutcomeCallable;
 typedef std::future<DeleteWorkspaceMediaOutcome> DeleteWorkspaceMediaOutcomeCallable;
 typedef std::future<DeleteWorkspacePageOutcome> DeleteWorkspacePageOutcomeCallable;
 typedef std::future<DescribeAgentStatusOutcome> DescribeAgentStatusOutcomeCallable;
+typedef std::future<DescribeAnalyticsDashboardOutcome> DescribeAnalyticsDashboardOutcomeCallable;
+typedef std::future<DescribeAnalyticsWidgetOutcome> DescribeAnalyticsWidgetOutcomeCallable;
 typedef std::future<DescribeAttachedFilesConfigurationOutcome> DescribeAttachedFilesConfigurationOutcomeCallable;
 typedef std::future<DescribeAuthenticationProfileOutcome> DescribeAuthenticationProfileOutcomeCallable;
 typedef std::future<DescribeContactOutcome> DescribeContactOutcomeCallable;
@@ -1395,8 +1443,10 @@ typedef std::future<GetTrafficDistributionOutcome> GetTrafficDistributionOutcome
 typedef std::future<ImportPhoneNumberOutcome> ImportPhoneNumberOutcomeCallable;
 typedef std::future<ImportWorkspaceMediaOutcome> ImportWorkspaceMediaOutcomeCallable;
 typedef std::future<ListAgentStatusesOutcome> ListAgentStatusesOutcomeCallable;
+typedef std::future<ListAnalyticsDashboardsOutcome> ListAnalyticsDashboardsOutcomeCallable;
 typedef std::future<ListAnalyticsDataAssociationsOutcome> ListAnalyticsDataAssociationsOutcomeCallable;
 typedef std::future<ListAnalyticsDataLakeDataSetsOutcome> ListAnalyticsDataLakeDataSetsOutcomeCallable;
+typedef std::future<ListAnalyticsWidgetsOutcome> ListAnalyticsWidgetsOutcomeCallable;
 typedef std::future<ListApprovedOriginsOutcome> ListApprovedOriginsOutcomeCallable;
 typedef std::future<ListAssociatedContactsOutcome> ListAssociatedContactsOutcomeCallable;
 typedef std::future<ListAttachedFilesConfigurationsOutcome> ListAttachedFilesConfigurationsOutcomeCallable;
@@ -1477,6 +1527,8 @@ typedef std::future<ReplicateInstanceOutcome> ReplicateInstanceOutcomeCallable;
 typedef std::future<ResumeContactOutcome> ResumeContactOutcomeCallable;
 typedef std::future<ResumeContactRecordingOutcome> ResumeContactRecordingOutcomeCallable;
 typedef std::future<SearchAgentStatusesOutcome> SearchAgentStatusesOutcomeCallable;
+typedef std::future<SearchAnalyticsDashboardsOutcome> SearchAnalyticsDashboardsOutcomeCallable;
+typedef std::future<SearchAnalyticsWidgetsOutcome> SearchAnalyticsWidgetsOutcomeCallable;
 typedef std::future<SearchAvailablePhoneNumbersOutcome> SearchAvailablePhoneNumbersOutcomeCallable;
 typedef std::future<SearchContactEvaluationsOutcome> SearchContactEvaluationsOutcomeCallable;
 typedef std::future<SearchContactFlowModulesOutcome> SearchContactFlowModulesOutcomeCallable;
@@ -1537,6 +1589,10 @@ typedef std::future<TransferContactOutcome> TransferContactOutcomeCallable;
 typedef std::future<UntagContactOutcome> UntagContactOutcomeCallable;
 typedef std::future<UntagResourceOutcome> UntagResourceOutcomeCallable;
 typedef std::future<UpdateAgentStatusOutcome> UpdateAgentStatusOutcomeCallable;
+typedef std::future<UpdateAnalyticsDashboardContentOutcome> UpdateAnalyticsDashboardContentOutcomeCallable;
+typedef std::future<UpdateAnalyticsDashboardMetadataOutcome> UpdateAnalyticsDashboardMetadataOutcomeCallable;
+typedef std::future<UpdateAnalyticsWidgetContentOutcome> UpdateAnalyticsWidgetContentOutcomeCallable;
+typedef std::future<UpdateAnalyticsWidgetMetadataOutcome> UpdateAnalyticsWidgetMetadataOutcomeCallable;
 typedef std::future<UpdateAttachedFilesConfigurationOutcome> UpdateAttachedFilesConfigurationOutcomeCallable;
 typedef std::future<UpdateAuthenticationProfileOutcome> UpdateAuthenticationProfileOutcomeCallable;
 typedef std::future<UpdateContactOutcome> UpdateContactOutcomeCallable;
@@ -1720,6 +1776,12 @@ typedef std::function<void(const ConnectClient*, const Model::CompleteAttachedFi
 typedef std::function<void(const ConnectClient*, const Model::CreateAgentStatusRequest&, const Model::CreateAgentStatusOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateAgentStatusResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::CreateAnalyticsDashboardRequest&,
+                           const Model::CreateAnalyticsDashboardOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateAnalyticsDashboardResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::CreateAnalyticsWidgetRequest&, const Model::CreateAnalyticsWidgetOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    CreateAnalyticsWidgetResponseReceivedHandler;
 typedef std::function<void(const ConnectClient*, const Model::CreateAttachedFileRequest&, const Model::CreateAttachedFileOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateAttachedFileResponseReceivedHandler;
@@ -1856,6 +1918,12 @@ typedef std::function<void(const ConnectClient*, const Model::DeactivateEvaluati
 typedef std::function<void(const ConnectClient*, const Model::DeleteAllEntitySessionsRequest&, const Model::DeleteAllEntitySessionsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteAllEntitySessionsResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::DeleteAnalyticsDashboardRequest&,
+                           const Model::DeleteAnalyticsDashboardOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteAnalyticsDashboardResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::DeleteAnalyticsWidgetRequest&, const Model::DeleteAnalyticsWidgetOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DeleteAnalyticsWidgetResponseReceivedHandler;
 typedef std::function<void(const ConnectClient*, const Model::DeleteAttachedFileRequest&, const Model::DeleteAttachedFileOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteAttachedFileResponseReceivedHandler;
@@ -1988,6 +2056,12 @@ typedef std::function<void(const ConnectClient*, const Model::DeleteWorkspacePag
 typedef std::function<void(const ConnectClient*, const Model::DescribeAgentStatusRequest&, const Model::DescribeAgentStatusOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeAgentStatusResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::DescribeAnalyticsDashboardRequest&,
+                           const Model::DescribeAnalyticsDashboardOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeAnalyticsDashboardResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::DescribeAnalyticsWidgetRequest&, const Model::DescribeAnalyticsWidgetOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DescribeAnalyticsWidgetResponseReceivedHandler;
 typedef std::function<void(const ConnectClient*, const Model::DescribeAttachedFilesConfigurationRequest&,
                            const Model::DescribeAttachedFilesConfigurationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -2233,6 +2307,9 @@ typedef std::function<void(const ConnectClient*, const Model::ImportWorkspaceMed
 typedef std::function<void(const ConnectClient*, const Model::ListAgentStatusesRequest&, const Model::ListAgentStatusesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListAgentStatusesResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::ListAnalyticsDashboardsRequest&, const Model::ListAnalyticsDashboardsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListAnalyticsDashboardsResponseReceivedHandler;
 typedef std::function<void(const ConnectClient*, const Model::ListAnalyticsDataAssociationsRequest&,
                            const Model::ListAnalyticsDataAssociationsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
@@ -2241,6 +2318,9 @@ typedef std::function<void(const ConnectClient*, const Model::ListAnalyticsDataL
                            const Model::ListAnalyticsDataLakeDataSetsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListAnalyticsDataLakeDataSetsResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::ListAnalyticsWidgetsRequest&, const Model::ListAnalyticsWidgetsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListAnalyticsWidgetsResponseReceivedHandler;
 typedef std::function<void(const ConnectClient*, const Model::ListApprovedOriginsRequest&, const Model::ListApprovedOriginsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListApprovedOriginsResponseReceivedHandler;
@@ -2494,6 +2574,12 @@ typedef std::function<void(const ConnectClient*, const Model::ResumeContactRecor
 typedef std::function<void(const ConnectClient*, const Model::SearchAgentStatusesRequest&, const Model::SearchAgentStatusesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     SearchAgentStatusesResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::SearchAnalyticsDashboardsRequest&,
+                           const Model::SearchAnalyticsDashboardsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    SearchAnalyticsDashboardsResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::SearchAnalyticsWidgetsRequest&, const Model::SearchAnalyticsWidgetsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    SearchAnalyticsWidgetsResponseReceivedHandler;
 typedef std::function<void(const ConnectClient*, const Model::SearchAvailablePhoneNumbersRequest&,
                            const Model::SearchAvailablePhoneNumbersOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     SearchAvailablePhoneNumbersResponseReceivedHandler;
@@ -2677,6 +2763,22 @@ typedef std::function<void(const ConnectClient*, const Model::UntagResourceReque
 typedef std::function<void(const ConnectClient*, const Model::UpdateAgentStatusRequest&, const Model::UpdateAgentStatusOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateAgentStatusResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::UpdateAnalyticsDashboardContentRequest&,
+                           const Model::UpdateAnalyticsDashboardContentOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateAnalyticsDashboardContentResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::UpdateAnalyticsDashboardMetadataRequest&,
+                           const Model::UpdateAnalyticsDashboardMetadataOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateAnalyticsDashboardMetadataResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::UpdateAnalyticsWidgetContentRequest&,
+                           const Model::UpdateAnalyticsWidgetContentOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateAnalyticsWidgetContentResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::UpdateAnalyticsWidgetMetadataRequest&,
+                           const Model::UpdateAnalyticsWidgetMetadataOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    UpdateAnalyticsWidgetMetadataResponseReceivedHandler;
 typedef std::function<void(const ConnectClient*, const Model::UpdateAttachedFilesConfigurationRequest&,
                            const Model::UpdateAttachedFilesConfigurationOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>

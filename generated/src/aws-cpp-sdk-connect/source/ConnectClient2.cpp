@@ -6,6 +6,14 @@
 #include <aws/connect/ConnectClient.h>
 #include <aws/connect/ConnectEndpointProvider.h>
 #include <aws/connect/ConnectErrorMarshaller.h>
+#include <aws/connect/model/ListAnalyticsDataAssociationsRequest.h>
+#include <aws/connect/model/ListAnalyticsDataLakeDataSetsRequest.h>
+#include <aws/connect/model/ListAnalyticsWidgetsRequest.h>
+#include <aws/connect/model/ListApprovedOriginsRequest.h>
+#include <aws/connect/model/ListAssociatedContactsRequest.h>
+#include <aws/connect/model/ListAttachedFilesConfigurationsRequest.h>
+#include <aws/connect/model/ListAuthenticationProfilesRequest.h>
+#include <aws/connect/model/ListBotsRequest.h>
 #include <aws/connect/model/ListChildHoursOfOperationsRequest.h>
 #include <aws/connect/model/ListContactEvaluationsRequest.h>
 #include <aws/connect/model/ListContactFlowAliasesRequest.h>
@@ -81,6 +89,8 @@
 #include <aws/connect/model/ResumeContactRecordingRequest.h>
 #include <aws/connect/model/ResumeContactRequest.h>
 #include <aws/connect/model/SearchAgentStatusesRequest.h>
+#include <aws/connect/model/SearchAnalyticsDashboardsRequest.h>
+#include <aws/connect/model/SearchAnalyticsWidgetsRequest.h>
 #include <aws/connect/model/SearchAvailablePhoneNumbersRequest.h>
 #include <aws/connect/model/SearchContactEvaluationsRequest.h>
 #include <aws/connect/model/SearchContactFlowModulesRequest.h>
@@ -96,16 +106,6 @@
 #include <aws/connect/model/SearchPredefinedAttributesRequest.h>
 #include <aws/connect/model/SearchPromptsRequest.h>
 #include <aws/connect/model/SearchQueuesRequest.h>
-#include <aws/connect/model/SearchQuickConnectsRequest.h>
-#include <aws/connect/model/SearchResourceTagsRequest.h>
-#include <aws/connect/model/SearchRoutingProfilesRequest.h>
-#include <aws/connect/model/SearchRulesRequest.h>
-#include <aws/connect/model/SearchSecurityProfilesRequest.h>
-#include <aws/connect/model/SearchTestCasesRequest.h>
-#include <aws/connect/model/SearchUserHierarchyGroupsRequest.h>
-#include <aws/connect/model/SearchUsersRequest.h>
-#include <aws/connect/model/SearchViewsRequest.h>
-#include <aws/connect/model/SearchVocabulariesRequest.h>
 #include <aws/core/auth/AWSAuthSigner.h>
 #include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <aws/core/client/CoreErrors.h>
@@ -131,6 +131,206 @@ using namespace Aws::Http;
 using namespace Aws::Utils::Json;
 using namespace smithy::components::tracing;
 using ResolveEndpointOutcome = Aws::Endpoint::ResolveEndpointOutcome;
+
+ListAnalyticsDataAssociationsOutcome ConnectClient::ListAnalyticsDataAssociations(
+    const ListAnalyticsDataAssociationsRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListAnalyticsDataAssociations", "Required field: InstanceId, is not set");
+    return ListAnalyticsDataAssociationsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                     "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAnalyticsDataAssociations", "Required field: InstanceId, must not be empty");
+    return ListAnalyticsDataAssociationsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/analytics-data/instance/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/association");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListAnalyticsDataAssociationsOutcome(result.GetResultWithOwnership())
+                            : ListAnalyticsDataAssociationsOutcome(std::move(result.GetError()));
+}
+
+ListAnalyticsDataLakeDataSetsOutcome ConnectClient::ListAnalyticsDataLakeDataSets(
+    const ListAnalyticsDataLakeDataSetsRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListAnalyticsDataLakeDataSets", "Required field: InstanceId, is not set");
+    return ListAnalyticsDataLakeDataSetsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                     "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAnalyticsDataLakeDataSets", "Required field: InstanceId, must not be empty");
+    return ListAnalyticsDataLakeDataSetsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/analytics-data/instance/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/datasets");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListAnalyticsDataLakeDataSetsOutcome(result.GetResultWithOwnership())
+                            : ListAnalyticsDataLakeDataSetsOutcome(std::move(result.GetError()));
+}
+
+ListAnalyticsWidgetsOutcome ConnectClient::ListAnalyticsWidgets(const ListAnalyticsWidgetsRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListAnalyticsWidgets", "Required field: InstanceId, is not set");
+    return ListAnalyticsWidgetsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                            "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAnalyticsWidgets", "Required field: InstanceId, must not be empty");
+    return ListAnalyticsWidgetsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/analytics-widgets/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListAnalyticsWidgetsOutcome(result.GetResultWithOwnership())
+                            : ListAnalyticsWidgetsOutcome(std::move(result.GetError()));
+}
+
+ListApprovedOriginsOutcome ConnectClient::ListApprovedOrigins(const ListApprovedOriginsRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListApprovedOrigins", "Required field: InstanceId, is not set");
+    return ListApprovedOriginsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                           "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListApprovedOrigins", "Required field: InstanceId, must not be empty");
+    return ListApprovedOriginsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/instance/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/approved-origins");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListApprovedOriginsOutcome(result.GetResultWithOwnership())
+                            : ListApprovedOriginsOutcome(std::move(result.GetError()));
+}
+
+ListAssociatedContactsOutcome ConnectClient::ListAssociatedContacts(const ListAssociatedContactsRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListAssociatedContacts", "Required field: InstanceId, is not set");
+    return ListAssociatedContactsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAssociatedContacts", "Required field: InstanceId, must not be empty");
+    return ListAssociatedContactsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+  if (!request.ContactIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListAssociatedContacts", "Required field: ContactId, is not set");
+    return ListAssociatedContactsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                              "Missing required field [ContactId]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/contact/associated/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListAssociatedContactsOutcome(result.GetResultWithOwnership())
+                            : ListAssociatedContactsOutcome(std::move(result.GetError()));
+}
+
+ListAttachedFilesConfigurationsOutcome ConnectClient::ListAttachedFilesConfigurations(
+    const ListAttachedFilesConfigurationsRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListAttachedFilesConfigurations", "Required field: InstanceId, is not set");
+    return ListAttachedFilesConfigurationsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAttachedFilesConfigurations", "Required field: InstanceId, must not be empty");
+    return ListAttachedFilesConfigurationsOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/attached-files-configurations/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListAttachedFilesConfigurationsOutcome(result.GetResultWithOwnership())
+                            : ListAttachedFilesConfigurationsOutcome(std::move(result.GetError()));
+}
+
+ListAuthenticationProfilesOutcome ConnectClient::ListAuthenticationProfiles(const ListAuthenticationProfilesRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListAuthenticationProfiles", "Required field: InstanceId, is not set");
+    return ListAuthenticationProfilesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                  "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListAuthenticationProfiles", "Required field: InstanceId, must not be empty");
+    return ListAuthenticationProfilesOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/authentication-profiles-summary/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListAuthenticationProfilesOutcome(result.GetResultWithOwnership())
+                            : ListAuthenticationProfilesOutcome(std::move(result.GetError()));
+}
+
+ListBotsOutcome ConnectClient::ListBots(const ListBotsRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListBots", "Required field: InstanceId, is not set");
+    return ListBotsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("ListBots", "Required field: InstanceId, must not be empty");
+    return ListBotsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                "Required field [InstanceId] must not be empty", false));
+  }
+  if (!request.LexVersionHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("ListBots", "Required field: LexVersion, is not set");
+    return ListBotsOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                "Missing required field [LexVersion]", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/instance/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/bots");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_GET);
+  return result.IsSuccess() ? ListBotsOutcome(result.GetResultWithOwnership()) : ListBotsOutcome(std::move(result.GetError()));
+}
 
 ListChildHoursOfOperationsOutcome ConnectClient::ListChildHoursOfOperations(const ListChildHoursOfOperationsRequest& request) const {
   if (!request.InstanceIdHasBeenSet()) {
@@ -2135,6 +2335,28 @@ SearchAgentStatusesOutcome ConnectClient::SearchAgentStatuses(const SearchAgentS
                             : SearchAgentStatusesOutcome(std::move(result.GetError()));
 }
 
+SearchAnalyticsDashboardsOutcome ConnectClient::SearchAnalyticsDashboards(const SearchAnalyticsDashboardsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/search-analytics-dashboards");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SearchAnalyticsDashboardsOutcome(result.GetResultWithOwnership())
+                            : SearchAnalyticsDashboardsOutcome(std::move(result.GetError()));
+}
+
+SearchAnalyticsWidgetsOutcome ConnectClient::SearchAnalyticsWidgets(const SearchAnalyticsWidgetsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/search-analytics-widgets");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SearchAnalyticsWidgetsOutcome(result.GetResultWithOwnership())
+                            : SearchAnalyticsWidgetsOutcome(std::move(result.GetError()));
+}
+
 SearchAvailablePhoneNumbersOutcome ConnectClient::SearchAvailablePhoneNumbers(const SearchAvailablePhoneNumbersRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -2295,123 +2517,4 @@ SearchQueuesOutcome ConnectClient::SearchQueues(const SearchQueuesRequest& reque
 
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? SearchQueuesOutcome(result.GetResultWithOwnership()) : SearchQueuesOutcome(std::move(result.GetError()));
-}
-
-SearchQuickConnectsOutcome ConnectClient::SearchQuickConnects(const SearchQuickConnectsRequest& request) const {
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/search-quick-connects");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SearchQuickConnectsOutcome(result.GetResultWithOwnership())
-                            : SearchQuickConnectsOutcome(std::move(result.GetError()));
-}
-
-SearchResourceTagsOutcome ConnectClient::SearchResourceTags(const SearchResourceTagsRequest& request) const {
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/search-resource-tags");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SearchResourceTagsOutcome(result.GetResultWithOwnership())
-                            : SearchResourceTagsOutcome(std::move(result.GetError()));
-}
-
-SearchRoutingProfilesOutcome ConnectClient::SearchRoutingProfiles(const SearchRoutingProfilesRequest& request) const {
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/search-routing-profiles");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SearchRoutingProfilesOutcome(result.GetResultWithOwnership())
-                            : SearchRoutingProfilesOutcome(std::move(result.GetError()));
-}
-
-SearchRulesOutcome ConnectClient::SearchRules(const SearchRulesRequest& request) const {
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/search-rules");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SearchRulesOutcome(result.GetResultWithOwnership()) : SearchRulesOutcome(std::move(result.GetError()));
-}
-
-SearchSecurityProfilesOutcome ConnectClient::SearchSecurityProfiles(const SearchSecurityProfilesRequest& request) const {
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/search-security-profiles");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SearchSecurityProfilesOutcome(result.GetResultWithOwnership())
-                            : SearchSecurityProfilesOutcome(std::move(result.GetError()));
-}
-
-SearchTestCasesOutcome ConnectClient::SearchTestCases(const SearchTestCasesRequest& request) const {
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/search-test-cases");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SearchTestCasesOutcome(result.GetResultWithOwnership())
-                            : SearchTestCasesOutcome(std::move(result.GetError()));
-}
-
-SearchUserHierarchyGroupsOutcome ConnectClient::SearchUserHierarchyGroups(const SearchUserHierarchyGroupsRequest& request) const {
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/search-user-hierarchy-groups");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SearchUserHierarchyGroupsOutcome(result.GetResultWithOwnership())
-                            : SearchUserHierarchyGroupsOutcome(std::move(result.GetError()));
-}
-
-SearchUsersOutcome ConnectClient::SearchUsers(const SearchUsersRequest& request) const {
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/search-users");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SearchUsersOutcome(result.GetResultWithOwnership()) : SearchUsersOutcome(std::move(result.GetError()));
-}
-
-SearchViewsOutcome ConnectClient::SearchViews(const SearchViewsRequest& request) const {
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/search-views");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SearchViewsOutcome(result.GetResultWithOwnership()) : SearchViewsOutcome(std::move(result.GetError()));
-}
-
-SearchVocabulariesOutcome ConnectClient::SearchVocabularies(const SearchVocabulariesRequest& request) const {
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("SearchVocabularies", "Required field: InstanceId, is not set");
-    return SearchVocabulariesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                          "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("SearchVocabularies", "Required field: InstanceId, must not be empty");
-    return SearchVocabulariesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
-                                                                          "Required field [InstanceId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/vocabulary-summary/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SearchVocabulariesOutcome(result.GetResultWithOwnership())
-                            : SearchVocabulariesOutcome(std::move(result.GetError()));
 }

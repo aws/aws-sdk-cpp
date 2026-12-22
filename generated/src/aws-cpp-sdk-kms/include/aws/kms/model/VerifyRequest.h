@@ -69,10 +69,10 @@ class VerifyRequest : public KMSRequest {
   /**
    * <p>Specifies the message that was signed. You can submit a raw message of up to
    * 4096 bytes, or a hash digest of the message. If you submit a digest, use the
-   * <code>MessageType</code> parameter with a value of <code>DIGEST</code>.</p>
-   * <p>If the message specified here is different from the message that was signed,
-   * the signature verification fails. A message and its hash digest are considered
-   * to be the same message.</p>
+   * <code>MessageType</code> parameter with a value of <code>DIGEST</code>, or
+   * <code>PRE_HASH</code> for ED25519_PH_SHA_512.</p> <p>If the message specified
+   * here is different from the message that was signed, the signature verification
+   * fails. A message and its hash digest are considered to be the same message.</p>
    */
   inline const Aws::Utils::CryptoBuffer& GetMessage() const { return m_message; }
   inline bool MessageHasBeenSet() const { return m_messageHasBeenSet; }
@@ -94,30 +94,43 @@ class VerifyRequest : public KMSRequest {
    * hashed as part of the signing algorithm. Use <code>RAW</code> for unhashed
    * messages; use <code>DIGEST</code> for message digests, which are already hashed;
    * use <code>EXTERNAL_MU</code> for 64-byte representative μ used in ML-DSA signing
-   * as defined in NIST FIPS 204 Section 6.2.</p> <p>When the value of
+   * as defined in NIST FIPS 204 Section 6.2; use <code>PRE_HASH</code> for the
+   * 64-byte SHA-512 digest of a message used in ED25519_PH_SHA_512 (HashEdDSA)
+   * signing as defined in NIST FIPS 186-5 Section 7.8.</p> <p>When the value of
    * <code>MessageType</code> is <code>RAW</code>, KMS uses the standard signing
    * algorithm, which begins with a hash function. When the value is
    * <code>DIGEST</code>, KMS skips the hashing step in the signing algorithm. When
    * the value is <code>EXTERNAL_MU</code> KMS skips the concatenated hashing of the
-   * public key hash and the message done in the ML-DSA signing algorithm.</p>
-   *  <p>Use the <code>DIGEST</code> or <code>EXTERNAL_MU</code> value
+   * public key hash and the message done in the ML-DSA signing algorithm. When the
+   * value is <code>PRE_HASH</code>, KMS skips the SHA-512 hash of the message done
+   * in the HashEdDSA signing algorithm.</p>  <p>Use the
+   * <code>DIGEST</code>, <code>EXTERNAL_MU</code>, or <code>PRE_HASH</code> value
    * only when the value of the <code>Message</code> parameter is a message digest.
    * If you use the <code>DIGEST</code> value with an unhashed message, the security
    * of the signing operation can be compromised.</p>  <p>When using
-   * ECC_NIST_EDWARDS25519 KMS keys:</p> <ul> <li> <p>ED25519_SHA_512 signing
-   * algorithm requires KMS <code>MessageType:RAW</code> </p> </li> <li>
-   * <p>ED25519_PH_SHA_512 signing algorithm requires KMS
-   * <code>MessageType:DIGEST</code> </p> </li> </ul>  <p>When you specify
-   * the ED25519_PH_SHA_512 signing algorithm with <code>MessageType:DIGEST</code>,
-   * KMS still performs the SHA-512 prehash described in <a
+   * ECC_NIST_EDWARDS25519 KMS keys:</p> <ul> <li> <p>The ED25519_SHA_512 signing
+   * algorithm requires <code>MessageType:RAW</code>.</p> </li> <li> <p>The
+   * ED25519_PH_SHA_512 signing algorithm accepts <code>MessageType:RAW</code> for a
+   * full message and <code>MessageType:PRE_HASH</code> for the 64-byte SHA-512
+   * digest of a message. Both verify the same standard HashEdDSA signature. Use
+   * <code>PRE_HASH</code> to verify signatures over messages larger than 4096
+   * bytes.</p> </li> </ul>  <p>When you specify the ED25519_PH_SHA_512
+   * signing algorithm with <code>MessageType:DIGEST</code>, KMS still performs the
+   * SHA-512 prehash described in <a
    * href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39">Step 1
    * of Section 7.8.1 in FIPS 186-5</a>. This means the input is hashed twice: once
-   * by you and once by KMS. </p>  <p>When the value of
-   * <code>MessageType</code> is <code>DIGEST</code>, the length of the
-   * <code>Message</code> value must match the length of hashed messages for the
-   * specified signing algorithm.</p> <p>When the value of <code>MessageType</code>
-   * is <code>EXTERNAL_MU</code> the length of the <code>Message</code> value must be
-   * 64 bytes.</p> <p>You can submit a message digest and omit the
+   * by you and once by KMS. To verify a signature over a SHA-512 digest without
+   * hashing it again, use <code>MessageType:PRE_HASH</code>. </p>
+   * <p>When the value of <code>MessageType</code> is <code>DIGEST</code>, the length
+   * of the <code>Message</code> value must match the length of hashed messages for
+   * the specified signing algorithm.</p> <p>When the value of
+   * <code>MessageType</code> is <code>EXTERNAL_MU</code> the length of the
+   * <code>Message</code> value must be 64 bytes.</p> <p>When the value of
+   * <code>MessageType</code> is <code>PRE_HASH</code>, the signing algorithm must be
+   * ED25519_PH_SHA_512 and the length of the <code>Message</code> value must be 64
+   * bytes. In the China Regions, ED25519_PH_SHA_512 supports only
+   * <code>MessageType:DIGEST</code>. <code>RAW</code> and <code>PRE_HASH</code> are
+   * not available.</p> <p>You can submit a message digest and omit the
    * <code>MessageType</code> or specify <code>RAW</code> so the digest is hashed
    * again while signing. However, if the signed message is hashed once while
    * signing, but twice while verifying, verification fails, even when the message

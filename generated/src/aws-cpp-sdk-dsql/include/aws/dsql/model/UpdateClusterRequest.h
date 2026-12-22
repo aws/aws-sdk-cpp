@@ -134,7 +134,8 @@ class UpdateClusterRequest : public DSQLRequest {
   /**
    * <p>The number of days that you can recover the cluster to an earlier point in
    * time. To opt the cluster out of point-in-time recovery, specify 0. If you omit
-   * this parameter, the recovery period doesn't change.</p>
+   * this parameter, the recovery period doesn't change.</p> <p>You can't specify a
+   * value greater than 0 for an ephemeral cluster.</p>
    */
   inline int GetRecoveryPeriodInDays() const { return m_recoveryPeriodInDays; }
   inline bool RecoveryPeriodInDaysHasBeenSet() const { return m_recoveryPeriodInDaysHasBeenSet; }

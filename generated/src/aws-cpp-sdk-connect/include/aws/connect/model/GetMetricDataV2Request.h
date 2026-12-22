@@ -36,7 +36,7 @@ class GetMetricDataV2Request : public ConnectRequest {
   ///@{
   /**
    * <p>The Amazon Resource Name (ARN) of the resource. This includes the
-   * <code>instanceId</code> an Connect Customer instance.</p>
+   * <code>instanceId</code> a Connect Customer instance.</p>
    */
   inline const Aws::String& GetResourceArn() const { return m_resourceArn; }
   inline bool ResourceArnHasBeenSet() const { return m_resourceArnHasBeenSet; }

@@ -98,7 +98,7 @@ class CustomOauth2ProviderConfigOutput {
   ///@{
   /**
    * <p>The configuration for access token refresh. This controls how long before an
-   * access token expires AgentCore Identity will attempt to obtain a new access
+   * access token expires, AgentCore Identity attempts to obtain a new access
    * token.</p>
    */
   inline const TokenRefreshConfigType& GetTokenRefreshConfig() const { return m_tokenRefreshConfig; }

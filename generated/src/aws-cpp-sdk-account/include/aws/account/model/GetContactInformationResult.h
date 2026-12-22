@@ -49,13 +49,17 @@ class GetContactInformationResult {
 
   ///@{
   /**
-   * <p>The verification status of the phone number in the primary contact
-   * information associated with an Amazon Web Services account. Valid values:</p>
-   * <ul> <li> <p> <code>PENDING</code> – A one-time passcode has been sent and is
-   * waiting to be submitted.</p> </li> <li> <p> <code>VERIFIED</code> – The phone
-   * number has been verified.</p> </li> <li> <p> <code>UNVERIFIED</code> – The phone
-   * number has not been verified.</p> </li> <li> <p> <code>NOT_SUPPORTED</code> –
-   * Phone number verification isn't available for this account.</p> </li> </ul>
+   * <p>The verification status of the primary contact phone number that is currently
+   * associated with the account. Valid values:</p> <ul> <li> <p>
+   * <code>VERIFIED</code>: The phone number currently on file is verified.</p> </li>
+   * <li> <p> <code>UNVERIFIED</code>: The phone number currently on file isn't
+   * verified. If you change the phone number, the status describes the new
+   * number.</p> </li> <li> <p> <code>NOT_SUPPORTED</code>: Phone number verification
+   * isn't available for this account.</p> </li> </ul> <p>This operation doesn't
+   * return <code>PENDING</code>. After you call <a>SendPhoneNumberVerification</a>,
+   * the status remains <code>UNVERIFIED</code> until <a>VerifyPhoneNumber</a>
+   * succeeds. In partitions where phone number verification isn't offered, the
+   * response doesn't include this field.</p>
    */
   inline PhoneNumberVerificationStatus GetVerificationStatus() const { return m_verificationStatus; }
   inline void SetVerificationStatus(PhoneNumberVerificationStatus value) {

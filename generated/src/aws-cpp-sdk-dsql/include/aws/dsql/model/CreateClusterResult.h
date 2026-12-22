@@ -12,9 +12,11 @@
 #include <aws/dsql/model/ClusterSourceDetails.h>
 #include <aws/dsql/model/ClusterStatus.h>
 #include <aws/dsql/model/EncryptionDetails.h>
+#include <aws/dsql/model/EphemeralDetails.h>
 #include <aws/dsql/model/MetricGroupResponse.h>
 #include <aws/dsql/model/MultiRegionProperties.h>
 #include <aws/dsql/model/RecoveryDetails.h>
+#include <aws/dsql/model/VersionEntryResponse.h>
 
 #include <utility>
 
@@ -234,6 +236,71 @@ class CreateClusterResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The major versions of the created cluster, with the action and status of
+   * each.</p>
+   */
+  inline const Aws::Vector<VersionEntryResponse>& GetVersions() const { return m_versions; }
+  template <typename VersionsT = Aws::Vector<VersionEntryResponse>>
+  void SetVersions(VersionsT&& value) {
+    m_versionsHasBeenSet = true;
+    m_versions = std::forward<VersionsT>(value);
+  }
+  template <typename VersionsT = Aws::Vector<VersionEntryResponse>>
+  CreateClusterResult& WithVersions(VersionsT&& value) {
+    SetVersions(std::forward<VersionsT>(value));
+    return *this;
+  }
+  template <typename VersionsT = VersionEntryResponse>
+  CreateClusterResult& AddVersions(VersionsT&& value) {
+    m_versionsHasBeenSet = true;
+    m_versions.emplace_back(std::forward<VersionsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>When Aurora DSQL deletes the created cluster automatically. Absent if the
+   * cluster isn't ephemeral.</p>
+   */
+  inline const EphemeralDetails& GetEphemeral() const { return m_ephemeral; }
+  template <typename EphemeralT = EphemeralDetails>
+  void SetEphemeral(EphemeralT&& value) {
+    m_ephemeralHasBeenSet = true;
+    m_ephemeral = std::forward<EphemeralT>(value);
+  }
+  template <typename EphemeralT = EphemeralDetails>
+  CreateClusterResult& WithEphemeral(EphemeralT&& value) {
+    SetEphemeral(std::forward<EphemeralT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The early-access features that you requested for the created cluster.</p>
+   */
+  inline const Aws::Vector<Aws::String>& GetEarlyAccess() const { return m_earlyAccess; }
+  template <typename EarlyAccessT = Aws::Vector<Aws::String>>
+  void SetEarlyAccess(EarlyAccessT&& value) {
+    m_earlyAccessHasBeenSet = true;
+    m_earlyAccess = std::forward<EarlyAccessT>(value);
+  }
+  template <typename EarlyAccessT = Aws::Vector<Aws::String>>
+  CreateClusterResult& WithEarlyAccess(EarlyAccessT&& value) {
+    SetEarlyAccess(std::forward<EarlyAccessT>(value));
+    return *this;
+  }
+  template <typename EarlyAccessT = Aws::String>
+  CreateClusterResult& AddEarlyAccess(EarlyAccessT&& value) {
+    m_earlyAccessHasBeenSet = true;
+    m_earlyAccess.emplace_back(std::forward<EarlyAccessT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -272,6 +339,12 @@ class CreateClusterResult {
 
   Aws::Vector<MetricGroupResponse> m_metricGroups;
 
+  Aws::Vector<VersionEntryResponse> m_versions;
+
+  EphemeralDetails m_ephemeral;
+
+  Aws::Vector<Aws::String> m_earlyAccess;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_identifierHasBeenSet = false;
@@ -285,6 +358,9 @@ class CreateClusterResult {
   bool m_recoveryDetailsHasBeenSet = false;
   bool m_sourceHasBeenSet = false;
   bool m_metricGroupsHasBeenSet = false;
+  bool m_versionsHasBeenSet = false;
+  bool m_ephemeralHasBeenSet = false;
+  bool m_earlyAccessHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

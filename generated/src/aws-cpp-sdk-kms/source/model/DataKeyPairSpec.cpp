@@ -27,6 +27,9 @@ static const int ECC_NIST_EDWARDS25519_HASH = HashingUtils::HashString("ECC_NIST
 static const int ML_KEM_512_HASH = HashingUtils::HashString("ML_KEM_512");
 static const int ML_KEM_768_HASH = HashingUtils::HashString("ML_KEM_768");
 static const int ML_KEM_1024_HASH = HashingUtils::HashString("ML_KEM_1024");
+static const int ML_DSA_44_HASH = HashingUtils::HashString("ML_DSA_44");
+static const int ML_DSA_65_HASH = HashingUtils::HashString("ML_DSA_65");
+static const int ML_DSA_87_HASH = HashingUtils::HashString("ML_DSA_87");
 
 DataKeyPairSpec GetDataKeyPairSpecForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -54,6 +57,12 @@ DataKeyPairSpec GetDataKeyPairSpecForName(const Aws::String& name) {
     return DataKeyPairSpec::ML_KEM_768;
   } else if (hashCode == ML_KEM_1024_HASH) {
     return DataKeyPairSpec::ML_KEM_1024;
+  } else if (hashCode == ML_DSA_44_HASH) {
+    return DataKeyPairSpec::ML_DSA_44;
+  } else if (hashCode == ML_DSA_65_HASH) {
+    return DataKeyPairSpec::ML_DSA_65;
+  } else if (hashCode == ML_DSA_87_HASH) {
+    return DataKeyPairSpec::ML_DSA_87;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -92,6 +101,12 @@ Aws::String GetNameForDataKeyPairSpec(DataKeyPairSpec enumValue) {
       return "ML_KEM_768";
     case DataKeyPairSpec::ML_KEM_1024:
       return "ML_KEM_1024";
+    case DataKeyPairSpec::ML_DSA_44:
+      return "ML_DSA_44";
+    case DataKeyPairSpec::ML_DSA_65:
+      return "ML_DSA_65";
+    case DataKeyPairSpec::ML_DSA_87:
+      return "ML_DSA_87";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

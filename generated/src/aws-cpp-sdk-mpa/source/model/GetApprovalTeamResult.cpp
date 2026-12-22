@@ -88,6 +88,14 @@ GetApprovalTeamResult& GetApprovalTeamResult::operator=(const Aws::AmazonWebServ
     m_pendingUpdate = jsonValue.GetObject("PendingUpdate");
     m_pendingUpdateHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("DeletionFailureDetails")) {
+    Aws::Utils::Array<JsonView> deletionFailureDetailsJsonList = jsonValue.GetArray("DeletionFailureDetails");
+    for (unsigned deletionFailureDetailsIndex = 0; deletionFailureDetailsIndex < deletionFailureDetailsJsonList.GetLength();
+         ++deletionFailureDetailsIndex) {
+      m_deletionFailureDetails.push_back(deletionFailureDetailsJsonList[deletionFailureDetailsIndex].AsObject());
+    }
+    m_deletionFailureDetailsHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

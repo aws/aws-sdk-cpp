@@ -71,7 +71,9 @@ class SignRequest : public KMSRequest {
    * <p>Specifies the message or message digest to sign. Messages can be 0-4096
    * bytes. To sign a larger message, provide a message digest.</p> <p>If you provide
    * a message digest, use the <code>DIGEST</code> value of <code>MessageType</code>
-   * to prevent the digest from being hashed again while signing.</p>
+   * to prevent the digest from being hashed again while signing. For
+   * ED25519_PH_SHA_512, provide the SHA-512 digest and use the <code>PRE_HASH</code>
+   * value instead.</p>
    */
   inline const Aws::Utils::CryptoBuffer& GetMessage() const { return m_message; }
   inline bool MessageHasBeenSet() const { return m_messageHasBeenSet; }
@@ -93,40 +95,53 @@ class SignRequest : public KMSRequest {
    * hashed as part of the signing algorithm. Use <code>RAW</code> for unhashed
    * messages; use <code>DIGEST</code> for message digests, which are already hashed;
    * use <code>EXTERNAL_MU</code> for 64-byte representative μ used in ML-DSA signing
-   * as defined in NIST FIPS 204 Section 6.2.</p> <p>When the value of
+   * as defined in NIST FIPS 204 Section 6.2; use <code>PRE_HASH</code> for the
+   * 64-byte SHA-512 digest of a message used in ED25519_PH_SHA_512 (HashEdDSA)
+   * signing as defined in NIST FIPS 186-5 Section 7.8.</p> <p>When the value of
    * <code>MessageType</code> is <code>RAW</code>, KMS uses the standard signing
    * algorithm, which begins with a hash function. When the value is
    * <code>DIGEST</code>, KMS skips the hashing step in the signing algorithm. When
    * the value is <code>EXTERNAL_MU</code> KMS skips the concatenated hashing of the
-   * public key hash and the message done in the ML-DSA signing algorithm.</p>
-   *  <p>Use the <code>DIGEST</code> or <code>EXTERNAL_MU</code> value
+   * public key hash and the message done in the ML-DSA signing algorithm. When the
+   * value is <code>PRE_HASH</code>, KMS skips the SHA-512 hash of the message done
+   * in the HashEdDSA signing algorithm.</p>  <p>Use the
+   * <code>DIGEST</code>, <code>EXTERNAL_MU</code>, or <code>PRE_HASH</code> value
    * only when the value of the <code>Message</code> parameter is a message digest.
    * If you use the <code>DIGEST</code> value with an unhashed message, the security
    * of the signing operation can be compromised.</p>  <p>When using
-   * ECC_NIST_EDWARDS25519 KMS keys:</p> <ul> <li> <p>ED25519_SHA_512 signing
-   * algorithm requires KMS <code>MessageType:RAW</code> </p> </li> <li>
-   * <p>ED25519_PH_SHA_512 signing algorithm requires KMS
-   * <code>MessageType:DIGEST</code> </p> </li> </ul>  <p>When you specify
-   * the ED25519_PH_SHA_512 signing algorithm with <code>MessageType:DIGEST</code>,
-   * KMS still performs the SHA-512 prehash described in <a
+   * ECC_NIST_EDWARDS25519 KMS keys:</p> <ul> <li> <p>The ED25519_SHA_512 signing
+   * algorithm requires <code>MessageType:RAW</code>.</p> </li> <li> <p>The
+   * ED25519_PH_SHA_512 signing algorithm accepts <code>MessageType:RAW</code> for a
+   * full message and <code>MessageType:PRE_HASH</code> for the 64-byte SHA-512
+   * digest of a message. Both produce the same standard HashEdDSA signature. Use
+   * <code>PRE_HASH</code> to sign messages larger than 4096 bytes.</p> </li> </ul>
+   *  <p>When you specify the ED25519_PH_SHA_512 signing algorithm with
+   * <code>MessageType:DIGEST</code>, KMS still performs the SHA-512 prehash
+   * described in <a
    * href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39">Step 1
    * of Section 7.8.1 in FIPS 186-5</a>. This means the input is hashed twice: once
-   * by you and once by KMS. </p>  <p>When the value of
+   * by you and once by KMS. To sign a SHA-512 digest without hashing it again, use
+   * <code>MessageType:PRE_HASH</code>. </p>  <p>When the value of
    * <code>MessageType</code> is <code>DIGEST</code>, the length of the
    * <code>Message</code> value must match the length of hashed messages for the
    * specified signing algorithm.</p> <p>When the value of <code>MessageType</code>
    * is <code>EXTERNAL_MU</code> the length of the <code>Message</code> value must be
-   * 64 bytes.</p> <p>You can submit a message digest and omit the
-   * <code>MessageType</code> or specify <code>RAW</code> so the digest is hashed
-   * again while signing. However, this can cause verification failures when
-   * verifying with a system that assumes a single hash.</p> <p>The hashing algorithm
-   * that <code>Sign</code> uses is based on the <code>SigningAlgorithm</code>
-   * value.</p> <ul> <li> <p>Signing algorithms that end in SHA_256 use the SHA_256
-   * hashing algorithm.</p> </li> <li> <p>Signing algorithms that end in SHA_384 use
-   * the SHA_384 hashing algorithm.</p> </li> <li> <p>Signing algorithms that end in
-   * SHA_512 use the SHA_512 hashing algorithm.</p> </li> <li> <p>Signing algorithms
-   * that end in SHAKE_256 use the SHAKE_256 hashing algorithm.</p> </li> <li>
-   * <p>SM2DSA uses the SM3 hashing algorithm. For details, see <a
+   * 64 bytes.</p> <p>When the value of <code>MessageType</code> is
+   * <code>PRE_HASH</code>, the signing algorithm must be ED25519_PH_SHA_512 and the
+   * length of the <code>Message</code> value must be 64 bytes. In the China Regions,
+   * ED25519_PH_SHA_512 supports only <code>MessageType:DIGEST</code>.
+   * <code>RAW</code> and <code>PRE_HASH</code> are not available.</p> <p>You can
+   * submit a message digest and omit the <code>MessageType</code> or specify
+   * <code>RAW</code> so the digest is hashed again while signing. However, this can
+   * cause verification failures when verifying with a system that assumes a single
+   * hash.</p> <p>The hashing algorithm that <code>Sign</code> uses is based on the
+   * <code>SigningAlgorithm</code> value.</p> <ul> <li> <p>Signing algorithms that
+   * end in SHA_256 use the SHA_256 hashing algorithm.</p> </li> <li> <p>Signing
+   * algorithms that end in SHA_384 use the SHA_384 hashing algorithm.</p> </li> <li>
+   * <p>Signing algorithms that end in SHA_512 use the SHA_512 hashing algorithm.</p>
+   * </li> <li> <p>Signing algorithms that end in SHAKE_256 use the SHAKE_256 hashing
+   * algorithm.</p> </li> <li> <p>SM2DSA uses the SM3 hashing algorithm. For details,
+   * see <a
    * href="https://docs.aws.amazon.com/kms/latest/developerguide/offline-operations.html#key-spec-sm-offline-verification">Offline
    * verification with SM2 key pairs</a>.</p> </li> </ul>
    */

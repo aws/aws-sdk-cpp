@@ -186,10 +186,6 @@
 #include <aws/bedrock-agentcore-control/model/CreatePolicyInformationProviderConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/CreatePolicyRequest.h>
 #include <aws/bedrock-agentcore-control/model/CreatePolicyResult.h>
-#include <aws/bedrock-agentcore-control/model/CreateRegistryRecordRequest.h>
-#include <aws/bedrock-agentcore-control/model/CreateRegistryRecordResult.h>
-#include <aws/bedrock-agentcore-control/model/CreateRegistryRequest.h>
-#include <aws/bedrock-agentcore-control/model/CreateRegistryResult.h>
 #include <aws/bedrock-agentcore-control/model/CreateWorkloadIdentityRequest.h>
 #include <aws/bedrock-agentcore-control/model/CreateWorkloadIdentityResult.h>
 #include <aws/bedrock-agentcore-control/model/CredentialProvider.h>
@@ -271,10 +267,6 @@
 #include <aws/bedrock-agentcore-control/model/DeletePolicyEngineResult.h>
 #include <aws/bedrock-agentcore-control/model/DeletePolicyRequest.h>
 #include <aws/bedrock-agentcore-control/model/DeletePolicyResult.h>
-#include <aws/bedrock-agentcore-control/model/DeleteRegistryRecordRequest.h>
-#include <aws/bedrock-agentcore-control/model/DeleteRegistryRecordResult.h>
-#include <aws/bedrock-agentcore-control/model/DeleteRegistryRequest.h>
-#include <aws/bedrock-agentcore-control/model/DeleteRegistryResult.h>
 #include <aws/bedrock-agentcore-control/model/DeleteResourcePolicyRequest.h>
 #include <aws/bedrock-agentcore-control/model/DeleteResourcePolicyResult.h>
 #include <aws/bedrock-agentcore-control/model/DeleteWorkloadIdentityRequest.h>
@@ -406,10 +398,6 @@
 #include <aws/bedrock-agentcore-control/model/GetPolicyResult.h>
 #include <aws/bedrock-agentcore-control/model/GetPolicySummaryRequest.h>
 #include <aws/bedrock-agentcore-control/model/GetPolicySummaryResult.h>
-#include <aws/bedrock-agentcore-control/model/GetRegistryRecordRequest.h>
-#include <aws/bedrock-agentcore-control/model/GetRegistryRecordResult.h>
-#include <aws/bedrock-agentcore-control/model/GetRegistryRequest.h>
-#include <aws/bedrock-agentcore-control/model/GetRegistryResult.h>
 #include <aws/bedrock-agentcore-control/model/GetResourcePolicyRequest.h>
 #include <aws/bedrock-agentcore-control/model/GetResourcePolicyResult.h>
 #include <aws/bedrock-agentcore-control/model/GetTokenVaultRequest.h>
@@ -636,12 +624,6 @@
 #include <aws/bedrock-agentcore-control/model/ListPolicySummariesPaginationTraits.h>
 #include <aws/bedrock-agentcore-control/model/ListPolicySummariesRequest.h>
 #include <aws/bedrock-agentcore-control/model/ListPolicySummariesResult.h>
-#include <aws/bedrock-agentcore-control/model/ListRegistriesPaginationTraits.h>
-#include <aws/bedrock-agentcore-control/model/ListRegistriesRequest.h>
-#include <aws/bedrock-agentcore-control/model/ListRegistriesResult.h>
-#include <aws/bedrock-agentcore-control/model/ListRegistryRecordsPaginationTraits.h>
-#include <aws/bedrock-agentcore-control/model/ListRegistryRecordsRequest.h>
-#include <aws/bedrock-agentcore-control/model/ListRegistryRecordsResult.h>
 #include <aws/bedrock-agentcore-control/model/ListTagsForResourceRequest.h>
 #include <aws/bedrock-agentcore-control/model/ListTagsForResourceResult.h>
 #include <aws/bedrock-agentcore-control/model/ListWorkloadIdentitiesPaginationTraits.h>
@@ -865,8 +847,6 @@
 #include <aws/bedrock-agentcore-control/model/StripeConfigurationOutput.h>
 #include <aws/bedrock-agentcore-control/model/StripePrivyConfigurationInput.h>
 #include <aws/bedrock-agentcore-control/model/StripePrivyConfigurationOutput.h>
-#include <aws/bedrock-agentcore-control/model/SubmitRegistryRecordForApprovalRequest.h>
-#include <aws/bedrock-agentcore-control/model/SubmitRegistryRecordForApprovalResult.h>
 #include <aws/bedrock-agentcore-control/model/SubscriptionRequiredException.h>
 #include <aws/bedrock-agentcore-control/model/SummaryConsolidationOverride.h>
 #include <aws/bedrock-agentcore-control/model/SummaryMemoryStrategyInput.h>
@@ -952,12 +932,6 @@
 #include <aws/bedrock-agentcore-control/model/UpdatePolicyInformationProviderConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/UpdatePolicyRequest.h>
 #include <aws/bedrock-agentcore-control/model/UpdatePolicyResult.h>
-#include <aws/bedrock-agentcore-control/model/UpdateRegistryRecordRequest.h>
-#include <aws/bedrock-agentcore-control/model/UpdateRegistryRecordResult.h>
-#include <aws/bedrock-agentcore-control/model/UpdateRegistryRecordStatusRequest.h>
-#include <aws/bedrock-agentcore-control/model/UpdateRegistryRecordStatusResult.h>
-#include <aws/bedrock-agentcore-control/model/UpdateRegistryRequest.h>
-#include <aws/bedrock-agentcore-control/model/UpdateRegistryResult.h>
 #include <aws/bedrock-agentcore-control/model/UpdateWorkloadIdentityRequest.h>
 #include <aws/bedrock-agentcore-control/model/UpdateWorkloadIdentityResult.h>
 #include <aws/bedrock-agentcore-control/model/UpdatedA2aDescriptor.h>

@@ -34,8 +34,7 @@ class TokenRefreshConfigType {
    * Identity attempts to obtain a new access token. When the remaining lifetime of a
    * stored access token is at or below this value, AgentCore Identity no longer
    * returns the stored access token from the token vault. Instead, AgentCore
-   * Identity will attempt to obtain a new access token. Valid values are 0 to
-   * 3600.</p>
+   * Identity attempts to obtain a new access token. Valid values are 0 to 3600.</p>
    */
   inline int GetRefreshBeforeExpirySeconds() const { return m_refreshBeforeExpirySeconds; }
   inline bool RefreshBeforeExpirySecondsHasBeenSet() const { return m_refreshBeforeExpirySecondsHasBeenSet; }

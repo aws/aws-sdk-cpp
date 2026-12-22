@@ -69,6 +69,24 @@ CreateClusterResult& CreateClusterResult::operator=(const Aws::AmazonWebServiceR
     }
     m_metricGroupsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("versions")) {
+    Aws::Utils::Array<JsonView> versionsJsonList = jsonValue.GetArray("versions");
+    for (unsigned versionsIndex = 0; versionsIndex < versionsJsonList.GetLength(); ++versionsIndex) {
+      m_versions.push_back(versionsJsonList[versionsIndex].AsObject());
+    }
+    m_versionsHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("ephemeral")) {
+    m_ephemeral = jsonValue.GetObject("ephemeral");
+    m_ephemeralHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("earlyAccess")) {
+    Aws::Utils::Array<JsonView> earlyAccessJsonList = jsonValue.GetArray("earlyAccess");
+    for (unsigned earlyAccessIndex = 0; earlyAccessIndex < earlyAccessJsonList.GetLength(); ++earlyAccessIndex) {
+      m_earlyAccess.push_back(earlyAccessJsonList[earlyAccessIndex].AsString());
+    }
+    m_earlyAccessHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

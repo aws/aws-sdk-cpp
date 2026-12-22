@@ -63,5 +63,25 @@ Aws::String CreateClusterRequest::SerializePayload() const {
     payload.WithBool("bypassPolicyLockoutSafetyCheck", m_bypassPolicyLockoutSafetyCheck);
   }
 
+  if (m_ephemeralHasBeenSet) {
+    payload.WithString("ephemeral", m_ephemeral);
+  }
+
+  if (m_earlyAccessHasBeenSet) {
+    Aws::Utils::Array<JsonValue> earlyAccessJsonList(m_earlyAccess.size());
+    for (unsigned earlyAccessIndex = 0; earlyAccessIndex < earlyAccessJsonList.GetLength(); ++earlyAccessIndex) {
+      earlyAccessJsonList[earlyAccessIndex].AsString(m_earlyAccess[earlyAccessIndex]);
+    }
+    payload.WithArray("earlyAccess", std::move(earlyAccessJsonList));
+  }
+
+  if (m_versionsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> versionsJsonList(m_versions.size());
+    for (unsigned versionsIndex = 0; versionsIndex < versionsJsonList.GetLength(); ++versionsIndex) {
+      versionsJsonList[versionsIndex].AsObject(m_versions[versionsIndex].Jsonize());
+    }
+    payload.WithArray("versions", std::move(versionsJsonList));
+  }
+
   return payload.View().WriteReadable();
 }

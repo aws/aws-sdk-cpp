@@ -267,7 +267,7 @@ class StartChatContactRequest : public ConnectRequest {
 
   ///@{
   /**
-   * <p>The unique identifier for an Connect Customer contact. This identifier is
+   * <p>The unique identifier for a Connect Customer contact. This identifier is
    * related to the chat starting.</p>  <p>You cannot provide data for both
    * RelatedContactId and PersistentChat. </p>
    */

@@ -5,6 +5,7 @@
 
 #pragma once
 #include <aws/account/Account_EXPORTS.h>
+#include <aws/account/model/PrimaryEmailMpaStatus.h>
 #include <aws/account/model/PrimaryEmailUpdateStatus.h>
 #include <aws/core/http/HttpResponse.h>
 #include <aws/core/utils/DateTime.h>
@@ -31,7 +32,9 @@ class GetPrimaryEmailUpdateStatusResult {
 
   ///@{
   /**
-   * <p>The status of the most recent primary email update request.</p>
+   * <p>The status of the most recent primary email update request. A status of
+   * <code>PENDING_APPROVAL</code> means the update is waiting for approval from the
+   * account's multi-party approval team.</p>
    */
   inline PrimaryEmailUpdateStatus GetStatus() const { return m_status; }
   inline void SetStatus(PrimaryEmailUpdateStatus value) {
@@ -63,6 +66,25 @@ class GetPrimaryEmailUpdateStatusResult {
   ///@}
 
   ///@{
+  /**
+   * <p>The approval session for the primary email update, with its Amazon Resource
+   * Name (ARN) and status. This member is present only when the update required
+   * multi-party approval.</p>
+   */
+  inline const PrimaryEmailMpaStatus& GetMpaStatus() const { return m_mpaStatus; }
+  template <typename MpaStatusT = PrimaryEmailMpaStatus>
+  void SetMpaStatus(MpaStatusT&& value) {
+    m_mpaStatusHasBeenSet = true;
+    m_mpaStatus = std::forward<MpaStatusT>(value);
+  }
+  template <typename MpaStatusT = PrimaryEmailMpaStatus>
+  GetPrimaryEmailUpdateStatusResult& WithMpaStatus(MpaStatusT&& value) {
+    SetMpaStatus(std::forward<MpaStatusT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -83,10 +105,13 @@ class GetPrimaryEmailUpdateStatusResult {
 
   Aws::Utils::DateTime m_updatedAt{};
 
+  PrimaryEmailMpaStatus m_mpaStatus;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_statusHasBeenSet = false;
   bool m_updatedAtHasBeenSet = false;
+  bool m_mpaStatusHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

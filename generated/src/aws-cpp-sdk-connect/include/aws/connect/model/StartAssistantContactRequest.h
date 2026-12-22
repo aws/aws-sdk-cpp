@@ -180,7 +180,7 @@ class StartAssistantContactRequest : public ConnectRequest {
 
   ///@{
   /**
-   * <p>The identifier of an Connect Customer contact related to the new assistant
+   * <p>The identifier of a Connect Customer contact related to the new assistant
    * contact.</p>  <p>You cannot provide both <code>RelatedContactId</code> and
    * <code>PersistentChat</code>.</p>
    */

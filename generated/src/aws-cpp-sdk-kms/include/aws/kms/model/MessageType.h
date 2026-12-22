@@ -10,7 +10,7 @@
 namespace Aws {
 namespace KMS {
 namespace Model {
-enum class MessageType { NOT_SET, RAW, DIGEST, EXTERNAL_MU };
+enum class MessageType { NOT_SET, RAW, DIGEST, EXTERNAL_MU, PRE_HASH };
 
 namespace MessageTypeMapper {
 AWS_KMS_API MessageType GetMessageTypeForName(const Aws::String& name);

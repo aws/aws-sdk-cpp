@@ -21,6 +21,7 @@ static const int rds_HASH = HashingUtils::HashString("rds");
 static const int rnat_HASH = HashingUtils::HashString("rnat");
 static const int lambda_network_connector_HASH = HashingUtils::HashString("lambda-network-connector");
 static const int igw_firewall_HASH = HashingUtils::HashString("igw-firewall");
+static const int nlb_HASH = HashingUtils::HashString("nlb");
 
 IpamPolicyResourceType GetIpamPolicyResourceTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -36,6 +37,8 @@ IpamPolicyResourceType GetIpamPolicyResourceTypeForName(const Aws::String& name)
     return IpamPolicyResourceType::lambda_network_connector;
   } else if (hashCode == igw_firewall_HASH) {
     return IpamPolicyResourceType::igw_firewall;
+  } else if (hashCode == nlb_HASH) {
+    return IpamPolicyResourceType::nlb;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -62,6 +65,8 @@ Aws::String GetNameForIpamPolicyResourceType(IpamPolicyResourceType enumValue) {
       return "lambda-network-connector";
     case IpamPolicyResourceType::igw_firewall:
       return "igw-firewall";
+    case IpamPolicyResourceType::nlb:
+      return "nlb";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

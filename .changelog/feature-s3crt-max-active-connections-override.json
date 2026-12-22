@@ -1,6 +1,0 @@
-{
-  "type": "feature",
-  "category": "aws-cpp-sdk-s3-crt",
-  "contributor": "sbiscigl",
-  "description": "Add maxActiveConnectionsOverride to S3CrtClientConfiguration to cap the CRT's active connections"
-}

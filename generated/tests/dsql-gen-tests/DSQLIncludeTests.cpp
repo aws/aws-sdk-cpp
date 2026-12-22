@@ -26,6 +26,7 @@
 #include <aws/dsql/model/ConflictException.h>
 #include <aws/dsql/model/CreateClusterRequest.h>
 #include <aws/dsql/model/CreateClusterResult.h>
+#include <aws/dsql/model/CreateClusterVersionEntry.h>
 #include <aws/dsql/model/CreateStreamRequest.h>
 #include <aws/dsql/model/CreateStreamResult.h>
 #include <aws/dsql/model/DeleteClusterPolicyRequest.h>
@@ -37,6 +38,7 @@
 #include <aws/dsql/model/EncryptionDetails.h>
 #include <aws/dsql/model/EncryptionStatus.h>
 #include <aws/dsql/model/EncryptionType.h>
+#include <aws/dsql/model/EphemeralDetails.h>
 #include <aws/dsql/model/GetClusterPolicyRequest.h>
 #include <aws/dsql/model/GetClusterPolicyResult.h>
 #include <aws/dsql/model/GetClusterRequest.h>
@@ -83,6 +85,9 @@
 #include <aws/dsql/model/ValidationException.h>
 #include <aws/dsql/model/ValidationExceptionField.h>
 #include <aws/dsql/model/ValidationExceptionReason.h>
+#include <aws/dsql/model/VersionAction.h>
+#include <aws/dsql/model/VersionEntryResponse.h>
+#include <aws/dsql/model/VersionStatus.h>
 
 using DSQLIncludeTest = ::testing::Test;
 

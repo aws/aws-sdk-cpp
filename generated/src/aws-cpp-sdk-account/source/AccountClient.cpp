@@ -8,12 +8,14 @@
 #include <aws/account/AccountErrorMarshaller.h>
 #include <aws/account/model/AcceptPrimaryEmailUpdateRequest.h>
 #include <aws/account/model/DeleteAlternateContactRequest.h>
+#include <aws/account/model/DeleteMpaConfigurationRequest.h>
 #include <aws/account/model/DisableRegionRequest.h>
 #include <aws/account/model/EnableRegionRequest.h>
 #include <aws/account/model/GetAccountInformationRequest.h>
 #include <aws/account/model/GetAlternateContactRequest.h>
 #include <aws/account/model/GetContactInformationRequest.h>
 #include <aws/account/model/GetGovCloudAccountInformationRequest.h>
+#include <aws/account/model/GetMpaConfigurationRequest.h>
 #include <aws/account/model/GetPrimaryEmailRequest.h>
 #include <aws/account/model/GetPrimaryEmailUpdateStatusRequest.h>
 #include <aws/account/model/GetRegionOptStatusRequest.h>
@@ -21,6 +23,7 @@
 #include <aws/account/model/PutAccountNameRequest.h>
 #include <aws/account/model/PutAlternateContactRequest.h>
 #include <aws/account/model/PutContactInformationRequest.h>
+#include <aws/account/model/PutMpaConfigurationRequest.h>
 #include <aws/account/model/SendPhoneNumberVerificationRequest.h>
 #include <aws/account/model/StartPrimaryEmailUpdateRequest.h>
 #include <aws/account/model/VerifyPhoneNumberRequest.h>
@@ -215,6 +218,17 @@ DeleteAlternateContactOutcome AccountClient::DeleteAlternateContact(const Delete
                             : DeleteAlternateContactOutcome(std::move(result.GetError()));
 }
 
+DeleteMpaConfigurationOutcome AccountClient::DeleteMpaConfiguration(const DeleteMpaConfigurationRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/deleteMpaConfiguration");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? DeleteMpaConfigurationOutcome(result.GetResultWithOwnership())
+                            : DeleteMpaConfigurationOutcome(std::move(result.GetError()));
+}
+
 DisableRegionOutcome AccountClient::DisableRegion(const DisableRegionRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
     (void)endpointResolutionOutcome;
@@ -278,6 +292,17 @@ GetGovCloudAccountInformationOutcome AccountClient::GetGovCloudAccountInformatio
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? GetGovCloudAccountInformationOutcome(result.GetResultWithOwnership())
                             : GetGovCloudAccountInformationOutcome(std::move(result.GetError()));
+}
+
+GetMpaConfigurationOutcome AccountClient::GetMpaConfiguration(const GetMpaConfigurationRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/getMpaConfiguration");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? GetMpaConfigurationOutcome(result.GetResultWithOwnership())
+                            : GetMpaConfigurationOutcome(std::move(result.GetError()));
 }
 
 GetPrimaryEmailOutcome AccountClient::GetPrimaryEmail(const GetPrimaryEmailRequest& request) const {
@@ -353,6 +378,17 @@ PutContactInformationOutcome AccountClient::PutContactInformation(const PutConta
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? PutContactInformationOutcome(result.GetResultWithOwnership())
                             : PutContactInformationOutcome(std::move(result.GetError()));
+}
+
+PutMpaConfigurationOutcome AccountClient::PutMpaConfiguration(const PutMpaConfigurationRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/putMpaConfiguration");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? PutMpaConfigurationOutcome(result.GetResultWithOwnership())
+                            : PutMpaConfigurationOutcome(std::move(result.GetError()));
 }
 
 SendPhoneNumberVerificationOutcome AccountClient::SendPhoneNumberVerification(const SendPhoneNumberVerificationRequest& request) const {

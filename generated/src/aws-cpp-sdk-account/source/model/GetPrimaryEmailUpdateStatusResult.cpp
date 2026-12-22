@@ -32,6 +32,10 @@ GetPrimaryEmailUpdateStatusResult& GetPrimaryEmailUpdateStatusResult::operator=(
     m_updatedAt = jsonValue.GetDouble("UpdatedAt");
     m_updatedAtHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("MpaStatus")) {
+    m_mpaStatus = jsonValue.GetObject("MpaStatus");
+    m_mpaStatusHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

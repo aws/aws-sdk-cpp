@@ -21,10 +21,16 @@ namespace Model {
 
 /**
  * <p>The request could not be processed because of a conflict in the current
- * status of the resource. For example, this happens if you try to enable a Region
- * that is currently being disabled (in a status of DISABLING) or if you try to
- * change an account’s root user email to an email address which is already in
- * use.</p><p><h3>See Also:</h3>   <a
+ * status of the resource. This happens in cases such as the following:</p> <ul>
+ * <li> <p>You try to enable a Region that is currently being disabled (in a status
+ * of DISABLING).</p> </li> <li> <p>You try to change an account’s root user email
+ * to an email address that is already in use.</p> </li> <li> <p>The primary
+ * contact phone number changes after you call
+ * <code>SendPhoneNumberVerification</code> and before you call
+ * <code>VerifyPhoneNumber</code>.</p> </li> <li> <p>You call
+ * <code>PutMpaConfiguration</code> or <code>DeleteMpaConfiguration</code> while
+ * the account has a pending multi-party approval configuration request.</p> </li>
+ * </ul><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/ConflictException">AWS
  * API Reference</a></p>
  */

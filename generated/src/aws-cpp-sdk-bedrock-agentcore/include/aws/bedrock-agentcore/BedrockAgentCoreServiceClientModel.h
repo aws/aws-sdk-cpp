@@ -88,7 +88,6 @@
 #include <aws/bedrock-agentcore/model/ProcessPaymentResult.h>
 #include <aws/bedrock-agentcore/model/RetrieveMemoryRecordsResult.h>
 #include <aws/bedrock-agentcore/model/SaveBrowserSessionProfileResult.h>
-#include <aws/bedrock-agentcore/model/SearchRegistryRecordsResult.h>
 #include <aws/bedrock-agentcore/model/StartBatchEvaluationResult.h>
 #include <aws/bedrock-agentcore/model/StartBrowserSessionResult.h>
 #include <aws/bedrock-agentcore/model/StartCodeInterpreterSessionResult.h>
@@ -204,7 +203,6 @@ class ListSessionsRequest;
 class ProcessPaymentRequest;
 class RetrieveMemoryRecordsRequest;
 class SaveBrowserSessionProfileRequest;
-class SearchRegistryRecordsRequest;
 class StartBatchEvaluationRequest;
 class StartBrowserSessionRequest;
 class StartCodeInterpreterSessionRequest;
@@ -289,7 +287,6 @@ typedef Aws::Utils::Outcome<ListSessionsResult, BedrockAgentCoreError> ListSessi
 typedef Aws::Utils::Outcome<ProcessPaymentResult, BedrockAgentCoreError> ProcessPaymentOutcome;
 typedef Aws::Utils::Outcome<RetrieveMemoryRecordsResult, BedrockAgentCoreError> RetrieveMemoryRecordsOutcome;
 typedef Aws::Utils::Outcome<SaveBrowserSessionProfileResult, BedrockAgentCoreError> SaveBrowserSessionProfileOutcome;
-typedef Aws::Utils::Outcome<SearchRegistryRecordsResult, BedrockAgentCoreError> SearchRegistryRecordsOutcome;
 typedef Aws::Utils::Outcome<StartBatchEvaluationResult, BedrockAgentCoreError> StartBatchEvaluationOutcome;
 typedef Aws::Utils::Outcome<StartBrowserSessionResult, BedrockAgentCoreError> StartBrowserSessionOutcome;
 typedef Aws::Utils::Outcome<StartCodeInterpreterSessionResult, BedrockAgentCoreError> StartCodeInterpreterSessionOutcome;
@@ -374,7 +371,6 @@ typedef std::future<ListSessionsOutcome> ListSessionsOutcomeCallable;
 typedef std::future<ProcessPaymentOutcome> ProcessPaymentOutcomeCallable;
 typedef std::future<RetrieveMemoryRecordsOutcome> RetrieveMemoryRecordsOutcomeCallable;
 typedef std::future<SaveBrowserSessionProfileOutcome> SaveBrowserSessionProfileOutcomeCallable;
-typedef std::future<SearchRegistryRecordsOutcome> SearchRegistryRecordsOutcomeCallable;
 typedef std::future<StartBatchEvaluationOutcome> StartBatchEvaluationOutcomeCallable;
 typedef std::future<StartBrowserSessionOutcome> StartBrowserSessionOutcomeCallable;
 typedef std::future<StartCodeInterpreterSessionOutcome> StartCodeInterpreterSessionOutcomeCallable;
@@ -601,9 +597,6 @@ typedef std::function<void(const BedrockAgentCoreClient*, const Model::RetrieveM
 typedef std::function<void(const BedrockAgentCoreClient*, const Model::SaveBrowserSessionProfileRequest&,
                            const Model::SaveBrowserSessionProfileOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     SaveBrowserSessionProfileResponseReceivedHandler;
-typedef std::function<void(const BedrockAgentCoreClient*, const Model::SearchRegistryRecordsRequest&,
-                           const Model::SearchRegistryRecordsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
-    SearchRegistryRecordsResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreClient*, const Model::StartBatchEvaluationRequest&,
                            const Model::StartBatchEvaluationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     StartBatchEvaluationResponseReceivedHandler;

@@ -26,6 +26,10 @@ AcceptPrimaryEmailUpdateResult& AcceptPrimaryEmailUpdateResult::operator=(const 
     m_status = PrimaryEmailUpdateStatusMapper::GetPrimaryEmailUpdateStatusForName(jsonValue.GetString("Status"));
     m_statusHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("MpaSessionArn")) {
+    m_mpaSessionArn = jsonValue.GetString("MpaSessionArn");
+    m_mpaSessionArnHasBeenSet = true;
+  }
 
   const auto& headers = result.GetHeaderValueCollection();
   const auto& requestIdIter = headers.find("x-amzn-requestid");

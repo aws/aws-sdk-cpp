@@ -508,8 +508,6 @@
 #include <aws/bedrock-agentcore/model/ScreenshotFormat.h>
 #include <aws/bedrock-agentcore/model/ScreenshotResult.h>
 #include <aws/bedrock-agentcore/model/SearchCriteria.h>
-#include <aws/bedrock-agentcore/model/SearchRegistryRecordsRequest.h>
-#include <aws/bedrock-agentcore/model/SearchRegistryRecordsResult.h>
 #include <aws/bedrock-agentcore/model/SecretsManagerLocation.h>
 #include <aws/bedrock-agentcore/model/ServerDefinition.h>
 #include <aws/bedrock-agentcore/model/ServiceUnavailableException.h>

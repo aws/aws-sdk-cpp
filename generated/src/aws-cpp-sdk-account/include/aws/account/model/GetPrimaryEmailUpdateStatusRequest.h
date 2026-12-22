@@ -44,8 +44,10 @@ class GetPrimaryEmailUpdateStatusRequest : public AccountRequest {
    * href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated
    * admin</a> account assigned.</p> <p>This operation can only be called from the
    * management account or the delegated administrator account of an organization for
-   * a member account.</p>  <p>The management account can't specify its own
-   * <code>AccountId</code>.</p>
+   * a member account.</p> <p>The <code>AccountId</code> is optional. If you omit it,
+   * the operation returns the status of the most recent primary email update request
+   * for the calling account.</p>  <p>The management account can't specify its
+   * own <code>AccountId</code>.</p>
    */
   inline const Aws::String& GetAccountId() const { return m_accountId; }
   inline bool AccountIdHasBeenSet() const { return m_accountIdHasBeenSet; }

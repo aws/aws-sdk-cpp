@@ -22,7 +22,7 @@ namespace Model {
 
 /**
  * <p>Defines the structure for multi-Region cluster configurations, including the
- * set of linked clusters and, for a cluster that has a witness Region, the witness
+ * peer clusters and, for a cluster that has a witness Region, the witness
  * Region.</p><p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/MultiRegionProperties">AWS
  * API Reference</a></p>

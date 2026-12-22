@@ -11,6 +11,8 @@
 #include <aws/connect/model/GetMetricDataPaginationTraits.h>
 #include <aws/connect/model/GetMetricDataV2PaginationTraits.h>
 #include <aws/connect/model/ListAgentStatusesPaginationTraits.h>
+#include <aws/connect/model/ListAnalyticsDashboardsPaginationTraits.h>
+#include <aws/connect/model/ListAnalyticsWidgetsPaginationTraits.h>
 #include <aws/connect/model/ListApprovedOriginsPaginationTraits.h>
 #include <aws/connect/model/ListAttachedFilesConfigurationsPaginationTraits.h>
 #include <aws/connect/model/ListAuthenticationProfilesPaginationTraits.h>
@@ -76,6 +78,8 @@
 #include <aws/connect/model/ListWorkspacePagesPaginationTraits.h>
 #include <aws/connect/model/ListWorkspacesPaginationTraits.h>
 #include <aws/connect/model/SearchAgentStatusesPaginationTraits.h>
+#include <aws/connect/model/SearchAnalyticsDashboardsPaginationTraits.h>
+#include <aws/connect/model/SearchAnalyticsWidgetsPaginationTraits.h>
 #include <aws/connect/model/SearchAvailablePhoneNumbersPaginationTraits.h>
 #include <aws/connect/model/SearchContactFlowModulesPaginationTraits.h>
 #include <aws/connect/model/SearchContactFlowsPaginationTraits.h>
@@ -178,6 +182,30 @@ class ConnectPaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAgentStatusesRequest,
                                              Pagination::ListAgentStatusesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListAnalyticsDashboards operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAnalyticsDashboardsRequest,
+                                    Pagination::ListAnalyticsDashboardsPaginationTraits<DerivedClient>>
+  ListAnalyticsDashboardsPaginator(const Model::ListAnalyticsDashboardsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAnalyticsDashboardsRequest,
+                                             Pagination::ListAnalyticsDashboardsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for ListAnalyticsWidgets operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAnalyticsWidgetsRequest,
+                                    Pagination::ListAnalyticsWidgetsPaginationTraits<DerivedClient>>
+  ListAnalyticsWidgetsPaginator(const Model::ListAnalyticsWidgetsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::ListAnalyticsWidgetsRequest,
+                                             Pagination::ListAnalyticsWidgetsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 
@@ -941,6 +969,30 @@ class ConnectPaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::SearchAgentStatusesRequest,
                                              Pagination::SearchAgentStatusesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for SearchAnalyticsDashboards operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::SearchAnalyticsDashboardsRequest,
+                                    Pagination::SearchAnalyticsDashboardsPaginationTraits<DerivedClient>>
+  SearchAnalyticsDashboardsPaginator(const Model::SearchAnalyticsDashboardsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::SearchAnalyticsDashboardsRequest,
+                                             Pagination::SearchAnalyticsDashboardsPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for SearchAnalyticsWidgets operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::SearchAnalyticsWidgetsRequest,
+                                    Pagination::SearchAnalyticsWidgetsPaginationTraits<DerivedClient>>
+  SearchAnalyticsWidgetsPaginator(const Model::SearchAnalyticsWidgetsRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::SearchAnalyticsWidgetsRequest,
+                                             Pagination::SearchAnalyticsWidgetsPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 

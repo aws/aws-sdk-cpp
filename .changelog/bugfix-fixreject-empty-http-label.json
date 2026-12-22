@@ -1,6 +1,0 @@
-{
-  "type": "bugfix",
-  "category": "aws-cpp-sdk-core",
-  "contributor": "pulimsr",
-  "description": "Reject empty `@httpLabel` values before sending the request. An empty label collapsed the request path, for example S3 `GetObject` with an empty `Key` was sent as `GET /bucket/`."
-}

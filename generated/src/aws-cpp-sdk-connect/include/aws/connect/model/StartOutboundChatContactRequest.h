@@ -234,7 +234,7 @@ class StartOutboundChatContactRequest : public ConnectRequest {
 
   ///@{
   /**
-   * <p>The unique identifier for an Connect Customer contact. This identifier is
+   * <p>The unique identifier for a Connect Customer contact. This identifier is
    * related to the contact starting.</p>
    */
   inline const Aws::String& GetRelatedContactId() const { return m_relatedContactId; }

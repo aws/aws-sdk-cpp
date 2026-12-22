@@ -155,7 +155,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>This API is in preview release for Connect Customer and is subject to
-   * change.</p> <p>Associates an approved origin to an Connect Customer
+   * change.</p> <p>Associates an approved origin to a Connect Customer
    * instance.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AssociateApprovedOrigin">AWS
    * API Reference</a></p>
@@ -291,9 +291,9 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Associates an email address alias with an existing email address in an
-   * Connect Customer instance. This creates a forwarding relationship where emails
-   * sent to the alias email address are automatically forwarded to the primary email
+   * <p>Associates an email address alias with an existing email address in a Connect
+   * Customer instance. This creates a forwarding relationship where emails sent to
+   * the alias email address are automatically forwarded to the primary email
    * address. </p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for
    * this API:</p> <ul> <li> <p> <b>Unified customer support</b>: Create multiple
    * entry points (for example, support@example.com, help@example.com,
@@ -320,7 +320,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
    * Customer endpoints and quotas</a>.</p> <p> <b>Related operations</b> </p> <ul>
    * <li> <p> <a
    * href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateEmailAddressAlias.html">DisassociateEmailAddressAlias</a>:
-   * Removes the alias association between two email addresses in an Connect Customer
+   * Removes the alias association between two email addresses in a Connect Customer
    * instance.</p> </li> <li> <p> <a
    * href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html">DescribeEmailAddress</a>:
    * View current alias configurations for an email address.</p> </li> <li> <p> <a
@@ -1197,6 +1197,66 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Creates an analytics dashboard for the specified Connect Customer instance. A
+   * dashboard contains data segments, optional filters and filter options, and a
+   * list of widgets. Each widget is either a link to a saved analytics widget or an
+   * inline widget that is defined in the dashboard itself.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateAnalyticsDashboard">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateAnalyticsDashboardOutcome CreateAnalyticsDashboard(const Model::CreateAnalyticsDashboardRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateAnalyticsDashboard that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateAnalyticsDashboardRequestT = Model::CreateAnalyticsDashboardRequest>
+  Model::CreateAnalyticsDashboardOutcomeCallable CreateAnalyticsDashboardCallable(const CreateAnalyticsDashboardRequestT& request) const {
+    return SubmitCallable(&ConnectClient::CreateAnalyticsDashboard, request);
+  }
+
+  /**
+   * An Async wrapper for CreateAnalyticsDashboard that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateAnalyticsDashboardRequestT = Model::CreateAnalyticsDashboardRequest>
+  void CreateAnalyticsDashboardAsync(const CreateAnalyticsDashboardRequestT& request,
+                                     const CreateAnalyticsDashboardResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::CreateAnalyticsDashboard, request, handler, context);
+  }
+
+  /**
+   * <p>Creates an analytics widget for the specified Connect Customer instance. A
+   * widget defines the metrics, groupings, data segments, filters, and presentation
+   * of a visualization. You can link a saved widget from one or more
+   * dashboards.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateAnalyticsWidget">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::CreateAnalyticsWidgetOutcome CreateAnalyticsWidget(const Model::CreateAnalyticsWidgetRequest& request) const;
+
+  /**
+   * A Callable wrapper for CreateAnalyticsWidget that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename CreateAnalyticsWidgetRequestT = Model::CreateAnalyticsWidgetRequest>
+  Model::CreateAnalyticsWidgetOutcomeCallable CreateAnalyticsWidgetCallable(const CreateAnalyticsWidgetRequestT& request) const {
+    return SubmitCallable(&ConnectClient::CreateAnalyticsWidget, request);
+  }
+
+  /**
+   * An Async wrapper for CreateAnalyticsWidget that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename CreateAnalyticsWidgetRequestT = Model::CreateAnalyticsWidgetRequest>
+  void CreateAnalyticsWidgetAsync(const CreateAnalyticsWidgetRequestT& request, const CreateAnalyticsWidgetResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::CreateAnalyticsWidget, request, handler, context);
+  }
+
+  /**
    * <p>Creates an attached file for a completed voice contact by copying a recording
    * from a source S3 URI into Connect Customer managed storage. Use this API to
    * attach voice recordings to contacts for downstream processing such as
@@ -1655,7 +1715,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Creates an hours of operation override in an Connect Customer hours of
+   * <p>Creates an hours of operation override in a Connect Customer hours of
    * operation resource.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateHoursOfOperationOverride">AWS
    * API Reference</a></p>
@@ -1686,13 +1746,13 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>This API is in preview release for Connect Customer and is subject to
-   * change.</p> <p>Initiates an Connect Customer instance with all the supported
+   * change.</p> <p>Initiates a Connect Customer instance with all the supported
    * channels enabled. It does not attach any storage, such as Amazon Simple Storage
    * Service (Amazon S3) or Amazon Kinesis. It also does not allow for any
    * configurations on features, such as Contact Lens for Connect Customer. </p>
    * <p>For more information, see <a
    * href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-instances.html">Create
-   * an Connect Customer instance</a> in the <i>Connect Customer Administrator
+   * a Connect Customer instance</a> in the <i>Connect Customer Administrator
    * Guide</i>.</p> <p>Connect Customer enforces a limit on the total number of
    * instances that you can create or delete in 30 days. If you exceed this limit,
    * you will get an error message indicating there has been an excessive number of
@@ -1723,7 +1783,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Creates an Amazon Web Services resource association with an Connect Customer
+   * <p>Creates an Amazon Web Services resource association with a Connect Customer
    * instance.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/CreateIntegrationAssociation">AWS
    * API Reference</a></p>
@@ -2193,7 +2253,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Creates a traffic distribution group given an Connect Customer instance that
+   * <p>Creates a traffic distribution group given a Connect Customer instance that
    * has been replicated.</p>  <p>The <code>SignInConfig</code> distribution is
    * available only on a default <code>TrafficDistributionGroup</code> (see the
    * <code>IsDefault</code> parameter in the <a
@@ -2541,6 +2601,62 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
                                     const DeleteAllEntitySessionsResponseReceivedHandler& handler,
                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ConnectClient::DeleteAllEntitySessions, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an analytics dashboard from the specified Connect Customer
+   * instance.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteAnalyticsDashboard">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteAnalyticsDashboardOutcome DeleteAnalyticsDashboard(const Model::DeleteAnalyticsDashboardRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteAnalyticsDashboard that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteAnalyticsDashboardRequestT = Model::DeleteAnalyticsDashboardRequest>
+  Model::DeleteAnalyticsDashboardOutcomeCallable DeleteAnalyticsDashboardCallable(const DeleteAnalyticsDashboardRequestT& request) const {
+    return SubmitCallable(&ConnectClient::DeleteAnalyticsDashboard, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteAnalyticsDashboard that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteAnalyticsDashboardRequestT = Model::DeleteAnalyticsDashboardRequest>
+  void DeleteAnalyticsDashboardAsync(const DeleteAnalyticsDashboardRequestT& request,
+                                     const DeleteAnalyticsDashboardResponseReceivedHandler& handler,
+                                     const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::DeleteAnalyticsDashboard, request, handler, context);
+  }
+
+  /**
+   * <p>Deletes an analytics widget from the specified Connect Customer instance.
+   * This operation fails with <code>ResourceInUseException</code> if the widget is
+   * linked from a dashboard.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteAnalyticsWidget">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteAnalyticsWidgetOutcome DeleteAnalyticsWidget(const Model::DeleteAnalyticsWidgetRequest& request) const;
+
+  /**
+   * A Callable wrapper for DeleteAnalyticsWidget that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteAnalyticsWidgetRequestT = Model::DeleteAnalyticsWidgetRequest>
+  Model::DeleteAnalyticsWidgetOutcomeCallable DeleteAnalyticsWidgetCallable(const DeleteAnalyticsWidgetRequestT& request) const {
+    return SubmitCallable(&ConnectClient::DeleteAnalyticsWidget, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteAnalyticsWidget that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteAnalyticsWidgetRequestT = Model::DeleteAnalyticsWidgetRequest>
+  void DeleteAnalyticsWidgetAsync(const DeleteAnalyticsWidgetRequestT& request, const DeleteAnalyticsWidgetResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::DeleteAnalyticsWidget, request, handler, context);
   }
 
   /**
@@ -2980,7 +3096,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Deletes an hours of operation override in an Connect Customer hours of
+   * <p>Deletes an hours of operation override in a Connect Customer hours of
    * operation resource.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteHoursOfOperationOverride">AWS
    * API Reference</a></p>
@@ -3045,7 +3161,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Deletes an Amazon Web Services resource association from an Connect Customer
+   * <p>Deletes an Amazon Web Services resource association from a Connect Customer
    * instance. The association must not have any use cases associated with
    * it.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DeleteIntegrationAssociation">AWS
@@ -3742,6 +3858,64 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   void DescribeAgentStatusAsync(const DescribeAgentStatusRequestT& request, const DescribeAgentStatusResponseReceivedHandler& handler,
                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ConnectClient::DescribeAgentStatus, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves the full definition of an analytics dashboard in the specified
+   * Connect Customer instance.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeAnalyticsDashboard">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeAnalyticsDashboardOutcome DescribeAnalyticsDashboard(
+      const Model::DescribeAnalyticsDashboardRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeAnalyticsDashboard that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename DescribeAnalyticsDashboardRequestT = Model::DescribeAnalyticsDashboardRequest>
+  Model::DescribeAnalyticsDashboardOutcomeCallable DescribeAnalyticsDashboardCallable(
+      const DescribeAnalyticsDashboardRequestT& request) const {
+    return SubmitCallable(&ConnectClient::DescribeAnalyticsDashboard, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeAnalyticsDashboard that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribeAnalyticsDashboardRequestT = Model::DescribeAnalyticsDashboardRequest>
+  void DescribeAnalyticsDashboardAsync(const DescribeAnalyticsDashboardRequestT& request,
+                                       const DescribeAnalyticsDashboardResponseReceivedHandler& handler,
+                                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::DescribeAnalyticsDashboard, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves the full definition of an analytics widget in the specified Connect
+   * Customer instance.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeAnalyticsWidget">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DescribeAnalyticsWidgetOutcome DescribeAnalyticsWidget(const Model::DescribeAnalyticsWidgetRequest& request) const;
+
+  /**
+   * A Callable wrapper for DescribeAnalyticsWidget that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DescribeAnalyticsWidgetRequestT = Model::DescribeAnalyticsWidgetRequest>
+  Model::DescribeAnalyticsWidgetOutcomeCallable DescribeAnalyticsWidgetCallable(const DescribeAnalyticsWidgetRequestT& request) const {
+    return SubmitCallable(&ConnectClient::DescribeAnalyticsWidget, request);
+  }
+
+  /**
+   * An Async wrapper for DescribeAnalyticsWidget that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DescribeAnalyticsWidgetRequestT = Model::DescribeAnalyticsWidgetRequest>
+  void DescribeAnalyticsWidgetAsync(const DescribeAnalyticsWidgetRequestT& request,
+                                    const DescribeAnalyticsWidgetResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::DescribeAnalyticsWidget, request, handler, context);
   }
 
   /**
@@ -4761,10 +4935,10 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
    * <p> <code>$SAVED</code> needs to be supplied if a view is unpublished.</p>
    * <p>The view identifier can contain an optional qualifier, for example,
    * <code>&lt;view-id&gt;:$SAVED</code>, which is either an actual version number or
-   * an Connect Customer managed qualifier <code>$SAVED | $LATEST</code>. If it is
-   * not supplied, then <code>$LATEST</code> is assumed for customer managed views
-   * and an error is returned if there is no published content available. Version 1
-   * is assumed for Amazon Web Services managed views.</p><p><h3>See Also:</h3>   <a
+   * a Connect Customer managed qualifier <code>$SAVED | $LATEST</code>. If it is not
+   * supplied, then <code>$LATEST</code> is assumed for customer managed views and an
+   * error is returned if there is no published content available. Version 1 is
+   * assumed for Amazon Web Services managed views.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/DescribeView">AWS
    * API Reference</a></p>
    */
@@ -4930,7 +5104,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Removes the alias association between two email addresses in an Connect
+   * <p>Removes the alias association between two email addresses in a Connect
    * Customer instance. After disassociation, emails sent to the former alias email
    * address are no longer forwarded to the primary email address. Both email
    * addresses continue to exist independently and can receive emails directly.</p>
@@ -4959,7 +5133,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
    * Customer endpoints and quotas</a>.</p> <p> <b>Related operations</b> </p> <ul>
    * <li> <p> <a
    * href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html">AssociateEmailAddressAlias</a>:
-   * Associates an email address alias with an existing email address in an Connect
+   * Associates an email address alias with an existing email address in a Connect
    * Customer instance.</p> </li> <li> <p> <a
    * href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html">DescribeEmailAddress</a>:
    * View current alias configurations for an email address.</p> </li> <li> <p> <a
@@ -6027,8 +6201,8 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>Imports a claimed phone number from an external service, such as Amazon Web
-   * Services End User Messaging, into an Connect Customer instance. You can call
-   * this API only in the same Amazon Web Services Region where the Connect Customer
+   * Services End User Messaging, into a Connect Customer instance. You can call this
+   * API only in the same Amazon Web Services Region where the Connect Customer
    * instance was created.</p>  <p>Call the <a
    * href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribePhoneNumber.html">DescribePhoneNumber</a>
    * API to verify the status of a previous <code>ImportPhoneNumber</code> operation.
@@ -6124,6 +6298,35 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Retrieves a paginated list of analytics dashboard summaries for the specified
+   * Connect Customer instance. Use pagination to ensure that the operation returns
+   * quickly and successfully.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListAnalyticsDashboards">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListAnalyticsDashboardsOutcome ListAnalyticsDashboards(const Model::ListAnalyticsDashboardsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListAnalyticsDashboards that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListAnalyticsDashboardsRequestT = Model::ListAnalyticsDashboardsRequest>
+  Model::ListAnalyticsDashboardsOutcomeCallable ListAnalyticsDashboardsCallable(const ListAnalyticsDashboardsRequestT& request) const {
+    return SubmitCallable(&ConnectClient::ListAnalyticsDashboards, request);
+  }
+
+  /**
+   * An Async wrapper for ListAnalyticsDashboards that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListAnalyticsDashboardsRequestT = Model::ListAnalyticsDashboardsRequest>
+  void ListAnalyticsDashboardsAsync(const ListAnalyticsDashboardsRequestT& request,
+                                    const ListAnalyticsDashboardsResponseReceivedHandler& handler,
+                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::ListAnalyticsDashboards, request, handler, context);
+  }
+
+  /**
    * <p>Lists the association status of requested dataset ID for a given Connect
    * Customer instance.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListAnalyticsDataAssociations">AWS
@@ -6181,6 +6384,34 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
                                           const ListAnalyticsDataLakeDataSetsResponseReceivedHandler& handler,
                                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ConnectClient::ListAnalyticsDataLakeDataSets, request, handler, context);
+  }
+
+  /**
+   * <p>Retrieves a paginated list of analytics widget summaries for the specified
+   * Connect Customer instance. Use pagination to ensure that the operation returns
+   * quickly and successfully.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ListAnalyticsWidgets">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListAnalyticsWidgetsOutcome ListAnalyticsWidgets(const Model::ListAnalyticsWidgetsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListAnalyticsWidgets that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListAnalyticsWidgetsRequestT = Model::ListAnalyticsWidgetsRequest>
+  Model::ListAnalyticsWidgetsOutcomeCallable ListAnalyticsWidgetsCallable(const ListAnalyticsWidgetsRequestT& request) const {
+    return SubmitCallable(&ConnectClient::ListAnalyticsWidgets, request);
+  }
+
+  /**
+   * An Async wrapper for ListAnalyticsWidgets that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListAnalyticsWidgetsRequestT = Model::ListAnalyticsWidgetsRequest>
+  void ListAnalyticsWidgetsAsync(const ListAnalyticsWidgetsRequestT& request, const ListAnalyticsWidgetsResponseReceivedHandler& handler,
+                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::ListAnalyticsWidgets, request, handler, context);
   }
 
   /**
@@ -8426,7 +8657,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Releases a phone number previously claimed to an Connect Customer instance or
+   * <p>Releases a phone number previously claimed to a Connect Customer instance or
    * traffic distribution group. You can call this API only in the Amazon Web
    * Services Region where the number was claimed.</p>  <p>To release
    * phone numbers from a traffic distribution group, use the
@@ -8472,10 +8703,10 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Replicates an Connect Customer instance in the specified Amazon Web Services
+   * <p>Replicates a Connect Customer instance in the specified Amazon Web Services
    * Region and copies configuration information for Connect Customer resources
    * across Amazon Web Services Regions. </p> <p>For more information about
-   * replicating an Connect Customer instance, see <a
+   * replicating a Connect Customer instance, see <a
    * href="https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html">Create
    * a replica of your existing Connect Customer instance</a> in the <i>Connect
    * Customer Administrator Guide</i>.</p><p><h3>See Also:</h3>   <a
@@ -8561,7 +8792,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches AgentStatuses in an Connect Customer instance, with optional
+   * <p>Searches AgentStatuses in a Connect Customer instance, with optional
    * filtering.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchAgentStatuses">AWS
    * API Reference</a></p>
@@ -8585,6 +8816,67 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   void SearchAgentStatusesAsync(const SearchAgentStatusesRequestT& request, const SearchAgentStatusesResponseReceivedHandler& handler,
                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ConnectClient::SearchAgentStatuses, request, handler, context);
+  }
+
+  /**
+   * <p>Searches for analytics dashboards in the specified Connect Customer instance
+   * using search criteria and optional tag-based filters. Use pagination to ensure
+   * that the operation returns quickly and successfully.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchAnalyticsDashboards">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::SearchAnalyticsDashboardsOutcome SearchAnalyticsDashboards(const Model::SearchAnalyticsDashboardsRequest& request) const;
+
+  /**
+   * A Callable wrapper for SearchAnalyticsDashboards that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename SearchAnalyticsDashboardsRequestT = Model::SearchAnalyticsDashboardsRequest>
+  Model::SearchAnalyticsDashboardsOutcomeCallable SearchAnalyticsDashboardsCallable(
+      const SearchAnalyticsDashboardsRequestT& request) const {
+    return SubmitCallable(&ConnectClient::SearchAnalyticsDashboards, request);
+  }
+
+  /**
+   * An Async wrapper for SearchAnalyticsDashboards that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename SearchAnalyticsDashboardsRequestT = Model::SearchAnalyticsDashboardsRequest>
+  void SearchAnalyticsDashboardsAsync(const SearchAnalyticsDashboardsRequestT& request,
+                                      const SearchAnalyticsDashboardsResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::SearchAnalyticsDashboards, request, handler, context);
+  }
+
+  /**
+   * <p>Searches for analytics widgets in the specified Connect Customer instance
+   * using search criteria and optional tag-based filters. Use pagination to ensure
+   * that the operation returns quickly and successfully.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchAnalyticsWidgets">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::SearchAnalyticsWidgetsOutcome SearchAnalyticsWidgets(const Model::SearchAnalyticsWidgetsRequest& request) const;
+
+  /**
+   * A Callable wrapper for SearchAnalyticsWidgets that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename SearchAnalyticsWidgetsRequestT = Model::SearchAnalyticsWidgetsRequest>
+  Model::SearchAnalyticsWidgetsOutcomeCallable SearchAnalyticsWidgetsCallable(const SearchAnalyticsWidgetsRequestT& request) const {
+    return SubmitCallable(&ConnectClient::SearchAnalyticsWidgets, request);
+  }
+
+  /**
+   * An Async wrapper for SearchAnalyticsWidgets that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename SearchAnalyticsWidgetsRequestT = Model::SearchAnalyticsWidgetsRequest>
+  void SearchAnalyticsWidgetsAsync(const SearchAnalyticsWidgetsRequestT& request,
+                                   const SearchAnalyticsWidgetsResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::SearchAnalyticsWidgets, request, handler, context);
   }
 
   /**
@@ -8621,7 +8913,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches contact evaluations in an Connect Customer instance, with optional
+   * <p>Searches contact evaluations in a Connect Customer instance, with optional
    * filtering. </p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for
    * this API:</p> <ul> <li> <p>Find contact evaluations by using specific search
    * criteria.</p> </li> <li> <p>Find contact evaluations that are tagged with a
@@ -8658,7 +8950,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches the flow modules in an Connect Customer instance, with optional
+   * <p>Searches the flow modules in a Connect Customer instance, with optional
    * filtering.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchContactFlowModules">AWS
    * API Reference</a></p>
@@ -8686,7 +8978,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches the flows in an Connect Customer instance, with optional
+   * <p>Searches the flows in a Connect Customer instance, with optional
    * filtering.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchContactFlows">AWS
    * API Reference</a></p>
@@ -8713,7 +9005,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches contacts in an Connect Customer instance.</p><p><h3>See Also:</h3>
+   * <p>Searches contacts in a Connect Customer instance.</p><p><h3>See Also:</h3>
    * <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchContacts">AWS
    * API Reference</a></p>
@@ -8795,7 +9087,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches evaluation forms in an Connect Customer instance, with optional
+   * <p>Searches evaluation forms in a Connect Customer instance, with optional
    * filtering.</p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for
    * this API:</p> <ul> <li> <p>List all evaluation forms in an instance.</p> </li>
    * <li> <p>Find all evaluation forms that meet specific criteria, such as Title,
@@ -8861,8 +9153,8 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches the hours of operation in an Connect Customer instance, with
-   * optional filtering.</p><p><h3>See Also:</h3>   <a
+   * <p>Searches the hours of operation in a Connect Customer instance, with optional
+   * filtering.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchHoursOfOperations">AWS
    * API Reference</a></p>
    */
@@ -8989,7 +9281,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches prompts in an Connect Customer instance, with optional
+   * <p>Searches prompts in a Connect Customer instance, with optional
    * filtering.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchPrompts">AWS
    * API Reference</a></p>
@@ -9015,7 +9307,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches queues in an Connect Customer instance, with optional
+   * <p>Searches queues in a Connect Customer instance, with optional
    * filtering.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchQueues">AWS
    * API Reference</a></p>
@@ -9041,7 +9333,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches quick connects in an Connect Customer instance, with optional
+   * <p>Searches quick connects in a Connect Customer instance, with optional
    * filtering.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchQuickConnects">AWS
    * API Reference</a></p>
@@ -9068,7 +9360,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches tags used in an Connect Customer instance using optional search
+   * <p>Searches tags used in a Connect Customer instance using optional search
    * criteria.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchResourceTags">AWS
    * API Reference</a></p>
@@ -9095,7 +9387,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches routing profiles in an Connect Customer instance, with optional
+   * <p>Searches routing profiles in a Connect Customer instance, with optional
    * filtering.</p>  <p> <code>SearchRoutingProfiles</code> does not populate
    * LastModifiedRegion, LastModifiedTime, MediaConcurrencies.CrossChannelBehavior,
    * and AgentAvailabilityTimer in its response, but <a
@@ -9126,7 +9418,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches rules in an Connect Customer instance, with optional
+   * <p>Searches rules in a Connect Customer instance, with optional
    * filtering.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchRules">AWS
    * API Reference</a></p>
@@ -9152,7 +9444,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches security profiles in an Connect Customer instance, with optional
+   * <p>Searches security profiles in a Connect Customer instance, with optional
    * filtering.</p> <p>For information about security profiles, see <a
    * href="https://docs.aws.amazon.com/connect/latest/adminguide/connect-security-profiles.html">Security
    * Profiles</a> in the <i>Connect Customer Administrator Guide</i>. For a mapping
@@ -9212,7 +9504,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches UserHierarchyGroups in an Connect Customer instance, with optional
+   * <p>Searches UserHierarchyGroups in a Connect Customer instance, with optional
    * filtering.</p>  <p>The UserHierarchyGroup with <code>"LevelId":
    * "0"</code> is the foundation for building levels on top of an instance. It is
    * not user-definable, nor is it visible in the UI.</p> <p><h3>See
@@ -9244,7 +9536,7 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Searches users in an Connect Customer instance, with optional filtering. </p>
+   * <p>Searches users in a Connect Customer instance, with optional filtering. </p>
    *  <p> <code>AfterContactWorkTimeLimit</code> is returned in milliseconds.
    * </p> <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchUsers">AWS
@@ -10119,7 +10411,13 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
    * not work for voice contacts that use the following initiation methods:</p> <ul>
    * <li> <p>DISCONNECT</p> </li> <li> <p>TRANSFER</p> </li> <li>
    * <p>QUEUE_TRANSFER</p> </li> <li> <p>EXTERNAL_OUTBOUND</p> </li> <li>
-   * <p>MONITOR</p> </li> </ul> <p>Chat and task contacts can be terminated in any
+   * <p>MONITOR</p> </li> </ul> <p>For voice contacts that use these initiation
+   * methods, <code>StopContact</code> returns <code>InvalidRequestException</code>.
+   * If the contact has already disconnected, <code>StopContact</code> may result in
+   * receiving its contact record more than once. For more information, see
+   * <i>Important things to know</i> in <a
+   * href="https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html">Data
+   * model for contact records</a>.</p> <p>You can end chat and task contacts in any
    * state, regardless of initiation method.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/StopContact">AWS
    * API Reference</a></p>
@@ -10508,6 +10806,133 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   void UpdateAgentStatusAsync(const UpdateAgentStatusRequestT& request, const UpdateAgentStatusResponseReceivedHandler& handler,
                               const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&ConnectClient::UpdateAgentStatus, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the content of an analytics dashboard in the specified Connect
+   * Customer instance: its data segments, filters, filter options, template, and
+   * widgets. To update the name, description, status, or owner, use
+   * <code>UpdateAnalyticsDashboardMetadata</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsDashboardContent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateAnalyticsDashboardContentOutcome UpdateAnalyticsDashboardContent(
+      const Model::UpdateAnalyticsDashboardContentRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateAnalyticsDashboardContent that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UpdateAnalyticsDashboardContentRequestT = Model::UpdateAnalyticsDashboardContentRequest>
+  Model::UpdateAnalyticsDashboardContentOutcomeCallable UpdateAnalyticsDashboardContentCallable(
+      const UpdateAnalyticsDashboardContentRequestT& request) const {
+    return SubmitCallable(&ConnectClient::UpdateAnalyticsDashboardContent, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateAnalyticsDashboardContent that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename UpdateAnalyticsDashboardContentRequestT = Model::UpdateAnalyticsDashboardContentRequest>
+  void UpdateAnalyticsDashboardContentAsync(const UpdateAnalyticsDashboardContentRequestT& request,
+                                            const UpdateAnalyticsDashboardContentResponseReceivedHandler& handler,
+                                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::UpdateAnalyticsDashboardContent, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the name, description, status, and owner of an analytics dashboard in
+   * the specified Connect Customer instance. To update the widgets, filters, or data
+   * segments, use <code>UpdateAnalyticsDashboardContent</code>.</p><p><h3>See
+   * Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsDashboardMetadata">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateAnalyticsDashboardMetadataOutcome UpdateAnalyticsDashboardMetadata(
+      const Model::UpdateAnalyticsDashboardMetadataRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateAnalyticsDashboardMetadata that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename UpdateAnalyticsDashboardMetadataRequestT = Model::UpdateAnalyticsDashboardMetadataRequest>
+  Model::UpdateAnalyticsDashboardMetadataOutcomeCallable UpdateAnalyticsDashboardMetadataCallable(
+      const UpdateAnalyticsDashboardMetadataRequestT& request) const {
+    return SubmitCallable(&ConnectClient::UpdateAnalyticsDashboardMetadata, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateAnalyticsDashboardMetadata that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename UpdateAnalyticsDashboardMetadataRequestT = Model::UpdateAnalyticsDashboardMetadataRequest>
+  void UpdateAnalyticsDashboardMetadataAsync(const UpdateAnalyticsDashboardMetadataRequestT& request,
+                                             const UpdateAnalyticsDashboardMetadataResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::UpdateAnalyticsDashboardMetadata, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the presentation and metric configuration of an analytics widget in
+   * the specified Connect Customer instance. To update the name, description, or
+   * status, use <code>UpdateAnalyticsWidgetMetadata</code>.</p><p><h3>See Also:</h3>
+   * <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsWidgetContent">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateAnalyticsWidgetContentOutcome UpdateAnalyticsWidgetContent(
+      const Model::UpdateAnalyticsWidgetContentRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateAnalyticsWidgetContent that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UpdateAnalyticsWidgetContentRequestT = Model::UpdateAnalyticsWidgetContentRequest>
+  Model::UpdateAnalyticsWidgetContentOutcomeCallable UpdateAnalyticsWidgetContentCallable(
+      const UpdateAnalyticsWidgetContentRequestT& request) const {
+    return SubmitCallable(&ConnectClient::UpdateAnalyticsWidgetContent, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateAnalyticsWidgetContent that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateAnalyticsWidgetContentRequestT = Model::UpdateAnalyticsWidgetContentRequest>
+  void UpdateAnalyticsWidgetContentAsync(const UpdateAnalyticsWidgetContentRequestT& request,
+                                         const UpdateAnalyticsWidgetContentResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::UpdateAnalyticsWidgetContent, request, handler, context);
+  }
+
+  /**
+   * <p>Updates the name, description, and status of an analytics widget in the
+   * specified Connect Customer instance. To update the presentation or the metrics,
+   * use <code>UpdateAnalyticsWidgetContent</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateAnalyticsWidgetMetadata">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::UpdateAnalyticsWidgetMetadataOutcome UpdateAnalyticsWidgetMetadata(
+      const Model::UpdateAnalyticsWidgetMetadataRequest& request) const;
+
+  /**
+   * A Callable wrapper for UpdateAnalyticsWidgetMetadata that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename UpdateAnalyticsWidgetMetadataRequestT = Model::UpdateAnalyticsWidgetMetadataRequest>
+  Model::UpdateAnalyticsWidgetMetadataOutcomeCallable UpdateAnalyticsWidgetMetadataCallable(
+      const UpdateAnalyticsWidgetMetadataRequestT& request) const {
+    return SubmitCallable(&ConnectClient::UpdateAnalyticsWidgetMetadata, request);
+  }
+
+  /**
+   * An Async wrapper for UpdateAnalyticsWidgetMetadata that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename UpdateAnalyticsWidgetMetadataRequestT = Model::UpdateAnalyticsWidgetMetadataRequest>
+  void UpdateAnalyticsWidgetMetadataAsync(const UpdateAnalyticsWidgetMetadataRequestT& request,
+                                          const UpdateAnalyticsWidgetMetadataResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::UpdateAnalyticsWidgetMetadata, request, handler, context);
   }
 
   /**
@@ -11582,8 +12007,8 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Updates a phone number’s metadata.</p>  <p>To verify the status of
-   * a previous UpdatePhoneNumberMetadata operation, call the <a
+   * <p>Updates a phone number���s metadata.</p>  <p>To verify the status
+   * of a previous UpdatePhoneNumberMetadata operation, call the <a
    * href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribePhoneNumber.html">DescribePhoneNumber</a>
    * API.</p> <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdatePhoneNumberMetadata">AWS

@@ -103,13 +103,14 @@ class GenerateDataKeyPairWithoutPlaintextRequest : public KMSRequest {
 
   ///@{
   /**
-   * <p>Determines the type of data key pair that is generated.</p> <p>The KMS rule
-   * that restricts the use of asymmetric RSA and SM2 KMS keys to encrypt and decrypt
-   * or to sign and verify (but not both), the rule that permits you to use ECC KMS
-   * keys only to sign and verify, and the rule that permits you to use ML-DSA key
-   * pairs to sign and verify only are not effective on data key pairs, which are
-   * used outside of KMS. The SM2 key spec is only available in China Regions. The
-   * ML-KEM key specs are not available in China Regions.</p>
+   * <p>Determines the type of data key pair that is generated.</p> <p>RSA KMS keys
+   * can be used for either encryption and decryption or signing and verification.
+   * ECC KMS keys can be used for signing and verification or, for supported key
+   * specs, key agreement. SM2 KMS keys can be used for encryption and decryption,
+   * signing and verification, or key agreement. Each KMS key is limited to one of
+   * these usages, but these restrictions do not apply to data key pairs, which are
+   * used outside of KMS. The SM2 key spec is only available in the China Regions.
+   * The ML-KEM and ML-DSA key specs are not available in the China Regions.</p>
    */
   inline DataKeyPairSpec GetKeyPairSpec() const { return m_keyPairSpec; }
   inline bool KeyPairSpecHasBeenSet() const { return m_keyPairSpecHasBeenSet; }

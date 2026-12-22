@@ -30,7 +30,12 @@ class AcceptPrimaryEmailUpdateResult {
 
   ///@{
   /**
-   * <p>Retrieves the status of the accepted primary email update request.</p>
+   * <p>Retrieves the status of the accepted primary email update request. When the
+   * account is protected by multi-party approval, accepting the update starts an
+   * approval session and the status is <code>PENDING_APPROVAL</code>, which means
+   * the update is waiting for approval from the account's multi-party approval team.
+   * The primary email address changes only after the approval session is
+   * approved.</p>
    */
   inline PrimaryEmailUpdateStatus GetStatus() const { return m_status; }
   inline void SetStatus(PrimaryEmailUpdateStatus value) {
@@ -39,6 +44,27 @@ class AcceptPrimaryEmailUpdateResult {
   }
   inline AcceptPrimaryEmailUpdateResult& WithStatus(PrimaryEmailUpdateStatus value) {
     SetStatus(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the approval session started for the
+   * associated team. This member is present only when the update requires approval.
+   * When the update requires approval, the <code>Status</code> is
+   * <code>PENDING_APPROVAL</code> and the primary email address changes only after
+   * the session is approved.</p>
+   */
+  inline const Aws::String& GetMpaSessionArn() const { return m_mpaSessionArn; }
+  template <typename MpaSessionArnT = Aws::String>
+  void SetMpaSessionArn(MpaSessionArnT&& value) {
+    m_mpaSessionArnHasBeenSet = true;
+    m_mpaSessionArn = std::forward<MpaSessionArnT>(value);
+  }
+  template <typename MpaSessionArnT = Aws::String>
+  AcceptPrimaryEmailUpdateResult& WithMpaSessionArn(MpaSessionArnT&& value) {
+    SetMpaSessionArn(std::forward<MpaSessionArnT>(value));
     return *this;
   }
   ///@}
@@ -62,9 +88,12 @@ class AcceptPrimaryEmailUpdateResult {
  private:
   PrimaryEmailUpdateStatus m_status{PrimaryEmailUpdateStatus::NOT_SET};
 
+  Aws::String m_mpaSessionArn;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_statusHasBeenSet = false;
+  bool m_mpaSessionArnHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

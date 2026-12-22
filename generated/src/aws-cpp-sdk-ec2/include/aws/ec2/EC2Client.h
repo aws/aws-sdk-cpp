@@ -28410,8 +28410,14 @@ class AWS_EC2_API EC2Client : public Aws::Client::AWSXMLClient,
    * the default security group for the VPC. For more information, see <a
    * href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html">Security
    * groups</a>.</p> </li> <li> <p>If any of the AMIs have a product code attached
-   * for which the user has not subscribed, the request fails.</p> </li> </ul> <p>You
-   * can create a <a
+   * for which the user has not subscribed, the request fails.</p> </li> <li> <p>You
+   * can no longer launch an instance from an Amazon S3-backed AMI. The request fails
+   * with the <code>UnsupportedOperation</code> error and the following message:
+   * <code>Amazon S3-backed AMI ami-id can no longer be used to launch instances. Use
+   * an Amazon EBS-backed AMI instead.</code> Amazon EC2 returns the same error when
+   * you specify <code>DryRun</code>. This restriction applies whether you specify
+   * the AMI directly on the request or through a launch template.</p> </li> </ul>
+   * <p>You can create a <a
    * href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html">launch
    * template</a>, which is a resource that contains the parameters to launch an
    * instance. When you launch an instance using <a>RunInstances</a>, you can specify

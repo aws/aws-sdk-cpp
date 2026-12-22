@@ -208,7 +208,7 @@ class VpnTunnelOptionsSpecification {
   ///@{
   /**
    * <p>The number of seconds after which a DPD timeout occurs.</p> <p>Constraints: A
-   * value greater than or equal to 30.</p> <p>Default: <code>30</code> </p>
+   * value greater than or equal to 30.</p> <p>Default: <code>40</code> </p>
    */
   inline int GetDPDTimeoutSeconds() const { return m_dPDTimeoutSeconds; }
   inline bool DPDTimeoutSecondsHasBeenSet() const { return m_dPDTimeoutSecondsHasBeenSet; }

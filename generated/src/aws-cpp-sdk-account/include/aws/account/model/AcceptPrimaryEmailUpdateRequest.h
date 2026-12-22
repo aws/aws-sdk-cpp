@@ -44,8 +44,11 @@ class AcceptPrimaryEmailUpdateRequest : public AccountRequest {
    * href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#delegated-admin">delegated
    * admin</a> account assigned.</p> <p>This operation can only be called from the
    * management account or the delegated administrator account of an organization for
-   * a member account.</p>  <p>The management account can't specify its own
-   * <code>AccountId</code>.</p>
+   * a member account.</p> <p>The <code>AccountId</code> is optional. If you omit it,
+   * the operation applies to the calling account. Omitting <code>AccountId</code> is
+   * supported when the caller is the management account of an organization that has
+   * multi-party approval enabled.</p>  <p>The management account can't specify
+   * its own <code>AccountId</code>.</p>
    */
   inline const Aws::String& GetAccountId() const { return m_accountId; }
   inline bool AccountIdHasBeenSet() const { return m_accountIdHasBeenSet; }
@@ -99,15 +102,38 @@ class AcceptPrimaryEmailUpdateRequest : public AccountRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>An optional comment, up to 200 characters. When multi-party approval protects
+   * the account, accepting the update starts an approval session for the associated
+   * team, and the approvers see this comment with the approval request.</p>
+   */
+  inline const Aws::String& GetRequesterComment() const { return m_requesterComment; }
+  inline bool RequesterCommentHasBeenSet() const { return m_requesterCommentHasBeenSet; }
+  template <typename RequesterCommentT = Aws::String>
+  void SetRequesterComment(RequesterCommentT&& value) {
+    m_requesterCommentHasBeenSet = true;
+    m_requesterComment = std::forward<RequesterCommentT>(value);
+  }
+  template <typename RequesterCommentT = Aws::String>
+  AcceptPrimaryEmailUpdateRequest& WithRequesterComment(RequesterCommentT&& value) {
+    SetRequesterComment(std::forward<RequesterCommentT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_accountId;
 
   Aws::String m_primaryEmail;
 
   Aws::String m_otp;
+
+  Aws::String m_requesterComment;
   bool m_accountIdHasBeenSet = false;
   bool m_primaryEmailHasBeenSet = false;
   bool m_otpHasBeenSet = false;
+  bool m_requesterCommentHasBeenSet = false;
 };
 
 }  // namespace Model

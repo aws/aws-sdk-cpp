@@ -67,8 +67,11 @@ class VerifyPhoneNumberRequest : public AccountRequest {
 
   ///@{
   /**
-   * <p>The one-time passcode sent to the phone number in the primary contact
-   * information by the <code>SendPhoneNumberVerification</code> operation.</p>
+   * <p>The one-time passcode (OTP) that was sent by SMS to the account's primary
+   * contact phone number by a call to <a>SendPhoneNumberVerification</a>. The code
+   * expires 5 minutes after it is sent. If you call
+   * <a>SendPhoneNumberVerification</a> again, codes that were sent earlier no longer
+   * work.</p>
    */
   inline const Aws::String& GetOtp() const { return m_otp; }
   inline bool OtpHasBeenSet() const { return m_otpHasBeenSet; }

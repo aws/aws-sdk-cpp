@@ -34,6 +34,7 @@
 #include <aws/mpa/model/DeleteIdentitySourceRequest.h>
 #include <aws/mpa/model/DeleteInactiveApprovalTeamVersionRequest.h>
 #include <aws/mpa/model/DeleteInactiveApprovalTeamVersionResult.h>
+#include <aws/mpa/model/DeletionFailureDetail.h>
 #include <aws/mpa/model/Filter.h>
 #include <aws/mpa/model/FilterField.h>
 #include <aws/mpa/model/GetApprovalTeamRequest.h>

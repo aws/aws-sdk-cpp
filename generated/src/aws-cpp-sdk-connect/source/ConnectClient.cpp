@@ -39,6 +39,8 @@
 #include <aws/connect/model/ClaimPhoneNumberRequest.h>
 #include <aws/connect/model/CompleteAttachedFileUploadRequest.h>
 #include <aws/connect/model/CreateAgentStatusRequest.h>
+#include <aws/connect/model/CreateAnalyticsDashboardRequest.h>
+#include <aws/connect/model/CreateAnalyticsWidgetRequest.h>
 #include <aws/connect/model/CreateAttachedFileRequest.h>
 #include <aws/connect/model/CreateAuthCodeRequest.h>
 #include <aws/connect/model/CreateContactFlowAliasRequest.h>
@@ -82,6 +84,8 @@
 #include <aws/connect/model/CreateWorkspaceRequest.h>
 #include <aws/connect/model/DeactivateEvaluationFormRequest.h>
 #include <aws/connect/model/DeleteAllEntitySessionsRequest.h>
+#include <aws/connect/model/DeleteAnalyticsDashboardRequest.h>
+#include <aws/connect/model/DeleteAnalyticsWidgetRequest.h>
 #include <aws/connect/model/DeleteAttachedFileRequest.h>
 #include <aws/connect/model/DeleteContactDataRequest.h>
 #include <aws/connect/model/DeleteContactEvaluationRequest.h>
@@ -102,10 +106,6 @@
 #include <aws/connect/model/DeleteIntegrationAssociationRequest.h>
 #include <aws/connect/model/DeleteMetricRequest.h>
 #include <aws/connect/model/DeleteNotificationRequest.h>
-#include <aws/connect/model/DeletePredefinedAttributeRequest.h>
-#include <aws/connect/model/DeletePromptRequest.h>
-#include <aws/connect/model/DeletePushNotificationRegistrationRequest.h>
-#include <aws/connect/model/DeleteQueueRequest.h>
 #include <aws/core/auth/AWSAuthSigner.h>
 #include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <aws/core/client/CoreErrors.h>
@@ -1222,6 +1222,52 @@ CreateAgentStatusOutcome ConnectClient::CreateAgentStatus(const CreateAgentStatu
                             : CreateAgentStatusOutcome(std::move(result.GetError()));
 }
 
+CreateAnalyticsDashboardOutcome ConnectClient::CreateAnalyticsDashboard(const CreateAnalyticsDashboardRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CreateAnalyticsDashboard", "Required field: InstanceId, is not set");
+    return CreateAnalyticsDashboardOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAnalyticsDashboard", "Required field: InstanceId, must not be empty");
+    return CreateAnalyticsDashboardOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/analytics-dashboards/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? CreateAnalyticsDashboardOutcome(result.GetResultWithOwnership())
+                            : CreateAnalyticsDashboardOutcome(std::move(result.GetError()));
+}
+
+CreateAnalyticsWidgetOutcome ConnectClient::CreateAnalyticsWidget(const CreateAnalyticsWidgetRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("CreateAnalyticsWidget", "Required field: InstanceId, is not set");
+    return CreateAnalyticsWidgetOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                             "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("CreateAnalyticsWidget", "Required field: InstanceId, must not be empty");
+    return CreateAnalyticsWidgetOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/analytics-widgets/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
+  return result.IsSuccess() ? CreateAnalyticsWidgetOutcome(result.GetResultWithOwnership())
+                            : CreateAnalyticsWidgetOutcome(std::move(result.GetError()));
+}
+
 CreateAttachedFileOutcome ConnectClient::CreateAttachedFile(const CreateAttachedFileRequest& request) const {
   if (!request.InstanceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("CreateAttachedFile", "Required field: InstanceId, is not set");
@@ -2288,6 +2334,74 @@ DeleteAllEntitySessionsOutcome ConnectClient::DeleteAllEntitySessions(const Dele
                             : DeleteAllEntitySessionsOutcome(std::move(result.GetError()));
 }
 
+DeleteAnalyticsDashboardOutcome ConnectClient::DeleteAnalyticsDashboard(const DeleteAnalyticsDashboardRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnalyticsDashboard", "Required field: InstanceId, is not set");
+    return DeleteAnalyticsDashboardOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnalyticsDashboard", "Required field: InstanceId, must not be empty");
+    return DeleteAnalyticsDashboardOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+  if (!request.DashboardIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnalyticsDashboard", "Required field: DashboardId, is not set");
+    return DeleteAnalyticsDashboardOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                "Missing required field [DashboardId]", false));
+  }
+  if (request.GetDashboardId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnalyticsDashboard", "Required field: DashboardId, must not be empty");
+    return DeleteAnalyticsDashboardOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DashboardId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/analytics-dashboards/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDashboardId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteAnalyticsDashboardOutcome(result.GetResultWithOwnership())
+                            : DeleteAnalyticsDashboardOutcome(std::move(result.GetError()));
+}
+
+DeleteAnalyticsWidgetOutcome ConnectClient::DeleteAnalyticsWidget(const DeleteAnalyticsWidgetRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnalyticsWidget", "Required field: InstanceId, is not set");
+    return DeleteAnalyticsWidgetOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                             "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnalyticsWidget", "Required field: InstanceId, must not be empty");
+    return DeleteAnalyticsWidgetOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+  if (!request.WidgetIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnalyticsWidget", "Required field: WidgetId, is not set");
+    return DeleteAnalyticsWidgetOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                             "Missing required field [WidgetId]", false));
+  }
+  if (request.GetWidgetId().empty()) {
+    AWS_LOGSTREAM_ERROR("DeleteAnalyticsWidget", "Required field: WidgetId, must not be empty");
+    return DeleteAnalyticsWidgetOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WidgetId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/analytics-widgets/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWidgetId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
+  return result.IsSuccess() ? DeleteAnalyticsWidgetOutcome(result.GetResultWithOwnership())
+                            : DeleteAnalyticsWidgetOutcome(std::move(result.GetError()));
+}
+
 DeleteAttachedFileOutcome ConnectClient::DeleteAttachedFile(const DeleteAttachedFileRequest& request) const {
   if (!request.InstanceIdHasBeenSet()) {
     AWS_LOGSTREAM_ERROR("DeleteAttachedFile", "Required field: InstanceId, is not set");
@@ -3029,145 +3143,4 @@ DeleteNotificationOutcome ConnectClient::DeleteNotification(const DeleteNotifica
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
   return result.IsSuccess() ? DeleteNotificationOutcome(result.GetResultWithOwnership())
                             : DeleteNotificationOutcome(std::move(result.GetError()));
-}
-
-DeletePredefinedAttributeOutcome ConnectClient::DeletePredefinedAttribute(const DeletePredefinedAttributeRequest& request) const {
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("DeletePredefinedAttribute", "Required field: InstanceId, is not set");
-    return DeletePredefinedAttributeOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                                 "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("DeletePredefinedAttribute", "Required field: InstanceId, must not be empty");
-    return DeletePredefinedAttributeOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
-  }
-  if (!request.NameHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("DeletePredefinedAttribute", "Required field: Name, is not set");
-    return DeletePredefinedAttributeOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                                 "Missing required field [Name]", false));
-  }
-  if (request.GetName().empty()) {
-    AWS_LOGSTREAM_ERROR("DeletePredefinedAttribute", "Required field: Name, must not be empty");
-    return DeletePredefinedAttributeOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Name] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/predefined-attributes/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetName());
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
-  return result.IsSuccess() ? DeletePredefinedAttributeOutcome(result.GetResultWithOwnership())
-                            : DeletePredefinedAttributeOutcome(std::move(result.GetError()));
-}
-
-DeletePromptOutcome ConnectClient::DeletePrompt(const DeletePromptRequest& request) const {
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("DeletePrompt", "Required field: InstanceId, is not set");
-    return DeletePromptOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                    "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("DeletePrompt", "Required field: InstanceId, must not be empty");
-    return DeletePromptOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
-                                                                    "Required field [InstanceId] must not be empty", false));
-  }
-  if (!request.PromptIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("DeletePrompt", "Required field: PromptId, is not set");
-    return DeletePromptOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                    "Missing required field [PromptId]", false));
-  }
-  if (request.GetPromptId().empty()) {
-    AWS_LOGSTREAM_ERROR("DeletePrompt", "Required field: PromptId, must not be empty");
-    return DeletePromptOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
-                                                                    "Required field [PromptId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/prompts/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetPromptId());
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
-  return result.IsSuccess() ? DeletePromptOutcome(result.GetResultWithOwnership()) : DeletePromptOutcome(std::move(result.GetError()));
-}
-
-DeletePushNotificationRegistrationOutcome ConnectClient::DeletePushNotificationRegistration(
-    const DeletePushNotificationRegistrationRequest& request) const {
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("DeletePushNotificationRegistration", "Required field: InstanceId, is not set");
-    return DeletePushNotificationRegistrationOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("DeletePushNotificationRegistration", "Required field: InstanceId, must not be empty");
-    return DeletePushNotificationRegistrationOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
-  }
-  if (!request.RegistrationIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("DeletePushNotificationRegistration", "Required field: RegistrationId, is not set");
-    return DeletePushNotificationRegistrationOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [RegistrationId]", false));
-  }
-  if (request.GetRegistrationId().empty()) {
-    AWS_LOGSTREAM_ERROR("DeletePushNotificationRegistration", "Required field: RegistrationId, must not be empty");
-    return DeletePushNotificationRegistrationOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [RegistrationId] must not be empty", false));
-  }
-  if (!request.ContactIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("DeletePushNotificationRegistration", "Required field: ContactId, is not set");
-    return DeletePushNotificationRegistrationOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [ContactId]", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/push-notification/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegments("/registrations/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetRegistrationId());
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
-  return result.IsSuccess() ? DeletePushNotificationRegistrationOutcome(result.GetResultWithOwnership())
-                            : DeletePushNotificationRegistrationOutcome(std::move(result.GetError()));
-}
-
-DeleteQueueOutcome ConnectClient::DeleteQueue(const DeleteQueueRequest& request) const {
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("DeleteQueue", "Required field: InstanceId, is not set");
-    return DeleteQueueOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                   "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("DeleteQueue", "Required field: InstanceId, must not be empty");
-    return DeleteQueueOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
-                                                                   "Required field [InstanceId] must not be empty", false));
-  }
-  if (!request.QueueIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("DeleteQueue", "Required field: QueueId, is not set");
-    return DeleteQueueOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                   "Missing required field [QueueId]", false));
-  }
-  if (request.GetQueueId().empty()) {
-    AWS_LOGSTREAM_ERROR("DeleteQueue", "Required field: QueueId, must not be empty");
-    return DeleteQueueOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
-                                                                   "Required field [QueueId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/queues/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetQueueId());
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_DELETE);
-  return result.IsSuccess() ? DeleteQueueOutcome(result.GetResultWithOwnership()) : DeleteQueueOutcome(std::move(result.GetError()));
 }

@@ -6,6 +6,16 @@
 #include <aws/connect/ConnectClient.h>
 #include <aws/connect/ConnectEndpointProvider.h>
 #include <aws/connect/ConnectErrorMarshaller.h>
+#include <aws/connect/model/SearchQuickConnectsRequest.h>
+#include <aws/connect/model/SearchResourceTagsRequest.h>
+#include <aws/connect/model/SearchRoutingProfilesRequest.h>
+#include <aws/connect/model/SearchRulesRequest.h>
+#include <aws/connect/model/SearchSecurityProfilesRequest.h>
+#include <aws/connect/model/SearchTestCasesRequest.h>
+#include <aws/connect/model/SearchUserHierarchyGroupsRequest.h>
+#include <aws/connect/model/SearchUsersRequest.h>
+#include <aws/connect/model/SearchViewsRequest.h>
+#include <aws/connect/model/SearchVocabulariesRequest.h>
 #include <aws/connect/model/SearchWorkspaceAssociationsRequest.h>
 #include <aws/connect/model/SearchWorkspacesRequest.h>
 #include <aws/connect/model/SendChatIntegrationEventRequest.h>
@@ -41,6 +51,10 @@
 #include <aws/connect/model/UntagContactRequest.h>
 #include <aws/connect/model/UntagResourceRequest.h>
 #include <aws/connect/model/UpdateAgentStatusRequest.h>
+#include <aws/connect/model/UpdateAnalyticsDashboardContentRequest.h>
+#include <aws/connect/model/UpdateAnalyticsDashboardMetadataRequest.h>
+#include <aws/connect/model/UpdateAnalyticsWidgetContentRequest.h>
+#include <aws/connect/model/UpdateAnalyticsWidgetMetadataRequest.h>
 #include <aws/connect/model/UpdateAttachedFilesConfigurationRequest.h>
 #include <aws/connect/model/UpdateAuthenticationProfileRequest.h>
 #include <aws/connect/model/UpdateContactAttributesRequest.h>
@@ -92,20 +106,6 @@
 #include <aws/connect/model/UpdateRoutingProfileQueuesRequest.h>
 #include <aws/connect/model/UpdateRuleRequest.h>
 #include <aws/connect/model/UpdateSecurityProfileRequest.h>
-#include <aws/connect/model/UpdateTaskTemplateRequest.h>
-#include <aws/connect/model/UpdateTestCaseRequest.h>
-#include <aws/connect/model/UpdateTrafficDistributionRequest.h>
-#include <aws/connect/model/UpdateUserConfigRequest.h>
-#include <aws/connect/model/UpdateUserHierarchyGroupNameRequest.h>
-#include <aws/connect/model/UpdateUserHierarchyRequest.h>
-#include <aws/connect/model/UpdateUserHierarchyStructureRequest.h>
-#include <aws/connect/model/UpdateUserIdentityInfoRequest.h>
-#include <aws/connect/model/UpdateUserNotificationStatusRequest.h>
-#include <aws/connect/model/UpdateUserPhoneConfigRequest.h>
-#include <aws/connect/model/UpdateUserProficienciesRequest.h>
-#include <aws/connect/model/UpdateUserRoutingProfileRequest.h>
-#include <aws/connect/model/UpdateUserSecurityProfilesRequest.h>
-#include <aws/connect/model/UpdateViewContentRequest.h>
 #include <aws/core/auth/AWSAuthSigner.h>
 #include <aws/core/auth/AWSCredentialsProviderChain.h>
 #include <aws/core/client/CoreErrors.h>
@@ -131,6 +131,125 @@ using namespace Aws::Http;
 using namespace Aws::Utils::Json;
 using namespace smithy::components::tracing;
 using ResolveEndpointOutcome = Aws::Endpoint::ResolveEndpointOutcome;
+
+SearchQuickConnectsOutcome ConnectClient::SearchQuickConnects(const SearchQuickConnectsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/search-quick-connects");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SearchQuickConnectsOutcome(result.GetResultWithOwnership())
+                            : SearchQuickConnectsOutcome(std::move(result.GetError()));
+}
+
+SearchResourceTagsOutcome ConnectClient::SearchResourceTags(const SearchResourceTagsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/search-resource-tags");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SearchResourceTagsOutcome(result.GetResultWithOwnership())
+                            : SearchResourceTagsOutcome(std::move(result.GetError()));
+}
+
+SearchRoutingProfilesOutcome ConnectClient::SearchRoutingProfiles(const SearchRoutingProfilesRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/search-routing-profiles");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SearchRoutingProfilesOutcome(result.GetResultWithOwnership())
+                            : SearchRoutingProfilesOutcome(std::move(result.GetError()));
+}
+
+SearchRulesOutcome ConnectClient::SearchRules(const SearchRulesRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/search-rules");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SearchRulesOutcome(result.GetResultWithOwnership()) : SearchRulesOutcome(std::move(result.GetError()));
+}
+
+SearchSecurityProfilesOutcome ConnectClient::SearchSecurityProfiles(const SearchSecurityProfilesRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/search-security-profiles");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SearchSecurityProfilesOutcome(result.GetResultWithOwnership())
+                            : SearchSecurityProfilesOutcome(std::move(result.GetError()));
+}
+
+SearchTestCasesOutcome ConnectClient::SearchTestCases(const SearchTestCasesRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/search-test-cases");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SearchTestCasesOutcome(result.GetResultWithOwnership())
+                            : SearchTestCasesOutcome(std::move(result.GetError()));
+}
+
+SearchUserHierarchyGroupsOutcome ConnectClient::SearchUserHierarchyGroups(const SearchUserHierarchyGroupsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/search-user-hierarchy-groups");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SearchUserHierarchyGroupsOutcome(result.GetResultWithOwnership())
+                            : SearchUserHierarchyGroupsOutcome(std::move(result.GetError()));
+}
+
+SearchUsersOutcome ConnectClient::SearchUsers(const SearchUsersRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/search-users");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SearchUsersOutcome(result.GetResultWithOwnership()) : SearchUsersOutcome(std::move(result.GetError()));
+}
+
+SearchViewsOutcome ConnectClient::SearchViews(const SearchViewsRequest& request) const {
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/search-views");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SearchViewsOutcome(result.GetResultWithOwnership()) : SearchViewsOutcome(std::move(result.GetError()));
+}
+
+SearchVocabulariesOutcome ConnectClient::SearchVocabularies(const SearchVocabulariesRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("SearchVocabularies", "Required field: InstanceId, is not set");
+    return SearchVocabulariesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                          "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("SearchVocabularies", "Required field: InstanceId, must not be empty");
+    return SearchVocabulariesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
+                                                                          "Required field [InstanceId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/vocabulary-summary/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? SearchVocabulariesOutcome(result.GetResultWithOwnership())
+                            : SearchVocabulariesOutcome(std::move(result.GetError()));
+}
 
 SearchWorkspaceAssociationsOutcome ConnectClient::SearchWorkspaceAssociations(const SearchWorkspaceAssociationsRequest& request) const {
   auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
@@ -778,6 +897,149 @@ UpdateAgentStatusOutcome ConnectClient::UpdateAgentStatus(const UpdateAgentStatu
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? UpdateAgentStatusOutcome(result.GetResultWithOwnership())
                             : UpdateAgentStatusOutcome(std::move(result.GetError()));
+}
+
+UpdateAnalyticsDashboardContentOutcome ConnectClient::UpdateAnalyticsDashboardContent(
+    const UpdateAnalyticsDashboardContentRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsDashboardContent", "Required field: InstanceId, is not set");
+    return UpdateAnalyticsDashboardContentOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsDashboardContent", "Required field: InstanceId, must not be empty");
+    return UpdateAnalyticsDashboardContentOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+  if (!request.DashboardIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsDashboardContent", "Required field: DashboardId, is not set");
+    return UpdateAnalyticsDashboardContentOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DashboardId]", false));
+  }
+  if (request.GetDashboardId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsDashboardContent", "Required field: DashboardId, must not be empty");
+    return UpdateAnalyticsDashboardContentOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DashboardId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/analytics-dashboards/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDashboardId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/content");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateAnalyticsDashboardContentOutcome(result.GetResultWithOwnership())
+                            : UpdateAnalyticsDashboardContentOutcome(std::move(result.GetError()));
+}
+
+UpdateAnalyticsDashboardMetadataOutcome ConnectClient::UpdateAnalyticsDashboardMetadata(
+    const UpdateAnalyticsDashboardMetadataRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsDashboardMetadata", "Required field: InstanceId, is not set");
+    return UpdateAnalyticsDashboardMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsDashboardMetadata", "Required field: InstanceId, must not be empty");
+    return UpdateAnalyticsDashboardMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+  if (!request.DashboardIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsDashboardMetadata", "Required field: DashboardId, is not set");
+    return UpdateAnalyticsDashboardMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [DashboardId]", false));
+  }
+  if (request.GetDashboardId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsDashboardMetadata", "Required field: DashboardId, must not be empty");
+    return UpdateAnalyticsDashboardMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [DashboardId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/analytics-dashboards/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetDashboardId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/metadata");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateAnalyticsDashboardMetadataOutcome(result.GetResultWithOwnership())
+                            : UpdateAnalyticsDashboardMetadataOutcome(std::move(result.GetError()));
+}
+
+UpdateAnalyticsWidgetContentOutcome ConnectClient::UpdateAnalyticsWidgetContent(const UpdateAnalyticsWidgetContentRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsWidgetContent", "Required field: InstanceId, is not set");
+    return UpdateAnalyticsWidgetContentOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                    "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsWidgetContent", "Required field: InstanceId, must not be empty");
+    return UpdateAnalyticsWidgetContentOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+  if (!request.WidgetIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsWidgetContent", "Required field: WidgetId, is not set");
+    return UpdateAnalyticsWidgetContentOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                    "Missing required field [WidgetId]", false));
+  }
+  if (request.GetWidgetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsWidgetContent", "Required field: WidgetId, must not be empty");
+    return UpdateAnalyticsWidgetContentOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WidgetId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/analytics-widgets/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWidgetId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/content");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateAnalyticsWidgetContentOutcome(result.GetResultWithOwnership())
+                            : UpdateAnalyticsWidgetContentOutcome(std::move(result.GetError()));
+}
+
+UpdateAnalyticsWidgetMetadataOutcome ConnectClient::UpdateAnalyticsWidgetMetadata(
+    const UpdateAnalyticsWidgetMetadataRequest& request) const {
+  if (!request.InstanceIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsWidgetMetadata", "Required field: InstanceId, is not set");
+    return UpdateAnalyticsWidgetMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                     "Missing required field [InstanceId]", false));
+  }
+  if (request.GetInstanceId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsWidgetMetadata", "Required field: InstanceId, must not be empty");
+    return UpdateAnalyticsWidgetMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
+  }
+  if (!request.WidgetIdHasBeenSet()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsWidgetMetadata", "Required field: WidgetId, is not set");
+    return UpdateAnalyticsWidgetMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
+                                                                                     "Missing required field [WidgetId]", false));
+  }
+  if (request.GetWidgetId().empty()) {
+    AWS_LOGSTREAM_ERROR("UpdateAnalyticsWidgetMetadata", "Required field: WidgetId, must not be empty");
+    return UpdateAnalyticsWidgetMetadataOutcome(Aws::Client::AWSError<ConnectErrors>(
+        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [WidgetId] must not be empty", false));
+  }
+
+  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
+    (void)endpointResolutionOutcome;
+    endpointResolutionOutcome.GetResult().AddPathSegments("/analytics-widgets/");
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
+    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetWidgetId());
+    endpointResolutionOutcome.GetResult().AddPathSegments("/metadata");
+  };
+
+  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? UpdateAnalyticsWidgetMetadataOutcome(result.GetResultWithOwnership())
+                            : UpdateAnalyticsWidgetMetadataOutcome(std::move(result.GetError()));
 }
 
 UpdateAttachedFilesConfigurationOutcome ConnectClient::UpdateAttachedFilesConfiguration(
@@ -2472,478 +2734,4 @@ UpdateSecurityProfileOutcome ConnectClient::UpdateSecurityProfile(const UpdateSe
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? UpdateSecurityProfileOutcome(result.GetResultWithOwnership())
                             : UpdateSecurityProfileOutcome(std::move(result.GetError()));
-}
-
-UpdateTaskTemplateOutcome ConnectClient::UpdateTaskTemplate(const UpdateTaskTemplateRequest& request) const {
-  if (!request.TaskTemplateIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateTaskTemplate", "Required field: TaskTemplateId, is not set");
-    return UpdateTaskTemplateOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                          "Missing required field [TaskTemplateId]", false));
-  }
-  if (request.GetTaskTemplateId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateTaskTemplate", "Required field: TaskTemplateId, must not be empty");
-    return UpdateTaskTemplateOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
-                                                                          "Required field [TaskTemplateId] must not be empty", false));
-  }
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateTaskTemplate", "Required field: InstanceId, is not set");
-    return UpdateTaskTemplateOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                          "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateTaskTemplate", "Required field: InstanceId, must not be empty");
-    return UpdateTaskTemplateOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
-                                                                          "Required field [InstanceId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/instance/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegments("/task/template/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetTaskTemplateId());
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateTaskTemplateOutcome(result.GetResultWithOwnership())
-                            : UpdateTaskTemplateOutcome(std::move(result.GetError()));
-}
-
-UpdateTestCaseOutcome ConnectClient::UpdateTestCase(const UpdateTestCaseRequest& request) const {
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateTestCase", "Required field: InstanceId, is not set");
-    return UpdateTestCaseOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                      "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateTestCase", "Required field: InstanceId, must not be empty");
-    return UpdateTestCaseOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
-                                                                      "Required field [InstanceId] must not be empty", false));
-  }
-  if (!request.TestCaseIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateTestCase", "Required field: TestCaseId, is not set");
-    return UpdateTestCaseOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                      "Missing required field [TestCaseId]", false));
-  }
-  if (request.GetTestCaseId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateTestCase", "Required field: TestCaseId, must not be empty");
-    return UpdateTestCaseOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
-                                                                      "Required field [TestCaseId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/test-cases/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetTestCaseId());
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateTestCaseOutcome(result.GetResultWithOwnership()) : UpdateTestCaseOutcome(std::move(result.GetError()));
-}
-
-UpdateTrafficDistributionOutcome ConnectClient::UpdateTrafficDistribution(const UpdateTrafficDistributionRequest& request) const {
-  if (!request.IdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateTrafficDistribution", "Required field: Id, is not set");
-    return UpdateTrafficDistributionOutcome(
-        Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER", "Missing required field [Id]", false));
-  }
-  if (request.GetId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateTrafficDistribution", "Required field: Id, must not be empty");
-    return UpdateTrafficDistributionOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [Id] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/traffic-distribution/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetId());
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
-  return result.IsSuccess() ? UpdateTrafficDistributionOutcome(result.GetResultWithOwnership())
-                            : UpdateTrafficDistributionOutcome(std::move(result.GetError()));
-}
-
-UpdateUserConfigOutcome ConnectClient::UpdateUserConfig(const UpdateUserConfigRequest& request) const {
-  if (!request.UserIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserConfig", "Required field: UserId, is not set");
-    return UpdateUserConfigOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                        "Missing required field [UserId]", false));
-  }
-  if (request.GetUserId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserConfig", "Required field: UserId, must not be empty");
-    return UpdateUserConfigOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
-                                                                        "Required field [UserId] must not be empty", false));
-  }
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserConfig", "Required field: InstanceId, is not set");
-    return UpdateUserConfigOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                        "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserConfig", "Required field: InstanceId, must not be empty");
-    return UpdateUserConfigOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
-                                                                        "Required field [InstanceId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/users/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetUserId());
-    endpointResolutionOutcome.GetResult().AddPathSegments("/config");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateUserConfigOutcome(result.GetResultWithOwnership())
-                            : UpdateUserConfigOutcome(std::move(result.GetError()));
-}
-
-UpdateUserHierarchyOutcome ConnectClient::UpdateUserHierarchy(const UpdateUserHierarchyRequest& request) const {
-  if (!request.UserIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserHierarchy", "Required field: UserId, is not set");
-    return UpdateUserHierarchyOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                           "Missing required field [UserId]", false));
-  }
-  if (request.GetUserId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserHierarchy", "Required field: UserId, must not be empty");
-    return UpdateUserHierarchyOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
-  }
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserHierarchy", "Required field: InstanceId, is not set");
-    return UpdateUserHierarchyOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                           "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserHierarchy", "Required field: InstanceId, must not be empty");
-    return UpdateUserHierarchyOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/users/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetUserId());
-    endpointResolutionOutcome.GetResult().AddPathSegments("/hierarchy");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateUserHierarchyOutcome(result.GetResultWithOwnership())
-                            : UpdateUserHierarchyOutcome(std::move(result.GetError()));
-}
-
-UpdateUserHierarchyGroupNameOutcome ConnectClient::UpdateUserHierarchyGroupName(const UpdateUserHierarchyGroupNameRequest& request) const {
-  if (!request.HierarchyGroupIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserHierarchyGroupName", "Required field: HierarchyGroupId, is not set");
-    return UpdateUserHierarchyGroupNameOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                                    "Missing required field [HierarchyGroupId]", false));
-  }
-  if (request.GetHierarchyGroupId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserHierarchyGroupName", "Required field: HierarchyGroupId, must not be empty");
-    return UpdateUserHierarchyGroupNameOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [HierarchyGroupId] must not be empty", false));
-  }
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserHierarchyGroupName", "Required field: InstanceId, is not set");
-    return UpdateUserHierarchyGroupNameOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                                    "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserHierarchyGroupName", "Required field: InstanceId, must not be empty");
-    return UpdateUserHierarchyGroupNameOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/user-hierarchy-groups/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetHierarchyGroupId());
-    endpointResolutionOutcome.GetResult().AddPathSegments("/name");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateUserHierarchyGroupNameOutcome(result.GetResultWithOwnership())
-                            : UpdateUserHierarchyGroupNameOutcome(std::move(result.GetError()));
-}
-
-UpdateUserHierarchyStructureOutcome ConnectClient::UpdateUserHierarchyStructure(const UpdateUserHierarchyStructureRequest& request) const {
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserHierarchyStructure", "Required field: InstanceId, is not set");
-    return UpdateUserHierarchyStructureOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                                    "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserHierarchyStructure", "Required field: InstanceId, must not be empty");
-    return UpdateUserHierarchyStructureOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/user-hierarchy-structure/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateUserHierarchyStructureOutcome(result.GetResultWithOwnership())
-                            : UpdateUserHierarchyStructureOutcome(std::move(result.GetError()));
-}
-
-UpdateUserIdentityInfoOutcome ConnectClient::UpdateUserIdentityInfo(const UpdateUserIdentityInfoRequest& request) const {
-  if (!request.UserIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserIdentityInfo", "Required field: UserId, is not set");
-    return UpdateUserIdentityInfoOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                              "Missing required field [UserId]", false));
-  }
-  if (request.GetUserId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserIdentityInfo", "Required field: UserId, must not be empty");
-    return UpdateUserIdentityInfoOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
-  }
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserIdentityInfo", "Required field: InstanceId, is not set");
-    return UpdateUserIdentityInfoOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                              "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserIdentityInfo", "Required field: InstanceId, must not be empty");
-    return UpdateUserIdentityInfoOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/users/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetUserId());
-    endpointResolutionOutcome.GetResult().AddPathSegments("/identity-info");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateUserIdentityInfoOutcome(result.GetResultWithOwnership())
-                            : UpdateUserIdentityInfoOutcome(std::move(result.GetError()));
-}
-
-UpdateUserNotificationStatusOutcome ConnectClient::UpdateUserNotificationStatus(const UpdateUserNotificationStatusRequest& request) const {
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserNotificationStatus", "Required field: InstanceId, is not set");
-    return UpdateUserNotificationStatusOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                                    "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserNotificationStatus", "Required field: InstanceId, must not be empty");
-    return UpdateUserNotificationStatusOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
-  }
-  if (!request.NotificationIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserNotificationStatus", "Required field: NotificationId, is not set");
-    return UpdateUserNotificationStatusOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                                    "Missing required field [NotificationId]", false));
-  }
-  if (request.GetNotificationId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserNotificationStatus", "Required field: NotificationId, must not be empty");
-    return UpdateUserNotificationStatusOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [NotificationId] must not be empty", false));
-  }
-  if (!request.UserIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserNotificationStatus", "Required field: UserId, is not set");
-    return UpdateUserNotificationStatusOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                                    "Missing required field [UserId]", false));
-  }
-  if (request.GetUserId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserNotificationStatus", "Required field: UserId, must not be empty");
-    return UpdateUserNotificationStatusOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/users/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetUserId());
-    endpointResolutionOutcome.GetResult().AddPathSegments("/notifications/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetNotificationId());
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateUserNotificationStatusOutcome(result.GetResultWithOwnership())
-                            : UpdateUserNotificationStatusOutcome(std::move(result.GetError()));
-}
-
-UpdateUserPhoneConfigOutcome ConnectClient::UpdateUserPhoneConfig(const UpdateUserPhoneConfigRequest& request) const {
-  if (!request.UserIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserPhoneConfig", "Required field: UserId, is not set");
-    return UpdateUserPhoneConfigOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                             "Missing required field [UserId]", false));
-  }
-  if (request.GetUserId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserPhoneConfig", "Required field: UserId, must not be empty");
-    return UpdateUserPhoneConfigOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
-  }
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserPhoneConfig", "Required field: InstanceId, is not set");
-    return UpdateUserPhoneConfigOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                             "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserPhoneConfig", "Required field: InstanceId, must not be empty");
-    return UpdateUserPhoneConfigOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/users/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetUserId());
-    endpointResolutionOutcome.GetResult().AddPathSegments("/phone-config");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateUserPhoneConfigOutcome(result.GetResultWithOwnership())
-                            : UpdateUserPhoneConfigOutcome(std::move(result.GetError()));
-}
-
-UpdateUserProficienciesOutcome ConnectClient::UpdateUserProficiencies(const UpdateUserProficienciesRequest& request) const {
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserProficiencies", "Required field: InstanceId, is not set");
-    return UpdateUserProficienciesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                               "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserProficiencies", "Required field: InstanceId, must not be empty");
-    return UpdateUserProficienciesOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
-  }
-  if (!request.UserIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserProficiencies", "Required field: UserId, is not set");
-    return UpdateUserProficienciesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                               "Missing required field [UserId]", false));
-  }
-  if (request.GetUserId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserProficiencies", "Required field: UserId, must not be empty");
-    return UpdateUserProficienciesOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/users/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetUserId());
-    endpointResolutionOutcome.GetResult().AddPathSegments("/proficiencies");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateUserProficienciesOutcome(result.GetResultWithOwnership())
-                            : UpdateUserProficienciesOutcome(std::move(result.GetError()));
-}
-
-UpdateUserRoutingProfileOutcome ConnectClient::UpdateUserRoutingProfile(const UpdateUserRoutingProfileRequest& request) const {
-  if (!request.UserIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserRoutingProfile", "Required field: UserId, is not set");
-    return UpdateUserRoutingProfileOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                                "Missing required field [UserId]", false));
-  }
-  if (request.GetUserId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserRoutingProfile", "Required field: UserId, must not be empty");
-    return UpdateUserRoutingProfileOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
-  }
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserRoutingProfile", "Required field: InstanceId, is not set");
-    return UpdateUserRoutingProfileOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                                "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserRoutingProfile", "Required field: InstanceId, must not be empty");
-    return UpdateUserRoutingProfileOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/users/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetUserId());
-    endpointResolutionOutcome.GetResult().AddPathSegments("/routing-profile");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateUserRoutingProfileOutcome(result.GetResultWithOwnership())
-                            : UpdateUserRoutingProfileOutcome(std::move(result.GetError()));
-}
-
-UpdateUserSecurityProfilesOutcome ConnectClient::UpdateUserSecurityProfiles(const UpdateUserSecurityProfilesRequest& request) const {
-  if (!request.UserIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserSecurityProfiles", "Required field: UserId, is not set");
-    return UpdateUserSecurityProfilesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                                  "Missing required field [UserId]", false));
-  }
-  if (request.GetUserId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserSecurityProfiles", "Required field: UserId, must not be empty");
-    return UpdateUserSecurityProfilesOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [UserId] must not be empty", false));
-  }
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserSecurityProfiles", "Required field: InstanceId, is not set");
-    return UpdateUserSecurityProfilesOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                                  "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateUserSecurityProfiles", "Required field: InstanceId, must not be empty");
-    return UpdateUserSecurityProfilesOutcome(Aws::Client::AWSError<ConnectErrors>(
-        ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE", "Required field [InstanceId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/users/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetUserId());
-    endpointResolutionOutcome.GetResult().AddPathSegments("/security-profiles");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateUserSecurityProfilesOutcome(result.GetResultWithOwnership())
-                            : UpdateUserSecurityProfilesOutcome(std::move(result.GetError()));
-}
-
-UpdateViewContentOutcome ConnectClient::UpdateViewContent(const UpdateViewContentRequest& request) const {
-  if (!request.InstanceIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateViewContent", "Required field: InstanceId, is not set");
-    return UpdateViewContentOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                         "Missing required field [InstanceId]", false));
-  }
-  if (request.GetInstanceId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateViewContent", "Required field: InstanceId, must not be empty");
-    return UpdateViewContentOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
-                                                                         "Required field [InstanceId] must not be empty", false));
-  }
-  if (!request.ViewIdHasBeenSet()) {
-    AWS_LOGSTREAM_ERROR("UpdateViewContent", "Required field: ViewId, is not set");
-    return UpdateViewContentOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::MISSING_PARAMETER, "MISSING_PARAMETER",
-                                                                         "Missing required field [ViewId]", false));
-  }
-  if (request.GetViewId().empty()) {
-    AWS_LOGSTREAM_ERROR("UpdateViewContent", "Required field: ViewId, must not be empty");
-    return UpdateViewContentOutcome(Aws::Client::AWSError<ConnectErrors>(ConnectErrors::INVALID_PARAMETER_VALUE, "INVALID_PARAMETER_VALUE",
-                                                                         "Required field [ViewId] must not be empty", false));
-  }
-
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/views/");
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetInstanceId());
-    endpointResolutionOutcome.GetResult().AddPathSegment(request.GetViewId());
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? UpdateViewContentOutcome(result.GetResultWithOwnership())
-                            : UpdateViewContentOutcome(std::move(result.GetError()));
 }

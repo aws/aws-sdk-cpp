@@ -12,6 +12,7 @@
 #include <aws/mpa/model/ApprovalStrategyResponse.h>
 #include <aws/mpa/model/ApprovalTeamStatus.h>
 #include <aws/mpa/model/ApprovalTeamStatusCode.h>
+#include <aws/mpa/model/DeletionFailureDetail.h>
 #include <aws/mpa/model/GetApprovalTeamResponseApprover.h>
 #include <aws/mpa/model/PendingUpdate.h>
 #include <aws/mpa/model/PolicyReference.h>
@@ -305,6 +306,31 @@ class GetApprovalTeamResult {
   ///@}
 
   ///@{
+  /**
+   * <p>An array of <code>DeletionFailureDetail</code> objects. Contains details
+   * about the services that prevented the team from being deleted. Returned only
+   * when the team's status code is <code>DELETE_FAILED_VALIDATION</code>.</p>
+   */
+  inline const Aws::Vector<DeletionFailureDetail>& GetDeletionFailureDetails() const { return m_deletionFailureDetails; }
+  template <typename DeletionFailureDetailsT = Aws::Vector<DeletionFailureDetail>>
+  void SetDeletionFailureDetails(DeletionFailureDetailsT&& value) {
+    m_deletionFailureDetailsHasBeenSet = true;
+    m_deletionFailureDetails = std::forward<DeletionFailureDetailsT>(value);
+  }
+  template <typename DeletionFailureDetailsT = Aws::Vector<DeletionFailureDetail>>
+  GetApprovalTeamResult& WithDeletionFailureDetails(DeletionFailureDetailsT&& value) {
+    SetDeletionFailureDetails(std::forward<DeletionFailureDetailsT>(value));
+    return *this;
+  }
+  template <typename DeletionFailureDetailsT = DeletionFailureDetail>
+  GetApprovalTeamResult& AddDeletionFailureDetails(DeletionFailureDetailsT&& value) {
+    m_deletionFailureDetailsHasBeenSet = true;
+    m_deletionFailureDetails.emplace_back(std::forward<DeletionFailureDetailsT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
 
   inline const Aws::String& GetRequestId() const { return m_requestId; }
   template <typename RequestIdT = Aws::String>
@@ -351,6 +377,8 @@ class GetApprovalTeamResult {
 
   PendingUpdate m_pendingUpdate;
 
+  Aws::Vector<DeletionFailureDetail> m_deletionFailureDetails;
+
   Aws::String m_requestId;
   Aws::Http::HttpResponseCode m_HttpResponseCode;
   bool m_creationTimeHasBeenSet = false;
@@ -368,6 +396,7 @@ class GetApprovalTeamResult {
   bool m_policiesHasBeenSet = false;
   bool m_lastUpdateTimeHasBeenSet = false;
   bool m_pendingUpdateHasBeenSet = false;
+  bool m_deletionFailureDetailsHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
 };
 

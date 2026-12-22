@@ -87,7 +87,9 @@ class RunInstancesRequest : public EC2Request {
   ///@{
   /**
    * <p>The ID of the AMI. An AMI ID is required to launch an instance and must be
-   * specified here or in a launch template.</p>
+   * specified here or in a launch template.</p> <p>You can no longer use an Amazon
+   * S3-backed AMI to launch an instance, whether specified directly here or through
+   * a launch template. Use an Amazon EBS-backed AMI instead.</p>
    */
   inline const Aws::String& GetImageId() const { return m_imageId; }
   inline bool ImageIdHasBeenSet() const { return m_imageIdHasBeenSet; }
@@ -418,8 +420,9 @@ class RunInstancesRequest : public EC2Request {
    * <p>The tags to apply to the resources that are created during instance
    * launch.</p> <p>You can specify tags for the following resources only:</p> <ul>
    * <li> <p>Instances</p> </li> <li> <p>Volumes</p> </li> <li> <p>Spot Instance
-   * requests</p> </li> <li> <p>Network interfaces</p> </li> </ul> <p>To tag a
-   * resource after it has been created, see <a
+   * requests</p> </li> <li> <p>Network interfaces</p> </li> <li> <p>Secondary
+   * interfaces</p> </li> </ul> <p>To tag a resource after it has been created, see
+   * <a
    * href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html">CreateTags</a>.</p>
    */
   inline const Aws::Vector<TagSpecification>& GetTagSpecifications() const { return m_tagSpecifications; }

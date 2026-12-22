@@ -174,7 +174,7 @@ class AuthenticationProfile {
   /**
    * <p>Shows whether the authentication profile is the default authentication
    * profile for the Connect Customer instance. The default authentication profile
-   * applies to all agents in an Connect Customer instance, unless overridden by
+   * applies to all agents in a Connect Customer instance, unless overridden by
    * another authentication profile.</p>
    */
   inline bool GetIsDefault() const { return m_isDefault; }

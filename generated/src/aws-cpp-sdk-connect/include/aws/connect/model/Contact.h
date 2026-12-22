@@ -241,7 +241,9 @@ class Contact {
 
   ///@{
   /**
-   * <p>Information about the agent who accepted the contact.</p>
+   * <p>This field contains information about the agent who connected to the contact
+   * or, for outbound campaign contacts in preview dialing mode, the agent who
+   * accepted the contact.</p>
    */
   inline const AgentInfo& GetAgentInfo() const { return m_agentInfo; }
   inline bool AgentInfoHasBeenSet() const { return m_agentInfoHasBeenSet; }

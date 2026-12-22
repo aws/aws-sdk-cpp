@@ -24,6 +24,7 @@ static const int UPDATE_PENDING_ACTIVATION_HASH = HashingUtils::HashString("UPDA
 static const int UPDATE_FAILED_APPROVAL_HASH = HashingUtils::HashString("UPDATE_FAILED_APPROVAL");
 static const int UPDATE_FAILED_ACTIVATION_HASH = HashingUtils::HashString("UPDATE_FAILED_ACTIVATION");
 static const int UPDATE_FAILED_VALIDATION_HASH = HashingUtils::HashString("UPDATE_FAILED_VALIDATION");
+static const int DELETE_PENDING_LOCKING_HASH = HashingUtils::HashString("DELETE_PENDING_LOCKING");
 static const int DELETE_PENDING_APPROVAL_HASH = HashingUtils::HashString("DELETE_PENDING_APPROVAL");
 static const int DELETE_FAILED_APPROVAL_HASH = HashingUtils::HashString("DELETE_FAILED_APPROVAL");
 static const int DELETE_FAILED_VALIDATION_HASH = HashingUtils::HashString("DELETE_FAILED_VALIDATION");
@@ -48,6 +49,8 @@ ApprovalTeamStatusCode GetApprovalTeamStatusCodeForName(const Aws::String& name)
     return ApprovalTeamStatusCode::UPDATE_FAILED_ACTIVATION;
   } else if (hashCode == UPDATE_FAILED_VALIDATION_HASH) {
     return ApprovalTeamStatusCode::UPDATE_FAILED_VALIDATION;
+  } else if (hashCode == DELETE_PENDING_LOCKING_HASH) {
+    return ApprovalTeamStatusCode::DELETE_PENDING_LOCKING;
   } else if (hashCode == DELETE_PENDING_APPROVAL_HASH) {
     return ApprovalTeamStatusCode::DELETE_PENDING_APPROVAL;
   } else if (hashCode == DELETE_FAILED_APPROVAL_HASH) {
@@ -86,6 +89,8 @@ Aws::String GetNameForApprovalTeamStatusCode(ApprovalTeamStatusCode enumValue) {
       return "UPDATE_FAILED_ACTIVATION";
     case ApprovalTeamStatusCode::UPDATE_FAILED_VALIDATION:
       return "UPDATE_FAILED_VALIDATION";
+    case ApprovalTeamStatusCode::DELETE_PENDING_LOCKING:
+      return "DELETE_PENDING_LOCKING";
     case ApprovalTeamStatusCode::DELETE_PENDING_APPROVAL:
       return "DELETE_PENDING_APPROVAL";
     case ApprovalTeamStatusCode::DELETE_FAILED_APPROVAL:

@@ -42,8 +42,6 @@
 #include <aws/bedrock-agentcore-control/model/ListPolicyGenerationSummariesPaginationTraits.h>
 #include <aws/bedrock-agentcore-control/model/ListPolicyGenerationsPaginationTraits.h>
 #include <aws/bedrock-agentcore-control/model/ListPolicySummariesPaginationTraits.h>
-#include <aws/bedrock-agentcore-control/model/ListRegistriesPaginationTraits.h>
-#include <aws/bedrock-agentcore-control/model/ListRegistryRecordsPaginationTraits.h>
 #include <aws/bedrock-agentcore-control/model/ListWorkloadIdentitiesPaginationTraits.h>
 #include <aws/core/utils/pagination/Paginator.h>
 
@@ -155,12 +153,6 @@ using ListPolicyGenerationSummariesPaginator =
 using ListPolicySummariesPaginator =
     Aws::Utils::Pagination::Paginator<BedrockAgentCoreControlClient, Model::ListPolicySummariesRequest,
                                       Pagination::ListPolicySummariesPaginationTraits<BedrockAgentCoreControlClient>>;
-using ListRegistriesPaginator =
-    Aws::Utils::Pagination::Paginator<BedrockAgentCoreControlClient, Model::ListRegistriesRequest,
-                                      Pagination::ListRegistriesPaginationTraits<BedrockAgentCoreControlClient>>;
-using ListRegistryRecordsPaginator =
-    Aws::Utils::Pagination::Paginator<BedrockAgentCoreControlClient, Model::ListRegistryRecordsRequest,
-                                      Pagination::ListRegistryRecordsPaginationTraits<BedrockAgentCoreControlClient>>;
 using ListWorkloadIdentitiesPaginator =
     Aws::Utils::Pagination::Paginator<BedrockAgentCoreControlClient, Model::ListWorkloadIdentitiesRequest,
                                       Pagination::ListWorkloadIdentitiesPaginationTraits<BedrockAgentCoreControlClient>>;

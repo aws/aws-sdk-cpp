@@ -91,14 +91,13 @@ class AWS_DSQL_API DSQLClient : public Aws::Client::AWSJsonClient,
   /**
    * <p>The CreateCluster API allows you to create both single-Region clusters and
    * multi-Region clusters. Use the <i>multiRegionProperties</i> parameter to create
-   * a cluster that is part of a multi-Region cluster. A multi-Region cluster has
-   * either two peer Regions and a witness Region, or three peer Regions and no
-   * witness Region.</p>  <p>Creating multi-Region clusters requires additional
-   * IAM permissions beyond those needed for single-Region clusters, as detailed in
-   * the <b>Required permissions</b> section below.</p>  <p> <b>Required
-   * permissions</b> </p> <dl> <dt>dsql:CreateCluster</dt> <dd> <p>Required to create
-   * a cluster.</p> <p>Resources:
-   * <code>arn:aws:dsql:region:account-id:cluster/ *</code> </p> </dd>
+   * a multi-Region cluster. A multi-Region cluster has either two peer Regions and a
+   * witness Region, or three peer Regions and no witness Region.</p>
+   * <p>Creating multi-Region clusters requires additional IAM permissions beyond
+   * those needed for single-Region clusters, as detailed in the <b>Required
+   * permissions</b> section below.</p>  <p> <b>Required permissions</b> </p>
+   * <dl> <dt>dsql:CreateCluster</dt> <dd> <p>Required to create a cluster.</p>
+   * <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/ *</code> </p> </dd>
    * <dt>dsql:TagResource</dt> <dd> <p>Permission to add tags to a resource.</p>
    * <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/ *</code> </p> </dd>
    * <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure

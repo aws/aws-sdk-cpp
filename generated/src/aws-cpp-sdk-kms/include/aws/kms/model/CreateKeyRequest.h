@@ -191,10 +191,13 @@ class CreateKeyRequest : public KMSRequest {
    * <ul> <li> <p> <b>Note:</b> For ECC_NIST_EDWARDS25519 KMS keys, the
    * ED25519_SHA_512 signing algorithm requires <a
    * href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType">
-   * <code>MessageType:RAW</code> </a>, while ED25519_PH_SHA_512 requires <a
-   * href="kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType">
-   * <code>MessageType:DIGEST</code> </a>. These message types cannot be used
-   * interchangeably.</p> </li> </ul> </li> </ul> </li> <li> <p>Other asymmetric
+   * <code>MessageType:RAW</code> </a>. The ED25519_PH_SHA_512 signing algorithm
+   * accepts <code>MessageType:RAW</code> for a full message. It also accepts
+   * <code>MessageType:PRE_HASH</code> for the SHA-512 digest of a message. With
+   * <code>MessageType:DIGEST</code>, ED25519_PH_SHA_512 hashes the input again. In
+   * the China Regions, ED25519_PH_SHA_512 supports only
+   * <code>MessageType:DIGEST</code>. <code>RAW</code> and <code>PRE_HASH</code> are
+   * not available.</p> </li> </ul> </li> </ul> </li> <li> <p>Other asymmetric
    * elliptic curve key pairs (signing and verification)</p> <ul> <li> <p>
    * <code>ECC_SECG_P256K1</code> (secp256k1), commonly used for
    * cryptocurrencies.</p> </li> </ul> </li> <li> <p>Asymmetric ML-DSA key pairs

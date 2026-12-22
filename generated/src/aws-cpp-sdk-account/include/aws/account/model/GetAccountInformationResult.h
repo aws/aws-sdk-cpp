@@ -99,8 +99,7 @@ class GetAccountInformationResult {
   /**
    * <p>The state of the account. Each account state represents a specific phase in
    * the account lifecycle. Use this information to manage account access, automate
-   * workflows, or trigger actions based on account state changes.</p> <p>Valid
-   * values: <code>PENDING_ACTIVATION | ACTIVE | SUSPENDED | CLOSED</code> </p>
+   * workflows, or trigger actions based on account state changes.</p>
    */
   inline AccountState GetAccountState() const { return m_accountState; }
   inline void SetAccountState(AccountState value) {

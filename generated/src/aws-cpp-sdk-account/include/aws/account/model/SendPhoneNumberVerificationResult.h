@@ -30,13 +30,10 @@ class SendPhoneNumberVerificationResult {
 
   ///@{
   /**
-   * <p>The verification status of the phone number in the primary contact
-   * information after the one-time passcode is sent. Valid values:</p> <ul> <li> <p>
-   * <code>PENDING</code> – A one-time passcode has been sent and is waiting to be
-   * submitted.</p> </li> <li> <p> <code>VERIFIED</code> – The phone number has been
-   * verified.</p> </li> <li> <p> <code>UNVERIFIED</code> – The phone number has not
-   * been verified.</p> </li> <li> <p> <code>NOT_SUPPORTED</code> – Phone number
-   * verification isn't available for this account.</p> </li> </ul>
+   * <p>The verification status of the phone number. On a successful call, the value
+   * is <code>PENDING</code>: a verification code has been sent to the account's
+   * primary contact phone number and is awaiting entry through
+   * <a>VerifyPhoneNumber</a>.</p>
    */
   inline PhoneNumberVerificationStatus GetStatus() const { return m_status; }
   inline void SetStatus(PhoneNumberVerificationStatus value) {

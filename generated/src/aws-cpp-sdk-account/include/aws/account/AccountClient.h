@@ -16,7 +16,15 @@
 namespace Aws {
 namespace Account {
 /**
- * <p>Operations for Amazon Web Services Account Management</p>
+ * <p>Amazon Web Services Account Management provides operations to view and modify
+ * the settings of an Amazon Web Services account. You can manage the account name
+ * and the primary contact information, and verify the contact phone number. You
+ * can also set the alternate contacts for billing, operations, and security. You
+ * can update the primary email address and control the Amazon Web Services Regions
+ * available to the account.</p> <p>By default, an operation applies to the account
+ * that calls it. If you are in an Organizations management account or a delegated
+ * administrator account, you can specify the account ID of a member account in the
+ * same organization.</p>
  */
 class AWS_ACCOUNT_API AccountClient : public Aws::Client::AWSJsonClient,
                                       public Aws::Client::ClientWithAsyncTemplateMethods<AccountClient>,
@@ -140,6 +148,36 @@ class AWS_ACCOUNT_API AccountClient : public Aws::Client::AWSJsonClient,
                                    const DeleteAlternateContactResponseReceivedHandler& handler,
                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&AccountClient::DeleteAlternateContact, request, handler, context);
+  }
+
+  /**
+   * <p>Removes multi-party approval from the calling management account. This
+   * operation starts an approval session for the currently associated team and
+   * returns an HTTP 202 response. Multi-party approval stays in effect for your
+   * account until the team approves the session.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/DeleteMpaConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DeleteMpaConfigurationOutcome DeleteMpaConfiguration(const Model::DeleteMpaConfigurationRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for DeleteMpaConfiguration that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DeleteMpaConfigurationRequestT = Model::DeleteMpaConfigurationRequest>
+  Model::DeleteMpaConfigurationOutcomeCallable DeleteMpaConfigurationCallable(const DeleteMpaConfigurationRequestT& request = {}) const {
+    return SubmitCallable(&AccountClient::DeleteMpaConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for DeleteMpaConfiguration that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename DeleteMpaConfigurationRequestT = Model::DeleteMpaConfigurationRequest>
+  void DeleteMpaConfigurationAsync(const DeleteMpaConfigurationResponseReceivedHandler& handler,
+                                   const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                   const DeleteMpaConfigurationRequestT& request = {}) const {
+    return SubmitAsync(&AccountClient::DeleteMpaConfiguration, request, handler, context);
   }
 
   /**
@@ -328,18 +366,47 @@ class AWS_ACCOUNT_API AccountClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Returns the multi-party approval configuration of the calling account, which
+   * must be the management account of an organization. A call from any other account
+   * returns an <code>AccessDeniedException</code>.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/GetMpaConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::GetMpaConfigurationOutcome GetMpaConfiguration(const Model::GetMpaConfigurationRequest& request = {}) const;
+
+  /**
+   * A Callable wrapper for GetMpaConfiguration that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename GetMpaConfigurationRequestT = Model::GetMpaConfigurationRequest>
+  Model::GetMpaConfigurationOutcomeCallable GetMpaConfigurationCallable(const GetMpaConfigurationRequestT& request = {}) const {
+    return SubmitCallable(&AccountClient::GetMpaConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for GetMpaConfiguration that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename GetMpaConfigurationRequestT = Model::GetMpaConfigurationRequest>
+  void GetMpaConfigurationAsync(const GetMpaConfigurationResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                                const GetMpaConfigurationRequestT& request = {}) const {
+    return SubmitAsync(&AccountClient::GetMpaConfiguration, request, handler, context);
+  }
+
+  /**
    * <p>Retrieves the primary email address for the specified account.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/GetPrimaryEmail">AWS
    * API Reference</a></p>
    */
-  virtual Model::GetPrimaryEmailOutcome GetPrimaryEmail(const Model::GetPrimaryEmailRequest& request) const;
+  virtual Model::GetPrimaryEmailOutcome GetPrimaryEmail(const Model::GetPrimaryEmailRequest& request = {}) const;
 
   /**
    * A Callable wrapper for GetPrimaryEmail that returns a future to the operation so that it can be executed in parallel to other requests.
    */
   template <typename GetPrimaryEmailRequestT = Model::GetPrimaryEmailRequest>
-  Model::GetPrimaryEmailOutcomeCallable GetPrimaryEmailCallable(const GetPrimaryEmailRequestT& request) const {
+  Model::GetPrimaryEmailOutcomeCallable GetPrimaryEmailCallable(const GetPrimaryEmailRequestT& request = {}) const {
     return SubmitCallable(&AccountClient::GetPrimaryEmail, request);
   }
 
@@ -348,14 +415,15 @@ class AWS_ACCOUNT_API AccountClient : public Aws::Client::AWSJsonClient,
    * finished.
    */
   template <typename GetPrimaryEmailRequestT = Model::GetPrimaryEmailRequest>
-  void GetPrimaryEmailAsync(const GetPrimaryEmailRequestT& request, const GetPrimaryEmailResponseReceivedHandler& handler,
-                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+  void GetPrimaryEmailAsync(const GetPrimaryEmailResponseReceivedHandler& handler,
+                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
+                            const GetPrimaryEmailRequestT& request = {}) const {
     return SubmitAsync(&AccountClient::GetPrimaryEmail, request, handler, context);
   }
 
   /**
    * <p>Retrieves the status of the most recent primary email update for the
-   * specified account. For complete details about how to update the primary email
+   * specified account. For more information about updating the primary email
    * address, see <a
    * href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html">Update
    * the primary email address for your AWS account</a>.</p><p><h3>See Also:</h3>
@@ -509,8 +577,9 @@ class AWS_ACCOUNT_API AccountClient : public Aws::Client::AWSJsonClient,
 
   /**
    * <p>Updates the primary contact information of an Amazon Web Services
-   * account.</p> <p>For complete details about how to use the primary contact
-   * operations, see <a
+   * account.</p> <p>Changing the phone number doesn't send a verification code. To
+   * verify the new phone number, call <a>SendPhoneNumberVerification</a>.</p> <p>For
+   * complete details about how to use the primary contact operations, see <a
    * href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update
    * the primary contact for your Amazon Web Services account</a>.</p><p><h3>See
    * Also:</h3>   <a
@@ -539,10 +608,50 @@ class AWS_ACCOUNT_API AccountClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Sends a one-time passcode to the phone number in the primary contact
-   * information of an Amazon Web Services account. Use <a>VerifyPhoneNumber</a> to
-   * submit the passcode and complete the verification.</p> <p>For complete details
-   * about how to use the primary contact operations, see <a
+   * <p>Enables multi-party approval for the calling management account, or changes
+   * its approval team. The operation starts the required approval sessions and
+   * returns an HTTP 202 response. The change takes effect only after every session
+   * is approved.</p> <p>To enable multi-party approval, the new team must approve.
+   * To change the team, both the new team and the currently associated team must
+   * approve.</p> <p>Each approval session lasts 24 hours. If a session is rejected
+   * or expires, the configuration doesn't change. The account can have only one
+   * pending configuration request at a time.</p> <p>When multi-party approval isn't
+   * yet enabled, the request must come from the root user of the management
+   * account.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/account-2021-02-01/PutMpaConfiguration">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::PutMpaConfigurationOutcome PutMpaConfiguration(const Model::PutMpaConfigurationRequest& request) const;
+
+  /**
+   * A Callable wrapper for PutMpaConfiguration that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename PutMpaConfigurationRequestT = Model::PutMpaConfigurationRequest>
+  Model::PutMpaConfigurationOutcomeCallable PutMpaConfigurationCallable(const PutMpaConfigurationRequestT& request) const {
+    return SubmitCallable(&AccountClient::PutMpaConfiguration, request);
+  }
+
+  /**
+   * An Async wrapper for PutMpaConfiguration that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename PutMpaConfigurationRequestT = Model::PutMpaConfigurationRequest>
+  void PutMpaConfigurationAsync(const PutMpaConfigurationRequestT& request, const PutMpaConfigurationResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&AccountClient::PutMpaConfiguration, request, handler, context);
+  }
+
+  /**
+   * <p>Sends a one-time passcode (OTP) by SMS to the primary contact phone number
+   * that is currently associated with the specified Amazon Web Services account, to
+   * begin verifying that phone number. You do not supply a phone number in the
+   * request; the operation uses the number currently on file for the account. To use
+   * this operation, you must have the
+   * <code>account:SendPhoneNumberVerification</code> IAM permission. After the code
+   * is delivered, call <a>VerifyPhoneNumber</a> with that code to complete
+   * verification.</p> <p>For complete details about how to use the primary contact
+   * operations, see <a
    * href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update
    * the primary contact for your Amazon Web Services account</a>.</p><p><h3>See
    * Also:</h3>   <a
@@ -602,10 +711,18 @@ class AWS_ACCOUNT_API AccountClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Verifies the phone number in the primary contact information of an Amazon Web
-   * Services account by submitting the one-time passcode that
-   * <a>SendPhoneNumberVerification</a> sent to that phone number.</p> <p>For
-   * complete details about how to use the primary contact operations, see <a
+   * <p>Completes verification of the primary contact phone number for the specified
+   * Amazon Web Services account by submitting the one-time passcode (OTP) that was
+   * delivered by <a>SendPhoneNumberVerification</a>. You do not supply a phone
+   * number in the request; the operation verifies the number that the code was sent
+   * to. To use this operation, you must have the
+   * <code>account:VerifyPhoneNumber</code> IAM permission.</p> <p>If the primary
+   * contact phone number changes after you call <a>SendPhoneNumberVerification</a>,
+   * this operation returns a <code>ConflictException</code>. Call
+   * <a>SendPhoneNumberVerification</a> again to send a code to the current phone
+   * number. If the code is incorrect or has expired, request a new code and try
+   * again.</p> <p>For complete details about how to use the primary contact
+   * operations, see <a
    * href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html">Update
    * the primary contact for your Amazon Web Services account</a>.</p><p><h3>See
    * Also:</h3>   <a

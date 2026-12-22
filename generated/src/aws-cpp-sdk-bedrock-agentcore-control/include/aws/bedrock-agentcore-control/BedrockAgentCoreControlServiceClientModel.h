@@ -47,8 +47,6 @@
 #include <aws/bedrock-agentcore-control/model/CreatePaymentManagerResult.h>
 #include <aws/bedrock-agentcore-control/model/CreatePolicyEngineResult.h>
 #include <aws/bedrock-agentcore-control/model/CreatePolicyResult.h>
-#include <aws/bedrock-agentcore-control/model/CreateRegistryRecordResult.h>
-#include <aws/bedrock-agentcore-control/model/CreateRegistryResult.h>
 #include <aws/bedrock-agentcore-control/model/CreateWorkloadIdentityResult.h>
 #include <aws/bedrock-agentcore-control/model/DeleteAgentRuntimeEndpointResult.h>
 #include <aws/bedrock-agentcore-control/model/DeleteAgentRuntimeResult.h>
@@ -76,8 +74,6 @@
 #include <aws/bedrock-agentcore-control/model/DeletePaymentManagerResult.h>
 #include <aws/bedrock-agentcore-control/model/DeletePolicyEngineResult.h>
 #include <aws/bedrock-agentcore-control/model/DeletePolicyResult.h>
-#include <aws/bedrock-agentcore-control/model/DeleteRegistryRecordResult.h>
-#include <aws/bedrock-agentcore-control/model/DeleteRegistryResult.h>
 #include <aws/bedrock-agentcore-control/model/DeleteResourcePolicyResult.h>
 #include <aws/bedrock-agentcore-control/model/DeleteWorkloadIdentityResult.h>
 #include <aws/bedrock-agentcore-control/model/GetAgentInsightStoreResult.h>
@@ -111,8 +107,6 @@
 #include <aws/bedrock-agentcore-control/model/GetPolicyGenerationSummaryResult.h>
 #include <aws/bedrock-agentcore-control/model/GetPolicyResult.h>
 #include <aws/bedrock-agentcore-control/model/GetPolicySummaryResult.h>
-#include <aws/bedrock-agentcore-control/model/GetRegistryRecordResult.h>
-#include <aws/bedrock-agentcore-control/model/GetRegistryResult.h>
 #include <aws/bedrock-agentcore-control/model/GetResourcePolicyResult.h>
 #include <aws/bedrock-agentcore-control/model/GetTokenVaultRequest.h>
 #include <aws/bedrock-agentcore-control/model/GetTokenVaultResult.h>
@@ -174,9 +168,6 @@
 #include <aws/bedrock-agentcore-control/model/ListPolicyGenerationSummariesResult.h>
 #include <aws/bedrock-agentcore-control/model/ListPolicyGenerationsResult.h>
 #include <aws/bedrock-agentcore-control/model/ListPolicySummariesResult.h>
-#include <aws/bedrock-agentcore-control/model/ListRegistriesRequest.h>
-#include <aws/bedrock-agentcore-control/model/ListRegistriesResult.h>
-#include <aws/bedrock-agentcore-control/model/ListRegistryRecordsResult.h>
 #include <aws/bedrock-agentcore-control/model/ListTagsForResourceResult.h>
 #include <aws/bedrock-agentcore-control/model/ListWorkloadIdentitiesRequest.h>
 #include <aws/bedrock-agentcore-control/model/ListWorkloadIdentitiesResult.h>
@@ -185,7 +176,6 @@
 #include <aws/bedrock-agentcore-control/model/RotatePaymentConnectorCredentialsResult.h>
 #include <aws/bedrock-agentcore-control/model/SetTokenVaultCMKResult.h>
 #include <aws/bedrock-agentcore-control/model/StartPolicyGenerationResult.h>
-#include <aws/bedrock-agentcore-control/model/SubmitRegistryRecordForApprovalResult.h>
 #include <aws/bedrock-agentcore-control/model/SynchronizeGatewayTargetsResult.h>
 #include <aws/bedrock-agentcore-control/model/TagResourceResult.h>
 #include <aws/bedrock-agentcore-control/model/UntagResourceResult.h>
@@ -213,9 +203,6 @@
 #include <aws/bedrock-agentcore-control/model/UpdatePaymentManagerResult.h>
 #include <aws/bedrock-agentcore-control/model/UpdatePolicyEngineResult.h>
 #include <aws/bedrock-agentcore-control/model/UpdatePolicyResult.h>
-#include <aws/bedrock-agentcore-control/model/UpdateRegistryRecordResult.h>
-#include <aws/bedrock-agentcore-control/model/UpdateRegistryRecordStatusResult.h>
-#include <aws/bedrock-agentcore-control/model/UpdateRegistryResult.h>
 #include <aws/bedrock-agentcore-control/model/UpdateWorkloadIdentityResult.h>
 /* End of service model headers required in BedrockAgentCoreControlClient header */
 
@@ -278,8 +265,6 @@ class CreatePaymentCredentialProviderRequest;
 class CreatePaymentManagerRequest;
 class CreatePolicyRequest;
 class CreatePolicyEngineRequest;
-class CreateRegistryRequest;
-class CreateRegistryRecordRequest;
 class CreateWorkloadIdentityRequest;
 class DeleteAgentRuntimeRequest;
 class DeleteAgentRuntimeEndpointRequest;
@@ -307,8 +292,6 @@ class DeletePaymentCredentialProviderRequest;
 class DeletePaymentManagerRequest;
 class DeletePolicyRequest;
 class DeletePolicyEngineRequest;
-class DeleteRegistryRequest;
-class DeleteRegistryRecordRequest;
 class DeleteResourcePolicyRequest;
 class DeleteWorkloadIdentityRequest;
 class GetAgentInsightStoreRequest;
@@ -342,8 +325,6 @@ class GetPolicyEngineSummaryRequest;
 class GetPolicyGenerationRequest;
 class GetPolicyGenerationSummaryRequest;
 class GetPolicySummaryRequest;
-class GetRegistryRequest;
-class GetRegistryRecordRequest;
 class GetResourcePolicyRequest;
 class GetTokenVaultRequest;
 class GetWorkloadIdentityRequest;
@@ -384,8 +365,6 @@ class ListPolicyGenerationAssetsRequest;
 class ListPolicyGenerationSummariesRequest;
 class ListPolicyGenerationsRequest;
 class ListPolicySummariesRequest;
-class ListRegistriesRequest;
-class ListRegistryRecordsRequest;
 class ListTagsForResourceRequest;
 class ListWorkloadIdentitiesRequest;
 class PutResourcePolicyRequest;
@@ -393,7 +372,6 @@ class ResetTokenVaultKeyMaterialRequest;
 class RotatePaymentConnectorCredentialsRequest;
 class SetTokenVaultCMKRequest;
 class StartPolicyGenerationRequest;
-class SubmitRegistryRecordForApprovalRequest;
 class SynchronizeGatewayTargetsRequest;
 class TagResourceRequest;
 class UntagResourceRequest;
@@ -421,9 +399,6 @@ class UpdatePaymentCredentialProviderRequest;
 class UpdatePaymentManagerRequest;
 class UpdatePolicyRequest;
 class UpdatePolicyEngineRequest;
-class UpdateRegistryRequest;
-class UpdateRegistryRecordRequest;
-class UpdateRegistryRecordStatusRequest;
 class UpdateWorkloadIdentityRequest;
 /* End of service model forward declarations required in BedrockAgentCoreControlClient header */
 
@@ -456,8 +431,6 @@ typedef Aws::Utils::Outcome<CreatePaymentCredentialProviderResult, BedrockAgentC
 typedef Aws::Utils::Outcome<CreatePaymentManagerResult, BedrockAgentCoreControlError> CreatePaymentManagerOutcome;
 typedef Aws::Utils::Outcome<CreatePolicyResult, BedrockAgentCoreControlError> CreatePolicyOutcome;
 typedef Aws::Utils::Outcome<CreatePolicyEngineResult, BedrockAgentCoreControlError> CreatePolicyEngineOutcome;
-typedef Aws::Utils::Outcome<CreateRegistryResult, BedrockAgentCoreControlError> CreateRegistryOutcome;
-typedef Aws::Utils::Outcome<CreateRegistryRecordResult, BedrockAgentCoreControlError> CreateRegistryRecordOutcome;
 typedef Aws::Utils::Outcome<CreateWorkloadIdentityResult, BedrockAgentCoreControlError> CreateWorkloadIdentityOutcome;
 typedef Aws::Utils::Outcome<DeleteAgentRuntimeResult, BedrockAgentCoreControlError> DeleteAgentRuntimeOutcome;
 typedef Aws::Utils::Outcome<DeleteAgentRuntimeEndpointResult, BedrockAgentCoreControlError> DeleteAgentRuntimeEndpointOutcome;
@@ -485,8 +458,6 @@ typedef Aws::Utils::Outcome<DeletePaymentCredentialProviderResult, BedrockAgentC
 typedef Aws::Utils::Outcome<DeletePaymentManagerResult, BedrockAgentCoreControlError> DeletePaymentManagerOutcome;
 typedef Aws::Utils::Outcome<DeletePolicyResult, BedrockAgentCoreControlError> DeletePolicyOutcome;
 typedef Aws::Utils::Outcome<DeletePolicyEngineResult, BedrockAgentCoreControlError> DeletePolicyEngineOutcome;
-typedef Aws::Utils::Outcome<DeleteRegistryResult, BedrockAgentCoreControlError> DeleteRegistryOutcome;
-typedef Aws::Utils::Outcome<DeleteRegistryRecordResult, BedrockAgentCoreControlError> DeleteRegistryRecordOutcome;
 typedef Aws::Utils::Outcome<DeleteResourcePolicyResult, BedrockAgentCoreControlError> DeleteResourcePolicyOutcome;
 typedef Aws::Utils::Outcome<DeleteWorkloadIdentityResult, BedrockAgentCoreControlError> DeleteWorkloadIdentityOutcome;
 typedef Aws::Utils::Outcome<GetAgentInsightStoreResult, BedrockAgentCoreControlError> GetAgentInsightStoreOutcome;
@@ -520,8 +491,6 @@ typedef Aws::Utils::Outcome<GetPolicyEngineSummaryResult, BedrockAgentCoreContro
 typedef Aws::Utils::Outcome<GetPolicyGenerationResult, BedrockAgentCoreControlError> GetPolicyGenerationOutcome;
 typedef Aws::Utils::Outcome<GetPolicyGenerationSummaryResult, BedrockAgentCoreControlError> GetPolicyGenerationSummaryOutcome;
 typedef Aws::Utils::Outcome<GetPolicySummaryResult, BedrockAgentCoreControlError> GetPolicySummaryOutcome;
-typedef Aws::Utils::Outcome<GetRegistryResult, BedrockAgentCoreControlError> GetRegistryOutcome;
-typedef Aws::Utils::Outcome<GetRegistryRecordResult, BedrockAgentCoreControlError> GetRegistryRecordOutcome;
 typedef Aws::Utils::Outcome<GetResourcePolicyResult, BedrockAgentCoreControlError> GetResourcePolicyOutcome;
 typedef Aws::Utils::Outcome<GetTokenVaultResult, BedrockAgentCoreControlError> GetTokenVaultOutcome;
 typedef Aws::Utils::Outcome<GetWorkloadIdentityResult, BedrockAgentCoreControlError> GetWorkloadIdentityOutcome;
@@ -563,8 +532,6 @@ typedef Aws::Utils::Outcome<ListPolicyGenerationAssetsResult, BedrockAgentCoreCo
 typedef Aws::Utils::Outcome<ListPolicyGenerationSummariesResult, BedrockAgentCoreControlError> ListPolicyGenerationSummariesOutcome;
 typedef Aws::Utils::Outcome<ListPolicyGenerationsResult, BedrockAgentCoreControlError> ListPolicyGenerationsOutcome;
 typedef Aws::Utils::Outcome<ListPolicySummariesResult, BedrockAgentCoreControlError> ListPolicySummariesOutcome;
-typedef Aws::Utils::Outcome<ListRegistriesResult, BedrockAgentCoreControlError> ListRegistriesOutcome;
-typedef Aws::Utils::Outcome<ListRegistryRecordsResult, BedrockAgentCoreControlError> ListRegistryRecordsOutcome;
 typedef Aws::Utils::Outcome<ListTagsForResourceResult, BedrockAgentCoreControlError> ListTagsForResourceOutcome;
 typedef Aws::Utils::Outcome<ListWorkloadIdentitiesResult, BedrockAgentCoreControlError> ListWorkloadIdentitiesOutcome;
 typedef Aws::Utils::Outcome<PutResourcePolicyResult, BedrockAgentCoreControlError> PutResourcePolicyOutcome;
@@ -572,7 +539,6 @@ typedef Aws::Utils::Outcome<ResetTokenVaultKeyMaterialResult, BedrockAgentCoreCo
 typedef Aws::Utils::Outcome<RotatePaymentConnectorCredentialsResult, BedrockAgentCoreControlError> RotatePaymentConnectorCredentialsOutcome;
 typedef Aws::Utils::Outcome<SetTokenVaultCMKResult, BedrockAgentCoreControlError> SetTokenVaultCMKOutcome;
 typedef Aws::Utils::Outcome<StartPolicyGenerationResult, BedrockAgentCoreControlError> StartPolicyGenerationOutcome;
-typedef Aws::Utils::Outcome<SubmitRegistryRecordForApprovalResult, BedrockAgentCoreControlError> SubmitRegistryRecordForApprovalOutcome;
 typedef Aws::Utils::Outcome<SynchronizeGatewayTargetsResult, BedrockAgentCoreControlError> SynchronizeGatewayTargetsOutcome;
 typedef Aws::Utils::Outcome<TagResourceResult, BedrockAgentCoreControlError> TagResourceOutcome;
 typedef Aws::Utils::Outcome<UntagResourceResult, BedrockAgentCoreControlError> UntagResourceOutcome;
@@ -600,9 +566,6 @@ typedef Aws::Utils::Outcome<UpdatePaymentCredentialProviderResult, BedrockAgentC
 typedef Aws::Utils::Outcome<UpdatePaymentManagerResult, BedrockAgentCoreControlError> UpdatePaymentManagerOutcome;
 typedef Aws::Utils::Outcome<UpdatePolicyResult, BedrockAgentCoreControlError> UpdatePolicyOutcome;
 typedef Aws::Utils::Outcome<UpdatePolicyEngineResult, BedrockAgentCoreControlError> UpdatePolicyEngineOutcome;
-typedef Aws::Utils::Outcome<UpdateRegistryResult, BedrockAgentCoreControlError> UpdateRegistryOutcome;
-typedef Aws::Utils::Outcome<UpdateRegistryRecordResult, BedrockAgentCoreControlError> UpdateRegistryRecordOutcome;
-typedef Aws::Utils::Outcome<UpdateRegistryRecordStatusResult, BedrockAgentCoreControlError> UpdateRegistryRecordStatusOutcome;
 typedef Aws::Utils::Outcome<UpdateWorkloadIdentityResult, BedrockAgentCoreControlError> UpdateWorkloadIdentityOutcome;
 /* End of service model Outcome class definitions */
 
@@ -635,8 +598,6 @@ typedef std::future<CreatePaymentCredentialProviderOutcome> CreatePaymentCredent
 typedef std::future<CreatePaymentManagerOutcome> CreatePaymentManagerOutcomeCallable;
 typedef std::future<CreatePolicyOutcome> CreatePolicyOutcomeCallable;
 typedef std::future<CreatePolicyEngineOutcome> CreatePolicyEngineOutcomeCallable;
-typedef std::future<CreateRegistryOutcome> CreateRegistryOutcomeCallable;
-typedef std::future<CreateRegistryRecordOutcome> CreateRegistryRecordOutcomeCallable;
 typedef std::future<CreateWorkloadIdentityOutcome> CreateWorkloadIdentityOutcomeCallable;
 typedef std::future<DeleteAgentRuntimeOutcome> DeleteAgentRuntimeOutcomeCallable;
 typedef std::future<DeleteAgentRuntimeEndpointOutcome> DeleteAgentRuntimeEndpointOutcomeCallable;
@@ -664,8 +625,6 @@ typedef std::future<DeletePaymentCredentialProviderOutcome> DeletePaymentCredent
 typedef std::future<DeletePaymentManagerOutcome> DeletePaymentManagerOutcomeCallable;
 typedef std::future<DeletePolicyOutcome> DeletePolicyOutcomeCallable;
 typedef std::future<DeletePolicyEngineOutcome> DeletePolicyEngineOutcomeCallable;
-typedef std::future<DeleteRegistryOutcome> DeleteRegistryOutcomeCallable;
-typedef std::future<DeleteRegistryRecordOutcome> DeleteRegistryRecordOutcomeCallable;
 typedef std::future<DeleteResourcePolicyOutcome> DeleteResourcePolicyOutcomeCallable;
 typedef std::future<DeleteWorkloadIdentityOutcome> DeleteWorkloadIdentityOutcomeCallable;
 typedef std::future<GetAgentInsightStoreOutcome> GetAgentInsightStoreOutcomeCallable;
@@ -699,8 +658,6 @@ typedef std::future<GetPolicyEngineSummaryOutcome> GetPolicyEngineSummaryOutcome
 typedef std::future<GetPolicyGenerationOutcome> GetPolicyGenerationOutcomeCallable;
 typedef std::future<GetPolicyGenerationSummaryOutcome> GetPolicyGenerationSummaryOutcomeCallable;
 typedef std::future<GetPolicySummaryOutcome> GetPolicySummaryOutcomeCallable;
-typedef std::future<GetRegistryOutcome> GetRegistryOutcomeCallable;
-typedef std::future<GetRegistryRecordOutcome> GetRegistryRecordOutcomeCallable;
 typedef std::future<GetResourcePolicyOutcome> GetResourcePolicyOutcomeCallable;
 typedef std::future<GetTokenVaultOutcome> GetTokenVaultOutcomeCallable;
 typedef std::future<GetWorkloadIdentityOutcome> GetWorkloadIdentityOutcomeCallable;
@@ -741,8 +698,6 @@ typedef std::future<ListPolicyGenerationAssetsOutcome> ListPolicyGenerationAsset
 typedef std::future<ListPolicyGenerationSummariesOutcome> ListPolicyGenerationSummariesOutcomeCallable;
 typedef std::future<ListPolicyGenerationsOutcome> ListPolicyGenerationsOutcomeCallable;
 typedef std::future<ListPolicySummariesOutcome> ListPolicySummariesOutcomeCallable;
-typedef std::future<ListRegistriesOutcome> ListRegistriesOutcomeCallable;
-typedef std::future<ListRegistryRecordsOutcome> ListRegistryRecordsOutcomeCallable;
 typedef std::future<ListTagsForResourceOutcome> ListTagsForResourceOutcomeCallable;
 typedef std::future<ListWorkloadIdentitiesOutcome> ListWorkloadIdentitiesOutcomeCallable;
 typedef std::future<PutResourcePolicyOutcome> PutResourcePolicyOutcomeCallable;
@@ -750,7 +705,6 @@ typedef std::future<ResetTokenVaultKeyMaterialOutcome> ResetTokenVaultKeyMateria
 typedef std::future<RotatePaymentConnectorCredentialsOutcome> RotatePaymentConnectorCredentialsOutcomeCallable;
 typedef std::future<SetTokenVaultCMKOutcome> SetTokenVaultCMKOutcomeCallable;
 typedef std::future<StartPolicyGenerationOutcome> StartPolicyGenerationOutcomeCallable;
-typedef std::future<SubmitRegistryRecordForApprovalOutcome> SubmitRegistryRecordForApprovalOutcomeCallable;
 typedef std::future<SynchronizeGatewayTargetsOutcome> SynchronizeGatewayTargetsOutcomeCallable;
 typedef std::future<TagResourceOutcome> TagResourceOutcomeCallable;
 typedef std::future<UntagResourceOutcome> UntagResourceOutcomeCallable;
@@ -778,9 +732,6 @@ typedef std::future<UpdatePaymentCredentialProviderOutcome> UpdatePaymentCredent
 typedef std::future<UpdatePaymentManagerOutcome> UpdatePaymentManagerOutcomeCallable;
 typedef std::future<UpdatePolicyOutcome> UpdatePolicyOutcomeCallable;
 typedef std::future<UpdatePolicyEngineOutcome> UpdatePolicyEngineOutcomeCallable;
-typedef std::future<UpdateRegistryOutcome> UpdateRegistryOutcomeCallable;
-typedef std::future<UpdateRegistryRecordOutcome> UpdateRegistryRecordOutcomeCallable;
-typedef std::future<UpdateRegistryRecordStatusOutcome> UpdateRegistryRecordStatusOutcomeCallable;
 typedef std::future<UpdateWorkloadIdentityOutcome> UpdateWorkloadIdentityOutcomeCallable;
 /* End of service model Outcome callable definitions */
 }  // namespace Model
@@ -876,12 +827,6 @@ typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::Cr
 typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::CreatePolicyEngineRequest&,
                            const Model::CreatePolicyEngineOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreatePolicyEngineResponseReceivedHandler;
-typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::CreateRegistryRequest&, const Model::CreateRegistryOutcome&,
-                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
-    CreateRegistryResponseReceivedHandler;
-typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::CreateRegistryRecordRequest&,
-                           const Model::CreateRegistryRecordOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
-    CreateRegistryRecordResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::CreateWorkloadIdentityRequest&,
                            const Model::CreateWorkloadIdentityOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CreateWorkloadIdentityResponseReceivedHandler;
@@ -967,12 +912,6 @@ typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::De
 typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::DeletePolicyEngineRequest&,
                            const Model::DeletePolicyEngineOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeletePolicyEngineResponseReceivedHandler;
-typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::DeleteRegistryRequest&, const Model::DeleteRegistryOutcome&,
-                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
-    DeleteRegistryResponseReceivedHandler;
-typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::DeleteRegistryRecordRequest&,
-                           const Model::DeleteRegistryRecordOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
-    DeleteRegistryRecordResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::DeleteResourcePolicyRequest&,
                            const Model::DeleteResourcePolicyOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DeleteResourcePolicyResponseReceivedHandler;
@@ -1074,12 +1013,6 @@ typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::Ge
 typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::GetPolicySummaryRequest&,
                            const Model::GetPolicySummaryOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetPolicySummaryResponseReceivedHandler;
-typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::GetRegistryRequest&, const Model::GetRegistryOutcome&,
-                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
-    GetRegistryResponseReceivedHandler;
-typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::GetRegistryRecordRequest&,
-                           const Model::GetRegistryRecordOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
-    GetRegistryRecordResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::GetResourcePolicyRequest&,
                            const Model::GetResourcePolicyOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     GetResourcePolicyResponseReceivedHandler;
@@ -1206,12 +1139,6 @@ typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::Li
 typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::ListPolicySummariesRequest&,
                            const Model::ListPolicySummariesOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListPolicySummariesResponseReceivedHandler;
-typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::ListRegistriesRequest&, const Model::ListRegistriesOutcome&,
-                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
-    ListRegistriesResponseReceivedHandler;
-typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::ListRegistryRecordsRequest&,
-                           const Model::ListRegistryRecordsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
-    ListRegistryRecordsResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::ListTagsForResourceRequest&,
                            const Model::ListTagsForResourceOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListTagsForResourceResponseReceivedHandler;
@@ -1234,10 +1161,6 @@ typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::Se
 typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::StartPolicyGenerationRequest&,
                            const Model::StartPolicyGenerationOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     StartPolicyGenerationResponseReceivedHandler;
-typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::SubmitRegistryRecordForApprovalRequest&,
-                           const Model::SubmitRegistryRecordForApprovalOutcome&,
-                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
-    SubmitRegistryRecordForApprovalResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::SynchronizeGatewayTargetsRequest&,
                            const Model::SynchronizeGatewayTargetsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     SynchronizeGatewayTargetsResponseReceivedHandler;
@@ -1323,15 +1246,6 @@ typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::Up
 typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::UpdatePolicyEngineRequest&,
                            const Model::UpdatePolicyEngineOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdatePolicyEngineResponseReceivedHandler;
-typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::UpdateRegistryRequest&, const Model::UpdateRegistryOutcome&,
-                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
-    UpdateRegistryResponseReceivedHandler;
-typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::UpdateRegistryRecordRequest&,
-                           const Model::UpdateRegistryRecordOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
-    UpdateRegistryRecordResponseReceivedHandler;
-typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::UpdateRegistryRecordStatusRequest&,
-                           const Model::UpdateRegistryRecordStatusOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
-    UpdateRegistryRecordStatusResponseReceivedHandler;
 typedef std::function<void(const BedrockAgentCoreControlClient*, const Model::UpdateWorkloadIdentityRequest&,
                            const Model::UpdateWorkloadIdentityOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     UpdateWorkloadIdentityResponseReceivedHandler;

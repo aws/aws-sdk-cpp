@@ -18,6 +18,7 @@ namespace MessageTypeMapper {
 static const int RAW_HASH = HashingUtils::HashString("RAW");
 static const int DIGEST_HASH = HashingUtils::HashString("DIGEST");
 static const int EXTERNAL_MU_HASH = HashingUtils::HashString("EXTERNAL_MU");
+static const int PRE_HASH_HASH = HashingUtils::HashString("PRE_HASH");
 
 MessageType GetMessageTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -27,6 +28,8 @@ MessageType GetMessageTypeForName(const Aws::String& name) {
     return MessageType::DIGEST;
   } else if (hashCode == EXTERNAL_MU_HASH) {
     return MessageType::EXTERNAL_MU;
+  } else if (hashCode == PRE_HASH_HASH) {
+    return MessageType::PRE_HASH;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -47,6 +50,8 @@ Aws::String GetNameForMessageType(MessageType enumValue) {
       return "DIGEST";
     case MessageType::EXTERNAL_MU:
       return "EXTERNAL_MU";
+    case MessageType::PRE_HASH:
+      return "PRE_HASH";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

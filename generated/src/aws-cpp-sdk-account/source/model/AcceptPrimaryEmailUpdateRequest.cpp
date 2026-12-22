@@ -27,5 +27,9 @@ Aws::String AcceptPrimaryEmailUpdateRequest::SerializePayload() const {
     payload.WithString("Otp", m_otp);
   }
 
+  if (m_requesterCommentHasBeenSet) {
+    payload.WithString("RequesterComment", m_requesterComment);
+  }
+
   return payload.View().WriteReadable();
 }

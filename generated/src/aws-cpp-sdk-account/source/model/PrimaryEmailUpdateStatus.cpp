@@ -19,6 +19,7 @@ static const int PENDING_HASH = HashingUtils::HashString("PENDING");
 static const int ACCEPTED_HASH = HashingUtils::HashString("ACCEPTED");
 static const int COMPLETED_HASH = HashingUtils::HashString("COMPLETED");
 static const int FAILED_HASH = HashingUtils::HashString("FAILED");
+static const int PENDING_APPROVAL_HASH = HashingUtils::HashString("PENDING_APPROVAL");
 
 PrimaryEmailUpdateStatus GetPrimaryEmailUpdateStatusForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -30,6 +31,8 @@ PrimaryEmailUpdateStatus GetPrimaryEmailUpdateStatusForName(const Aws::String& n
     return PrimaryEmailUpdateStatus::COMPLETED;
   } else if (hashCode == FAILED_HASH) {
     return PrimaryEmailUpdateStatus::FAILED;
+  } else if (hashCode == PENDING_APPROVAL_HASH) {
+    return PrimaryEmailUpdateStatus::PENDING_APPROVAL;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -52,6 +55,8 @@ Aws::String GetNameForPrimaryEmailUpdateStatus(PrimaryEmailUpdateStatus enumValu
       return "COMPLETED";
     case PrimaryEmailUpdateStatus::FAILED:
       return "FAILED";
+    case PrimaryEmailUpdateStatus::PENDING_APPROVAL:
+      return "PENDING_APPROVAL";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

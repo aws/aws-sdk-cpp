@@ -74,7 +74,6 @@
 #include <aws/bedrock-agentcore/model/ProcessPaymentRequest.h>
 #include <aws/bedrock-agentcore/model/RetrieveMemoryRecordsRequest.h>
 #include <aws/bedrock-agentcore/model/SaveBrowserSessionProfileRequest.h>
-#include <aws/bedrock-agentcore/model/SearchRegistryRecordsRequest.h>
 #include <aws/bedrock-agentcore/model/StartBatchEvaluationRequest.h>
 #include <aws/bedrock-agentcore/model/StartBrowserSessionRequest.h>
 #include <aws/bedrock-agentcore/model/StartCodeInterpreterSessionRequest.h>
@@ -1818,17 +1817,6 @@ SaveBrowserSessionProfileOutcome BedrockAgentCoreClient::SaveBrowserSessionProfi
   auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_PUT);
   return result.IsSuccess() ? SaveBrowserSessionProfileOutcome(result.GetResultWithOwnership())
                             : SaveBrowserSessionProfileOutcome(std::move(result.GetError()));
-}
-
-SearchRegistryRecordsOutcome BedrockAgentCoreClient::SearchRegistryRecords(const SearchRegistryRecordsRequest& request) const {
-  auto uriResolver = [&](Aws::Endpoint::ResolveEndpointOutcome& endpointResolutionOutcome) {
-    (void)endpointResolutionOutcome;
-    endpointResolutionOutcome.GetResult().AddPathSegments("/registry-records/search");
-  };
-
-  auto result = InvokeServiceOperation(request, uriResolver, Aws::Http::HttpMethod::HTTP_POST);
-  return result.IsSuccess() ? SearchRegistryRecordsOutcome(result.GetResultWithOwnership())
-                            : SearchRegistryRecordsOutcome(std::move(result.GetError()));
 }
 
 StartBatchEvaluationOutcome BedrockAgentCoreClient::StartBatchEvaluation(const StartBatchEvaluationRequest& request) const {
