@@ -217,21 +217,24 @@ AWSError<CoreErrors> AWSErrorMarshaller::Marshall(const Aws::String& exceptionNa
         return AWSError<CoreErrors>(CoreErrors::UNKNOWN, "", message, false);
     }
 
-    auto locationOfPound = exceptionName.find_first_of('#');
-    auto locationOfColon = exceptionName.find_first_of(':');
-    Aws::String formalExceptionName;
+    // Sanitize the error type by stripping the namespace prefix (everything up to and including the '#')
+    // and then the URI suffix (everything from the first ':' on). Both can be present at once, e.g.
+    // "com.amazonaws.coral.validate#ValidationException:http://internal.amazon.com/coral/validate",
+    // so the two steps have to be applied in sequence instead of as mutually exclusive alternatives.
+    // The ':' is searched for only after the prefix has been removed, so that a ':' inside the prefix
+    // (e.g. "http://internal.amazon.com/coral/com.amazonaws#ValidationException") is not mistaken for a suffix.
+    Aws::String formalExceptionName = exceptionName;
 
+    auto locationOfPound = formalExceptionName.find_first_of('#');
     if (locationOfPound != Aws::String::npos)
     {
-        formalExceptionName = exceptionName.substr(locationOfPound + 1);
+        formalExceptionName = formalExceptionName.substr(locationOfPound + 1);
     }
-    else if (locationOfColon != Aws::String::npos)
+
+    auto locationOfColon = formalExceptionName.find_first_of(':');
+    if (locationOfColon != Aws::String::npos)
     {
-        formalExceptionName = exceptionName.substr(0, locationOfColon);
-    }
-    else
-    {
-        formalExceptionName = exceptionName;
+        formalExceptionName = formalExceptionName.substr(0, locationOfColon);
     }
 
     AWSError<CoreErrors> error = FindErrorByName(formalExceptionName.c_str());
