@@ -9,8 +9,15 @@
 
 #include <aws/core/utils/memory/stl/AWSString.h>
 
+#include <memory>
+
 namespace Aws
 {
+    namespace Crt
+    {
+        class ProfileCollection;
+    }
+
     namespace Config
     {
         /**
@@ -38,6 +45,13 @@ namespace Aws
              * This can avoid creating new loader object if the file changed.
              */
             void SetFileName(const Aws::String& fileName) { m_fileName = fileName; }
+
+            using AWSProfileConfigLoader::Load;
+
+            /**
+             * Builds the profiles from an already parsed collection instead of reading the file.
+             */
+            bool Load(const std::shared_ptr<Aws::Crt::ProfileCollection>& profiles);
 
         protected:
             virtual bool LoadInternal() override;

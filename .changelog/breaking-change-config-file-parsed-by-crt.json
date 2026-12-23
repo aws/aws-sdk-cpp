@@ -1,0 +1,6 @@
+{
+  "type": "breaking-change",
+  "category": "aws-cpp-sdk-core",
+  "contributor": "averyk22",
+  "description": "The shared config and credentials files are now parsed by aws-c-sdkutils, the same parser the CRT credentials providers use, and the SDK's own parser is removed. Lines that start with whitespace, including indented properties, comments and section headers, continue the previous value. A file with a fatal parse error is ignored instead of partially loaded. [profile default] takes precedence over [default]."
+}

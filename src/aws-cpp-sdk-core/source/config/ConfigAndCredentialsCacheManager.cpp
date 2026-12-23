@@ -6,8 +6,10 @@
 #include <aws/core/config/ConfigAndCredentialsCacheManager.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
 #include <aws/core/auth/ProfileCredentialsProvider.h>
+#include <aws/core/utils/memory/AWSMemory.h>
 #include <aws/core/utils/memory/stl/AWSList.h>
 #include <aws/core/utils/json/JsonSerializer.h>
+#include <aws/crt/Profile.h>
 #include <fstream>
 
 namespace Aws
@@ -30,25 +32,25 @@ namespace Aws
 
 
         ConfigAndCredentialsCacheManager::ConfigAndCredentialsCacheManager() :
-                m_credentialsFileLoader(Aws::Auth::ProfileCredentialsProvider::GetCredentialsProfileFilename()),
                 m_configFileLoader(Aws::Auth::GetConfigProfileFilename(), true/*use profile prefix*/)
         {
-            ReloadCredentialsFile();
             ReloadConfigFile();
         }
 
         void ConfigAndCredentialsCacheManager::ReloadConfigFile()
         {
-            Aws::Utils::Threading::WriterLockGuard guard(m_configLock);
-            m_configFileLoader.SetFileName(Aws::Auth::GetConfigProfileFilename());
-            m_configFileLoader.Load();
-        }
+            const auto configFileName = Aws::Auth::GetConfigProfileFilename();
+            const auto credentialsFileName = Aws::Auth::ProfileCredentialsProvider::GetCredentialsProfileFilename();
+            const auto configProfiles = Aws::Crt::ProfileCollection::CreateFromFile(
+                Aws::Crt::ByteCursorFromCString(configFileName.c_str()), Aws::Crt::ProfileSourceType::Config, Aws::get_aws_allocator());
+            const auto credentialsProfiles = Aws::Crt::ProfileCollection::CreateFromFile(
+                Aws::Crt::ByteCursorFromCString(credentialsFileName.c_str()), Aws::Crt::ProfileSourceType::Credentials, Aws::get_aws_allocator());
+            auto mergedProfiles = Aws::Crt::ProfileCollection::CreateFromMerge(configProfiles, credentialsProfiles, Aws::get_aws_allocator());
 
-        void ConfigAndCredentialsCacheManager::ReloadCredentialsFile()
-        {
-            Aws::Utils::Threading::WriterLockGuard guard(m_credentialsLock);
-            m_credentialsFileLoader.SetFileName(Aws::Auth::ProfileCredentialsProvider::GetCredentialsProfileFilename());
-            m_credentialsFileLoader.Load();
+            Aws::Utils::Threading::WriterLockGuard guard(m_configLock);
+            m_configFileLoader.SetFileName(configFileName);
+            m_configFileLoader.Load(configProfiles);
+            m_mergedCollection = std::move(mergedProfiles);
         }
 
         bool ConfigAndCredentialsCacheManager::HasConfigProfile(const Aws::String& profileName) const
@@ -87,40 +89,10 @@ namespace Aws
             return iter->second.GetValue(key);
         }
 
-        bool ConfigAndCredentialsCacheManager::HasCredentialsProfile(const Aws::String& profileName) const
+        std::shared_ptr<Aws::Crt::ProfileCollection> ConfigAndCredentialsCacheManager::GetMergedProfileCollection() const
         {
-            Aws::Utils::Threading::ReaderLockGuard guard(m_credentialsLock);
-            return (m_credentialsFileLoader.GetProfiles().count(profileName) == 1);
-        }
-
-        Aws::Config::Profile ConfigAndCredentialsCacheManager::GetCredentialsProfile(const Aws::String& profileName) const
-        {
-            Aws::Utils::Threading::ReaderLockGuard guard(m_credentialsLock);
-            const auto &profiles = m_credentialsFileLoader.GetProfiles();
-            const auto &iter = profiles.find(profileName);
-            if (iter == profiles.end())
-            {
-                return {};
-            }
-            return iter->second;
-        }
-
-        Aws::Map<Aws::String, Aws::Config::Profile> ConfigAndCredentialsCacheManager::GetCredentialsProfiles() const
-        {
-            Aws::Utils::Threading::ReaderLockGuard guard(m_credentialsLock);
-            return m_credentialsFileLoader.GetProfiles();
-        }
-
-        Aws::Auth::AWSCredentials ConfigAndCredentialsCacheManager::GetCredentials(const Aws::String& profileName) const
-        {
-            Aws::Utils::Threading::ReaderLockGuard guard(m_credentialsLock);
-            const auto& profiles = m_credentialsFileLoader.GetProfiles();
-            const auto &iter = profiles.find(profileName);
-            if (iter == profiles.end())
-            {
-                return {};
-            }
-            return iter->second.GetCredentials();
+            Aws::Utils::Threading::ReaderLockGuard guard(m_configLock);
+            return m_mergedCollection;
         }
 
         void InitConfigAndCredentialsCacheManager()
@@ -142,12 +114,6 @@ namespace Aws
         {
             assert(s_configManager);
             s_configManager->ReloadConfigFile();
-        }
-
-        void ReloadCachedCredentialsFile()
-        {
-            assert(s_configManager);
-            s_configManager->ReloadCredentialsFile();
         }
 
         bool HasCachedConfigProfile(const Aws::String& profileName)
@@ -180,28 +146,11 @@ namespace Aws
             return s_configManager->GetConfig(Aws::Auth::GetConfigProfileName(), key);
         }
 
-        bool HasCachedCredentialsProfile(const Aws::String& profileName)
+        std::shared_ptr<Aws::Crt::ProfileCollection> GetCachedMergedProfileCollection()
         {
             assert(s_configManager);
-            return s_configManager->HasCredentialsProfile(profileName);
+            return s_configManager->GetMergedProfileCollection();
         }
 
-        Aws::Config::Profile GetCachedCredentialsProfile(const Aws::String &profileName)
-        {
-            assert(s_configManager);
-            return s_configManager->GetCredentialsProfile(profileName);
-        }
-
-        Aws::Map<Aws::String, Aws::Config::Profile> GetCachedCredentialsProfiles()
-        {
-            assert(s_configManager);
-            return s_configManager->GetCredentialsProfiles();
-        }
-
-        Aws::Auth::AWSCredentials GetCachedCredentials(const Aws::String &profileName)
-        {
-            assert(s_configManager);
-            return s_configManager->GetCredentials(profileName);
-        }
     } // Config namespace
 } // Aws namespace
