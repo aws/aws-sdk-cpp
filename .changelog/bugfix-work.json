@@ -1,0 +1,6 @@
+{
+  "type": "bugfix",
+  "category": "aws-cpp-sdk-core",
+  "contributor": "",
+  "description": "Classify JSON error responses by a top-level `Code` or `code` field when the `x-amzn-ErrorType` header and `__type` are absent, so errors such as `{\"Code\":\"AccessDeniedException\"}` are no longer misclassified as `CoreErrors::UNKNOWN`. A code that no error mapper recognizes keeps the status-based classification."
+}
