@@ -5,8 +5,11 @@
 
 #include <aws/core/config/ConfigAndCredentialsCacheManager.h>
 #include <aws/core/auth/AWSCredentialsProvider.h>
+#include <aws/core/auth/ProfileCredentialsProvider.h>
+#include <aws/core/utils/memory/AWSMemory.h>
 #include <aws/core/utils/memory/stl/AWSList.h>
 #include <aws/core/utils/json/JsonSerializer.h>
+#include <aws/crt/Profile.h>
 #include <fstream>
 
 namespace Aws
@@ -36,9 +39,18 @@ namespace Aws
 
         void ConfigAndCredentialsCacheManager::ReloadConfigFile()
         {
+            const auto configFileName = Aws::Auth::GetConfigProfileFilename();
+            const auto credentialsFileName = Aws::Auth::ProfileCredentialsProvider::GetCredentialsProfileFilename();
+            const auto configProfiles = Aws::Crt::ProfileCollection::CreateFromFile(
+                Aws::Crt::ByteCursorFromCString(configFileName.c_str()), Aws::Crt::ProfileSourceType::Config, Aws::get_aws_allocator());
+            const auto credentialsProfiles = Aws::Crt::ProfileCollection::CreateFromFile(
+                Aws::Crt::ByteCursorFromCString(credentialsFileName.c_str()), Aws::Crt::ProfileSourceType::Credentials, Aws::get_aws_allocator());
+            auto mergedProfiles = Aws::Crt::ProfileCollection::CreateFromMerge(configProfiles, credentialsProfiles, Aws::get_aws_allocator());
+
             Aws::Utils::Threading::WriterLockGuard guard(m_configLock);
-            m_configFileLoader.SetFileName(Aws::Auth::GetConfigProfileFilename());
-            m_configFileLoader.Load();
+            m_configFileLoader.SetFileName(configFileName);
+            m_configFileLoader.Load(configProfiles);
+            m_mergedCollection = std::move(mergedProfiles);
         }
 
         bool ConfigAndCredentialsCacheManager::HasConfigProfile(const Aws::String& profileName) const
@@ -75,6 +87,12 @@ namespace Aws
                 return {};
             }
             return iter->second.GetValue(key);
+        }
+
+        std::shared_ptr<Aws::Crt::ProfileCollection> ConfigAndCredentialsCacheManager::GetMergedProfileCollection() const
+        {
+            Aws::Utils::Threading::ReaderLockGuard guard(m_configLock);
+            return m_mergedCollection;
         }
 
         void InitConfigAndCredentialsCacheManager()
@@ -126,6 +144,12 @@ namespace Aws
         {
             assert(s_configManager);
             return s_configManager->GetConfig(Aws::Auth::GetConfigProfileName(), key);
+        }
+
+        std::shared_ptr<Aws::Crt::ProfileCollection> GetCachedMergedProfileCollection()
+        {
+            assert(s_configManager);
+            return s_configManager->GetMergedProfileCollection();
         }
 
     } // Config namespace

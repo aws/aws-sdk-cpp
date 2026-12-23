@@ -12,12 +12,14 @@
 #include <aws/core/auth/AWSCredentials.h>
 #include <aws/core/utils/threading/ReaderWriterLock.h>
 
+#include <memory>
+
 namespace Aws
 {
     namespace Config
     {
         /**
-         * Stores the contents of the config file to avoid multiple file readings.
+         * Parses the config and credentials files once and keeps the result.
          * At the same time provides the flexibility to reload from file.
          */
         class AWS_CORE_API ConfigAndCredentialsCacheManager
@@ -47,9 +49,15 @@ namespace Aws
              */
             Aws::String GetConfig(const Aws::String& profileName, const Aws::String& key) const;
 
+            /**
+             * Returns the merged config and credentials profiles, for the CRT credentials providers.
+             */
+            std::shared_ptr<Aws::Crt::ProfileCollection> GetMergedProfileCollection() const;
+
         private:
             mutable Aws::Utils::Threading::ReaderWriterLock m_configLock;
             Aws::Config::AWSConfigFileProfileConfigLoader m_configFileLoader;
+            std::shared_ptr<Aws::Crt::ProfileCollection> m_mergedCollection;
         };
 
         AWS_CORE_API void InitConfigAndCredentialsCacheManager();
@@ -67,5 +75,7 @@ namespace Aws
         AWS_CORE_API Aws::String GetCachedConfigValue(const Aws::String& profileName, const Aws::String& key);
 
         AWS_CORE_API Aws::String GetCachedConfigValue(const Aws::String& key);
+
+        AWS_CORE_API std::shared_ptr<Aws::Crt::ProfileCollection> GetCachedMergedProfileCollection();
     }
 }
