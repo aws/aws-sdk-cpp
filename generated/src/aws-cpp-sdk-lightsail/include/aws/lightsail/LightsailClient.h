@@ -610,7 +610,14 @@ class AWS_LIGHTSAIL_API LightsailClient : public Aws::Client::AWSJsonClient,
    * information, see <a
    * href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-creating-container-images">Creating
    * container images for your Amazon Lightsail container services</a> in the
-   * <i>Amazon Lightsail Developer Guide</i>.</p><p><h3>See Also:</h3>   <a
+   * <i>Amazon Lightsail Developer Guide</i>.</p>  <p>Amazon Lightsail
+   * container services run on the <code>x86_64</code> architecture. The container
+   * images you deploy must be built for the <code>linux/amd64</code> platform. This
+   * matters most if you build on an <code>arm64</code> machine, such as a Mac with
+   * Apple silicon or a Graviton instance. Add the <code>--platform
+   * linux/amd64</code> option to your <code>docker build</code> command. Containers
+   * built for another platform fail to start, and the deployment fails.</p>
+   * <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/lightsail-2016-11-28/CreateContainerServiceDeployment">AWS
    * API Reference</a></p>
    */
@@ -4463,8 +4470,13 @@ class AWS_LIGHTSAIL_API LightsailClient : public Aws::Client::AWSJsonClient,
    * container service. For more information, see <a
    * href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-pushing-container-images">Pushing
    * and managing container images on your Amazon Lightsail container services</a> in
-   * the <i>Amazon Lightsail Developer Guide</i>.</p> <p><h3>See Also:</h3>
-   * <a
+   * the <i>Amazon Lightsail Developer Guide</i>.</p>   <p>Amazon
+   * Lightsail container services run on the <code>x86_64</code> architecture. You
+   * must build a <code>linux/amd64</code> image. This matters most if you build on
+   * an <code>arm64</code> machine, such as a Mac with Apple silicon or a Graviton
+   * instance. Add the <code>--platform linux/amd64</code> option to your
+   * <code>docker build</code> command. Containers built for another platform fail to
+   * start, and the deployment fails.</p> <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/lightsail-2016-11-28/RegisterContainerImage">AWS
    * API Reference</a></p>
    */

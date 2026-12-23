@@ -18,7 +18,8 @@ enum class FunctionType {
   CONCURRENT_EXECUTOR,
   SEQUENTIAL_EXECUTOR,
   VAST_REQUEST,
-  HLS_TAG_PROCESSOR
+  HLS_TAG_PROCESSOR,
+  DASH_NODE_PROCESSOR
 };
 
 namespace FunctionTypeMapper {

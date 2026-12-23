@@ -75,7 +75,8 @@ class TermsType {
 
   ///@{
   /**
-   * <p>The ID of the app client that the terms documents are assigned to.</p>
+   * <p>The ID of the app client that displays the terms documents. When the terms
+   * documents have no app client, Amazon Cognito returns an empty string.</p>
    */
   inline const Aws::String& GetClientId() const { return m_clientId; }
   inline bool ClientIdHasBeenSet() const { return m_clientIdHasBeenSet; }

@@ -22,6 +22,10 @@ ManagedLoginBrandingType& ManagedLoginBrandingType::operator=(JsonView jsonValue
     m_managedLoginBrandingId = jsonValue.GetString("ManagedLoginBrandingId");
     m_managedLoginBrandingIdHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ManagedLoginBrandingName")) {
+    m_managedLoginBrandingName = jsonValue.GetString("ManagedLoginBrandingName");
+    m_managedLoginBrandingNameHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("UserPoolId")) {
     m_userPoolId = jsonValue.GetString("UserPoolId");
     m_userPoolIdHasBeenSet = true;
@@ -57,6 +61,10 @@ JsonValue ManagedLoginBrandingType::Jsonize() const {
 
   if (m_managedLoginBrandingIdHasBeenSet) {
     payload.WithString("ManagedLoginBrandingId", m_managedLoginBrandingId);
+  }
+
+  if (m_managedLoginBrandingNameHasBeenSet) {
+    payload.WithString("ManagedLoginBrandingName", m_managedLoginBrandingName);
   }
 
   if (m_userPoolIdHasBeenSet) {

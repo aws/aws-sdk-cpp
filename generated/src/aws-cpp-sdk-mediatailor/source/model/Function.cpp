@@ -58,6 +58,10 @@ Function& Function::operator=(JsonView jsonValue) {
     m_hlsTagProcessorConfiguration = jsonValue.GetObject("HlsTagProcessorConfiguration");
     m_hlsTagProcessorConfigurationHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("DashNodeProcessorConfiguration")) {
+    m_dashNodeProcessorConfiguration = jsonValue.GetObject("DashNodeProcessorConfiguration");
+    m_dashNodeProcessorConfigurationHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("tags")) {
     Aws::Map<Aws::String, JsonView> tagsJsonMap = jsonValue.GetObject("tags").GetAllObjects();
     for (auto& tagsItem : tagsJsonMap) {
@@ -113,6 +117,10 @@ JsonValue Function::Jsonize() const {
 
   if (m_hlsTagProcessorConfigurationHasBeenSet) {
     payload.WithObject("HlsTagProcessorConfiguration", m_hlsTagProcessorConfiguration.Jsonize());
+  }
+
+  if (m_dashNodeProcessorConfigurationHasBeenSet) {
+    payload.WithObject("DashNodeProcessorConfiguration", m_dashNodeProcessorConfiguration.Jsonize());
   }
 
   if (m_tagsHasBeenSet) {

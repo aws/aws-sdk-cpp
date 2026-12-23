@@ -344,6 +344,29 @@ class InstanceSnapshot {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The full size of the instance snapshot, in bytes. This is the sum of the full
+   * snapshot sizes of the instance's system disk and any attached disks included in
+   * the snapshot. Each full snapshot size includes the data that the snapshot
+   * references from earlier snapshots of the same disk.</p>  <p>This is
+   * <b>not</b> the incremental size of the snapshot. This is the full snapshot size
+   * and represents the size of all the blocks that were written to the source volume
+   * at the time the snapshot was created.</p>  <p>This value is not
+   * returned while the snapshot is being created.</p>
+   */
+  inline long long GetFullSnapshotSizeInBytes() const { return m_fullSnapshotSizeInBytes; }
+  inline bool FullSnapshotSizeInBytesHasBeenSet() const { return m_fullSnapshotSizeInBytesHasBeenSet; }
+  inline void SetFullSnapshotSizeInBytes(long long value) {
+    m_fullSnapshotSizeInBytesHasBeenSet = true;
+    m_fullSnapshotSizeInBytes = value;
+  }
+  inline InstanceSnapshot& WithFullSnapshotSizeInBytes(long long value) {
+    SetFullSnapshotSizeInBytes(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_name;
 
@@ -376,6 +399,8 @@ class InstanceSnapshot {
   bool m_isFromAutoSnapshot{false};
 
   int m_sizeInGb{0};
+
+  long long m_fullSnapshotSizeInBytes{0};
   bool m_nameHasBeenSet = false;
   bool m_arnHasBeenSet = false;
   bool m_supportCodeHasBeenSet = false;
@@ -392,6 +417,7 @@ class InstanceSnapshot {
   bool m_fromBundleIdHasBeenSet = false;
   bool m_isFromAutoSnapshotHasBeenSet = false;
   bool m_sizeInGbHasBeenSet = false;
+  bool m_fullSnapshotSizeInBytesHasBeenSet = false;
 };
 
 }  // namespace Model

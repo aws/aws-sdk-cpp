@@ -22,6 +22,7 @@ static const int CONCURRENT_EXECUTOR_HASH = HashingUtils::HashString("CONCURRENT
 static const int SEQUENTIAL_EXECUTOR_HASH = HashingUtils::HashString("SEQUENTIAL_EXECUTOR");
 static const int VAST_REQUEST_HASH = HashingUtils::HashString("VAST_REQUEST");
 static const int HLS_TAG_PROCESSOR_HASH = HashingUtils::HashString("HLS_TAG_PROCESSOR");
+static const int DASH_NODE_PROCESSOR_HASH = HashingUtils::HashString("DASH_NODE_PROCESSOR");
 
 FunctionType GetFunctionTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -39,6 +40,8 @@ FunctionType GetFunctionTypeForName(const Aws::String& name) {
     return FunctionType::VAST_REQUEST;
   } else if (hashCode == HLS_TAG_PROCESSOR_HASH) {
     return FunctionType::HLS_TAG_PROCESSOR;
+  } else if (hashCode == DASH_NODE_PROCESSOR_HASH) {
+    return FunctionType::DASH_NODE_PROCESSOR;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -67,6 +70,8 @@ Aws::String GetNameForFunctionType(FunctionType enumValue) {
       return "VAST_REQUEST";
     case FunctionType::HLS_TAG_PROCESSOR:
       return "HLS_TAG_PROCESSOR";
+    case FunctionType::DASH_NODE_PROCESSOR:
+      return "DASH_NODE_PROCESSOR";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

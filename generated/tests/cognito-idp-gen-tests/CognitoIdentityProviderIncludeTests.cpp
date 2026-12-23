@@ -66,6 +66,7 @@
 #include <aws/cognito-idp/model/AdminListUserSessionsRequest.h>
 #include <aws/cognito-idp/model/AdminListUserSessionsResult.h>
 #include <aws/cognito-idp/model/AdminRemoveUserFromGroupRequest.h>
+#include <aws/cognito-idp/model/AdminResetUserPasswordMessageActionType.h>
 #include <aws/cognito-idp/model/AdminResetUserPasswordRequest.h>
 #include <aws/cognito-idp/model/AdminResetUserPasswordResult.h>
 #include <aws/cognito-idp/model/AdminRespondToAuthChallengeRequest.h>
@@ -95,8 +96,12 @@
 #include <aws/cognito-idp/model/AssetCategoryType.h>
 #include <aws/cognito-idp/model/AssetExtensionType.h>
 #include <aws/cognito-idp/model/AssetType.h>
+#include <aws/cognito-idp/model/AssociateManagedLoginBrandingRequest.h>
+#include <aws/cognito-idp/model/AssociateManagedLoginBrandingResult.h>
 #include <aws/cognito-idp/model/AssociateSoftwareTokenRequest.h>
 #include <aws/cognito-idp/model/AssociateSoftwareTokenResult.h>
+#include <aws/cognito-idp/model/AssociateTermsRequest.h>
+#include <aws/cognito-idp/model/AssociateTermsResult.h>
 #include <aws/cognito-idp/model/AttributeDataType.h>
 #include <aws/cognito-idp/model/AttributeType.h>
 #include <aws/cognito-idp/model/AuthEventType.h>
@@ -215,6 +220,10 @@
 #include <aws/cognito-idp/model/DeviceRememberedStatusType.h>
 #include <aws/cognito-idp/model/DeviceSecretVerifierConfigType.h>
 #include <aws/cognito-idp/model/DeviceType.h>
+#include <aws/cognito-idp/model/DisassociateManagedLoginBrandingRequest.h>
+#include <aws/cognito-idp/model/DisassociateManagedLoginBrandingResult.h>
+#include <aws/cognito-idp/model/DisassociateTermsRequest.h>
+#include <aws/cognito-idp/model/DisassociateTermsResult.h>
 #include <aws/cognito-idp/model/DomainDescriptionType.h>
 #include <aws/cognito-idp/model/DomainStatusType.h>
 #include <aws/cognito-idp/model/EmailConfigurationType.h>
@@ -307,6 +316,10 @@
 #include <aws/cognito-idp/model/ListIdentityProvidersPaginationTraits.h>
 #include <aws/cognito-idp/model/ListIdentityProvidersRequest.h>
 #include <aws/cognito-idp/model/ListIdentityProvidersResult.h>
+#include <aws/cognito-idp/model/ListManagedLoginBrandingAssociationsRequest.h>
+#include <aws/cognito-idp/model/ListManagedLoginBrandingAssociationsResult.h>
+#include <aws/cognito-idp/model/ListManagedLoginBrandingsRequest.h>
+#include <aws/cognito-idp/model/ListManagedLoginBrandingsResult.h>
 #include <aws/cognito-idp/model/ListPointInTimeRecoveriesRequest.h>
 #include <aws/cognito-idp/model/ListPointInTimeRecoveriesResult.h>
 #include <aws/cognito-idp/model/ListResourceServersPaginationTraits.h>
@@ -314,6 +327,8 @@
 #include <aws/cognito-idp/model/ListResourceServersResult.h>
 #include <aws/cognito-idp/model/ListTagsForResourceRequest.h>
 #include <aws/cognito-idp/model/ListTagsForResourceResult.h>
+#include <aws/cognito-idp/model/ListTermsAssociationsRequest.h>
+#include <aws/cognito-idp/model/ListTermsAssociationsResult.h>
 #include <aws/cognito-idp/model/ListTermsRequest.h>
 #include <aws/cognito-idp/model/ListTermsResult.h>
 #include <aws/cognito-idp/model/ListUserImportJobsRequest.h>
@@ -342,7 +357,9 @@
 #include <aws/cognito-idp/model/LogDeliveryConfigurationType.h>
 #include <aws/cognito-idp/model/LogLevel.h>
 #include <aws/cognito-idp/model/MFAOptionType.h>
+#include <aws/cognito-idp/model/ManagedLoginBrandingAssociationType.h>
 #include <aws/cognito-idp/model/ManagedLoginBrandingType.h>
+#include <aws/cognito-idp/model/ManagedLoginBrandingsDescriptionType.h>
 #include <aws/cognito-idp/model/MessageActionType.h>
 #include <aws/cognito-idp/model/MessageTemplateType.h>
 #include <aws/cognito-idp/model/NewDeviceMetadataType.h>
@@ -426,6 +443,7 @@
 #include <aws/cognito-idp/model/StringAttributeConstraintsType.h>
 #include <aws/cognito-idp/model/TagResourceRequest.h>
 #include <aws/cognito-idp/model/TagResourceResult.h>
+#include <aws/cognito-idp/model/TermsAssociationType.h>
 #include <aws/cognito-idp/model/TermsDescriptionType.h>
 #include <aws/cognito-idp/model/TermsEnforcementType.h>
 #include <aws/cognito-idp/model/TermsSourceType.h>

@@ -7,6 +7,7 @@
 #include <aws/connectcampaignsv2/ConnectCampaignsV2_EXPORTS.h>
 #include <aws/connectcampaignsv2/model/EmailChannelSubtypeParameters.h>
 #include <aws/connectcampaignsv2/model/SmsChannelSubtypeParameters.h>
+#include <aws/connectcampaignsv2/model/TaskChannelSubtypeParameters.h>
 #include <aws/connectcampaignsv2/model/TelephonyChannelSubtypeParameters.h>
 #include <aws/connectcampaignsv2/model/WhatsAppChannelSubtypeParameters.h>
 
@@ -98,6 +99,22 @@ class ChannelSubtypeParameters {
     return *this;
   }
   ///@}
+
+  ///@{
+
+  inline const TaskChannelSubtypeParameters& GetTask() const { return m_task; }
+  inline bool TaskHasBeenSet() const { return m_taskHasBeenSet; }
+  template <typename TaskT = TaskChannelSubtypeParameters>
+  void SetTask(TaskT&& value) {
+    m_taskHasBeenSet = true;
+    m_task = std::forward<TaskT>(value);
+  }
+  template <typename TaskT = TaskChannelSubtypeParameters>
+  ChannelSubtypeParameters& WithTask(TaskT&& value) {
+    SetTask(std::forward<TaskT>(value));
+    return *this;
+  }
+  ///@}
  private:
   TelephonyChannelSubtypeParameters m_telephony;
 
@@ -106,10 +123,13 @@ class ChannelSubtypeParameters {
   EmailChannelSubtypeParameters m_email;
 
   WhatsAppChannelSubtypeParameters m_whatsApp;
+
+  TaskChannelSubtypeParameters m_task;
   bool m_telephonyHasBeenSet = false;
   bool m_smsHasBeenSet = false;
   bool m_emailHasBeenSet = false;
   bool m_whatsAppHasBeenSet = false;
+  bool m_taskHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -21,6 +21,7 @@ static const int Campaign_Telephony_HASH = HashingUtils::HashString("Campaign-Te
 static const int Campaign_Orchestration_HASH = HashingUtils::HashString("Campaign-Orchestration");
 static const int Campaign_WhatsApp_HASH = HashingUtils::HashString("Campaign-WhatsApp");
 static const int Campaign_WebNotification_HASH = HashingUtils::HashString("Campaign-WebNotification");
+static const int Campaign_Task_HASH = HashingUtils::HashString("Campaign-Task");
 
 EventType GetEventTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -36,6 +37,8 @@ EventType GetEventTypeForName(const Aws::String& name) {
     return EventType::Campaign_WhatsApp;
   } else if (hashCode == Campaign_WebNotification_HASH) {
     return EventType::Campaign_WebNotification;
+  } else if (hashCode == Campaign_Task_HASH) {
+    return EventType::Campaign_Task;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -62,6 +65,8 @@ Aws::String GetNameForEventType(EventType enumValue) {
       return "Campaign-WhatsApp";
     case EventType::Campaign_WebNotification:
       return "Campaign-WebNotification";
+    case EventType::Campaign_Task:
+      return "Campaign-Task";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

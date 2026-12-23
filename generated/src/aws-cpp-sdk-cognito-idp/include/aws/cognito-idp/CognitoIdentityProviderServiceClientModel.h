@@ -47,8 +47,10 @@
 #include <aws/cognito-idp/model/AdminUpdateDeviceStatusResult.h>
 #include <aws/cognito-idp/model/AdminUpdateUserAttributesResult.h>
 #include <aws/cognito-idp/model/AdminUserGlobalSignOutResult.h>
+#include <aws/cognito-idp/model/AssociateManagedLoginBrandingResult.h>
 #include <aws/cognito-idp/model/AssociateSoftwareTokenRequest.h>
 #include <aws/cognito-idp/model/AssociateSoftwareTokenResult.h>
+#include <aws/cognito-idp/model/AssociateTermsResult.h>
 #include <aws/cognito-idp/model/CancelPointInTimeRecoveryResult.h>
 #include <aws/cognito-idp/model/ChangePasswordResult.h>
 #include <aws/cognito-idp/model/CompleteWebAuthnRegistrationResult.h>
@@ -85,6 +87,8 @@
 #include <aws/cognito-idp/model/DescribeUserPoolClientResult.h>
 #include <aws/cognito-idp/model/DescribeUserPoolDomainResult.h>
 #include <aws/cognito-idp/model/DescribeUserPoolResult.h>
+#include <aws/cognito-idp/model/DisassociateManagedLoginBrandingResult.h>
+#include <aws/cognito-idp/model/DisassociateTermsResult.h>
 #include <aws/cognito-idp/model/ForgotPasswordResult.h>
 #include <aws/cognito-idp/model/GetCSVHeaderResult.h>
 #include <aws/cognito-idp/model/GetClientTokenResult.h>
@@ -111,9 +115,12 @@
 #include <aws/cognito-idp/model/ListDevicesResult.h>
 #include <aws/cognito-idp/model/ListGroupsResult.h>
 #include <aws/cognito-idp/model/ListIdentityProvidersResult.h>
+#include <aws/cognito-idp/model/ListManagedLoginBrandingAssociationsResult.h>
+#include <aws/cognito-idp/model/ListManagedLoginBrandingsResult.h>
 #include <aws/cognito-idp/model/ListPointInTimeRecoveriesResult.h>
 #include <aws/cognito-idp/model/ListResourceServersResult.h>
 #include <aws/cognito-idp/model/ListTagsForResourceResult.h>
+#include <aws/cognito-idp/model/ListTermsAssociationsResult.h>
 #include <aws/cognito-idp/model/ListTermsResult.h>
 #include <aws/cognito-idp/model/ListUserImportJobsResult.h>
 #include <aws/cognito-idp/model/ListUserPoolClientSecretsResult.h>
@@ -227,7 +234,9 @@ class AdminUpdateAuthEventFeedbackRequest;
 class AdminUpdateDeviceStatusRequest;
 class AdminUpdateUserAttributesRequest;
 class AdminUserGlobalSignOutRequest;
+class AssociateManagedLoginBrandingRequest;
 class AssociateSoftwareTokenRequest;
+class AssociateTermsRequest;
 class CancelPointInTimeRecoveryRequest;
 class ChangePasswordRequest;
 class CompleteWebAuthnRegistrationRequest;
@@ -272,6 +281,8 @@ class DescribeUserImportJobRequest;
 class DescribeUserPoolRequest;
 class DescribeUserPoolClientRequest;
 class DescribeUserPoolDomainRequest;
+class DisassociateManagedLoginBrandingRequest;
+class DisassociateTermsRequest;
 class ForgetDeviceRequest;
 class ForgotPasswordRequest;
 class GetCSVHeaderRequest;
@@ -299,10 +310,13 @@ class ListClientMetadataURLsRequest;
 class ListDevicesRequest;
 class ListGroupsRequest;
 class ListIdentityProvidersRequest;
+class ListManagedLoginBrandingAssociationsRequest;
+class ListManagedLoginBrandingsRequest;
 class ListPointInTimeRecoveriesRequest;
 class ListResourceServersRequest;
 class ListTagsForResourceRequest;
 class ListTermsRequest;
+class ListTermsAssociationsRequest;
 class ListUserImportJobsRequest;
 class ListUserPoolClientSecretsRequest;
 class ListUserPoolClientsRequest;
@@ -383,7 +397,9 @@ typedef Aws::Utils::Outcome<AdminUpdateAuthEventFeedbackResult, CognitoIdentityP
 typedef Aws::Utils::Outcome<AdminUpdateDeviceStatusResult, CognitoIdentityProviderError> AdminUpdateDeviceStatusOutcome;
 typedef Aws::Utils::Outcome<AdminUpdateUserAttributesResult, CognitoIdentityProviderError> AdminUpdateUserAttributesOutcome;
 typedef Aws::Utils::Outcome<AdminUserGlobalSignOutResult, CognitoIdentityProviderError> AdminUserGlobalSignOutOutcome;
+typedef Aws::Utils::Outcome<AssociateManagedLoginBrandingResult, CognitoIdentityProviderError> AssociateManagedLoginBrandingOutcome;
 typedef Aws::Utils::Outcome<AssociateSoftwareTokenResult, CognitoIdentityProviderError> AssociateSoftwareTokenOutcome;
+typedef Aws::Utils::Outcome<AssociateTermsResult, CognitoIdentityProviderError> AssociateTermsOutcome;
 typedef Aws::Utils::Outcome<CancelPointInTimeRecoveryResult, CognitoIdentityProviderError> CancelPointInTimeRecoveryOutcome;
 typedef Aws::Utils::Outcome<ChangePasswordResult, CognitoIdentityProviderError> ChangePasswordOutcome;
 typedef Aws::Utils::Outcome<CompleteWebAuthnRegistrationResult, CognitoIdentityProviderError> CompleteWebAuthnRegistrationOutcome;
@@ -429,6 +445,8 @@ typedef Aws::Utils::Outcome<DescribeUserImportJobResult, CognitoIdentityProvider
 typedef Aws::Utils::Outcome<DescribeUserPoolResult, CognitoIdentityProviderError> DescribeUserPoolOutcome;
 typedef Aws::Utils::Outcome<DescribeUserPoolClientResult, CognitoIdentityProviderError> DescribeUserPoolClientOutcome;
 typedef Aws::Utils::Outcome<DescribeUserPoolDomainResult, CognitoIdentityProviderError> DescribeUserPoolDomainOutcome;
+typedef Aws::Utils::Outcome<DisassociateManagedLoginBrandingResult, CognitoIdentityProviderError> DisassociateManagedLoginBrandingOutcome;
+typedef Aws::Utils::Outcome<DisassociateTermsResult, CognitoIdentityProviderError> DisassociateTermsOutcome;
 typedef Aws::Utils::Outcome<Aws::NoResult, CognitoIdentityProviderError> ForgetDeviceOutcome;
 typedef Aws::Utils::Outcome<ForgotPasswordResult, CognitoIdentityProviderError> ForgotPasswordOutcome;
 typedef Aws::Utils::Outcome<GetCSVHeaderResult, CognitoIdentityProviderError> GetCSVHeaderOutcome;
@@ -457,10 +475,14 @@ typedef Aws::Utils::Outcome<ListClientMetadataURLsResult, CognitoIdentityProvide
 typedef Aws::Utils::Outcome<ListDevicesResult, CognitoIdentityProviderError> ListDevicesOutcome;
 typedef Aws::Utils::Outcome<ListGroupsResult, CognitoIdentityProviderError> ListGroupsOutcome;
 typedef Aws::Utils::Outcome<ListIdentityProvidersResult, CognitoIdentityProviderError> ListIdentityProvidersOutcome;
+typedef Aws::Utils::Outcome<ListManagedLoginBrandingAssociationsResult, CognitoIdentityProviderError>
+    ListManagedLoginBrandingAssociationsOutcome;
+typedef Aws::Utils::Outcome<ListManagedLoginBrandingsResult, CognitoIdentityProviderError> ListManagedLoginBrandingsOutcome;
 typedef Aws::Utils::Outcome<ListPointInTimeRecoveriesResult, CognitoIdentityProviderError> ListPointInTimeRecoveriesOutcome;
 typedef Aws::Utils::Outcome<ListResourceServersResult, CognitoIdentityProviderError> ListResourceServersOutcome;
 typedef Aws::Utils::Outcome<ListTagsForResourceResult, CognitoIdentityProviderError> ListTagsForResourceOutcome;
 typedef Aws::Utils::Outcome<ListTermsResult, CognitoIdentityProviderError> ListTermsOutcome;
+typedef Aws::Utils::Outcome<ListTermsAssociationsResult, CognitoIdentityProviderError> ListTermsAssociationsOutcome;
 typedef Aws::Utils::Outcome<ListUserImportJobsResult, CognitoIdentityProviderError> ListUserImportJobsOutcome;
 typedef Aws::Utils::Outcome<ListUserPoolClientSecretsResult, CognitoIdentityProviderError> ListUserPoolClientSecretsOutcome;
 typedef Aws::Utils::Outcome<ListUserPoolClientsResult, CognitoIdentityProviderError> ListUserPoolClientsOutcome;
@@ -542,7 +564,9 @@ typedef std::future<AdminUpdateAuthEventFeedbackOutcome> AdminUpdateAuthEventFee
 typedef std::future<AdminUpdateDeviceStatusOutcome> AdminUpdateDeviceStatusOutcomeCallable;
 typedef std::future<AdminUpdateUserAttributesOutcome> AdminUpdateUserAttributesOutcomeCallable;
 typedef std::future<AdminUserGlobalSignOutOutcome> AdminUserGlobalSignOutOutcomeCallable;
+typedef std::future<AssociateManagedLoginBrandingOutcome> AssociateManagedLoginBrandingOutcomeCallable;
 typedef std::future<AssociateSoftwareTokenOutcome> AssociateSoftwareTokenOutcomeCallable;
+typedef std::future<AssociateTermsOutcome> AssociateTermsOutcomeCallable;
 typedef std::future<CancelPointInTimeRecoveryOutcome> CancelPointInTimeRecoveryOutcomeCallable;
 typedef std::future<ChangePasswordOutcome> ChangePasswordOutcomeCallable;
 typedef std::future<CompleteWebAuthnRegistrationOutcome> CompleteWebAuthnRegistrationOutcomeCallable;
@@ -587,6 +611,8 @@ typedef std::future<DescribeUserImportJobOutcome> DescribeUserImportJobOutcomeCa
 typedef std::future<DescribeUserPoolOutcome> DescribeUserPoolOutcomeCallable;
 typedef std::future<DescribeUserPoolClientOutcome> DescribeUserPoolClientOutcomeCallable;
 typedef std::future<DescribeUserPoolDomainOutcome> DescribeUserPoolDomainOutcomeCallable;
+typedef std::future<DisassociateManagedLoginBrandingOutcome> DisassociateManagedLoginBrandingOutcomeCallable;
+typedef std::future<DisassociateTermsOutcome> DisassociateTermsOutcomeCallable;
 typedef std::future<ForgetDeviceOutcome> ForgetDeviceOutcomeCallable;
 typedef std::future<ForgotPasswordOutcome> ForgotPasswordOutcomeCallable;
 typedef std::future<GetCSVHeaderOutcome> GetCSVHeaderOutcomeCallable;
@@ -614,10 +640,13 @@ typedef std::future<ListClientMetadataURLsOutcome> ListClientMetadataURLsOutcome
 typedef std::future<ListDevicesOutcome> ListDevicesOutcomeCallable;
 typedef std::future<ListGroupsOutcome> ListGroupsOutcomeCallable;
 typedef std::future<ListIdentityProvidersOutcome> ListIdentityProvidersOutcomeCallable;
+typedef std::future<ListManagedLoginBrandingAssociationsOutcome> ListManagedLoginBrandingAssociationsOutcomeCallable;
+typedef std::future<ListManagedLoginBrandingsOutcome> ListManagedLoginBrandingsOutcomeCallable;
 typedef std::future<ListPointInTimeRecoveriesOutcome> ListPointInTimeRecoveriesOutcomeCallable;
 typedef std::future<ListResourceServersOutcome> ListResourceServersOutcomeCallable;
 typedef std::future<ListTagsForResourceOutcome> ListTagsForResourceOutcomeCallable;
 typedef std::future<ListTermsOutcome> ListTermsOutcomeCallable;
+typedef std::future<ListTermsAssociationsOutcome> ListTermsAssociationsOutcomeCallable;
 typedef std::future<ListUserImportJobsOutcome> ListUserImportJobsOutcomeCallable;
 typedef std::future<ListUserPoolClientSecretsOutcome> ListUserPoolClientSecretsOutcomeCallable;
 typedef std::future<ListUserPoolClientsOutcome> ListUserPoolClientsOutcomeCallable;
@@ -766,9 +795,16 @@ typedef std::function<void(const CognitoIdentityProviderClient*, const Model::Ad
 typedef std::function<void(const CognitoIdentityProviderClient*, const Model::AdminUserGlobalSignOutRequest&,
                            const Model::AdminUserGlobalSignOutOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     AdminUserGlobalSignOutResponseReceivedHandler;
+typedef std::function<void(const CognitoIdentityProviderClient*, const Model::AssociateManagedLoginBrandingRequest&,
+                           const Model::AssociateManagedLoginBrandingOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    AssociateManagedLoginBrandingResponseReceivedHandler;
 typedef std::function<void(const CognitoIdentityProviderClient*, const Model::AssociateSoftwareTokenRequest&,
                            const Model::AssociateSoftwareTokenOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     AssociateSoftwareTokenResponseReceivedHandler;
+typedef std::function<void(const CognitoIdentityProviderClient*, const Model::AssociateTermsRequest&, const Model::AssociateTermsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    AssociateTermsResponseReceivedHandler;
 typedef std::function<void(const CognitoIdentityProviderClient*, const Model::CancelPointInTimeRecoveryRequest&,
                            const Model::CancelPointInTimeRecoveryOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     CancelPointInTimeRecoveryResponseReceivedHandler;
@@ -904,6 +940,13 @@ typedef std::function<void(const CognitoIdentityProviderClient*, const Model::De
 typedef std::function<void(const CognitoIdentityProviderClient*, const Model::DescribeUserPoolDomainRequest&,
                            const Model::DescribeUserPoolDomainOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     DescribeUserPoolDomainResponseReceivedHandler;
+typedef std::function<void(const CognitoIdentityProviderClient*, const Model::DisassociateManagedLoginBrandingRequest&,
+                           const Model::DisassociateManagedLoginBrandingOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DisassociateManagedLoginBrandingResponseReceivedHandler;
+typedef std::function<void(const CognitoIdentityProviderClient*, const Model::DisassociateTermsRequest&,
+                           const Model::DisassociateTermsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    DisassociateTermsResponseReceivedHandler;
 typedef std::function<void(const CognitoIdentityProviderClient*, const Model::ForgetDeviceRequest&, const Model::ForgetDeviceOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ForgetDeviceResponseReceivedHandler;
@@ -989,6 +1032,13 @@ typedef std::function<void(const CognitoIdentityProviderClient*, const Model::Li
 typedef std::function<void(const CognitoIdentityProviderClient*, const Model::ListIdentityProvidersRequest&,
                            const Model::ListIdentityProvidersOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListIdentityProvidersResponseReceivedHandler;
+typedef std::function<void(const CognitoIdentityProviderClient*, const Model::ListManagedLoginBrandingAssociationsRequest&,
+                           const Model::ListManagedLoginBrandingAssociationsOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListManagedLoginBrandingAssociationsResponseReceivedHandler;
+typedef std::function<void(const CognitoIdentityProviderClient*, const Model::ListManagedLoginBrandingsRequest&,
+                           const Model::ListManagedLoginBrandingsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListManagedLoginBrandingsResponseReceivedHandler;
 typedef std::function<void(const CognitoIdentityProviderClient*, const Model::ListPointInTimeRecoveriesRequest&,
                            const Model::ListPointInTimeRecoveriesOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListPointInTimeRecoveriesResponseReceivedHandler;
@@ -1001,6 +1051,9 @@ typedef std::function<void(const CognitoIdentityProviderClient*, const Model::Li
 typedef std::function<void(const CognitoIdentityProviderClient*, const Model::ListTermsRequest&, const Model::ListTermsOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListTermsResponseReceivedHandler;
+typedef std::function<void(const CognitoIdentityProviderClient*, const Model::ListTermsAssociationsRequest&,
+                           const Model::ListTermsAssociationsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ListTermsAssociationsResponseReceivedHandler;
 typedef std::function<void(const CognitoIdentityProviderClient*, const Model::ListUserImportJobsRequest&,
                            const Model::ListUserImportJobsOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ListUserImportJobsResponseReceivedHandler;

@@ -52,7 +52,7 @@ class BatchReplaceClusterNodesRequest : public SageMakerRequest {
 
   ///@{
   /**
-   * <p>A list of EC2 instance IDs to replace with new hardware. You can specify
+   * <p>A list of EC2 instance IDs to replace with new instances. You can specify
    * between 1 and 25 instance IDs.</p>  <p>Replace operations destroy all
    * instance volumes (root and secondary). Ensure you have backed up any important
    * data before proceeding.</p>   <ul> <li> <p>Either
@@ -85,7 +85,7 @@ class BatchReplaceClusterNodesRequest : public SageMakerRequest {
 
   ///@{
   /**
-   * <p>A list of logical node IDs to replace with new hardware. You can specify
+   * <p>A list of logical node IDs to replace with new instances. You can specify
    * between 1 and 25 logical node IDs.</p> <p>The <code>NodeLogicalId</code> is a
    * unique identifier that persists throughout the node's lifecycle and can be used
    * to track nodes that are still being provisioned and don't yet have an EC2

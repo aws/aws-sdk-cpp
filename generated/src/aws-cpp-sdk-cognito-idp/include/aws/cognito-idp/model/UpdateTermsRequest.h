@@ -71,7 +71,8 @@ class UpdateTermsRequest : public CognitoIdentityProviderRequest {
 
   ///@{
   /**
-   * <p>The new name that you want to apply to the requested terms documents.</p>
+   * <p>The new name that you want to apply to the requested terms documents. You
+   * can't rename terms documents that more than one app client displays.</p>
    */
   inline const Aws::String& GetTermsName() const { return m_termsName; }
   inline bool TermsNameHasBeenSet() const { return m_termsNameHasBeenSet; }

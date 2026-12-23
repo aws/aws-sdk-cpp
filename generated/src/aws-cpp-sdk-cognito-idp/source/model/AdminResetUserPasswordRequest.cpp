@@ -31,6 +31,11 @@ Aws::String AdminResetUserPasswordRequest::SerializePayload() const {
     payload.WithObject("ClientMetadata", std::move(clientMetadataJsonMap));
   }
 
+  if (m_messageActionHasBeenSet) {
+    payload.WithString("MessageAction",
+                       AdminResetUserPasswordMessageActionTypeMapper::GetNameForAdminResetUserPasswordMessageActionType(m_messageAction));
+  }
+
   return payload.View().WriteReadable();
 }
 

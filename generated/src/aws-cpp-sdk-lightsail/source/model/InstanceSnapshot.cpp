@@ -88,6 +88,10 @@ InstanceSnapshot& InstanceSnapshot::operator=(JsonView jsonValue) {
     m_sizeInGb = jsonValue.GetInteger("sizeInGb");
     m_sizeInGbHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("fullSnapshotSizeInBytes")) {
+    m_fullSnapshotSizeInBytes = jsonValue.GetInt64("fullSnapshotSizeInBytes");
+    m_fullSnapshotSizeInBytesHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -164,6 +168,10 @@ JsonValue InstanceSnapshot::Jsonize() const {
 
   if (m_sizeInGbHasBeenSet) {
     payload.WithInteger("sizeInGb", m_sizeInGb);
+  }
+
+  if (m_fullSnapshotSizeInBytesHasBeenSet) {
+    payload.WithInt64("fullSnapshotSizeInBytes", m_fullSnapshotSizeInBytes);
   }
 
   return payload;

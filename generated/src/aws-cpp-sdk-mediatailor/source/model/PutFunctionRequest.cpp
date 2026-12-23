@@ -51,6 +51,10 @@ Aws::String PutFunctionRequest::SerializePayload() const {
     payload.WithObject("HlsTagProcessorConfiguration", m_hlsTagProcessorConfiguration.Jsonize());
   }
 
+  if (m_dashNodeProcessorConfigurationHasBeenSet) {
+    payload.WithObject("DashNodeProcessorConfiguration", m_dashNodeProcessorConfiguration.Jsonize());
+  }
+
   if (m_tagsHasBeenSet) {
     JsonValue tagsJsonMap;
     for (auto& tagsItem : m_tags) {

@@ -128,11 +128,13 @@
 #include <aws/connectcampaignsv2/model/QConnectIntegrationConfig.h>
 #include <aws/connectcampaignsv2/model/QConnectIntegrationIdentifier.h>
 #include <aws/connectcampaignsv2/model/QConnectIntegrationSummary.h>
+#include <aws/connectcampaignsv2/model/ReferenceType.h>
 #include <aws/connectcampaignsv2/model/ResourceNotFoundException.h>
 #include <aws/connectcampaignsv2/model/RestrictedPeriod.h>
 #include <aws/connectcampaignsv2/model/RestrictedPeriods.h>
 #include <aws/connectcampaignsv2/model/ResumeCampaignRequest.h>
 #include <aws/connectcampaignsv2/model/Schedule.h>
+#include <aws/connectcampaignsv2/model/SegmentAttributeValue.h>
 #include <aws/connectcampaignsv2/model/ServiceQuotaExceededException.h>
 #include <aws/connectcampaignsv2/model/SmsChannelSubtypeConfig.h>
 #include <aws/connectcampaignsv2/model/SmsChannelSubtypeParameters.h>
@@ -147,6 +149,11 @@
 #include <aws/connectcampaignsv2/model/SuccessfulProfileOutboundRequest.h>
 #include <aws/connectcampaignsv2/model/SuccessfulRequest.h>
 #include <aws/connectcampaignsv2/model/TagResourceRequest.h>
+#include <aws/connectcampaignsv2/model/TaskChannelSubtypeConfig.h>
+#include <aws/connectcampaignsv2/model/TaskChannelSubtypeParameters.h>
+#include <aws/connectcampaignsv2/model/TaskOutboundConfig.h>
+#include <aws/connectcampaignsv2/model/TaskOutboundMode.h>
+#include <aws/connectcampaignsv2/model/TaskReference.h>
 #include <aws/connectcampaignsv2/model/TelephonyChannelSubtypeConfig.h>
 #include <aws/connectcampaignsv2/model/TelephonyChannelSubtypeParameters.h>
 #include <aws/connectcampaignsv2/model/TelephonyOutboundConfig.h>

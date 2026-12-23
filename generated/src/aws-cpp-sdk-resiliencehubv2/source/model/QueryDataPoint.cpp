@@ -26,6 +26,10 @@ QueryDataPoint& QueryDataPoint::operator=(JsonView jsonValue) {
     m_queryCount = jsonValue.GetInt64("queryCount");
     m_queryCountHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("attributedResourceCount")) {
+    m_attributedResourceCount = jsonValue.GetInteger("attributedResourceCount");
+    m_attributedResourceCountHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +42,10 @@ JsonValue QueryDataPoint::Jsonize() const {
 
   if (m_queryCountHasBeenSet) {
     payload.WithInt64("queryCount", m_queryCount);
+  }
+
+  if (m_attributedResourceCountHasBeenSet) {
+    payload.WithInteger("attributedResourceCount", m_attributedResourceCount);
   }
 
   return payload;

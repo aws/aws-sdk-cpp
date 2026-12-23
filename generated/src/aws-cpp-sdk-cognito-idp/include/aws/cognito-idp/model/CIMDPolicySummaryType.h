@@ -91,7 +91,10 @@ class CIMDPolicySummaryType {
   ///@{
   /**
    * <p>The length of time, in seconds, that Amazon Cognito caches a client metadata
-   * document that it retrieved from a URL that matches the policy.</p>
+   * document when the document's <code>Cache-Control</code> header doesn't set a
+   * <code>max-age</code> between one day and one year. When the header sets a
+   * <code>max-age</code> in that range, Amazon Cognito uses the header value
+   * instead.</p>
    */
   inline int GetCacheDuration() const { return m_cacheDuration; }
   inline bool CacheDurationHasBeenSet() const { return m_cacheDurationHasBeenSet; }
@@ -107,7 +110,9 @@ class CIMDPolicySummaryType {
 
   ///@{
   /**
-   * <p>The date and time when the CIMD policy was created.</p>
+   * <p>The date and time when the item was created. Amazon Cognito returns this
+   * timestamp in UNIX epoch time format. Your SDK might render the output in a
+   * human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
    */
   inline const Aws::Utils::DateTime& GetCreationDate() const { return m_creationDate; }
   inline bool CreationDateHasBeenSet() const { return m_creationDateHasBeenSet; }
@@ -125,7 +130,9 @@ class CIMDPolicySummaryType {
 
   ///@{
   /**
-   * <p>The date and time when the CIMD policy was last modified.</p>
+   * <p>The date and time when the item was modified. Amazon Cognito returns this
+   * timestamp in UNIX epoch time format. Your SDK might render the output in a
+   * human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
    */
   inline const Aws::Utils::DateTime& GetLastModifiedDate() const { return m_lastModifiedDate; }
   inline bool LastModifiedDateHasBeenSet() const { return m_lastModifiedDateHasBeenSet; }

@@ -78,7 +78,8 @@ class GetDerivedTokenRequest : public CognitoIdentityProviderRequest {
   /**
    * <p>The token that you want to exchange for a new token. This is the credential
    * that represents the identity of the party on behalf of whom the request is being
-   * made.</p>
+   * made. If you use a Amazon Cognito token, use one that belongs to the user pool
+   * of the app client that you use to make the request.</p>
    */
   inline const Aws::String& GetSubjectToken() const { return m_subjectToken; }
   inline bool SubjectTokenHasBeenSet() const { return m_subjectTokenHasBeenSet; }
@@ -143,7 +144,8 @@ class GetDerivedTokenRequest : public CognitoIdentityProviderRequest {
    * on behalf of the user. When you provide an <code>ActorToken</code>, the token
    * that Amazon Cognito issues carries an <code>act</code> claim that identifies the
    * intermediary, so that downstream services can distinguish a user acting directly
-   * from an intermediary acting on the user's behalf.</p>
+   * from an intermediary acting on the user's behalf. This token is subject to the
+   * same user pool restriction as <code>SubjectToken</code>.</p>
    */
   inline const Aws::String& GetActorToken() const { return m_actorToken; }
   inline bool ActorTokenHasBeenSet() const { return m_actorTokenHasBeenSet; }

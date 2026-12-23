@@ -157,7 +157,9 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   /**
    * <p>Creates a new client secret for an existing confidential user pool app
    * client. Supports up to 2 active secrets per app client for zero-downtime
-   * credential rotation workflows.</p><p><h3>See Also:</h3>   <a
+   * credential rotation workflows.</p> <p> <code>DescribeUserPoolClient</code> and
+   * <code>UpdateUserPoolClient</code> don't return secrets that you add with this
+   * operation.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/AddUserPoolClientSecret">AWS
    * API Reference</a></p>
    */
@@ -1537,6 +1539,56 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   }
 
   /**
+   * <p>Assigns an Amazon Cognito managed login branding style to an app client. The
+   * app client then displays that style in managed login. You can assign one style
+   * to multiple app clients and reuse a single style across your user pool.</p>
+   * <p>When the app client currently displays another style, this operation moves it
+   * to the requested style in one step, so that managed login is never without a
+   * style. The style that the app client left remains in your user pool, even when
+   * it has no other app clients. You can assign it to app clients again, or delete
+   * it.</p> <p>When the app client already displays the requested style, this
+   * operation changes nothing and returns the existing assignment.</p> <p>You can
+   * assign a style to a maximum of 100 app clients. For more information about
+   * quotas, see <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html">Quotas
+   * in Amazon Cognito</a>.</p>  <p>Amazon Cognito evaluates Identity and
+   * Access Management (IAM) policies in requests for this API operation. For this
+   * operation, you must use IAM credentials to authorize requests, and you must
+   * grant yourself the corresponding IAM permission in a policy.</p> <p
+   * class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/AssociateManagedLoginBranding">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateManagedLoginBrandingOutcome AssociateManagedLoginBranding(
+      const Model::AssociateManagedLoginBrandingRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateManagedLoginBranding that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename AssociateManagedLoginBrandingRequestT = Model::AssociateManagedLoginBrandingRequest>
+  Model::AssociateManagedLoginBrandingOutcomeCallable AssociateManagedLoginBrandingCallable(
+      const AssociateManagedLoginBrandingRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::AssociateManagedLoginBranding, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateManagedLoginBranding that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename AssociateManagedLoginBrandingRequestT = Model::AssociateManagedLoginBrandingRequest>
+  void AssociateManagedLoginBrandingAsync(const AssociateManagedLoginBrandingRequestT& request,
+                                          const AssociateManagedLoginBrandingResponseReceivedHandler& handler,
+                                          const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::AssociateManagedLoginBranding, request, handler, context);
+  }
+
+  /**
    * <p>Begins setup of time-based one-time password (TOTP) multi-factor
    * authentication (MFA) for a user, with a unique private key that Amazon Cognito
    * generates and returns in the API response. You can authorize an
@@ -1575,6 +1627,59 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr,
                                    const AssociateSoftwareTokenRequestT& request = {}) const {
     return SubmitAsync(&CognitoIdentityProviderClient::AssociateSoftwareToken, request, handler, context);
+  }
+
+  /**
+   * <p>Assigns a set of Amazon Cognito terms documents to an app client. The app
+   * client then displays links to those documents in the sign-up page of managed
+   * login. You can assign one set of terms documents to multiple app clients and
+   * reuse a single set across your user pool.</p> <p>An app client displays one set
+   * of terms documents for each <code>TermsName</code>, for example one
+   * <code>terms-of-use</code> document and one <code>privacy-policy</code> document.
+   * When the app client is already assigned another set with the same
+   * <code>TermsName</code>, this operation moves it to the requested set in one
+   * step. The set that the app client left remains in your user pool, even when it
+   * has no other app clients. You can assign it to app clients again, or delete
+   * it.</p> <p>When the <code>TermsName</code> differs, the app client keeps its
+   * existing assignment and gains an additional one.</p> <p>When the app client is
+   * already assigned the requested terms documents, this operation changes nothing
+   * and returns the existing assignment.</p> <p>You can assign a set of terms
+   * documents to a maximum of 100 app clients. For more information about quotas,
+   * see <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html">Quotas
+   * in Amazon Cognito</a>.</p> <p>For more information, see <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms
+   * documents</a>.</p>  <p>Amazon Cognito evaluates Identity and Access
+   * Management (IAM) policies in requests for this API operation. For this
+   * operation, you must use IAM credentials to authorize requests, and you must
+   * grant yourself the corresponding IAM permission in a policy.</p> <p
+   * class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/AssociateTerms">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::AssociateTermsOutcome AssociateTerms(const Model::AssociateTermsRequest& request) const;
+
+  /**
+   * A Callable wrapper for AssociateTerms that returns a future to the operation so that it can be executed in parallel to other requests.
+   */
+  template <typename AssociateTermsRequestT = Model::AssociateTermsRequest>
+  Model::AssociateTermsOutcomeCallable AssociateTermsCallable(const AssociateTermsRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::AssociateTerms, request);
+  }
+
+  /**
+   * An Async wrapper for AssociateTerms that queues the request into a thread executor and triggers associated callback when operation has
+   * finished.
+   */
+  template <typename AssociateTermsRequestT = Model::AssociateTermsRequest>
+  void AssociateTermsAsync(const AssociateTermsRequestT& request, const AssociateTermsResponseReceivedHandler& handler,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::AssociateTerms, request, handler, context);
   }
 
   /**
@@ -1801,13 +1906,13 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   }
 
   /**
-   * <p>Creates a Client ID Metadata Document (CIMD) policy for an app client. A CIMD
-   * policy lets OAuth clients identify themselves to your user pool with an HTTPS
-   * URL as their client ID. Amazon Cognito retrieves the client metadata document
-   * from that URL and accepts the client only when the URL matches one of the URL
-   * patterns in the policy.</p>  <p>Amazon Cognito evaluates Identity and
-   * Access Management (IAM) policies in requests for this API operation. For this
-   * operation, you must use IAM credentials to authorize requests, and you must
+   * <p>Creates a Client ID Metadata Document (CIMD) policy for an app client. With a
+   * CIMD policy, OAuth clients can identify themselves to your user pool with an
+   * HTTPS URL as their client ID. Amazon Cognito retrieves the client metadata
+   * document from that URL and accepts the client only when the URL matches one of
+   * the URL patterns in the policy.</p>  <p>Amazon Cognito evaluates Identity
+   * and Access Management (IAM) policies in requests for this API operation. For
+   * this operation, you must use IAM credentials to authorize requests, and you must
    * grant yourself the corresponding IAM permission in a policy.</p> <p
    * class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
@@ -1918,25 +2023,27 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   }
 
   /**
-   * <p>Creates a new set of branding settings for a user pool style and associates
-   * it with an app client. This operation is the programmatic option for the
-   * creation of a new style in the branding editor.</p> <p>Provides values for UI
-   * customization in a <code>Settings</code> JSON object and image files in an
-   * <code>Assets</code> array. To send the JSON object <code>Document</code> type
-   * parameter in <code>Settings</code>, you might need to update to the most recent
-   * version of your Amazon Web Services SDK. To create a new style with default
-   * settings, set <code>UseCognitoProvidedValues</code> to <code>true</code> and
-   * don't provide values for any other options.</p> <p> This operation has a
-   * 2-megabyte request-size limit and include the CSS settings and image assets for
-   * your app client. Your branding settings might exceed 2MB in size. Amazon Cognito
-   * doesn't require that you pass all parameters in one request and preserves
-   * existing style settings that you don't specify. If your request is larger than
-   * 2MB, separate it into multiple requests, each with a size smaller than the
-   * limit. </p>  <p>Amazon Cognito evaluates Identity and Access Management
-   * (IAM) policies in requests for this API operation. For this operation, you must
-   * use IAM credentials to authorize requests, and you must grant yourself the
-   * corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn
-   * more</b> </p> <ul> <li> <p> <a
+   * <p>Creates a new set of branding settings for a user pool style in Amazon
+   * Cognito. This operation programmatically creates a new style in the branding
+   * editor.</p> <p>To assign the new style to an app client immediately, provide a
+   * <code>ClientId</code>. To create a style that you want to assign to app clients
+   * later, omit <code>ClientId</code> and then assign the style with .</p>
+   * <p>Provides values for UI customization in a <code>Settings</code> JSON object
+   * and image files in an <code>Assets</code> array. To send the JSON object
+   * <code>Document</code> type parameter in <code>Settings</code>, you might need to
+   * update to the most recent version of your Amazon Web Services SDK. To create a
+   * new style with default settings, set <code>UseCognitoProvidedValues</code> to
+   * <code>true</code> and don't provide values for any other options.</p> <p> This
+   * operation has a 2-megabyte request-size limit and include the CSS settings and
+   * image assets for your app client. Your branding settings might exceed 2MB in
+   * size. Amazon Cognito doesn't require that you pass all parameters in one request
+   * and preserves existing style settings that you don't specify. If your request is
+   * larger than 2MB, separate it into multiple requests, each with a size smaller
+   * than the limit. </p>  <p>Amazon Cognito evaluates Identity and Access
+   * Management (IAM) policies in requests for this API operation. For this
+   * operation, you must use IAM credentials to authorize requests, and you must
+   * grant yourself the corresponding IAM permission in a policy.</p> <p
+   * class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
    * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
    * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
@@ -2009,11 +2116,14 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   }
 
   /**
-   * <p>Creates terms documents for the requested app client. When Terms and
-   * conditions and Privacy policy documents are configured, the app client displays
-   * links to them in the sign-up page of managed login for the app client.</p>
-   * <p>You can provide URLs for terms documents in the languages that are supported
-   * by <a
+   * <p>Creates terms documents in an Amazon Cognito user pool. When Terms and
+   * conditions and Privacy policy documents are configured, an app client that is
+   * assigned them displays links to them in the sign-up page of managed login for
+   * the app client.</p> <p>To assign the new terms documents to an app client
+   * immediately, provide a <code>ClientId</code>. To create terms documents that you
+   * want to assign to app clients later, omit <code>ClientId</code> and then assign
+   * them with .</p> <p>You can provide URLs for terms documents in the languages
+   * that are supported by <a
    * href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization">managed
    * login localization</a>. Amazon Cognito directs users to the terms documents for
    * their current language, with fallback to <code>default</code> if no document
@@ -2391,6 +2501,8 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
    * the branding association for an app client. When an app client doesn't have a
    * style assigned, your managed login pages for that app client are nonfunctional
    * until you create a new style or switch the domain branding version.</p>
+   * <p>You can't delete a style that more than one app client displays. Remove the
+   * additional assignments with before you delete the style.</p>
    * <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in
    * requests for this API operation. For this operation, you must use IAM
    * credentials to authorize requests, and you must grant yourself the corresponding
@@ -2470,11 +2582,13 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
 
   /**
    * <p>Deletes the terms documents with the requested ID from your app client.</p>
-   *  <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies
-   * in requests for this API operation. For this operation, you must use IAM
-   * credentials to authorize requests, and you must grant yourself the corresponding
-   * IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul>
-   * <li> <p> <a
+   *  <p>You can't delete terms documents that more than one app client
+   * displays. Remove the additional assignments with before you delete the
+   * documents.</p>   <p>Amazon Cognito evaluates Identity and Access
+   * Management (IAM) policies in requests for this API operation. For this
+   * operation, you must use IAM credentials to authorize requests, and you must
+   * grant yourself the corresponding IAM permission in a policy.</p> <p
+   * class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
    * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
    * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
@@ -2611,7 +2725,11 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
 
   /**
    * <p>Deletes a user pool app client. After you delete an app client, users can no
-   * longer sign in to the associated application.</p><p><h3>See Also:</h3>   <a
+   * longer sign in to the associated application.</p>  <p>Deleting an app
+   * client doesn't delete the managed login branding style or the terms documents
+   * that the app client displayed. Those resources remain in your user pool, and you
+   * can assign them to other app clients or delete them.</p> <p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DeleteUserPoolClient">AWS
    * API Reference</a></p>
    */
@@ -2638,8 +2756,11 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
 
   /**
    * <p>Deletes a specific client secret from a user pool app client. You cannot
-   * delete the last remaining secret for an app client.</p><p><h3>See Also:</h3>
-   * <a
+   * delete the last remaining secret for an app client.</p> <p>When you delete the
+   * secret that the app client had when you created it,
+   * <code>DescribeUserPoolClient</code> and <code>UpdateUserPoolClient</code> no
+   * longer return <code>ClientSecret</code> for the app client.</p><p><h3>See
+   * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DeleteUserPoolClientSecret">AWS
    * API Reference</a></p>
    */
@@ -3151,11 +3272,18 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
    * replicate the configuration to another app client. For more information about
    * app clients, see <a
    * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html">App
-   * clients</a>.</p>  <p>Amazon Cognito evaluates Identity and Access
-   * Management (IAM) policies in requests for this API operation. For this
-   * operation, you must use IAM credentials to authorize requests, and you must
-   * grant yourself the corresponding IAM permission in a policy.</p> <p
-   * class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
+   * clients</a>.</p> <p>The response includes <code>ClientSecret</code> only when
+   * Amazon Cognito generated the app client's original secret and you haven't
+   * deleted it. The response doesn't include custom secrets that you provided, or
+   * secrets that you added with <code>AddUserPoolClientSecret</code>. After you
+   * delete the original secret with <code>DeleteUserPoolClientSecret</code>, the
+   * response doesn't include <code>ClientSecret</code>. To get the IDs and creation
+   * dates of all of an app client's secrets without their values, use
+   * <code>ListUserPoolClientSecrets</code>.</p>  <p>Amazon Cognito evaluates
+   * Identity and Access Management (IAM) policies in requests for this API
+   * operation. For this operation, you must use IAM credentials to authorize
+   * requests, and you must grant yourself the corresponding IAM permission in a
+   * policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
    * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
    * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
@@ -3225,6 +3353,96 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
                                    const DescribeUserPoolDomainResponseReceivedHandler& handler,
                                    const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CognitoIdentityProviderClient::DescribeUserPoolDomain, request, handler, context);
+  }
+
+  /**
+   * <p>Removes the assignment of a managed login branding style from an app client.
+   * The app client then displays the default Amazon Cognito style in managed
+   * login.</p> <p>The branding style remains in your user pool, even when the
+   * requested app client was its last one. You can assign it to app clients again,
+   * or delete it with .</p> <p>When the requested app client doesn't display the
+   * requested style, this operation changes nothing and succeeds. When the requested
+   * style doesn't exist, this operation returns a
+   * <code>ResourceNotFoundException</code> error.</p>  <p>Amazon Cognito
+   * evaluates Identity and Access Management (IAM) policies in requests for this API
+   * operation. For this operation, you must use IAM credentials to authorize
+   * requests, and you must grant yourself the corresponding IAM permission in a
+   * policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DisassociateManagedLoginBranding">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociateManagedLoginBrandingOutcome DisassociateManagedLoginBranding(
+      const Model::DisassociateManagedLoginBrandingRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociateManagedLoginBranding that returns a future to the operation so that it can be executed in parallel
+   * to other requests.
+   */
+  template <typename DisassociateManagedLoginBrandingRequestT = Model::DisassociateManagedLoginBrandingRequest>
+  Model::DisassociateManagedLoginBrandingOutcomeCallable DisassociateManagedLoginBrandingCallable(
+      const DisassociateManagedLoginBrandingRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::DisassociateManagedLoginBranding, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociateManagedLoginBranding that queues the request into a thread executor and triggers associated callback
+   * when operation has finished.
+   */
+  template <typename DisassociateManagedLoginBrandingRequestT = Model::DisassociateManagedLoginBrandingRequest>
+  void DisassociateManagedLoginBrandingAsync(const DisassociateManagedLoginBrandingRequestT& request,
+                                             const DisassociateManagedLoginBrandingResponseReceivedHandler& handler,
+                                             const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::DisassociateManagedLoginBranding, request, handler, context);
+  }
+
+  /**
+   * <p>Removes the assignment of a set of terms documents from an app client. The
+   * sign-up page of managed login for the app client stops displaying links to those
+   * documents.</p> <p>The terms documents remain in your user pool, even when the
+   * requested app client was their last one. You can assign them to app clients
+   * again, or delete them with .</p> <p>When the requested app client isn't assigned
+   * the requested terms documents, this operation changes nothing and succeeds. When
+   * the requested terms documents don't exist, this operation returns a
+   * <code>ResourceNotFoundException</code> error.</p> <p>For more information, see
+   * <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms
+   * documents</a>.</p>  <p>Amazon Cognito evaluates Identity and Access
+   * Management (IAM) policies in requests for this API operation. For this
+   * operation, you must use IAM credentials to authorize requests, and you must
+   * grant yourself the corresponding IAM permission in a policy.</p> <p
+   * class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/DisassociateTerms">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::DisassociateTermsOutcome DisassociateTerms(const Model::DisassociateTermsRequest& request) const;
+
+  /**
+   * A Callable wrapper for DisassociateTerms that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename DisassociateTermsRequestT = Model::DisassociateTermsRequest>
+  Model::DisassociateTermsOutcomeCallable DisassociateTermsCallable(const DisassociateTermsRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::DisassociateTerms, request);
+  }
+
+  /**
+   * An Async wrapper for DisassociateTerms that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename DisassociateTermsRequestT = Model::DisassociateTermsRequest>
+  void DisassociateTermsAsync(const DisassociateTermsRequestT& request, const DisassociateTermsResponseReceivedHandler& handler,
+                              const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::DisassociateTerms, request, handler, context);
   }
 
   /**
@@ -4373,6 +4591,91 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   }
 
   /**
+   * <p>Returns the app clients that display a managed login branding style. Results
+   * are paginated. To retrieve additional results, present the pagination token from
+   * the response in a new request with the same parameters.</p> <p>A pagination
+   * token is bound to the user pool and the branding style that you requested it
+   * with. To list the app clients of another style, start a new request without a
+   * pagination token.</p> <p>When the requested style doesn't exist in the requested
+   * user pool, this operation returns a <code>ResourceNotFoundException</code>
+   * error.</p>  <p>Amazon Cognito evaluates Identity and Access Management
+   * (IAM) policies in requests for this API operation. For this operation, you must
+   * use IAM credentials to authorize requests, and you must grant yourself the
+   * corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn
+   * more</b> </p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListManagedLoginBrandingAssociations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListManagedLoginBrandingAssociationsOutcome ListManagedLoginBrandingAssociations(
+      const Model::ListManagedLoginBrandingAssociationsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListManagedLoginBrandingAssociations that returns a future to the operation so that it can be executed in
+   * parallel to other requests.
+   */
+  template <typename ListManagedLoginBrandingAssociationsRequestT = Model::ListManagedLoginBrandingAssociationsRequest>
+  Model::ListManagedLoginBrandingAssociationsOutcomeCallable ListManagedLoginBrandingAssociationsCallable(
+      const ListManagedLoginBrandingAssociationsRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::ListManagedLoginBrandingAssociations, request);
+  }
+
+  /**
+   * An Async wrapper for ListManagedLoginBrandingAssociations that queues the request into a thread executor and triggers associated
+   * callback when operation has finished.
+   */
+  template <typename ListManagedLoginBrandingAssociationsRequestT = Model::ListManagedLoginBrandingAssociationsRequest>
+  void ListManagedLoginBrandingAssociationsAsync(const ListManagedLoginBrandingAssociationsRequestT& request,
+                                                 const ListManagedLoginBrandingAssociationsResponseReceivedHandler& handler,
+                                                 const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::ListManagedLoginBrandingAssociations, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the managed login branding styles in a user pool, with a summary of
+   * each. Results are paginated. To retrieve additional results, present the
+   * pagination token from the response in a new request with the same
+   * parameters.</p>  <p>Amazon Cognito evaluates Identity and Access
+   * Management (IAM) policies in requests for this API operation. For this
+   * operation, you must use IAM credentials to authorize requests, and you must
+   * grant yourself the corresponding IAM permission in a policy.</p> <p
+   * class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListManagedLoginBrandings">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListManagedLoginBrandingsOutcome ListManagedLoginBrandings(const Model::ListManagedLoginBrandingsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListManagedLoginBrandings that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListManagedLoginBrandingsRequestT = Model::ListManagedLoginBrandingsRequest>
+  Model::ListManagedLoginBrandingsOutcomeCallable ListManagedLoginBrandingsCallable(
+      const ListManagedLoginBrandingsRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::ListManagedLoginBrandings, request);
+  }
+
+  /**
+   * An Async wrapper for ListManagedLoginBrandings that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListManagedLoginBrandingsRequestT = Model::ListManagedLoginBrandingsRequest>
+  void ListManagedLoginBrandingsAsync(const ListManagedLoginBrandingsRequestT& request,
+                                      const ListManagedLoginBrandingsResponseReceivedHandler& handler,
+                                      const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::ListManagedLoginBrandings, request, handler, context);
+  }
+
+  /**
    * <p>Lists the point-in-time recoveries of a user pool, including the active
    * recovery and past recoveries. The response lists the most recent recoveries
    * first and doesn't include recovery previews. To get the recovery preview of a
@@ -4512,6 +4815,51 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   void ListTermsAsync(const ListTermsRequestT& request, const ListTermsResponseReceivedHandler& handler,
                       const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
     return SubmitAsync(&CognitoIdentityProviderClient::ListTerms, request, handler, context);
+  }
+
+  /**
+   * <p>Returns the app clients that display a set of terms documents. Results are
+   * paginated. To retrieve additional results, present the pagination token from the
+   * response in a new request with the same parameters.</p> <p>A pagination token is
+   * bound to the user pool and the terms documents that you requested it with. To
+   * list the app clients of another set of terms documents, start a new request
+   * without a pagination token.</p> <p>When the requested terms documents don't
+   * exist in the requested user pool, this operation returns a
+   * <code>ResourceNotFoundException</code> error.</p> <p>For more information, see
+   * <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms
+   * documents</a>.</p>  <p>Amazon Cognito evaluates Identity and Access
+   * Management (IAM) policies in requests for this API operation. For this
+   * operation, you must use IAM credentials to authorize requests, and you must
+   * grant yourself the corresponding IAM permission in a policy.</p> <p
+   * class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
+   * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
+   * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using
+   * the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul>
+   * <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ListTermsAssociations">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ListTermsAssociationsOutcome ListTermsAssociations(const Model::ListTermsAssociationsRequest& request) const;
+
+  /**
+   * A Callable wrapper for ListTermsAssociations that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename ListTermsAssociationsRequestT = Model::ListTermsAssociationsRequest>
+  Model::ListTermsAssociationsOutcomeCallable ListTermsAssociationsCallable(const ListTermsAssociationsRequestT& request) const {
+    return SubmitCallable(&CognitoIdentityProviderClient::ListTermsAssociations, request);
+  }
+
+  /**
+   * An Async wrapper for ListTermsAssociations that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ListTermsAssociationsRequestT = Model::ListTermsAssociationsRequest>
+  void ListTermsAssociationsAsync(const ListTermsAssociationsRequestT& request, const ListTermsAssociationsResponseReceivedHandler& handler,
+                                  const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&CognitoIdentityProviderClient::ListTermsAssociations, request, handler, context);
   }
 
   /**
@@ -5673,8 +6021,8 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   }
 
   /**
-   * <p>Changes the cache state of a client metadata document URL for a client ID
-   * metadata document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve
+   * <p>Changes the cache state of a client metadata document URL for a Client ID
+   * Metadata Document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve
    * the client metadata document again, or invalidate it to remove the cached
    * document.</p>  <p>Amazon Cognito evaluates Identity and Access Management
    * (IAM) policies in requests for this API operation. For this operation, you must
@@ -5885,11 +6233,12 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
   /**
    * <p>Sets the provisioned limit for a specific API category. The value must be
    * between the default limit and your account-level maximum limit in Service
-   * Quotas.</p> <p>Managed login user pools don't support adjustments to the
-   * <code>UserAuthentication</code> or <code>UserFederation</code> categories. To
-   * increase these limits, submit a Service Quotas increase request.</p>
-   * <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in
-   * requests for this API operation. For this operation, you must use IAM
+   * Quotas.</p> <p>If you use managed login user pools, submit an Amazon Web
+   * Services Support case and receive Amazon Cognito approval before you adjust the
+   * <code>UserAuthentication</code> or <code>UserFederation</code> categories.
+   * Without approval, adjustments succeed but don't apply to managed login.</p>
+   *  <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies
+   * in requests for this API operation. For this operation, you must use IAM
    * credentials to authorize requests, and you must grant yourself the corresponding
    * IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul>
    * <li> <p> <a
@@ -5978,11 +6327,14 @@ class AWS_COGNITOIDENTITYPROVIDER_API CognitoIdentityProviderClient
    * your terms documents. Supply each type in separate requests.</p> <p>For more
    * information, see <a
    * href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms
-   * documents</a>.</p>  <p>Amazon Cognito evaluates Identity and Access
-   * Management (IAM) policies in requests for this API operation. For this
-   * operation, you must use IAM credentials to authorize requests, and you must
-   * grant yourself the corresponding IAM permission in a policy.</p> <p
-   * class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
+   * documents</a>.</p>  <p>You can't rename terms documents that more than one
+   * app client displays. To give an app client terms documents with a different
+   * name, assign it another set of documents with . To change where the current
+   * documents point, update <code>Links</code>.</p>   <p>Amazon Cognito
+   * evaluates Identity and Access Management (IAM) policies in requests for this API
+   * operation. For this operation, you must use IAM credentials to authorize
+   * requests, and you must grant yourself the corresponding IAM permission in a
+   * policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a
    * href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing
    * Amazon Web Services API Requests</a> </p> </li> <li> <p> <a
    * href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using

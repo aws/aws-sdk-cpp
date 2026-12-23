@@ -17,7 +17,8 @@ enum class EventType {
   Campaign_Telephony,
   Campaign_Orchestration,
   Campaign_WhatsApp,
-  Campaign_WebNotification
+  Campaign_WebNotification,
+  Campaign_Task
 };
 
 namespace EventTypeMapper {

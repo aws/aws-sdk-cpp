@@ -64,12 +64,33 @@ class QueryDataPoint {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The number of distinct resources that the dependency's DNS queries are
+   * attributed to in the data point's period. For an hourly data point, the count is
+   * exact. For a daily data point, a count above 25 can be a lower bound.</p>
+   */
+  inline int GetAttributedResourceCount() const { return m_attributedResourceCount; }
+  inline bool AttributedResourceCountHasBeenSet() const { return m_attributedResourceCountHasBeenSet; }
+  inline void SetAttributedResourceCount(int value) {
+    m_attributedResourceCountHasBeenSet = true;
+    m_attributedResourceCount = value;
+  }
+  inline QueryDataPoint& WithAttributedResourceCount(int value) {
+    SetAttributedResourceCount(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::Utils::DateTime m_timestamp{};
 
   long long m_queryCount{0};
+
+  int m_attributedResourceCount{0};
   bool m_timestampHasBeenSet = false;
   bool m_queryCountHasBeenSet = false;
+  bool m_attributedResourceCountHasBeenSet = false;
 };
 
 }  // namespace Model

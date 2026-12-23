@@ -293,6 +293,26 @@ Note
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * When set to a non-zero value, input audio channel selection and AAC settings
+   * will be
+dynamically updated based on the encoding of 'audio mode' found in ARIB
+   * STD B-39 VANC.
+0 = disabled, 1 = Track 1, 2 = Track 2, 3 = Forced Stereo.
+   */
+  inline int GetAribDynamicAudioTrack() const { return m_aribDynamicAudioTrack; }
+  inline bool AribDynamicAudioTrackHasBeenSet() const { return m_aribDynamicAudioTrackHasBeenSet; }
+  inline void SetAribDynamicAudioTrack(int value) {
+    m_aribDynamicAudioTrackHasBeenSet = true;
+    m_aribDynamicAudioTrack = value;
+  }
+  inline AudioDescription& WithAribDynamicAudioTrack(int value) {
+    SetAribDynamicAudioTrack(value);
+    return *this;
+  }
+  ///@}
  private:
   AudioNormalizationSettings m_audioNormalizationSettings;
 
@@ -319,6 +339,8 @@ Note
   Aws::Vector<DashRoleAudio> m_audioDashRoles;
 
   DvbDashAccessibility m_dvbDashAccessibility{DvbDashAccessibility::NOT_SET};
+
+  int m_aribDynamicAudioTrack{0};
   bool m_audioNormalizationSettingsHasBeenSet = false;
   bool m_audioSelectorNameHasBeenSet = false;
   bool m_audioTypeHasBeenSet = false;
@@ -332,6 +354,7 @@ Note
   bool m_streamNameHasBeenSet = false;
   bool m_audioDashRolesHasBeenSet = false;
   bool m_dvbDashAccessibilityHasBeenSet = false;
+  bool m_aribDynamicAudioTrackHasBeenSet = false;
 };
 
 }  // namespace Model
