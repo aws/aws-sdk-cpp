@@ -6,10 +6,10 @@
 #include <aws/core/auth/CrtCredentialsProvider.h>
 #include <aws/core/auth/ProfileCredentialsProvider.h>
 #include <aws/core/client/UserAgent.h>
+#include <aws/core/config/ConfigAndCredentialsCacheManager.h>
 #include <aws/core/platform/Environment.h>
 #include <aws/core/platform/FileSystem.h>
 #include <aws/core/utils/memory/AWSMemory.h>
-#include <aws/core/utils/memory/stl/AWSSet.h>
 #include <aws/crt/Profile.h>
 #include <aws/crt/auth/Credentials.h>
 #include <aws/crt/http/HttpConnection.h>
@@ -27,27 +27,11 @@ const char PROFILE_DEFAULT_CREDENTIALS_FILE[] = "credentials";
 const char PROFILE_PROFILE_DIRECTORY[] = ".aws";
 const long DEFAULT_REFRESH_RATE_MS = 300000;
 
-UserAgentFeature GetProfileUserAgentFeature(const Aws::Crt::ProfileCollection& profiles, Aws::String profileName) {
-  Aws::Set<Aws::String> visited;
-  bool firstInChain = true;
-  while (visited.insert(profileName).second) {
-    auto profile = profiles.GetProfile(Aws::Crt::ByteCursorFromCString(profileName.c_str()));
-    if (!profile) {
-      break;
-    }
-    const bool hasCredentials = profile->HasProperty(Aws::Crt::ByteCursorFromCString("aws_access_key_id")) ||
-                                profile->HasProperty(Aws::Crt::ByteCursorFromCString("aws_secret_access_key"));
-    if (profile->HasProperty(Aws::Crt::ByteCursorFromCString("role_arn")) && (firstInChain || !hasCredentials)) {
-      auto sourceProfile = profile->GetProperty(Aws::Crt::ByteCursorFromCString("source_profile"));
-      profileName = sourceProfile ? Aws::String(sourceProfile->c_str(), sourceProfile->size()) : "";
-      firstInChain = false;
-      continue;
-    }
-    return profile->HasProperty(Aws::Crt::ByteCursorFromCString("credential_process")) && !hasCredentials
-               ? UserAgentFeature::CREDENTIALS_PROFILE_PROCESS
-               : UserAgentFeature::CREDENTIALS_PROFILE;
-  }
-  return UserAgentFeature::CREDENTIALS_PROFILE;
+UserAgentFeature GetProfileUserAgentFeature(const Aws::Crt::ProfileCollection& profiles, const Aws::String& profileName) {
+  const auto profile = profiles.GetProfile(Aws::Crt::ByteCursorFromCString(profileName.c_str()));
+  return profile && profile->HasProperty(Aws::Crt::ByteCursorFromCString("credential_process"))
+             ? UserAgentFeature::CREDENTIALS_PROFILE_PROCESS
+             : UserAgentFeature::CREDENTIALS_PROFILE;
 }
 
 Aws::String GetProfileName(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration* credentialsConfig) {
@@ -86,12 +70,10 @@ std::shared_ptr<ICredentialsProvider> CreateCrtProfileProvider(
 class ProfileCredentialsProvider::ProfileCredentialsProviderImp : public CrtCredentialsProvider {
  public:
   ProfileCredentialsProviderImp()
-      : ProfileCredentialsProviderImp(
-            nullptr, Aws::Crt::ProfileCollection::CreateFromFiles(Aws::Crt::ProfileCollectionConfig{}, Aws::get_aws_allocator())) {}
+      : ProfileCredentialsProviderImp(nullptr, Aws::Config::GetCachedMergedProfileCollection()) {}
 
   ProfileCredentialsProviderImp(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration& credentialsConfig)
-      : ProfileCredentialsProviderImp(&credentialsConfig, Aws::Crt::ProfileCollection::CreateFromFiles(Aws::Crt::ProfileCollectionConfig{},
-                                                                                                       Aws::get_aws_allocator())) {}
+      : ProfileCredentialsProviderImp(&credentialsConfig, Aws::Config::GetCachedMergedProfileCollection()) {}
 
   ProfileCredentialsProviderImp(const ProfileCredentialsProviderImp&) = delete;
   ProfileCredentialsProviderImp& operator=(const ProfileCredentialsProviderImp&) = delete;
