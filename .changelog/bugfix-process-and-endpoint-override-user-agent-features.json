@@ -1,0 +1,6 @@
+{
+  "type": "bugfix",
+  "category": "aws-cpp-sdk-core",
+  "contributor": "Madrigal",
+  "description": "Report the CREDENTIALS_PROCESS and CREDENTIALS_PROFILE_PROCESS business metrics in the User-Agent when credentials come from credential_process in a config profile, including through a source_profile chain, and report ENDPOINT_OVERRIDE when a user-provided endpoint (endpointOverride, AWS_ENDPOINT_URL, endpoint_url or OverrideEndpoint()) is used."
+}

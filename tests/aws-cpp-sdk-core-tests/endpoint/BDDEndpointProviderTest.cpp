@@ -3,10 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
+#include <aws/core/client/GenericClientConfiguration.h>
 #include <aws/core/endpoint/BDDEndpointProvider.h>
 #include <aws/core/endpoint/DefaultEndpointProvider.h>
 #include <aws/core/utils/memory/stl/AWSArray.h>
 #include <aws/testing/AwsCppSdkGTestSuite.h>
+#include <aws/testing/platform/PlatformTesting.h>
 
 namespace {
 
@@ -133,4 +135,58 @@ TEST_F(BDDEndpointProviderTest, ResolveEndpointWithDifferentRegions)
         EXPECT_TRUE(result.IsSuccess()) << "Failed for region: " << testCase.first;
         EXPECT_EQ(result.GetResult().GetURL(), testCase.second) << "Failed for region: " << testCase.first;
     }
+}
+
+TEST_F(BDDEndpointProviderTest, ResolveEndpointMarksUserProvidedEndpoint) {
+  const auto provider = Aws::MakeShared<Aws::Endpoint::BDDEndpointProvider<>>(
+      "BDDEndpointProviderTest", reinterpret_cast<const char*>(TestBddBytecode), TestBddBytecodeSize);
+
+  auto outcome = provider->ResolveEndpoint({});
+  ASSERT_TRUE(outcome.IsSuccess());
+  EXPECT_FALSE(outcome.GetResult().IsEndpointOverride());
+
+  provider->OverrideEndpoint("https://custom.example.com");
+  outcome = provider->ResolveEndpoint({});
+  ASSERT_TRUE(outcome.IsSuccess());
+  EXPECT_TRUE(outcome.GetResult().IsEndpointOverride());
+}
+
+TEST_F(BDDEndpointProviderTest, ResolveEndpointMarksConfiguredEndpoint) {
+  const Aws::Environment::EnvironmentRAII testEnvironment{{
+      {"AWS_CONFIG_FILE", "bdd-endpoint-provider-test-config-that-does-not-exist"},
+      {"AWS_ENDPOINT_URL", ""},
+      {"AWS_ENDPOINT_URL_TEST_SERVICE", "http://localhost:8080"},
+      {"AWS_IGNORE_CONFIGURED_ENDPOINT_URLS", ""},
+  }};
+  const Aws::Client::GenericClientConfiguration config;
+
+  const auto provider = Aws::MakeShared<Aws::Endpoint::BDDEndpointProvider<>>(
+      "BDDEndpointProviderTest", reinterpret_cast<const char*>(TestBddBytecode), TestBddBytecodeSize);
+  provider->InitBuiltInParameters(config, "Test Service");
+  const auto outcome = provider->ResolveEndpoint({});
+  ASSERT_TRUE(outcome.IsSuccess());
+  EXPECT_TRUE(outcome.GetResult().IsEndpointOverride());
+
+  const auto otherProvider = Aws::MakeShared<Aws::Endpoint::BDDEndpointProvider<>>(
+      "BDDEndpointProviderTest", reinterpret_cast<const char*>(TestBddBytecode), TestBddBytecodeSize);
+  otherProvider->InitBuiltInParameters(config, "Other Service");
+  const auto otherOutcome = otherProvider->ResolveEndpoint({});
+  ASSERT_TRUE(otherOutcome.IsSuccess());
+  EXPECT_FALSE(otherOutcome.GetResult().IsEndpointOverride());
+}
+
+TEST_F(BDDEndpointProviderTest, ResolveEndpointIgnoresConfiguredEndpointWhenDisabled) {
+  const Aws::Environment::EnvironmentRAII testEnvironment{{
+      {"AWS_CONFIG_FILE", "bdd-endpoint-provider-test-config-that-does-not-exist"},
+      {"AWS_ENDPOINT_URL", "http://localhost:8080"},
+      {"AWS_IGNORE_CONFIGURED_ENDPOINT_URLS", "true"},
+  }};
+  const Aws::Client::GenericClientConfiguration config;
+
+  const auto provider = Aws::MakeShared<Aws::Endpoint::BDDEndpointProvider<>>(
+      "BDDEndpointProviderTest", reinterpret_cast<const char*>(TestBddBytecode), TestBddBytecodeSize);
+  provider->InitBuiltInParameters(config, "Test Service");
+  const auto outcome = provider->ResolveEndpoint({});
+  ASSERT_TRUE(outcome.IsSuccess());
+  EXPECT_FALSE(outcome.GetResult().IsEndpointOverride());
 }
