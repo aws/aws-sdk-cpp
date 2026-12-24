@@ -318,3 +318,117 @@ XmlDocument XmlDocument::CreateWithRootNode(const Aws::String& rootNodeName)
     return xmlDocument;
 }
 
+namespace {
+bool EndsWithErrorCloseTag(Aws::IOStream& stream);
+bool StartsWithErrorOpenTag(Aws::IOStream& stream);
+bool SkipPastProcessingInstructionEnd(Aws::IOStream& stream);
+bool SkipPastCommentEnd(Aws::IOStream& stream);
+bool IsXmlSpace(int c);
+}  // namespace
+
+bool XmlDocument::HasRootErrorElement(Aws::IOStream& xmlStream) {
+  xmlStream.clear();
+  return EndsWithErrorCloseTag(xmlStream) && StartsWithErrorOpenTag(xmlStream);
+}
+
+namespace {
+// Restore a stream's read position on scope exit.
+class RestoreStreamPosition {
+ public:
+  explicit RestoreStreamPosition(Aws::IOStream& stream) : m_stream(stream), m_position(stream.tellg()) {}
+  RestoreStreamPosition(const RestoreStreamPosition&) = delete;
+  RestoreStreamPosition& operator=(const RestoreStreamPosition&) = delete;
+  ~RestoreStreamPosition() {
+    m_stream.clear();
+    m_stream.seekg(m_position);
+  }
+
+ private:
+  Aws::IOStream& m_stream;
+  std::streampos m_position;
+};
+
+bool StartsWithErrorOpenTag(Aws::IOStream& stream) {
+  RestoreStreamPosition restore(stream);
+  int c = stream.get();
+  if (c == 0xEF && stream.get() == 0xBB && stream.get() == 0xBF) {
+    c = stream.get();
+  }
+  while (true) {
+    while (IsXmlSpace(c)) {
+      c = stream.get();
+    }
+    if (c != '<') {
+      return false;
+    }
+    c = stream.get();
+    if (c == '?') {
+      if (!SkipPastProcessingInstructionEnd(stream)) {
+        return false;
+      }
+    } else if (c == '!') {
+      if (stream.get() != '-' || stream.get() != '-' || !SkipPastCommentEnd(stream)) {
+        return false;
+      }
+    } else {
+      Aws::String name;
+      while (name.size() <= 5 && c != EOF && !IsXmlSpace(c) && c != '>' && c != '/') {
+        name.push_back(static_cast<char>(c));
+        c = stream.get();
+      }
+      return name == "Error" && (IsXmlSpace(c) || c == '>' || c == '/');
+    }
+    c = stream.get();
+  }
+}
+
+bool EndsWithErrorCloseTag(Aws::IOStream& stream) {
+  RestoreStreamPosition restore(stream);
+  static const char closeTag[] = "</Error>";
+  const size_t closeTagSize = sizeof(closeTag) - 1;
+  stream.seekg(0, std::ios_base::end);
+  const std::streamoff tellPos = stream.tellg();
+  const size_t streamPos = tellPos == -1 ? 0 : tellPos;
+  if (streamPos < closeTagSize) {
+    return false;
+  }
+
+  char tail[64];
+  const size_t window = std::min(streamPos, sizeof(tail));
+  stream.seekg(streamPos - window);
+  stream.read(tail, window);
+  size_t length = stream.gcount();
+  while (length > 0 && IsXmlSpace(static_cast<unsigned char>(tail[length - 1]))) {
+    --length;
+  }
+  return length >= closeTagSize && Aws::String(tail + length - closeTagSize, closeTagSize) == closeTag;
+}
+
+// Consumes up to and including "?>".
+bool SkipPastProcessingInstructionEnd(Aws::IOStream& stream) {
+  bool sawQuestionMark = false;
+  int c;
+  while ((c = stream.get()) != EOF) {
+    if (c == '>' && sawQuestionMark) {
+      return true;
+    }
+    sawQuestionMark = (c == '?');
+  }
+  return false;
+}
+
+// Consumes up to and including "-->".
+bool SkipPastCommentEnd(Aws::IOStream& stream) {
+  int dashes = 0;
+  int c;
+  while ((c = stream.get()) != EOF) {
+    if (c == '>' && dashes >= 2) {
+      return true;
+    }
+    dashes = (c == '-') ? dashes + 1 : 0;
+  }
+  return false;
+}
+
+bool IsXmlSpace(int c) { return c == ' ' || c == '\t' || c == '\r' || c == '\n'; }
+}  // namespace

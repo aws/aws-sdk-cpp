@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
-#include <aws/testing/AwsCppSdkGTestSuite.h>
-
+#include <aws/core/utils/memory/stl/AWSStringStream.h>
 #include <aws/core/utils/xml/XmlSerializer.h>
+#include <aws/testing/AwsCppSdkGTestSuite.h>
 
 using namespace Aws::Utils::Xml;
 
@@ -208,4 +208,47 @@ TEST_F(XmlSerializerTest, TestXmlCopyAndMove)
     }
     ASSERT_TRUE(movedDoc.GetErrorMessage().empty());
     ASSERT_EQ("ToDo", movedDoc.GetRootElement().GetName());
+}
+
+namespace {
+bool RootIsError(const Aws::String& xml) {
+  Aws::StringStream stream(xml);
+  return XmlDocument::HasRootErrorElement(stream);
+}
+}  // namespace
+
+TEST_F(XmlSerializerTest, HasRootErrorElementMatchesRoot) {
+  EXPECT_TRUE(RootIsError("<Error><Code>SlowDown</Code></Error>"));
+  EXPECT_TRUE(RootIsError("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error>\n<Code>InternalError</Code>\n</Error>"));
+  EXPECT_TRUE(RootIsError("\xEF\xBB\xBF  \n<?xml version=\"1.0\"?><!-- a > b --> <!-- ?> --><Error></Error>"));
+  EXPECT_TRUE(RootIsError("<Error attr=\"1\">x</Error>"));
+  EXPECT_TRUE(RootIsError("<!-- a ---><Error></Error>"));
+  EXPECT_TRUE(RootIsError("<Error>x</Error>\n  "));
+}
+
+TEST_F(XmlSerializerTest, HasRootErrorElementRejectsOtherDocuments) {
+  EXPECT_FALSE(RootIsError(""));
+  EXPECT_FALSE(RootIsError("not xml"));
+  EXPECT_FALSE(RootIsError("<ListBucketResult><Error>nested</Error></ListBucketResult>"));
+  EXPECT_FALSE(RootIsError("<DeleteResult><Deleted/><Error><Key>k</Key></Error></DeleteResult>"));
+  EXPECT_FALSE(RootIsError("<Errors/>"));
+  EXPECT_FALSE(RootIsError("<Errors>x</Error>"));
+  EXPECT_FALSE(RootIsError("<ErrorFoo>x</Error>"));
+  EXPECT_FALSE(RootIsError("<Err>x</Error>"));
+  EXPECT_FALSE(RootIsError("<Err/>"));
+  EXPECT_FALSE(RootIsError("<ns:Error/>"));
+  EXPECT_FALSE(RootIsError("<Error"));
+  EXPECT_FALSE(RootIsError("<Error>unterminated"));
+  EXPECT_FALSE(RootIsError("<Error/>"));
+  EXPECT_FALSE(RootIsError("<?xml version=\"1.0\""));
+  EXPECT_FALSE(RootIsError("<!DOCTYPE Other><Other><Error/></Other>"));
+}
+
+TEST_F(XmlSerializerTest, HasRootErrorElementRestoresStreamPosition) {
+  Aws::StringStream stream("<Error><Code>SlowDown</Code></Error>");
+  ASSERT_TRUE(XmlDocument::HasRootErrorElement(stream));
+  ASSERT_EQ(0, static_cast<int>(stream.tellg()));
+  XmlDocument doc = XmlDocument::CreateFromXmlStream(stream);
+  ASSERT_TRUE(doc.WasParseSuccessful());
+  ASSERT_EQ("Error", doc.GetRootElement().GetName());
 }

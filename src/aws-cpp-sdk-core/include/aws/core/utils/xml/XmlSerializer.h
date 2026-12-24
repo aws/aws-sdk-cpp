@@ -204,8 +204,12 @@ namespace Aws
                 * Creates an empty document with root node name
                 */
                 static XmlDocument CreateWithRootNode(const Aws::String&);
+                /**
+                 * For S3 200-status errors.
+                 */
+                static bool HasRootErrorElement(Aws::IOStream&);
 
-            private:
+               private:
                 void InitDoc();
 
                 Aws::External::tinyxml2::XMLDocument* m_doc = nullptr;
