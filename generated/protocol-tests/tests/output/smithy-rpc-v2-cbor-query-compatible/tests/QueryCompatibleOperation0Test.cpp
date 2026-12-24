@@ -18,11 +18,13 @@ AWS_PROTOCOL_TEST(QueryCompatibleOperation0, QueryCompatibleRpcV2CborCustomCodeE
   mockRs.statusCode = 400;
   mockRs.headers = {
       {"x-amzn-query-error", R"(Customized;Sender)"}, {"smithy-protocol", R"(rpc-v2-cbor)"}, {"Content-Type", R"(application/cbor)"}};
-  mockRs.body = "dVFBQ1psOWZkSGx3WlhncllYZHpMbkJ5YjNSdlkyOXNkR1Z6ZEhNdWNuQmpkakpqWW05eUkwTjFjM1J2YlVOdlpHVkZjbkp2Y21kdFpYTnpZV2RsWWtocA==";
+  mockRs.body = "uQACZl9fdHlwZXgrYXdzLnByb3RvY29sdGVzdHMucnBjdjJjYm9yI0N1c3RvbUNvZGVFcnJvcmdtZXNzYWdlYkhp";
   SetMockResponse(mockRs);
 
   QueryCompatibleOperationRequest request;
 
   auto outcome = client.QueryCompatibleOperation(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(Customized)", outcome.GetError().GetExceptionName());
+  EXPECT_EQ(R"(Hi)", outcome.GetError().GetMessage());
 }

@@ -31,5 +31,11 @@
 #end
 #if($case.output && $case.output.get().errorResult)
   ASSERT_FALSE(outcome.IsSuccess());
-#set($expectedError = $case.output.get().errorResult.get().error.get())
+#set($errorResult = $case.output.get().errorResult.get())
+#if($errorResult.errorCode && !$errorResult.errorCode.isEmpty())
+  EXPECT_EQ(R"(${errorResult.errorCode})", outcome.GetError().GetExceptionName());
+#end
+#if($errorResult.errorMessage && !$errorResult.errorMessage.isEmpty())
+  EXPECT_EQ(R"(${errorResult.errorMessage})", outcome.GetError().GetMessage());
+#end
 #end
