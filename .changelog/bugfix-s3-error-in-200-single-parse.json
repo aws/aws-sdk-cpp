@@ -1,0 +1,6 @@
+{
+  "type": "bugfix",
+  "category": "aws-cpp-sdk-s3",
+  "contributor": "kuhe",
+  "description": "Detect S3 errors returned in a 200 response with an interceptor that checks the end of the response body, so the body is no longer parsed a second time."
+}
