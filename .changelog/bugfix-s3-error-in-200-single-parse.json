@@ -1,0 +1,6 @@
+{
+  "type": "bugfix",
+  "category": "aws-cpp-sdk-core",
+  "contributor": "kuhe",
+  "description": "Detect S3 errors returned in a 200 response by reading the root element name instead of parsing the response body a second time."
+}
