@@ -28,17 +28,32 @@ namespace Aws
                 return;
             }
 
+            // Partition and service are mandatory, region and account id are allowed to be empty.
+            if (result[1].empty() || result[2].empty())
+            {
+                return;
+            }
+
+            // Everything after the fifth ':' is the resource. It may contain (and even start with) ':' itself,
+            // so it is empty only when nothing follows that fifth ':', not when result[5] alone is empty.
+            Aws::String resource = result[5];
+
+            for (size_t i = 6; i < result.size(); i++)
+            {
+                resource += ":" + result[i];
+            }
+
+            if (resource.empty())
+            {
+                return;
+            }
+
             m_arnString = arnString;
             m_partition = result[1];
             m_service = result[2];
             m_region = result[3];
             m_accountId = result[4];
-            m_resource = result[5];
-
-            for (size_t i = 6; i < result.size(); i++)
-            {
-                m_resource += ":" + result[i];
-            }
+            m_resource = resource;
 
             m_valid = true;
         }
