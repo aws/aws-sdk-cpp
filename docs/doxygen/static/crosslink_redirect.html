@@ -3,108 +3,102 @@
     <head>
         <meta charset="UTF-8">
         <script type="text/javascript">
-        
-            var uidServiceData = '${UID_SERVICE_MAPPING}';
-            
-            var uidToServiceName = JSON.parse(uidServiceData);            
-            
+
+            // Filled in by generate_cross_link_data.py:
+            // {"uids": {uid: moduleDirectory}, "clients": {moduleDirectory: clientPage}}
+            // The names of a module are in crosslink/<moduleDirectory>.json: {name: page}, where page is the
+            // Doxygen page of the name's class in aws-cpp-sdk-<moduleDirectory>/html/, or "" if the name
+            // has no class of its own, which sends the link to the client page.
+            var crosslinkData = ${CROSSLINK_DATA};
+
             var defaultUrl = "root/html/index.html";
-            
-            function getQueryStringParameter(name, url) {
-                
-                var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)");
-                name = name.replace(/[\[\]]/g, "\\$&");
-                
-                results = regex.exec(url);
-                if (!results) return null;
-                if (!results[2]) return '';
-                return decodeURIComponent(results[2].replace(/\+/g, " "));
+
+            function has(map, key) {
+                return Object.prototype.hasOwnProperty.call(map, key);
             }
-            
-            function escapeCharacters(toEscape) {
-                var escapedString = "";
-                
-                for(var i = 0; i < toEscape.length; ++i) {
-                    var character = toEscape.charAt(i);
-                    if(character != character.toLowerCase()) {
-                        escapedString += '_' + character.toLowerCase();
-                    }
-                    else if(character == ':') {
-                        escapadString += "_1";
-                    }
-                    else {
-                        escapedString += character;
+
+            // Value of a query string parameter, or null if it's missing or not valid percent-encoding.
+            function getQueryStringParameter(name, url) {
+                var query = url.split("#")[0].split("?").slice(1).join("?");
+                var pairs = query.split("&");
+                for(var i = 0; i < pairs.length; ++i) {
+                    var separator = pairs[i].indexOf("=");
+                    var key = separator < 0 ? pairs[i] : pairs[i].substring(0, separator);
+                    if(key == name) {
+                        var value = separator < 0 ? "" : pairs[i].substring(separator + 1);
+                        try {
+                            return decodeURIComponent(value.split("+").join(" "));
+                        }
+                        catch(err) {
+                            return null;
+                        }
                     }
                 }
-                
-                return escapedString;
+                return null;
             }
-            
-            function transformRequestToDoxygenLink(url, typeName, operation) {                
-                var uid = getQueryStringParameter("uid", url);                
-                
-                var serviceName = uidToServiceName[uid];
-                
-                if(serviceName == null) {
+
+            // The page for a /goto/SdkForCpp/<uid>/<name> link. pages is the module's data file, or
+            // null if the link has no name or the file couldn't be loaded; then it's the client page.
+            function targetPage(uid, name, pages) {
+                if(uid == null || !has(crosslinkData.uids, uid)) {
                     return defaultUrl;
                 }
-                
-                var dirtyName = "class_aws_1_1_";
-                dirtyName += serviceName.charAt(0).toLowerCase() + serviceName.substring(1);
-                
-                if(typeName != null) {                    
-                    dirtyName += "_1_1_model_1_1_";
-                    var firstCharLowered = typeName.charAt(0).toLowerCase() + typeName.substring(1);
-                    var operationCanonicalizedStr = firstCharLowered.replace("Input", "Request").replace("Output", "Result");
-                    
-                    dirtyName += operationCanonicalizedStr;
+                var directory = crosslinkData.uids[uid];
+                var page = crosslinkData.clients[directory];
+                if(pages != null && name != null && has(pages, name) && pages[name] != "") {
+                    page = pages[name];
                 }
-                else if(operation != null) {
-                    dirtyName += "_1_1_";
-                    var firstCharLowered = serviceName.charAt(0).toLowerCase() + serviceName.substring(1);
-                    dirtyName += firstCharLowered;
-                    dirtyName += "_client";
-                    //once we figure out the operation link, add the #stuff here:
-                    //dirtyName += "#operationName";
-                }
-                
-                dirtyName += ".html";
-                return "aws-cpp-sdk-" + serviceName.toLowerCase() + "/html/" + escapeCharacters(dirtyName);
+                return "aws-cpp-sdk-" + directory + "/html/" + page;
             }
-            
-            function checkResourceExists(url) {  
+
+            var url = window.location.href;
+            var uid = getQueryStringParameter("uid", url);
+            var name = getQueryStringParameter("type", url);
+            if(name == null || name == "") {
+                name = getQueryStringParameter("operation", url);
+            }
+
+            // Navigate once: to the target if the module's data file loads within the timeout, otherwise
+            // to the client page.
+            var navigated = false;
+            function go(pages) {
+                if(!navigated) {
+                    navigated = true;
+                    window.location.replace(targetPage(uid, name, pages));
+                }
+            }
+
+            if(uid != null && has(crosslinkData.uids, uid) && name != null && name != "") {
+                var request = new XMLHttpRequest();
+                request.open("GET", "crosslink/" + crosslinkData.uids[uid] + ".json", true);
+                request.timeout = 5000;
+                request.onload = function() {
+                    var pages = null;
+                    if(request.status == 200) {
+                        try {
+                            pages = JSON.parse(request.responseText);
+                        }
+                        catch(err) {
+                            pages = null;
+                        }
+                    }
+                    go(pages);
+                };
+                request.onerror = request.ontimeout = request.onabort = function() {
+                    go(null);
+                };
+                setTimeout(function() { go(null); }, 6000);
                 try {
-                    var xmlHttp = new XMLHttpRequest();
-                    xmlHttp.open( "GET", url, false );
-                    xmlHttp.send( null );
-                    return xmlHttp.status == 200;
+                    request.send();
                 }
                 catch(err) {
-                    return false;
+                    go(null);
                 }
             }
-            
-            var url = window.location.href;
-            var typeName = getQueryStringParameter("type", url);
-            var operation = getQueryStringParameter("operation", url);
-            var firstAttempt = transformRequestToDoxygenLink(url, typeName, operation);
-            
-            //if the first one exists, load that one.
-            if(checkResourceExists(firstAttempt)){
-                window.location.href = firstAttempt;
-            } 
-            //otherwise, try and swap operation and typename.
             else {
-                var secondAttempt = transformRequestToDoxygenLink(url, operation, typeName)
-                //if that fails, fall back to the default page.
-                if(checkResourceExists(secondAttempt)){
-                    window.location.href = secondAttempt;
-                }
-                else {
-                    window.location.href = defaultUrl;
-                }
+                go(null);
             }
-            
+
         </script>
     </head>
     <body>
