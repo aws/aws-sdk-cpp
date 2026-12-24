@@ -140,10 +140,15 @@ namespace Aws
                         continue;
                     }
 
+                    // A section declaration is a line whose first non-blank character is "[", e.g. "[profile default]".
+                    // Brackets anywhere else on the line do not make it a section declaration: otherwise a property
+                    // value containing both brackets (e.g. "endpoint_url = http://[::1]:8000") would be parsed as a
+                    // malformed section header, which also drops the rest of the section being parsed.
+                    const auto firstNonBlankPos = line.find_first_not_of(WHITESPACE_CHARACTERS);
                     auto openPos = line.find(LEFT_BRACKET);
                     auto closePos = line.find(RIGHT_BRACKET);
 
-                    if(openPos != std::string::npos && closePos != std::string::npos)
+                    if(openPos == firstNonBlankPos && closePos != std::string::npos)
                     {
                         FlushSection(currentState, currentSectionName, currentKeyValues);
                         currentKeyValues.clear();
