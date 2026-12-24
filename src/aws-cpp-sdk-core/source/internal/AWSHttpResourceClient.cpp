@@ -326,14 +326,20 @@ namespace Aws
             {
                 return {};
             }
-#if !defined(DISABLE_IMDSV1)
-            if (!m_disableIMDSV1 && (result.GetResponseCode() != HttpResponseCode::OK || trimmedTokenString.empty()))
+            if (result.GetResponseCode() != HttpResponseCode::OK || trimmedTokenString.empty())
             {
-                m_tokenRequired = false;
-                AWS_LOGSTREAM_TRACE(m_logtag.c_str(), "Calling EC2MetadataService to get token failed, falling back to less secure way.");
-                return GetDefaultCredentials();
-            }
+#if !defined(DISABLE_IMDSV1)
+                if (!m_disableIMDSV1)
+                {
+                    m_tokenRequired = false;
+                    AWS_LOGSTREAM_TRACE(m_logtag.c_str(), "Calling EC2MetadataService to get token failed, falling back to less secure way.");
+                    return GetDefaultCredentials();
+                }
 #endif
+                // IMDSv1 is disabled, so there is no fallback: stop here instead of continuing with an empty token.
+                AWS_LOGSTREAM_ERROR(m_logtag.c_str(), "Calling EC2MetadataService to get token failed and IMDSv1 is disabled, aborting.");
+                return {};
+            }
             m_token = trimmedTokenString;
             locker.unlock();
             ss.str("");
