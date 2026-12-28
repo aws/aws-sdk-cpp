@@ -1,0 +1,6 @@
+{
+  "type": "documentation",
+  "category": "CONTRIBUTING.md",
+  "contributor": "lucix-aws",
+  "description": "Require an agreed issue before pull requests that add features, change public API, or change observable behavior."
+}

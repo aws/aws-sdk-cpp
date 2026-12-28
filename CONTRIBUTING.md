@@ -4,6 +4,7 @@
 __Jump To:__
 * [Bug Reports](#bug-reports)
 * [Feature Requests](#feature-requests)
+* [Changes that require an issue first](#changes-that-require-an-issue-first)
 * [Code Contributions](#code-contributions)
 * [Contribution Guidelines](#Contribution-Guidelines)
 
@@ -36,7 +37,7 @@ Like bug reports, feature requests are submitted through the [Issues][issues] pa
 
 As with Bug Reports, please do a search of the open requests first before submitting a new one to avoid duplicates. If you find an existing one, give it a +1.
 
-__NOTE:__ If this is a feature you intend to implement, please submit the feature request *before* working on any code changes. This will allow members on the SDK team to have a discussion with you to ensure that it's the right design and that it makes sense to include in the SDK. Keep in mind that other concerns like source and binary compatibility will also play a deciding factor.
+__NOTE:__ If this is a feature you intend to implement, see [Changes that require an issue first](#changes-that-require-an-issue-first). Keep in mind that other concerns like source and binary compatibility will also play a deciding factor.
 
 ### Submitting a Feature Request
 Open an [issue][issues] with the following:
@@ -46,6 +47,21 @@ Open an [issue][issues] with the following:
 * [Markdown][markdown] formatting as appropriate to make the request easier to read.
 * If you intend to implement this feature, indicate that you'd like to the issue to be assigned to you
 
+
+## Changes that require an issue first
+
+Open an issue and wait for a maintainer to agree on the approach **before**
+opening a pull request that does any of the following:
+
+* Adds a feature.
+* Adds to or changes the public API, including new exported types, functions,
+  methods, fields, or configuration options.
+* Changes existing behavior in a way that callers can observe, such as
+  defaults, retry behavior, error types, or what is sent over the wire.
+
+**We will close pull requests in these categories that have no agreed issue.**
+You're welcome to reopen or resubmit once we've agreed on an approach in the
+issue.
 
 ## Code Contributions
 Code contributions to the SDK are done through [Pull Requests][pull-requests]. Please keep the following in mind when considering a code contribution:
@@ -57,7 +73,7 @@ Code contributions to the SDK are done through [Pull Requests][pull-requests]. P
 
   If you're working on a bug fix, check to see if the bug has already been reported. If it has but no one is assigned to it, ask one of the maintainers to assign it to you before beginning work.  If you're confident the bug hasn't been reported yet, create a new [Bug Report](#bug-reports) then ask to be assigned to it.
 
-  If you are thinking about adding entirely new functionality, open a [Feature Request](#feature-requests) first before beginning work; again this is to make sure that no one else is already working on it, and also that it makes sense to be included in the SDK.
+  Some changes need an agreed issue before you open a pull request. See [Changes that require an issue first](#changes-that-require-an-issue-first).
 * All code contributions must be accompanied with new or modified tests that verify that the code works as expected; i.e. that the issue has been fixed or that the functionality works as intended.
 
 ## Changelog
