@@ -55,7 +55,9 @@ class ClientMetadataURLType {
   ///@{
   /**
    * <p>The date and time when Amazon Cognito cached the client metadata document
-   * from this URL.</p>
+   * from this URL. Amazon Cognito returns this timestamp in UNIX epoch time format.
+   * Your SDK might render the output in a human-readable format like ISO 8601 or a
+   * Java <code>Date</code> object.</p>
    */
   inline const Aws::Utils::DateTime& GetCachedDate() const { return m_cachedDate; }
   inline bool CachedDateHasBeenSet() const { return m_cachedDateHasBeenSet; }
@@ -73,7 +75,10 @@ class ClientMetadataURLType {
 
   ///@{
   /**
-   * <p>The date and time when the cached client metadata document expires.</p>
+   * <p>The date and time when the cached client metadata document expires. Amazon
+   * Cognito returns this timestamp in UNIX epoch time format. Your SDK might render
+   * the output in a human-readable format like ISO 8601 or a Java <code>Date</code>
+   * object.</p>
    */
   inline const Aws::Utils::DateTime& GetExpirationDate() const { return m_expirationDate; }
   inline bool ExpirationDateHasBeenSet() const { return m_expirationDateHasBeenSet; }

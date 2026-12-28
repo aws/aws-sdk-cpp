@@ -69,6 +69,8 @@
 #include <aws/mediatailor/model/CustomOutputConfiguration.h>
 #include <aws/mediatailor/model/DashConfiguration.h>
 #include <aws/mediatailor/model/DashConfigurationForPut.h>
+#include <aws/mediatailor/model/DashNodeFilter.h>
+#include <aws/mediatailor/model/DashNodeProcessorConfiguration.h>
 #include <aws/mediatailor/model/DashPlaylistSettings.h>
 #include <aws/mediatailor/model/DefaultSegmentDeliveryConfiguration.h>
 #include <aws/mediatailor/model/DeleteChannelPolicyRequest.h>

@@ -31,7 +31,9 @@ class DataRecoveryTargets {
 
   ///@{
   /**
-   * <p>The target time between backups, in minutes.</p>
+   * <p>Specifies the target time between backups, in minutes. This is the longest
+   * interval between backups that your workload can tolerate. Valid values are
+   * 0–129,600 (90 days).</p>
    */
   inline int GetTimeBetweenBackupsInMinutes() const { return m_timeBetweenBackupsInMinutes; }
   inline bool TimeBetweenBackupsInMinutesHasBeenSet() const { return m_timeBetweenBackupsInMinutesHasBeenSet; }

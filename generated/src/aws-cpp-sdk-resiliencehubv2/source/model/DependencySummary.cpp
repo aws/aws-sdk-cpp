@@ -65,6 +65,18 @@ DependencySummary& DependencySummary::operator=(JsonView jsonValue) {
     m_comment = jsonValue.GetString("comment");
     m_commentHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("topAttributedResources")) {
+    Aws::Utils::Array<JsonView> topAttributedResourcesJsonList = jsonValue.GetArray("topAttributedResources");
+    for (unsigned topAttributedResourcesIndex = 0; topAttributedResourcesIndex < topAttributedResourcesJsonList.GetLength();
+         ++topAttributedResourcesIndex) {
+      m_topAttributedResources.push_back(topAttributedResourcesJsonList[topAttributedResourcesIndex].AsObject());
+    }
+    m_topAttributedResourcesHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("attributedResourceCount")) {
+    m_attributedResourceCount = jsonValue.GetInteger("attributedResourceCount");
+    m_attributedResourceCountHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -117,6 +129,19 @@ JsonValue DependencySummary::Jsonize() const {
 
   if (m_commentHasBeenSet) {
     payload.WithString("comment", m_comment);
+  }
+
+  if (m_topAttributedResourcesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> topAttributedResourcesJsonList(m_topAttributedResources.size());
+    for (unsigned topAttributedResourcesIndex = 0; topAttributedResourcesIndex < topAttributedResourcesJsonList.GetLength();
+         ++topAttributedResourcesIndex) {
+      topAttributedResourcesJsonList[topAttributedResourcesIndex].AsObject(m_topAttributedResources[topAttributedResourcesIndex].Jsonize());
+    }
+    payload.WithArray("topAttributedResources", std::move(topAttributedResourcesJsonList));
+  }
+
+  if (m_attributedResourceCountHasBeenSet) {
+    payload.WithInteger("attributedResourceCount", m_attributedResourceCount);
   }
 
   return payload;

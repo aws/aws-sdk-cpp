@@ -127,7 +127,13 @@ enum class TransformInstanceType {
   ml_g6e_12xlarge,
   ml_g6e_16xlarge,
   ml_g6e_24xlarge,
-  ml_g6e_48xlarge
+  ml_g6e_48xlarge,
+  ml_g7_2xlarge,
+  ml_g7_4xlarge,
+  ml_g7_8xlarge,
+  ml_g7_12xlarge,
+  ml_g7_24xlarge,
+  ml_g7_48xlarge
 };
 
 namespace TransformInstanceTypeMapper {

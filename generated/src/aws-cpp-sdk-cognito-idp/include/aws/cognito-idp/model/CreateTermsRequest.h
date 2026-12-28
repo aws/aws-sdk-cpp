@@ -53,8 +53,10 @@ class CreateTermsRequest : public CognitoIdentityProviderRequest {
 
   ///@{
   /**
-   * <p>The ID of the app client where you want to create terms documents. Must be an
-   * app client in the requested user pool.</p>
+   * <p>The ID of the app client that you want to display the new terms documents.
+   * Must be an app client in the requested user pool.</p> <p>When you omit this
+   * parameter, Amazon Cognito creates the terms documents without an app client.
+   * Assign them to app clients later with .</p>
    */
   inline const Aws::String& GetClientId() const { return m_clientId; }
   inline bool ClientIdHasBeenSet() const { return m_clientIdHasBeenSet; }

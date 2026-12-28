@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/cognito-idp/CognitoIdentityProviderRequest.h>
 #include <aws/cognito-idp/CognitoIdentityProvider_EXPORTS.h>
+#include <aws/cognito-idp/model/AdminResetUserPasswordMessageActionType.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
@@ -118,15 +119,36 @@ class AdminResetUserPasswordRequest : public CognitoIdentityProviderRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Set to <code>SUPPRESS</code> to suppress sending the password-reset message.
+   * Set to <code>SEND</code>, or omit this parameter, to send the user a message
+   * with a password-reset code. You can specify only one value.</p>
+   */
+  inline AdminResetUserPasswordMessageActionType GetMessageAction() const { return m_messageAction; }
+  inline bool MessageActionHasBeenSet() const { return m_messageActionHasBeenSet; }
+  inline void SetMessageAction(AdminResetUserPasswordMessageActionType value) {
+    m_messageActionHasBeenSet = true;
+    m_messageAction = value;
+  }
+  inline AdminResetUserPasswordRequest& WithMessageAction(AdminResetUserPasswordMessageActionType value) {
+    SetMessageAction(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_userPoolId;
 
   Aws::String m_username;
 
   Aws::Map<Aws::String, Aws::String> m_clientMetadata;
+
+  AdminResetUserPasswordMessageActionType m_messageAction{AdminResetUserPasswordMessageActionType::NOT_SET};
   bool m_userPoolIdHasBeenSet = false;
   bool m_usernameHasBeenSet = false;
   bool m_clientMetadataHasBeenSet = false;
+  bool m_messageActionHasBeenSet = false;
 };
 
 }  // namespace Model

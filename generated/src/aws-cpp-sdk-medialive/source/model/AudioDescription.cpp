@@ -75,6 +75,10 @@ AudioDescription& AudioDescription::operator=(JsonView jsonValue) {
     m_dvbDashAccessibility = DvbDashAccessibilityMapper::GetDvbDashAccessibilityForName(jsonValue.GetString("dvbDashAccessibility"));
     m_dvbDashAccessibilityHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("aribDynamicAudioTrack")) {
+    m_aribDynamicAudioTrack = jsonValue.GetInteger("aribDynamicAudioTrack");
+    m_aribDynamicAudioTrackHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -138,6 +142,10 @@ JsonValue AudioDescription::Jsonize() const {
 
   if (m_dvbDashAccessibilityHasBeenSet) {
     payload.WithString("dvbDashAccessibility", DvbDashAccessibilityMapper::GetNameForDvbDashAccessibility(m_dvbDashAccessibility));
+  }
+
+  if (m_aribDynamicAudioTrackHasBeenSet) {
+    payload.WithInteger("aribDynamicAudioTrack", m_aribDynamicAudioTrack);
   }
 
   return payload;

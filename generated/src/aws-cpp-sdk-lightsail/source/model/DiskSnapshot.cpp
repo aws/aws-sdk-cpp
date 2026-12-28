@@ -81,6 +81,10 @@ DiskSnapshot& DiskSnapshot::operator=(JsonView jsonValue) {
     m_isFromAutoSnapshot = jsonValue.GetBool("isFromAutoSnapshot");
     m_isFromAutoSnapshotHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("fullSnapshotSizeInBytes")) {
+    m_fullSnapshotSizeInBytes = jsonValue.GetInt64("fullSnapshotSizeInBytes");
+    m_fullSnapshotSizeInBytesHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -149,6 +153,10 @@ JsonValue DiskSnapshot::Jsonize() const {
 
   if (m_isFromAutoSnapshotHasBeenSet) {
     payload.WithBool("isFromAutoSnapshot", m_isFromAutoSnapshot);
+  }
+
+  if (m_fullSnapshotSizeInBytesHasBeenSet) {
+    payload.WithInt64("fullSnapshotSizeInBytes", m_fullSnapshotSizeInBytes);
   }
 
   return payload;

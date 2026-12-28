@@ -1452,6 +1452,52 @@ static const int r8gb_48xlarge_HASH = HashingUtils::HashString("r8gb.48xlarge");
 static const int r8gb_metal_48xl_HASH = HashingUtils::HashString("r8gb.metal-48xl");
 static const int m9gd_medium_HASH = HashingUtils::HashString("m9gd.medium");
 static const int trn2u_48xlarge_HASH = HashingUtils::HashString("trn2u.48xlarge");
+static const int t9g_nano_HASH = HashingUtils::HashString("t9g.nano");
+static const int t9g_micro_HASH = HashingUtils::HashString("t9g.micro");
+static const int t9g_small_HASH = HashingUtils::HashString("t9g.small");
+static const int t9g_medium_HASH = HashingUtils::HashString("t9g.medium");
+static const int g7_metal_HASH = HashingUtils::HashString("g7.metal");
+static const int trn3_48xlarge_HASH = HashingUtils::HashString("trn3.48xlarge");
+static const int i9g_large_HASH = HashingUtils::HashString("i9g.large");
+static const int i9g_xlarge_HASH = HashingUtils::HashString("i9g.xlarge");
+static const int i9g_2xlarge_HASH = HashingUtils::HashString("i9g.2xlarge");
+static const int i9g_4xlarge_HASH = HashingUtils::HashString("i9g.4xlarge");
+static const int i9g_8xlarge_HASH = HashingUtils::HashString("i9g.8xlarge");
+static const int i9g_12xlarge_HASH = HashingUtils::HashString("i9g.12xlarge");
+static const int i9g_16xlarge_HASH = HashingUtils::HashString("i9g.16xlarge");
+static const int i9g_24xlarge_HASH = HashingUtils::HashString("i9g.24xlarge");
+static const int i9g_48xlarge_HASH = HashingUtils::HashString("i9g.48xlarge");
+static const int i9g_metal_48xl_HASH = HashingUtils::HashString("i9g.metal-48xl");
+static const int i9ge_large_HASH = HashingUtils::HashString("i9ge.large");
+static const int i9ge_xlarge_HASH = HashingUtils::HashString("i9ge.xlarge");
+static const int i9ge_2xlarge_HASH = HashingUtils::HashString("i9ge.2xlarge");
+static const int i9ge_3xlarge_HASH = HashingUtils::HashString("i9ge.3xlarge");
+static const int i9ge_6xlarge_HASH = HashingUtils::HashString("i9ge.6xlarge");
+static const int i9ge_12xlarge_HASH = HashingUtils::HashString("i9ge.12xlarge");
+static const int i9ge_18xlarge_HASH = HashingUtils::HashString("i9ge.18xlarge");
+static const int i9ge_24xlarge_HASH = HashingUtils::HashString("i9ge.24xlarge");
+static const int i9ge_48xlarge_HASH = HashingUtils::HashString("i9ge.48xlarge");
+static const int i9ge_metal_48xl_HASH = HashingUtils::HashString("i9ge.metal-48xl");
+static const int x9g_medium_HASH = HashingUtils::HashString("x9g.medium");
+static const int x9g_large_HASH = HashingUtils::HashString("x9g.large");
+static const int x9g_xlarge_HASH = HashingUtils::HashString("x9g.xlarge");
+static const int x9g_2xlarge_HASH = HashingUtils::HashString("x9g.2xlarge");
+static const int x9g_4xlarge_HASH = HashingUtils::HashString("x9g.4xlarge");
+static const int x9g_12xlarge_HASH = HashingUtils::HashString("x9g.12xlarge");
+static const int x9g_24xlarge_HASH = HashingUtils::HashString("x9g.24xlarge");
+static const int x9g_48xlarge_HASH = HashingUtils::HashString("x9g.48xlarge");
+static const int x9g_metal_48xl_HASH = HashingUtils::HashString("x9g.metal-48xl");
+static const int x9gd_medium_HASH = HashingUtils::HashString("x9gd.medium");
+static const int x9gd_large_HASH = HashingUtils::HashString("x9gd.large");
+static const int x9gd_xlarge_HASH = HashingUtils::HashString("x9gd.xlarge");
+static const int x9gd_2xlarge_HASH = HashingUtils::HashString("x9gd.2xlarge");
+static const int x9gd_4xlarge_HASH = HashingUtils::HashString("x9gd.4xlarge");
+static const int x9gd_12xlarge_HASH = HashingUtils::HashString("x9gd.12xlarge");
+static const int x9gd_24xlarge_HASH = HashingUtils::HashString("x9gd.24xlarge");
+static const int x9gd_48xlarge_HASH = HashingUtils::HashString("x9gd.48xlarge");
+static const int x9gd_metal_48xl_HASH = HashingUtils::HashString("x9gd.metal-48xl");
+static const int p7_verarubin_88xlarge_HASH = HashingUtils::HashString("p7-verarubin.88xlarge");
+static const int p7_rubin_48xlarge_HASH = HashingUtils::HashString("p7-rubin.48xlarge");
 
 /*
 The if-else chains in this file are converted into a jump table by the compiler,
@@ -5813,6 +5859,148 @@ static bool GetEnumForNameHelper11(int hashCode, InstanceType& enumValue) {
     return true;
   } else if (hashCode == trn2u_48xlarge_HASH) {
     enumValue = InstanceType::trn2u_48xlarge;
+    return true;
+  } else if (hashCode == t9g_nano_HASH) {
+    enumValue = InstanceType::t9g_nano;
+    return true;
+  } else if (hashCode == t9g_micro_HASH) {
+    enumValue = InstanceType::t9g_micro;
+    return true;
+  } else if (hashCode == t9g_small_HASH) {
+    enumValue = InstanceType::t9g_small;
+    return true;
+  } else if (hashCode == t9g_medium_HASH) {
+    enumValue = InstanceType::t9g_medium;
+    return true;
+  } else if (hashCode == g7_metal_HASH) {
+    enumValue = InstanceType::g7_metal;
+    return true;
+  } else if (hashCode == trn3_48xlarge_HASH) {
+    enumValue = InstanceType::trn3_48xlarge;
+    return true;
+  } else if (hashCode == i9g_large_HASH) {
+    enumValue = InstanceType::i9g_large;
+    return true;
+  } else if (hashCode == i9g_xlarge_HASH) {
+    enumValue = InstanceType::i9g_xlarge;
+    return true;
+  } else if (hashCode == i9g_2xlarge_HASH) {
+    enumValue = InstanceType::i9g_2xlarge;
+    return true;
+  } else if (hashCode == i9g_4xlarge_HASH) {
+    enumValue = InstanceType::i9g_4xlarge;
+    return true;
+  } else if (hashCode == i9g_8xlarge_HASH) {
+    enumValue = InstanceType::i9g_8xlarge;
+    return true;
+  } else if (hashCode == i9g_12xlarge_HASH) {
+    enumValue = InstanceType::i9g_12xlarge;
+    return true;
+  } else if (hashCode == i9g_16xlarge_HASH) {
+    enumValue = InstanceType::i9g_16xlarge;
+    return true;
+  } else if (hashCode == i9g_24xlarge_HASH) {
+    enumValue = InstanceType::i9g_24xlarge;
+    return true;
+  } else if (hashCode == i9g_48xlarge_HASH) {
+    enumValue = InstanceType::i9g_48xlarge;
+    return true;
+  } else if (hashCode == i9g_metal_48xl_HASH) {
+    enumValue = InstanceType::i9g_metal_48xl;
+    return true;
+  } else if (hashCode == i9ge_large_HASH) {
+    enumValue = InstanceType::i9ge_large;
+    return true;
+  } else if (hashCode == i9ge_xlarge_HASH) {
+    enumValue = InstanceType::i9ge_xlarge;
+    return true;
+  } else if (hashCode == i9ge_2xlarge_HASH) {
+    enumValue = InstanceType::i9ge_2xlarge;
+    return true;
+  } else if (hashCode == i9ge_3xlarge_HASH) {
+    enumValue = InstanceType::i9ge_3xlarge;
+    return true;
+  } else if (hashCode == i9ge_6xlarge_HASH) {
+    enumValue = InstanceType::i9ge_6xlarge;
+    return true;
+  } else if (hashCode == i9ge_12xlarge_HASH) {
+    enumValue = InstanceType::i9ge_12xlarge;
+    return true;
+  } else if (hashCode == i9ge_18xlarge_HASH) {
+    enumValue = InstanceType::i9ge_18xlarge;
+    return true;
+  } else if (hashCode == i9ge_24xlarge_HASH) {
+    enumValue = InstanceType::i9ge_24xlarge;
+    return true;
+  } else if (hashCode == i9ge_48xlarge_HASH) {
+    enumValue = InstanceType::i9ge_48xlarge;
+    return true;
+  } else if (hashCode == i9ge_metal_48xl_HASH) {
+    enumValue = InstanceType::i9ge_metal_48xl;
+    return true;
+  } else if (hashCode == x9g_medium_HASH) {
+    enumValue = InstanceType::x9g_medium;
+    return true;
+  }
+  return false;
+}
+static bool GetEnumForNameHelper12(int hashCode, InstanceType& enumValue) {
+  if (hashCode == x9g_large_HASH) {
+    enumValue = InstanceType::x9g_large;
+    return true;
+  } else if (hashCode == x9g_xlarge_HASH) {
+    enumValue = InstanceType::x9g_xlarge;
+    return true;
+  } else if (hashCode == x9g_2xlarge_HASH) {
+    enumValue = InstanceType::x9g_2xlarge;
+    return true;
+  } else if (hashCode == x9g_4xlarge_HASH) {
+    enumValue = InstanceType::x9g_4xlarge;
+    return true;
+  } else if (hashCode == x9g_12xlarge_HASH) {
+    enumValue = InstanceType::x9g_12xlarge;
+    return true;
+  } else if (hashCode == x9g_24xlarge_HASH) {
+    enumValue = InstanceType::x9g_24xlarge;
+    return true;
+  } else if (hashCode == x9g_48xlarge_HASH) {
+    enumValue = InstanceType::x9g_48xlarge;
+    return true;
+  } else if (hashCode == x9g_metal_48xl_HASH) {
+    enumValue = InstanceType::x9g_metal_48xl;
+    return true;
+  } else if (hashCode == x9gd_medium_HASH) {
+    enumValue = InstanceType::x9gd_medium;
+    return true;
+  } else if (hashCode == x9gd_large_HASH) {
+    enumValue = InstanceType::x9gd_large;
+    return true;
+  } else if (hashCode == x9gd_xlarge_HASH) {
+    enumValue = InstanceType::x9gd_xlarge;
+    return true;
+  } else if (hashCode == x9gd_2xlarge_HASH) {
+    enumValue = InstanceType::x9gd_2xlarge;
+    return true;
+  } else if (hashCode == x9gd_4xlarge_HASH) {
+    enumValue = InstanceType::x9gd_4xlarge;
+    return true;
+  } else if (hashCode == x9gd_12xlarge_HASH) {
+    enumValue = InstanceType::x9gd_12xlarge;
+    return true;
+  } else if (hashCode == x9gd_24xlarge_HASH) {
+    enumValue = InstanceType::x9gd_24xlarge;
+    return true;
+  } else if (hashCode == x9gd_48xlarge_HASH) {
+    enumValue = InstanceType::x9gd_48xlarge;
+    return true;
+  } else if (hashCode == x9gd_metal_48xl_HASH) {
+    enumValue = InstanceType::x9gd_metal_48xl;
+    return true;
+  } else if (hashCode == p7_verarubin_88xlarge_HASH) {
+    enumValue = InstanceType::p7_verarubin_88xlarge;
+    return true;
+  } else if (hashCode == p7_rubin_48xlarge_HASH) {
+    enumValue = InstanceType::p7_rubin_48xlarge;
     return true;
   }
   return false;
@@ -10197,6 +10385,150 @@ static bool GetNameForEnumHelper11(InstanceType enumValue, Aws::String& value) {
     case InstanceType::trn2u_48xlarge:
       value = "trn2u.48xlarge";
       return true;
+    case InstanceType::t9g_nano:
+      value = "t9g.nano";
+      return true;
+    case InstanceType::t9g_micro:
+      value = "t9g.micro";
+      return true;
+    case InstanceType::t9g_small:
+      value = "t9g.small";
+      return true;
+    case InstanceType::t9g_medium:
+      value = "t9g.medium";
+      return true;
+    case InstanceType::g7_metal:
+      value = "g7.metal";
+      return true;
+    case InstanceType::trn3_48xlarge:
+      value = "trn3.48xlarge";
+      return true;
+    case InstanceType::i9g_large:
+      value = "i9g.large";
+      return true;
+    case InstanceType::i9g_xlarge:
+      value = "i9g.xlarge";
+      return true;
+    case InstanceType::i9g_2xlarge:
+      value = "i9g.2xlarge";
+      return true;
+    case InstanceType::i9g_4xlarge:
+      value = "i9g.4xlarge";
+      return true;
+    case InstanceType::i9g_8xlarge:
+      value = "i9g.8xlarge";
+      return true;
+    case InstanceType::i9g_12xlarge:
+      value = "i9g.12xlarge";
+      return true;
+    case InstanceType::i9g_16xlarge:
+      value = "i9g.16xlarge";
+      return true;
+    case InstanceType::i9g_24xlarge:
+      value = "i9g.24xlarge";
+      return true;
+    case InstanceType::i9g_48xlarge:
+      value = "i9g.48xlarge";
+      return true;
+    case InstanceType::i9g_metal_48xl:
+      value = "i9g.metal-48xl";
+      return true;
+    case InstanceType::i9ge_large:
+      value = "i9ge.large";
+      return true;
+    case InstanceType::i9ge_xlarge:
+      value = "i9ge.xlarge";
+      return true;
+    case InstanceType::i9ge_2xlarge:
+      value = "i9ge.2xlarge";
+      return true;
+    case InstanceType::i9ge_3xlarge:
+      value = "i9ge.3xlarge";
+      return true;
+    case InstanceType::i9ge_6xlarge:
+      value = "i9ge.6xlarge";
+      return true;
+    case InstanceType::i9ge_12xlarge:
+      value = "i9ge.12xlarge";
+      return true;
+    case InstanceType::i9ge_18xlarge:
+      value = "i9ge.18xlarge";
+      return true;
+    case InstanceType::i9ge_24xlarge:
+      value = "i9ge.24xlarge";
+      return true;
+    case InstanceType::i9ge_48xlarge:
+      value = "i9ge.48xlarge";
+      return true;
+    case InstanceType::i9ge_metal_48xl:
+      value = "i9ge.metal-48xl";
+      return true;
+    case InstanceType::x9g_medium:
+      value = "x9g.medium";
+      return true;
+    default:
+      return false;
+  }
+}
+static bool GetNameForEnumHelper12(InstanceType enumValue, Aws::String& value) {
+  switch (enumValue) {
+    case InstanceType::x9g_large:
+      value = "x9g.large";
+      return true;
+    case InstanceType::x9g_xlarge:
+      value = "x9g.xlarge";
+      return true;
+    case InstanceType::x9g_2xlarge:
+      value = "x9g.2xlarge";
+      return true;
+    case InstanceType::x9g_4xlarge:
+      value = "x9g.4xlarge";
+      return true;
+    case InstanceType::x9g_12xlarge:
+      value = "x9g.12xlarge";
+      return true;
+    case InstanceType::x9g_24xlarge:
+      value = "x9g.24xlarge";
+      return true;
+    case InstanceType::x9g_48xlarge:
+      value = "x9g.48xlarge";
+      return true;
+    case InstanceType::x9g_metal_48xl:
+      value = "x9g.metal-48xl";
+      return true;
+    case InstanceType::x9gd_medium:
+      value = "x9gd.medium";
+      return true;
+    case InstanceType::x9gd_large:
+      value = "x9gd.large";
+      return true;
+    case InstanceType::x9gd_xlarge:
+      value = "x9gd.xlarge";
+      return true;
+    case InstanceType::x9gd_2xlarge:
+      value = "x9gd.2xlarge";
+      return true;
+    case InstanceType::x9gd_4xlarge:
+      value = "x9gd.4xlarge";
+      return true;
+    case InstanceType::x9gd_12xlarge:
+      value = "x9gd.12xlarge";
+      return true;
+    case InstanceType::x9gd_24xlarge:
+      value = "x9gd.24xlarge";
+      return true;
+    case InstanceType::x9gd_48xlarge:
+      value = "x9gd.48xlarge";
+      return true;
+    case InstanceType::x9gd_metal_48xl:
+      value = "x9gd.metal-48xl";
+      return true;
+    case InstanceType::p7_verarubin_88xlarge:
+      value = "p7-verarubin.88xlarge";
+      return true;
+    case InstanceType::p7_rubin_48xlarge:
+      value = "p7-rubin.48xlarge";
+      return true;
     default:
       return false;
   }
@@ -10228,6 +10560,8 @@ InstanceType GetInstanceTypeForName(const Aws::String& name) {
   } else if (GetEnumForNameHelper10(hashCode, enumValue)) {
     return enumValue;
   } else if (GetEnumForNameHelper11(hashCode, enumValue)) {
+    return enumValue;
+  } else if (GetEnumForNameHelper12(hashCode, enumValue)) {
     return enumValue;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
@@ -10264,6 +10598,8 @@ Aws::String GetNameForInstanceType(InstanceType enumValue) {
   } else if (GetNameForEnumHelper10(enumValue, value)) {
     return value;
   } else if (GetNameForEnumHelper11(enumValue, value)) {
+    return value;
+  } else if (GetNameForEnumHelper12(enumValue, value)) {
     return value;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();

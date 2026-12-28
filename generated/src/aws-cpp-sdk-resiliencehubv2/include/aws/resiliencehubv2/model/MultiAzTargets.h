@@ -34,7 +34,10 @@ class MultiAzTargets {
 
   ///@{
   /**
-   * <p>The recovery time objective (RTO) target for multi-AZ, in minutes.</p>
+   * <p>Specifies the recovery time objective (RTO) target for multiple Availability
+   * Zones (multi-AZ), in minutes. This is the longest time that your workload can
+   * take to recover if an Availability Zone fails. Valid values are 0–129,600 (90
+   * days).</p>
    */
   inline int GetRtoInMinutes() const { return m_rtoInMinutes; }
   inline bool RtoInMinutesHasBeenSet() const { return m_rtoInMinutesHasBeenSet; }
@@ -50,7 +53,10 @@ class MultiAzTargets {
 
   ///@{
   /**
-   * <p>The recovery point objective (RPO) target for multi-AZ, in minutes.</p>
+   * <p>Specifies the recovery point objective (RPO) target for multiple Availability
+   * Zones (multi-AZ), in minutes. This is the most data loss, measured in time, that
+   * your workload can tolerate if an Availability Zone fails. Valid values are
+   * 0–129,600 (90 days).</p>
    */
   inline int GetRpoInMinutes() const { return m_rpoInMinutes; }
   inline bool RpoInMinutesHasBeenSet() const { return m_rpoInMinutesHasBeenSet; }

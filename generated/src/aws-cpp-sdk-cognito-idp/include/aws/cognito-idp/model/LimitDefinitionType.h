@@ -54,8 +54,8 @@ class LimitDefinitionType {
   ///@{
   /**
    * <p>The attributes that identify the specific limit. For API rate limits, specify
-   * the <code>Category</code> key with a value like <code>UserAuthentication</code>
-   * or <code>UserCreation</code>.</p>
+   * the <code>Category</code> key with a value like <code>UserAuthentication</code>,
+   * <code>UserFederation</code>, or <code>UserCreation</code>.</p>
    */
   inline const Aws::Map<Aws::String, Aws::String>& GetAttributes() const { return m_attributes; }
   inline bool AttributesHasBeenSet() const { return m_attributesHasBeenSet; }

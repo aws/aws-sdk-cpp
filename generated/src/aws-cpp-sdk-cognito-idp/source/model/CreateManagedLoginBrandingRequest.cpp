@@ -23,6 +23,10 @@ Aws::String CreateManagedLoginBrandingRequest::SerializePayload() const {
     payload.WithString("ClientId", m_clientId);
   }
 
+  if (m_managedLoginBrandingNameHasBeenSet) {
+    payload.WithString("ManagedLoginBrandingName", m_managedLoginBrandingName);
+  }
+
   if (m_useCognitoProvidedValuesHasBeenSet) {
     payload.WithBool("UseCognitoProvidedValues", m_useCognitoProvidedValues);
   }

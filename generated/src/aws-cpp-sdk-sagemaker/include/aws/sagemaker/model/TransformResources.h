@@ -114,7 +114,9 @@ class TransformResources {
    * <dd> <ul> <li> <p>Accelerator: GPU</p> </li> <li> <p>NVIDIA driver version:
    * 470</p> </li> </ul> </dd> <dt>al2-ami-sagemaker-batch-gpu-535</dt> <dd> <ul>
    * <li> <p>Accelerator: GPU</p> </li> <li> <p>NVIDIA driver version: 535</p> </li>
-   * </ul> </dd> </dl>
+   * </ul> </dd> <dt>al2-ami-sagemaker-batch-gpu-580</dt> <dd> <ul> <li>
+   * <p>Accelerator: GPU</p> </li> <li> <p>NVIDIA driver version: 580</p> </li> </ul>
+   * </dd> </dl>
    */
   inline const Aws::String& GetTransformAmiVersion() const { return m_transformAmiVersion; }
   inline bool TransformAmiVersionHasBeenSet() const { return m_transformAmiVersionHasBeenSet; }

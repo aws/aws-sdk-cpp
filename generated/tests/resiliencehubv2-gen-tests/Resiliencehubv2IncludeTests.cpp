@@ -35,6 +35,7 @@
 #include <aws/resiliencehubv2/model/AssessmentStep.h>
 #include <aws/resiliencehubv2/model/AssessmentSummary.h>
 #include <aws/resiliencehubv2/model/AssociatedSystem.h>
+#include <aws/resiliencehubv2/model/AttributedResource.h>
 #include <aws/resiliencehubv2/model/AvailabilitySlo.h>
 #include <aws/resiliencehubv2/model/CostCurrency.h>
 #include <aws/resiliencehubv2/model/CreateAssertionRequest.h>

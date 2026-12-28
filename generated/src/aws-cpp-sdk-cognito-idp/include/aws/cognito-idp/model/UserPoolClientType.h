@@ -96,7 +96,17 @@ class UserPoolClientType {
 
   ///@{
   /**
-   * <p>The app client secret.</p>
+   * <p>The app client secret. Amazon Cognito returns this value only for the secret
+   * that it generated when you created the app client, and only until you delete
+   * that secret. Amazon Cognito doesn't return this value in the following
+   * cases:</p> <ul> <li> <p>You provided a custom <code>ClientSecret</code> when you
+   * created the app client.</p> </li> <li> <p>You deleted the app client's original
+   * secret with <code>DeleteUserPoolClientSecret</code>.</p> </li> <li> <p>Amazon
+   * Cognito manages the app client's secret in Amazon Web Services Secrets Manager.
+   * Amazon Cognito returns <code>ClientSecretArn</code> instead.</p> </li> </ul>
+   * <p>Amazon Cognito never returns a secret that you added with
+   * <code>AddUserPoolClientSecret</code> in this field. When an app client has two
+   * active secrets, this field contains the original secret.</p>
    */
   inline const Aws::String& GetClientSecret() const { return m_clientSecret; }
   inline bool ClientSecretHasBeenSet() const { return m_clientSecretHasBeenSet; }
@@ -320,16 +330,24 @@ class UserPoolClientType {
    * access to. After your user authenticates in your app, their access token
    * authorizes them to set or modify their own attribute value for any attribute in
    * this list.</p> <p>When you don't specify the <code>WriteAttributes</code> for
-   * your app client, your app can write the values of the Standard attributes of
-   * your user pool. When your user pool has write access to these default
-   * attributes, <code>WriteAttributes</code> doesn't return any information. Amazon
-   * Cognito only populates <code>WriteAttributes</code> in the API response if you
-   * have specified your own custom set of write attributes.</p> <p>If your app
-   * client allows users to sign in through an IdP, this array must include all
-   * attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped
-   * attributes when users sign in to your application through an IdP. If your app
-   * client does not have write access to a mapped attribute, Amazon Cognito throws
-   * an error when it tries to update the attribute. For more information, see <a
+   * your app client, your app can write the values of all standard and custom
+   * attributes of your user pool. When your user pool has write access to these
+   * default attributes, <code>WriteAttributes</code> doesn't return any information.
+   * Amazon Cognito only populates <code>WriteAttributes</code> in the API response
+   * if you have specified your own custom set of write attributes.</p> <p>User
+   * attributes are shared by all app clients in a user pool. A value that a user
+   * writes through one app client appears in the tokens that every app client issues
+   * for that user. If you use an attribute for authorization decisions, for example
+   * as a principal tag in an identity pool, remove that attribute from the
+   * <code>WriteAttributes</code> of every app client in your user pool. For more
+   * information, see <a
+   * href="https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html">Using
+   * attributes for access control</a>.</p> <p>If your app client allows users to
+   * sign in through an IdP, this array must include all attributes that you have
+   * mapped to IdP attributes. Amazon Cognito updates mapped attributes when users
+   * sign in to your application through an IdP. If your app client does not have
+   * write access to a mapped attribute, Amazon Cognito throws an error when it tries
+   * to update the attribute. For more information, see <a
    * href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html">Specifying
    * IdP Attribute Mappings for Your user pool</a>.</p>
    */

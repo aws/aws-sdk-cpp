@@ -72,6 +72,26 @@ class UpdateManagedLoginBrandingRequest : public CognitoIdentityProviderRequest 
 
   ///@{
   /**
+   * <p>The new friendly name that you want to apply to the requested branding style.
+   * Amazon Cognito returns this name in responses and displays it in the branding
+   * editor.</p>
+   */
+  inline const Aws::String& GetManagedLoginBrandingName() const { return m_managedLoginBrandingName; }
+  inline bool ManagedLoginBrandingNameHasBeenSet() const { return m_managedLoginBrandingNameHasBeenSet; }
+  template <typename ManagedLoginBrandingNameT = Aws::String>
+  void SetManagedLoginBrandingName(ManagedLoginBrandingNameT&& value) {
+    m_managedLoginBrandingNameHasBeenSet = true;
+    m_managedLoginBrandingName = std::forward<ManagedLoginBrandingNameT>(value);
+  }
+  template <typename ManagedLoginBrandingNameT = Aws::String>
+  UpdateManagedLoginBrandingRequest& WithManagedLoginBrandingName(ManagedLoginBrandingNameT&& value) {
+    SetManagedLoginBrandingName(std::forward<ManagedLoginBrandingNameT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>When <code>true</code>, applies the default branding style options. This
    * option reverts to default style options that are managed by Amazon Cognito. You
    * can modify them later in the branding editor.</p> <p>When you specify
@@ -145,6 +165,8 @@ class UpdateManagedLoginBrandingRequest : public CognitoIdentityProviderRequest 
 
   Aws::String m_managedLoginBrandingId;
 
+  Aws::String m_managedLoginBrandingName;
+
   bool m_useCognitoProvidedValues{false};
 
   Aws::Utils::Document m_settings;
@@ -152,6 +174,7 @@ class UpdateManagedLoginBrandingRequest : public CognitoIdentityProviderRequest 
   Aws::Vector<AssetType> m_assets;
   bool m_userPoolIdHasBeenSet = false;
   bool m_managedLoginBrandingIdHasBeenSet = false;
+  bool m_managedLoginBrandingNameHasBeenSet = false;
   bool m_useCognitoProvidedValuesHasBeenSet = false;
   bool m_settingsHasBeenSet = false;
   bool m_assetsHasBeenSet = false;

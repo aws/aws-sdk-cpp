@@ -50,7 +50,10 @@ class Container {
    * automatically use the highest numbered version of the registered container
    * image.</p> <p>Container images sourced from a public registry like Docker Hub
    * don't start with a colon. For example, <code>nginx:latest</code> or
-   * <code>nginx</code>.</p>
+   * <code>nginx</code>.</p>  <p>The container image must be built for the
+   * <code>linux/amd64</code> platform, because Amazon Lightsail container services
+   * run on the <code>x86_64</code> architecture. An image built for another platform
+   * fails to start, and the deployment fails.</p>
    */
   inline const Aws::String& GetImage() const { return m_image; }
   inline bool ImageHasBeenSet() const { return m_imageHasBeenSet; }

@@ -87,7 +87,8 @@ class UpdateCIMDPolicyRequest : public CognitoIdentityProviderRequest {
 
   ///@{
   /**
-   * <p>A friendly name for the CIMD policy.</p>
+   * <p>A friendly name for the CIMD policy. If you don't set a value, Amazon Cognito
+   * keeps the current name.</p>
    */
   inline const Aws::String& GetPolicyName() const { return m_policyName; }
   inline bool PolicyNameHasBeenSet() const { return m_policyNameHasBeenSet; }
@@ -106,8 +107,12 @@ class UpdateCIMDPolicyRequest : public CognitoIdentityProviderRequest {
   ///@{
   /**
    * <p>The length of time, in seconds, that Amazon Cognito caches a client metadata
-   * document that it retrieved from a URL that matches the policy. The value must be
-   * between 86,400 seconds (one day) and 31,556,952 seconds (one year).</p>
+   * document when the document's <code>Cache-Control</code> header doesn't set a
+   * <code>max-age</code> between one day and one year. When the header sets a
+   * <code>max-age</code> in that range, Amazon Cognito uses the header value
+   * instead. The value must be between 86,400 seconds (one day) and 31,556,952
+   * seconds (one year). If you don't set a value, Amazon Cognito keeps the current
+   * cache duration.</p>
    */
   inline int GetCacheDuration() const { return m_cacheDuration; }
   inline bool CacheDurationHasBeenSet() const { return m_cacheDurationHasBeenSet; }
@@ -124,8 +129,11 @@ class UpdateCIMDPolicyRequest : public CognitoIdentityProviderRequest {
   ///@{
   /**
    * <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata
-   * document URL only when it matches one of these patterns. Patterns can contain
-   * the <code>*</code> wildcard character.</p>
+   * document URL only when it matches one of these patterns. Each pattern can
+   * contain at most one <code>*</code> wildcard, which must replace a whole domain
+   * label or path segment. For example,
+   * <code>https:// *.example.com/client.json</code> or
+   * <code>https://client.example.com/cimd/ *</code>.</p>
    */
   inline const Aws::Vector<Aws::String>& GetURLPatterns() const { return m_uRLPatterns; }
   inline bool URLPatternsHasBeenSet() const { return m_uRLPatternsHasBeenSet; }

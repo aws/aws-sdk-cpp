@@ -53,8 +53,10 @@ class CreateManagedLoginBrandingRequest : public CognitoIdentityProviderRequest 
 
   ///@{
   /**
-   * <p>The app client that you want to create the branding style for. Each style is
-   * linked to an app client until you delete it.</p>
+   * <p>The app client that you want to display the new branding style. Must be an
+   * app client in the requested user pool.</p> <p>When you omit this parameter,
+   * Amazon Cognito creates the style without an app client. Assign it to app clients
+   * later with .</p>
    */
   inline const Aws::String& GetClientId() const { return m_clientId; }
   inline bool ClientIdHasBeenSet() const { return m_clientIdHasBeenSet; }
@@ -66,6 +68,26 @@ class CreateManagedLoginBrandingRequest : public CognitoIdentityProviderRequest 
   template <typename ClientIdT = Aws::String>
   CreateManagedLoginBrandingRequest& WithClientId(ClientIdT&& value) {
     SetClientId(std::forward<ClientIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>A friendly name that identifies the new branding style in responses and in
+   * the branding editor. When you reuse a style across app clients, a name tells you
+   * what the style is for.</p>
+   */
+  inline const Aws::String& GetManagedLoginBrandingName() const { return m_managedLoginBrandingName; }
+  inline bool ManagedLoginBrandingNameHasBeenSet() const { return m_managedLoginBrandingNameHasBeenSet; }
+  template <typename ManagedLoginBrandingNameT = Aws::String>
+  void SetManagedLoginBrandingName(ManagedLoginBrandingNameT&& value) {
+    m_managedLoginBrandingNameHasBeenSet = true;
+    m_managedLoginBrandingName = std::forward<ManagedLoginBrandingNameT>(value);
+  }
+  template <typename ManagedLoginBrandingNameT = Aws::String>
+  CreateManagedLoginBrandingRequest& WithManagedLoginBrandingName(ManagedLoginBrandingNameT&& value) {
+    SetManagedLoginBrandingName(std::forward<ManagedLoginBrandingNameT>(value));
     return *this;
   }
   ///@}
@@ -145,6 +167,8 @@ class CreateManagedLoginBrandingRequest : public CognitoIdentityProviderRequest 
 
   Aws::String m_clientId;
 
+  Aws::String m_managedLoginBrandingName;
+
   bool m_useCognitoProvidedValues{false};
 
   Aws::Utils::Document m_settings;
@@ -152,6 +176,7 @@ class CreateManagedLoginBrandingRequest : public CognitoIdentityProviderRequest 
   Aws::Vector<AssetType> m_assets;
   bool m_userPoolIdHasBeenSet = false;
   bool m_clientIdHasBeenSet = false;
+  bool m_managedLoginBrandingNameHasBeenSet = false;
   bool m_useCognitoProvidedValuesHasBeenSet = false;
   bool m_settingsHasBeenSet = false;
   bool m_assetsHasBeenSet = false;

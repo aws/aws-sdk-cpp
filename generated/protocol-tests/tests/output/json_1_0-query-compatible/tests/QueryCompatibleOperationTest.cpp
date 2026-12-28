@@ -24,4 +24,6 @@ AWS_PROTOCOL_TEST(QueryCompatibleOperation, QueryCompatibleAwsJson10NoCustomCode
 
   auto outcome = client.QueryCompatibleOperation(request);
   ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ(R"(NoCustomCodeError)", outcome.GetError().GetExceptionName());
+  EXPECT_EQ(R"(Hi)", outcome.GetError().GetMessage());
 }

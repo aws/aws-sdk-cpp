@@ -24,8 +24,9 @@ namespace CognitoIdentityProvider {
 namespace Model {
 
 /**
- * <p>A managed login branding style that's assigned to a user pool app
- * client.</p><p><h3>See Also:</h3>   <a
+ * <p>A managed login branding style in a user pool. You can assign a style to
+ * multiple app clients, and a style can have no app clients.</p><p><h3>See
+ * Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/cognito-idp-2016-04-18/ManagedLoginBrandingType">AWS
  * API Reference</a></p>
  */
@@ -50,6 +51,25 @@ class ManagedLoginBrandingType {
   template <typename ManagedLoginBrandingIdT = Aws::String>
   ManagedLoginBrandingType& WithManagedLoginBrandingId(ManagedLoginBrandingIdT&& value) {
     SetManagedLoginBrandingId(std::forward<ManagedLoginBrandingIdT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The friendly name of the branding style. Amazon Cognito returns this name in
+   * responses and displays it in the branding editor.</p>
+   */
+  inline const Aws::String& GetManagedLoginBrandingName() const { return m_managedLoginBrandingName; }
+  inline bool ManagedLoginBrandingNameHasBeenSet() const { return m_managedLoginBrandingNameHasBeenSet; }
+  template <typename ManagedLoginBrandingNameT = Aws::String>
+  void SetManagedLoginBrandingName(ManagedLoginBrandingNameT&& value) {
+    m_managedLoginBrandingNameHasBeenSet = true;
+    m_managedLoginBrandingName = std::forward<ManagedLoginBrandingNameT>(value);
+  }
+  template <typename ManagedLoginBrandingNameT = Aws::String>
+  ManagedLoginBrandingType& WithManagedLoginBrandingName(ManagedLoginBrandingNameT&& value) {
+    SetManagedLoginBrandingName(std::forward<ManagedLoginBrandingNameT>(value));
     return *this;
   }
   ///@}
@@ -185,6 +205,8 @@ class ManagedLoginBrandingType {
  private:
   Aws::String m_managedLoginBrandingId;
 
+  Aws::String m_managedLoginBrandingName;
+
   Aws::String m_userPoolId;
 
   bool m_useCognitoProvidedValues{false};
@@ -197,6 +219,7 @@ class ManagedLoginBrandingType {
 
   Aws::Utils::DateTime m_lastModifiedDate{};
   bool m_managedLoginBrandingIdHasBeenSet = false;
+  bool m_managedLoginBrandingNameHasBeenSet = false;
   bool m_userPoolIdHasBeenSet = false;
   bool m_useCognitoProvidedValuesHasBeenSet = false;
   bool m_settingsHasBeenSet = false;

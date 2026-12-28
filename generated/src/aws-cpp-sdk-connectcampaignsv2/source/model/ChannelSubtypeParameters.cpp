@@ -34,6 +34,10 @@ ChannelSubtypeParameters& ChannelSubtypeParameters::operator=(JsonView jsonValue
     m_whatsApp = jsonValue.GetObject("whatsApp");
     m_whatsAppHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("task")) {
+    m_task = jsonValue.GetObject("task");
+    m_taskHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -54,6 +58,10 @@ JsonValue ChannelSubtypeParameters::Jsonize() const {
 
   if (m_whatsAppHasBeenSet) {
     payload.WithObject("whatsApp", m_whatsApp.Jsonize());
+  }
+
+  if (m_taskHasBeenSet) {
+    payload.WithObject("task", m_task.Jsonize());
   }
 
   return payload;

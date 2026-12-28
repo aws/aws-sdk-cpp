@@ -87,9 +87,10 @@ class UpdateClientMetadataURLStateRequest : public CognitoIdentityProviderReques
 
   ///@{
   /**
-   * <p>The action to take on the cached client metadata document.
-   * <code>REFRESH</code> retrieves the document from the URL again.
-   * <code>INVALIDATE</code> removes the cached document.</p>
+   * <p>The action to take on the cached client metadata document. Valid values are
+   * as follows:</p> <ul> <li> <p> <code>REFRESH</code>: Retrieve the document from
+   * the URL again.</p> </li> <li> <p> <code>INVALIDATE</code>: Remove the cached
+   * document.</p> </li> </ul>
    */
   inline CIMDCacheActionType GetAction() const { return m_action; }
   inline bool ActionHasBeenSet() const { return m_actionHasBeenSet; }

@@ -11,6 +11,7 @@
 #include <aws/mediatailor/model/AwsServiceRequestConfiguration.h>
 #include <aws/mediatailor/model/ConcurrentExecutorConfiguration.h>
 #include <aws/mediatailor/model/CustomOutputConfiguration.h>
+#include <aws/mediatailor/model/DashNodeProcessorConfiguration.h>
 #include <aws/mediatailor/model/FunctionType.h>
 #include <aws/mediatailor/model/HlsTagProcessorConfiguration.h>
 #include <aws/mediatailor/model/HttpRequestConfiguration.h>
@@ -212,6 +213,24 @@ class GetFunctionResult {
 
   ///@{
   /**
+   * <p>Returns the saved DASH node processor settings for the requested
+   * function.</p>
+   */
+  inline const DashNodeProcessorConfiguration& GetDashNodeProcessorConfiguration() const { return m_dashNodeProcessorConfiguration; }
+  template <typename DashNodeProcessorConfigurationT = DashNodeProcessorConfiguration>
+  void SetDashNodeProcessorConfiguration(DashNodeProcessorConfigurationT&& value) {
+    m_dashNodeProcessorConfigurationHasBeenSet = true;
+    m_dashNodeProcessorConfiguration = std::forward<DashNodeProcessorConfigurationT>(value);
+  }
+  template <typename DashNodeProcessorConfigurationT = DashNodeProcessorConfiguration>
+  GetFunctionResult& WithDashNodeProcessorConfiguration(DashNodeProcessorConfigurationT&& value) {
+    SetDashNodeProcessorConfiguration(std::forward<DashNodeProcessorConfigurationT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The tags assigned to the function. Tags are key-value pairs that you can
    * associate with Amazon resources to help with organization, access control, and
    * cost tracking. For more information, see <a
@@ -291,6 +310,8 @@ class GetFunctionResult {
 
   HlsTagProcessorConfiguration m_hlsTagProcessorConfiguration;
 
+  DashNodeProcessorConfiguration m_dashNodeProcessorConfiguration;
+
   Aws::Map<Aws::String, Aws::String> m_tags;
 
   Aws::String m_arn;
@@ -307,6 +328,7 @@ class GetFunctionResult {
   bool m_sequentialExecutorConfigurationHasBeenSet = false;
   bool m_vastRequestConfigurationHasBeenSet = false;
   bool m_hlsTagProcessorConfigurationHasBeenSet = false;
+  bool m_dashNodeProcessorConfigurationHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
   bool m_arnHasBeenSet = false;
   bool m_requestIdHasBeenSet = false;
