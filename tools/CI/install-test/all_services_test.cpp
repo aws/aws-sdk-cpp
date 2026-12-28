@@ -261,7 +261,6 @@
 #include <aws/lightsail/LightsailClient.h>
 #include <aws/location/LocationServiceClient.h>
 #include <aws/logs/CloudWatchLogsClient.h>
-#include <aws/lookoutequipment/LookoutEquipmentClient.h>
 #include <aws/m2/MainframeModernizationClient.h>
 #include <aws/machinelearning/MachineLearningClient.h>
 #include <aws/macie2/Macie2Client.h>
@@ -344,7 +343,6 @@
 #include <aws/polly/PollyClient.h>
 #include <aws/pricing-plan-manager/PricingPlanManagerClient.h>
 #include <aws/pricing/PricingClient.h>
-#include <aws/proton/ProtonClient.h>
 #include <aws/qapps/QAppsClient.h>
 #include <aws/qbusiness/QBusinessClient.h>
 #include <aws/qconnect/QConnectClient.h>
