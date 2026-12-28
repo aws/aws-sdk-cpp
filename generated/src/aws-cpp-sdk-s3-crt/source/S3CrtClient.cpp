@@ -497,6 +497,8 @@ void S3CrtClient::init(const S3Crt::ClientConfiguration& config,
   if (!m_s3CrtClient) {
     AWS_LOGSTREAM_FATAL(ALLOCATION_TAG, "Failed to allocate aws_s3_client instance, abort.");
     m_isInitialized = false;
+    // No client means no shutdown callback, so the destructor must not wait for one.
+    m_clientShutdownSem.reset();
   }
 }
 
