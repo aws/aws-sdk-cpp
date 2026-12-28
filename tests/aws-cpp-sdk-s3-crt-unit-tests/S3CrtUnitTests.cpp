@@ -115,6 +115,19 @@ TEST_F(S3CrtUnitTest, ClientPropagatesServiceSpecificBuiltInParameters) {
   EXPECT_TRUE(builtIns.GetParameter("UseArnRegion").GetBoolValueNoCheck());
 }
 
+TEST_F(S3CrtUnitTest, ClientThatFailedToInitializeCanBeDestroyed) {
+  S3CrtClientConfiguration configuration;
+  configuration.region = "us-east-1";
+  configuration.networkInterfaceNames = {"navi"};
+
+  const AWSCredentials credentials{"link", "hero-of-time"};
+  S3CrtClient client{credentials, configuration};
+
+  const auto outcome = client.GetObject(Model::GetObjectRequest{}.WithBucket("hyrule").WithKey("ocarina"));
+  ASSERT_FALSE(outcome.IsSuccess());
+  EXPECT_EQ("NOT_INITIALIZED", outcome.GetError().GetExceptionName());
+}
+
 TEST_F(S3CrtUnitTest, ForcePathStyleResolvesPathStyleEndpoint) {
   S3CrtClientConfiguration configuration;
   configuration.region = "us-east-1";

@@ -496,6 +496,7 @@ void S3CrtClient::init(const S3Crt::ClientConfiguration& config,
   m_s3CrtClient = aws_s3_client_new(Aws::get_aws_allocator(), &s3CrtConfig);
   if (!m_s3CrtClient) {
     AWS_LOGSTREAM_FATAL(ALLOCATION_TAG, "Failed to allocate aws_s3_client instance, abort.");
+    m_clientShutdownSem.reset();
     m_isInitialized = false;
   }
 }
