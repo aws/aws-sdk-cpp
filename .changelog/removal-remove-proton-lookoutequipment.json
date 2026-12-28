@@ -1,6 +1,0 @@
-{
-  "type": "removal",
-  "category": "aws-cpp-sdk-proton, aws-cpp-sdk-lookoutequipment",
-  "contributor": "pulimsr",
-  "description": "Remove deprecated services: AWS Proton (proton), Amazon Lookout for Equipment (lookoutequipment)"
-}

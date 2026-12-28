@@ -22,6 +22,10 @@ CmafIngestOutputSettings& CmafIngestOutputSettings::operator=(JsonView jsonValue
     m_nameModifier = jsonValue.GetString("nameModifier");
     m_nameModifierHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("switchingSetId")) {
+    m_switchingSetId = jsonValue.GetString("switchingSetId");
+    m_switchingSetIdHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -30,6 +34,10 @@ JsonValue CmafIngestOutputSettings::Jsonize() const {
 
   if (m_nameModifierHasBeenSet) {
     payload.WithString("nameModifier", m_nameModifier);
+  }
+
+  if (m_switchingSetIdHasBeenSet) {
+    payload.WithString("switchingSetId", m_switchingSetId);
   }
 
   return payload;

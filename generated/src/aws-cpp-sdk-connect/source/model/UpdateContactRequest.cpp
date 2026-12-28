@@ -59,5 +59,9 @@ Aws::String UpdateContactRequest::SerializePayload() const {
     payload.WithObject("AdditionalRecipients", m_additionalRecipients.Jsonize());
   }
 
+  if (m_agentContactHandlingConfigHasBeenSet) {
+    payload.WithObject("AgentContactHandlingConfig", m_agentContactHandlingConfig.Jsonize());
+  }
+
   return payload.View().WriteReadable();
 }

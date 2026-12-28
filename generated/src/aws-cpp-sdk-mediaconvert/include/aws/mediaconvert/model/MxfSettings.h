@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/mediaconvert/MediaConvert_EXPORTS.h>
 #include <aws/mediaconvert/model/MxfAfdSignaling.h>
+#include <aws/mediaconvert/model/MxfAs10ProfileSettings.h>
 #include <aws/mediaconvert/model/MxfProfile.h>
 #include <aws/mediaconvert/model/MxfUncompressedAudioWrapping.h>
 #include <aws/mediaconvert/model/MxfXavcProfileSettings.h>
@@ -53,6 +54,25 @@ class MxfSettings {
   }
   inline MxfSettings& WithAfdSignaling(MxfAfdSignaling value) {
     SetAfdSignaling(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * Specify the AMWA AS-10 profile settings for MXF outputs when you set your MXF
+   * profile to AS-10.
+   */
+  inline const MxfAs10ProfileSettings& GetAs10ProfileSettings() const { return m_as10ProfileSettings; }
+  inline bool As10ProfileSettingsHasBeenSet() const { return m_as10ProfileSettingsHasBeenSet; }
+  template <typename As10ProfileSettingsT = MxfAs10ProfileSettings>
+  void SetAs10ProfileSettings(As10ProfileSettingsT&& value) {
+    m_as10ProfileSettingsHasBeenSet = true;
+    m_as10ProfileSettings = std::forward<As10ProfileSettingsT>(value);
+  }
+  template <typename As10ProfileSettingsT = MxfAs10ProfileSettings>
+  MxfSettings& WithAs10ProfileSettings(As10ProfileSettingsT&& value) {
+    SetAs10ProfileSettings(std::forward<As10ProfileSettingsT>(value));
     return *this;
   }
   ///@}
@@ -118,12 +138,15 @@ class MxfSettings {
  private:
   MxfAfdSignaling m_afdSignaling{MxfAfdSignaling::NOT_SET};
 
+  MxfAs10ProfileSettings m_as10ProfileSettings;
+
   MxfProfile m_profile{MxfProfile::NOT_SET};
 
   MxfUncompressedAudioWrapping m_uncompressedAudioWrapping{MxfUncompressedAudioWrapping::NOT_SET};
 
   MxfXavcProfileSettings m_xavcProfileSettings;
   bool m_afdSignalingHasBeenSet = false;
+  bool m_as10ProfileSettingsHasBeenSet = false;
   bool m_profileHasBeenSet = false;
   bool m_uncompressedAudioWrappingHasBeenSet = false;
   bool m_xavcProfileSettingsHasBeenSet = false;

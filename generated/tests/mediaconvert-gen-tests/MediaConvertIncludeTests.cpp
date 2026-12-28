@@ -141,6 +141,7 @@
 #include <aws/mediaconvert/model/CmafCodecSpecification.h>
 #include <aws/mediaconvert/model/CmafEncryptionSettings.h>
 #include <aws/mediaconvert/model/CmafEncryptionType.h>
+#include <aws/mediaconvert/model/CmafFinalSegmentFill.h>
 #include <aws/mediaconvert/model/CmafGroupSettings.h>
 #include <aws/mediaconvert/model/CmafImageBasedTrickPlay.h>
 #include <aws/mediaconvert/model/CmafImageBasedTrickPlaySettings.h>
@@ -201,6 +202,7 @@
 #include <aws/mediaconvert/model/DashAdaptationSetGrouping.h>
 #include <aws/mediaconvert/model/DashAdditionalManifest.h>
 #include <aws/mediaconvert/model/DashIsoEncryptionSettings.h>
+#include <aws/mediaconvert/model/DashIsoFinalSegmentFill.h>
 #include <aws/mediaconvert/model/DashIsoGroupAudioChannelConfigSchemeIdUri.h>
 #include <aws/mediaconvert/model/DashIsoGroupSettings.h>
 #include <aws/mediaconvert/model/DashIsoHbbtvCompliance.h>
@@ -422,6 +424,7 @@
 #include <aws/mediaconvert/model/HlsDirectoryStructure.h>
 #include <aws/mediaconvert/model/HlsEncryptionSettings.h>
 #include <aws/mediaconvert/model/HlsEncryptionType.h>
+#include <aws/mediaconvert/model/HlsFinalSegmentFill.h>
 #include <aws/mediaconvert/model/HlsGroupSettings.h>
 #include <aws/mediaconvert/model/HlsIFrameOnlyManifest.h>
 #include <aws/mediaconvert/model/HlsImageBasedTrickPlay.h>
@@ -585,6 +588,8 @@
 #include <aws/mediaconvert/model/MultiViewInput.h>
 #include <aws/mediaconvert/model/MultiViewSettings.h>
 #include <aws/mediaconvert/model/MxfAfdSignaling.h>
+#include <aws/mediaconvert/model/MxfAs10ProfileSettings.h>
+#include <aws/mediaconvert/model/MxfAs10ShimName.h>
 #include <aws/mediaconvert/model/MxfProfile.h>
 #include <aws/mediaconvert/model/MxfSettings.h>
 #include <aws/mediaconvert/model/MxfUncompressedAudioWrapping.h>

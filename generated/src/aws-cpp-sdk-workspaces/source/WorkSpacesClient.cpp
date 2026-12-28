@@ -125,6 +125,7 @@
 #include <aws/workspaces/model/ModifyStreamingPropertiesRequest.h>
 #include <aws/workspaces/model/ModifyWorkspaceAccessPropertiesRequest.h>
 #include <aws/workspaces/model/ModifyWorkspaceCreationPropertiesRequest.h>
+#include <aws/workspaces/model/ModifyWorkspaceIamPropertiesRequest.h>
 #include <aws/workspaces/model/ModifyWorkspacePropertiesRequest.h>
 #include <aws/workspaces/model/ModifyWorkspaceStateRequest.h>
 #include <aws/workspaces/model/RebootWorkspacesRequest.h>
@@ -957,6 +958,13 @@ ModifyWorkspaceCreationPropertiesOutcome WorkSpacesClient::ModifyWorkspaceCreati
   auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
   return result.IsSuccess() ? ModifyWorkspaceCreationPropertiesOutcome(result.GetResultWithOwnership())
                             : ModifyWorkspaceCreationPropertiesOutcome(std::move(result.GetError()));
+}
+
+ModifyWorkspaceIamPropertiesOutcome WorkSpacesClient::ModifyWorkspaceIamProperties(
+    const ModifyWorkspaceIamPropertiesRequest& request) const {
+  auto result = InvokeServiceOperation(request, Aws::Http::HttpMethod::HTTP_POST);
+  return result.IsSuccess() ? ModifyWorkspaceIamPropertiesOutcome(result.GetResultWithOwnership())
+                            : ModifyWorkspaceIamPropertiesOutcome(std::move(result.GetError()));
 }
 
 ModifyWorkspacePropertiesOutcome WorkSpacesClient::ModifyWorkspaceProperties(const ModifyWorkspacePropertiesRequest& request) const {

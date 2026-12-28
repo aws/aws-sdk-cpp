@@ -328,7 +328,10 @@ class InputTemplate {
   /**
    * Enable the image inserter feature to include a graphic overlay on your video.
    * Enable or disable this feature for each input individually. This setting is
-   * disabled by default.
+   * disabled by default. When your input has an odd-numbered width or height and
+   * 4:2:0 chroma subsampling, an overlay that extends past a picture edge can leave
+   * a line of incorrect color along that edge in your output. To avoid this, keep
+   * the overlay fully inside the picture, or use an output overlay instead.
    */
   inline const ImageInserter& GetImageInserter() const { return m_imageInserter; }
   inline bool ImageInserterHasBeenSet() const { return m_imageInserterHasBeenSet; }

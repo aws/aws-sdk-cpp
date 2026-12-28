@@ -18,6 +18,14 @@ namespace Model {
 MotionImageInserter::MotionImageInserter(JsonView jsonValue) { *this = jsonValue; }
 
 MotionImageInserter& MotionImageInserter::operator=(JsonView jsonValue) {
+  if (jsonValue.ValueExists("duration")) {
+    m_duration = jsonValue.GetInteger("duration");
+    m_durationHasBeenSet = true;
+  }
+  if (jsonValue.ValueExists("endTime")) {
+    m_endTime = jsonValue.GetString("endTime");
+    m_endTimeHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("framerate")) {
     m_framerate = jsonValue.GetObject("framerate");
     m_framerateHasBeenSet = true;
@@ -47,6 +55,14 @@ MotionImageInserter& MotionImageInserter::operator=(JsonView jsonValue) {
 
 JsonValue MotionImageInserter::Jsonize() const {
   JsonValue payload;
+
+  if (m_durationHasBeenSet) {
+    payload.WithInteger("duration", m_duration);
+  }
+
+  if (m_endTimeHasBeenSet) {
+    payload.WithString("endTime", m_endTime);
+  }
 
   if (m_framerateHasBeenSet) {
     payload.WithObject("framerate", m_framerate.Jsonize());

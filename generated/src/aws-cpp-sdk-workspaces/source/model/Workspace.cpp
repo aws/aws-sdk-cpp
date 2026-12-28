@@ -415,6 +415,11 @@ Workspace& Workspace::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecode
                 m_workspaceNameHasBeenSet = true;
               }
 
+              else if (initialKeyStr == "IamProperties") {
+                m_iamProperties = IamProperties(decoder);
+                m_iamPropertiesHasBeenSet = true;
+              }
+
               else if (initialKeyStr == "WorkspaceProperties") {
                 m_workspaceProperties = WorkspaceProperties(decoder);
                 m_workspacePropertiesHasBeenSet = true;
@@ -931,6 +936,11 @@ Workspace& Workspace::operator=(const std::shared_ptr<Aws::Crt::Cbor::CborDecode
               m_workspaceNameHasBeenSet = true;
             }
 
+            else if (initialKeyStr == "IamProperties") {
+              m_iamProperties = IamProperties(decoder);
+              m_iamPropertiesHasBeenSet = true;
+            }
+
             else if (initialKeyStr == "WorkspaceProperties") {
               m_workspaceProperties = WorkspaceProperties(decoder);
               m_workspacePropertiesHasBeenSet = true;
@@ -1096,6 +1106,9 @@ void Workspace::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_workspaceNameHasBeenSet) {
     mapSize++;
   }
+  if (m_iamPropertiesHasBeenSet) {
+    mapSize++;
+  }
   if (m_workspacePropertiesHasBeenSet) {
     mapSize++;
   }
@@ -1190,6 +1203,11 @@ void Workspace::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_workspaceNameHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("WorkspaceName"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_workspaceName.c_str()));
+  }
+
+  if (m_iamPropertiesHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("IamProperties"));
+    m_iamProperties.CborEncode(encoder);
   }
 
   if (m_workspacePropertiesHasBeenSet) {

@@ -27,8 +27,11 @@
 #include <aws/connect/model/AdditionalEmailRecipients.h>
 #include <aws/connect/model/AfterContactWorkConfig.h>
 #include <aws/connect/model/AfterContactWorkConfigPerChannel.h>
+#include <aws/connect/model/AfterContactWorkHandling.h>
+#include <aws/connect/model/AfterContactWorkMode.h>
 #include <aws/connect/model/AgentAvailabilityTimer.h>
 #include <aws/connect/model/AgentConfig.h>
+#include <aws/connect/model/AgentContactHandlingConfig.h>
 #include <aws/connect/model/AgentContactReference.h>
 #include <aws/connect/model/AgentFirst.h>
 #include <aws/connect/model/AgentHierarchyGroup.h>

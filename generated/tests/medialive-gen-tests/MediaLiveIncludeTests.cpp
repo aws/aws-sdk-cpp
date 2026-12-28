@@ -38,6 +38,17 @@
 #include <aws/medialive/model/Ac3LfeFilter.h>
 #include <aws/medialive/model/Ac3MetadataControl.h>
 #include <aws/medialive/model/Ac3Settings.h>
+#include <aws/medialive/model/Ac4Bed.h>
+#include <aws/medialive/model/Ac4BitstreamMode.h>
+#include <aws/medialive/model/Ac4CenterMixLevel.h>
+#include <aws/medialive/model/Ac4CodingMode.h>
+#include <aws/medialive/model/Ac4DrcProfile.h>
+#include <aws/medialive/model/Ac4HeightDownmixGain.h>
+#include <aws/medialive/model/Ac4HeightDownmixTarget.h>
+#include <aws/medialive/model/Ac4Presentation.h>
+#include <aws/medialive/model/Ac4Settings.h>
+#include <aws/medialive/model/Ac4StereoDownmix.h>
+#include <aws/medialive/model/Ac4SurroundMixLevel.h>
 #include <aws/medialive/model/AcceptHeader.h>
 #include <aws/medialive/model/AcceptInputDeviceTransferRequest.h>
 #include <aws/medialive/model/AcceptInputDeviceTransferResult.h>

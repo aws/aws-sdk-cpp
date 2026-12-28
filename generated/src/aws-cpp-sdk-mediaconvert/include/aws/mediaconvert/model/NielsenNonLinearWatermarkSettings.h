@@ -28,9 +28,10 @@ namespace Model {
  * watermarks in your output audio. In addition to specifying these values, you
  * also need to set up your cloud TIC server. These settings apply to every output
  * in your job. The MediaConvert implementation is currently with the following
- * Nielsen versions: Nielsen Watermark SDK Version 6.0.13 Nielsen NLM Watermark
- * Engine Version 1.3.3 Nielsen Watermark Authenticator [SID_TIC] Version
- * [7.0.0]<p><h3>See Also:</h3>   <a
+ * Nielsen versions: Nielsen Watermark SDK Version 6.2.8 Nielsen NLM Watermark
+ * Engine Version 1.3.3 Nielsen requires SID/TIC Server Version 7.0.19 for this SDK
+ * version. Update your SID/TIC server to 7.0.19 before you submit a job that uses
+ * Nielsen non-linear watermarking.<p><h3>See Also:</h3>   <a
  * href="http://docs.aws.amazon.com/goto/WebAPI/mediaconvert-2017-08-29/NielsenNonLinearWatermarkSettings">AWS
  * API Reference</a></p>
  */

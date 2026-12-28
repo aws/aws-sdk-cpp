@@ -184,7 +184,12 @@ class CreateRegistryRecordRequest : public AgentRegistryControlRequest {
 
   ///@{
   /**
-   * <p>Client token for idempotency</p>
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the
+   * operation completes no more than one time. The Amazon Web Services SDKs and the
+   * Amazon Web Services CLI generate one for you. If you call the API directly, you
+   * must provide one. If you retry a request with the same client token and the same
+   * parameters, the service returns the original record instead of creating a new
+   * one.</p>
    */
   inline const Aws::String& GetClientToken() const { return m_clientToken; }
   inline bool ClientTokenHasBeenSet() const { return m_clientTokenHasBeenSet; }

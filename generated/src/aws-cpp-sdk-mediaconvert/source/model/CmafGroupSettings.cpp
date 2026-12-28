@@ -67,6 +67,10 @@ CmafGroupSettings& CmafGroupSettings::operator=(JsonView jsonValue) {
     m_encryption = jsonValue.GetObject("encryption");
     m_encryptionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("finalSegmentFill")) {
+    m_finalSegmentFill = CmafFinalSegmentFillMapper::GetCmafFinalSegmentFillForName(jsonValue.GetString("finalSegmentFill"));
+    m_finalSegmentFillHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("fragmentLength")) {
     m_fragmentLength = jsonValue.GetInteger("fragmentLength");
     m_fragmentLengthHasBeenSet = true;
@@ -215,6 +219,10 @@ JsonValue CmafGroupSettings::Jsonize() const {
 
   if (m_encryptionHasBeenSet) {
     payload.WithObject("encryption", m_encryption.Jsonize());
+  }
+
+  if (m_finalSegmentFillHasBeenSet) {
+    payload.WithString("finalSegmentFill", CmafFinalSegmentFillMapper::GetNameForCmafFinalSegmentFill(m_finalSegmentFill));
   }
 
   if (m_fragmentLengthHasBeenSet) {

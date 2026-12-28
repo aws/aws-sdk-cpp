@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/connect/ConnectRequest.h>
 #include <aws/connect/Connect_EXPORTS.h>
+#include <aws/connect/model/AgentContactHandlingConfig.h>
 #include <aws/connect/model/Endpoint.h>
 #include <aws/connect/model/NullableAdditionalRecipients.h>
 #include <aws/connect/model/QueueInfoInput.h>
@@ -284,6 +285,34 @@ class UpdateContactRequest : public ConnectRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Information about how after contact work (ACW) is handled for the contact.
+   * Use this parameter to enable or disable ACW for a contact that the agent is
+   * handling.</p> <p>The ACW mode of the agent must be <code>ON_DEMAND</code> for
+   * the channel of the contact. This parameter cannot be updated for external audio
+   * contacts.</p> <p>When you include this parameter, you cannot include
+   * <code>Name</code>, <code>Description</code>, <code>References</code>, or
+   * <code>SegmentAttributes</code> in the same request.</p> <p>Only the Connect
+   * Customer agent workspace and Contact Control Panel (CCP) can set this parameter.
+   * They call <code>UpdateContact</code> through the Connect Customer service-linked
+   * role. If you include this parameter in a request made with other credentials,
+   * the request fails with <code>InvalidRequestException</code>.</p>
+   */
+  inline const AgentContactHandlingConfig& GetAgentContactHandlingConfig() const { return m_agentContactHandlingConfig; }
+  inline bool AgentContactHandlingConfigHasBeenSet() const { return m_agentContactHandlingConfigHasBeenSet; }
+  template <typename AgentContactHandlingConfigT = AgentContactHandlingConfig>
+  void SetAgentContactHandlingConfig(AgentContactHandlingConfigT&& value) {
+    m_agentContactHandlingConfigHasBeenSet = true;
+    m_agentContactHandlingConfig = std::forward<AgentContactHandlingConfigT>(value);
+  }
+  template <typename AgentContactHandlingConfigT = AgentContactHandlingConfig>
+  UpdateContactRequest& WithAgentContactHandlingConfig(AgentContactHandlingConfigT&& value) {
+    SetAgentContactHandlingConfig(std::forward<AgentContactHandlingConfigT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_instanceId;
 
@@ -306,6 +335,8 @@ class UpdateContactRequest : public ConnectRequest {
   Endpoint m_systemEndpoint;
 
   NullableAdditionalRecipients m_additionalRecipients;
+
+  AgentContactHandlingConfig m_agentContactHandlingConfig;
   bool m_instanceIdHasBeenSet = false;
   bool m_contactIdHasBeenSet = false;
   bool m_nameHasBeenSet = false;
@@ -317,6 +348,7 @@ class UpdateContactRequest : public ConnectRequest {
   bool m_customerEndpointHasBeenSet = false;
   bool m_systemEndpointHasBeenSet = false;
   bool m_additionalRecipientsHasBeenSet = false;
+  bool m_agentContactHandlingConfigHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -244,6 +244,10 @@ Contact& Contact::operator=(JsonView jsonValue) {
     m_voicemailInfo = jsonValue.GetObject("VoicemailInfo");
     m_voicemailInfoHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("AgentContactHandlingConfig")) {
+    m_agentContactHandlingConfig = jsonValue.GetObject("AgentContactHandlingConfig");
+    m_agentContactHandlingConfigHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -481,6 +485,10 @@ JsonValue Contact::Jsonize() const {
 
   if (m_voicemailInfoHasBeenSet) {
     payload.WithObject("VoicemailInfo", m_voicemailInfo.Jsonize());
+  }
+
+  if (m_agentContactHandlingConfigHasBeenSet) {
+    payload.WithObject("AgentContactHandlingConfig", m_agentContactHandlingConfig.Jsonize());
   }
 
   return payload;

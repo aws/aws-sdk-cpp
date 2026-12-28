@@ -7,6 +7,7 @@
 #include <aws/medialive/MediaLive_EXPORTS.h>
 #include <aws/medialive/model/AacSettings.h>
 #include <aws/medialive/model/Ac3Settings.h>
+#include <aws/medialive/model/Ac4Settings.h>
 #include <aws/medialive/model/Eac3AtmosSettings.h>
 #include <aws/medialive/model/Eac3Settings.h>
 #include <aws/medialive/model/Mp2Settings.h>
@@ -148,6 +149,22 @@ class AudioCodecSettings {
     return *this;
   }
   ///@}
+
+  ///@{
+
+  inline const Ac4Settings& GetAc4Settings() const { return m_ac4Settings; }
+  inline bool Ac4SettingsHasBeenSet() const { return m_ac4SettingsHasBeenSet; }
+  template <typename Ac4SettingsT = Ac4Settings>
+  void SetAc4Settings(Ac4SettingsT&& value) {
+    m_ac4SettingsHasBeenSet = true;
+    m_ac4Settings = std::forward<Ac4SettingsT>(value);
+  }
+  template <typename Ac4SettingsT = Ac4Settings>
+  AudioCodecSettings& WithAc4Settings(Ac4SettingsT&& value) {
+    SetAc4Settings(std::forward<Ac4SettingsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   AacSettings m_aacSettings;
 
@@ -162,6 +179,8 @@ class AudioCodecSettings {
   PassThroughSettings m_passThroughSettings;
 
   WavSettings m_wavSettings;
+
+  Ac4Settings m_ac4Settings;
   bool m_aacSettingsHasBeenSet = false;
   bool m_ac3SettingsHasBeenSet = false;
   bool m_eac3AtmosSettingsHasBeenSet = false;
@@ -169,6 +188,7 @@ class AudioCodecSettings {
   bool m_mp2SettingsHasBeenSet = false;
   bool m_passThroughSettingsHasBeenSet = false;
   bool m_wavSettingsHasBeenSet = false;
+  bool m_ac4SettingsHasBeenSet = false;
 };
 
 }  // namespace Model

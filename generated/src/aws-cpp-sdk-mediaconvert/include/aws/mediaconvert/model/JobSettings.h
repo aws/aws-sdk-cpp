@@ -294,8 +294,10 @@ class JobSettings {
    * watermarks in your output audio. In addition to specifying these values, you
    * also need to set up your cloud TIC server. These settings apply to every output
    * in your job. The MediaConvert implementation is currently with the following
-   * Nielsen versions: Nielsen Watermark SDK Version 6.0.13 Nielsen NLM Watermark
-   * Engine Version 1.3.3 Nielsen Watermark Authenticator [SID_TIC] Version [7.0.0]
+   * Nielsen versions: Nielsen Watermark SDK Version 6.2.8 Nielsen NLM Watermark
+   * Engine Version 1.3.3 Nielsen requires SID/TIC Server Version 7.0.19 for this SDK
+   * version. Update your SID/TIC server to 7.0.19 before you submit a job that uses
+   * Nielsen non-linear watermarking.
    */
   inline const NielsenNonLinearWatermarkSettings& GetNielsenNonLinearWatermark() const { return m_nielsenNonLinearWatermark; }
   inline bool NielsenNonLinearWatermarkHasBeenSet() const { return m_nielsenNonLinearWatermarkHasBeenSet; }

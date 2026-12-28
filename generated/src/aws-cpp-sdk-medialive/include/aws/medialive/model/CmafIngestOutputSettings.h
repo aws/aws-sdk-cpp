@@ -49,9 +49,32 @@ class CmafIngestOutputSettings {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * Identifies the switching set (alternative encodings of the same content) that
+   * this output belongs to. Outputs that share an ID must conform to the CMAF
+   * switching set constraints.
+   */
+  inline const Aws::String& GetSwitchingSetId() const { return m_switchingSetId; }
+  inline bool SwitchingSetIdHasBeenSet() const { return m_switchingSetIdHasBeenSet; }
+  template <typename SwitchingSetIdT = Aws::String>
+  void SetSwitchingSetId(SwitchingSetIdT&& value) {
+    m_switchingSetIdHasBeenSet = true;
+    m_switchingSetId = std::forward<SwitchingSetIdT>(value);
+  }
+  template <typename SwitchingSetIdT = Aws::String>
+  CmafIngestOutputSettings& WithSwitchingSetId(SwitchingSetIdT&& value) {
+    SetSwitchingSetId(std::forward<SwitchingSetIdT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_nameModifier;
+
+  Aws::String m_switchingSetId;
   bool m_nameModifierHasBeenSet = false;
+  bool m_switchingSetIdHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -41,6 +41,55 @@ class MotionImageInserter {
 
   ///@{
   /**
+   * Optional. Specify how long, in milliseconds, the motion overlay remains on your
+   * video, starting from the Start time. If you don't specify a Start time, the
+   * duration starts at the first frame of your video and continues across your
+   * inputs. MediaConvert rounds the duration to the nearest frame of your video,
+   * with a minimum of one frame. When you specify a Start time, Duration must be
+   * less than 24 hours, and if the overlay continues past midnight, your input
+   * timecode must reach the Start time before midnight. You can specify Duration or
+   * End time, but not both.
+   */
+  inline int GetDuration() const { return m_duration; }
+  inline bool DurationHasBeenSet() const { return m_durationHasBeenSet; }
+  inline void SetDuration(int value) {
+    m_durationHasBeenSet = true;
+    m_duration = value;
+  }
+  inline MotionImageInserter& WithDuration(int value) {
+    SetDuration(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * Optional. Specify when the motion overlay ends. Use timecode format (HH:MM:SS:FF
+   * or HH:MM:SS;FF), on the same timeline as Start time. The overlay appears on
+   * frames before the end time and doesn't appear on the frame at the end time. If
+   * you specify a Start time, the end time must be later than the Start time on the
+   * same day; to continue past midnight, use Duration instead. You can specify End
+   * time or Duration, but not both. When you specify neither, the overlay continues
+   * until the end of your video, or until the end of the motion graphic when
+   * Playback is set to Once. As with Start time, when your job has multiple inputs,
+   * End time applies to the timecode of each input.
+   */
+  inline const Aws::String& GetEndTime() const { return m_endTime; }
+  inline bool EndTimeHasBeenSet() const { return m_endTimeHasBeenSet; }
+  template <typename EndTimeT = Aws::String>
+  void SetEndTime(EndTimeT&& value) {
+    m_endTimeHasBeenSet = true;
+    m_endTime = std::forward<EndTimeT>(value);
+  }
+  template <typename EndTimeT = Aws::String>
+  MotionImageInserter& WithEndTime(EndTimeT&& value) {
+    SetEndTime(std::forward<EndTimeT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * If your motion graphic asset is a .mov file, keep this setting unspecified. If
    * your motion graphic asset is a series of .png files, specify the frame rate of
    * the overlay in frames per second, as a fraction. For example, specify 24 fps as
@@ -171,6 +220,10 @@ class MotionImageInserter {
   }
   ///@}
  private:
+  int m_duration{0};
+
+  Aws::String m_endTime;
+
   MotionImageInsertionFramerate m_framerate;
 
   Aws::String m_input;
@@ -182,6 +235,8 @@ class MotionImageInserter {
   MotionImagePlayback m_playback{MotionImagePlayback::NOT_SET};
 
   Aws::String m_startTime;
+  bool m_durationHasBeenSet = false;
+  bool m_endTimeHasBeenSet = false;
   bool m_framerateHasBeenSet = false;
   bool m_inputHasBeenSet = false;
   bool m_insertionModeHasBeenSet = false;

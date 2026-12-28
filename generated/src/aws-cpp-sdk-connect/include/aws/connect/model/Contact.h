@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/connect/Connect_EXPORTS.h>
 #include <aws/connect/model/AdditionalEmailRecipients.h>
+#include <aws/connect/model/AgentContactHandlingConfig.h>
 #include <aws/connect/model/AgentInfo.h>
 #include <aws/connect/model/AnsweringMachineDetectionStatus.h>
 #include <aws/connect/model/Campaign.h>
@@ -1056,6 +1057,27 @@ class Contact {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Information about how after contact work (ACW) is handled for the contact.
+   * This value is present only when it was set for the contact.</p> <p>This value
+   * reports the setting that was requested for the contact. It does not report
+   * whether the agent entered ACW.</p>
+   */
+  inline const AgentContactHandlingConfig& GetAgentContactHandlingConfig() const { return m_agentContactHandlingConfig; }
+  inline bool AgentContactHandlingConfigHasBeenSet() const { return m_agentContactHandlingConfigHasBeenSet; }
+  template <typename AgentContactHandlingConfigT = AgentContactHandlingConfig>
+  void SetAgentContactHandlingConfig(AgentContactHandlingConfigT&& value) {
+    m_agentContactHandlingConfigHasBeenSet = true;
+    m_agentContactHandlingConfig = std::forward<AgentContactHandlingConfigT>(value);
+  }
+  template <typename AgentContactHandlingConfigT = AgentContactHandlingConfig>
+  Contact& WithAgentContactHandlingConfig(AgentContactHandlingConfigT&& value) {
+    SetAgentContactHandlingConfig(std::forward<AgentContactHandlingConfigT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_arn;
 
@@ -1158,6 +1180,8 @@ class Contact {
   ContactLens m_contactLens;
 
   VoicemailInfo m_voicemailInfo;
+
+  AgentContactHandlingConfig m_agentContactHandlingConfig;
   bool m_arnHasBeenSet = false;
   bool m_idHasBeenSet = false;
   bool m_initialContactIdHasBeenSet = false;
@@ -1209,6 +1233,7 @@ class Contact {
   bool m_globalResiliencyMetadataHasBeenSet = false;
   bool m_contactLensHasBeenSet = false;
   bool m_voicemailInfoHasBeenSet = false;
+  bool m_agentContactHandlingConfigHasBeenSet = false;
 };
 
 }  // namespace Model

@@ -46,6 +46,10 @@ AudioCodecSettings& AudioCodecSettings::operator=(JsonView jsonValue) {
     m_wavSettings = jsonValue.GetObject("wavSettings");
     m_wavSettingsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("ac4Settings")) {
+    m_ac4Settings = jsonValue.GetObject("ac4Settings");
+    m_ac4SettingsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -78,6 +82,10 @@ JsonValue AudioCodecSettings::Jsonize() const {
 
   if (m_wavSettingsHasBeenSet) {
     payload.WithObject("wavSettings", m_wavSettings.Jsonize());
+  }
+
+  if (m_ac4SettingsHasBeenSet) {
+    payload.WithObject("ac4Settings", m_ac4Settings.Jsonize());
   }
 
   return payload;

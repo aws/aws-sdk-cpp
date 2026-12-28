@@ -18,6 +18,10 @@ namespace Model {
 DynamicMultiviewSettings::DynamicMultiviewSettings(JsonView jsonValue) { *this = jsonValue; }
 
 DynamicMultiviewSettings& DynamicMultiviewSettings::operator=(JsonView jsonValue) {
+  if (jsonValue.ValueExists("borderWidth")) {
+    m_borderWidth = jsonValue.GetInteger("borderWidth");
+    m_borderWidthHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("enabled")) {
     m_enabled = DynamicMultiviewSettingsEnabledMapper::GetDynamicMultiviewSettingsEnabledForName(jsonValue.GetString("enabled"));
     m_enabledHasBeenSet = true;
@@ -34,6 +38,10 @@ DynamicMultiviewSettings& DynamicMultiviewSettings::operator=(JsonView jsonValue
 
 JsonValue DynamicMultiviewSettings::Jsonize() const {
   JsonValue payload;
+
+  if (m_borderWidthHasBeenSet) {
+    payload.WithInteger("borderWidth", m_borderWidth);
+  }
 
   if (m_enabledHasBeenSet) {
     payload.WithString("enabled", DynamicMultiviewSettingsEnabledMapper::GetNameForDynamicMultiviewSettingsEnabled(m_enabled));

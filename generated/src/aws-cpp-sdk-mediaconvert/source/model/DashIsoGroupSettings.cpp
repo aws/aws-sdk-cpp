@@ -64,6 +64,10 @@ DashIsoGroupSettings& DashIsoGroupSettings::operator=(JsonView jsonValue) {
     m_encryption = jsonValue.GetObject("encryption");
     m_encryptionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("finalSegmentFill")) {
+    m_finalSegmentFill = DashIsoFinalSegmentFillMapper::GetDashIsoFinalSegmentFillForName(jsonValue.GetString("finalSegmentFill"));
+    m_finalSegmentFillHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("fragmentLength")) {
     m_fragmentLength = jsonValue.GetInteger("fragmentLength");
     m_fragmentLengthHasBeenSet = true;
@@ -189,6 +193,10 @@ JsonValue DashIsoGroupSettings::Jsonize() const {
 
   if (m_encryptionHasBeenSet) {
     payload.WithObject("encryption", m_encryption.Jsonize());
+  }
+
+  if (m_finalSegmentFillHasBeenSet) {
+    payload.WithString("finalSegmentFill", DashIsoFinalSegmentFillMapper::GetNameForDashIsoFinalSegmentFill(m_finalSegmentFill));
   }
 
   if (m_fragmentLengthHasBeenSet) {

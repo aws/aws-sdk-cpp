@@ -18,6 +18,10 @@ namespace Model {
 AfterContactWorkConfig::AfterContactWorkConfig(JsonView jsonValue) { *this = jsonValue; }
 
 AfterContactWorkConfig& AfterContactWorkConfig::operator=(JsonView jsonValue) {
+  if (jsonValue.ValueExists("AfterContactWorkMode")) {
+    m_afterContactWorkMode = AfterContactWorkModeMapper::GetAfterContactWorkModeForName(jsonValue.GetString("AfterContactWorkMode"));
+    m_afterContactWorkModeHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("AfterContactWorkTimeLimit")) {
     m_afterContactWorkTimeLimit = jsonValue.GetInteger("AfterContactWorkTimeLimit");
     m_afterContactWorkTimeLimitHasBeenSet = true;
@@ -27,6 +31,10 @@ AfterContactWorkConfig& AfterContactWorkConfig::operator=(JsonView jsonValue) {
 
 JsonValue AfterContactWorkConfig::Jsonize() const {
   JsonValue payload;
+
+  if (m_afterContactWorkModeHasBeenSet) {
+    payload.WithString("AfterContactWorkMode", AfterContactWorkModeMapper::GetNameForAfterContactWorkMode(m_afterContactWorkMode));
+  }
 
   if (m_afterContactWorkTimeLimitHasBeenSet) {
     payload.WithInteger("AfterContactWorkTimeLimit", m_afterContactWorkTimeLimit);

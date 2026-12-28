@@ -9,6 +9,7 @@
 #include <aws/crt/cbor/Cbor.h>
 #include <aws/workspaces/WorkSpaces_EXPORTS.h>
 #include <aws/workspaces/model/DataReplicationSettings.h>
+#include <aws/workspaces/model/IamProperties.h>
 #include <aws/workspaces/model/ModificationState.h>
 #include <aws/workspaces/model/RelatedWorkspaceProperties.h>
 #include <aws/workspaces/model/StandbyWorkspacesProperties.h>
@@ -338,6 +339,26 @@ class Workspace {
 
   ///@{
   /**
+   * <p>The IAM role that is associated with the WorkSpace. This member is absent
+   * when the WorkSpace has no role of its own, in which case it uses the default
+   * role of its directory.</p>
+   */
+  inline const IamProperties& GetIamProperties() const { return m_iamProperties; }
+  inline bool IamPropertiesHasBeenSet() const { return m_iamPropertiesHasBeenSet; }
+  template <typename IamPropertiesT = IamProperties>
+  void SetIamProperties(IamPropertiesT&& value) {
+    m_iamPropertiesHasBeenSet = true;
+    m_iamProperties = std::forward<IamPropertiesT>(value);
+  }
+  template <typename IamPropertiesT = IamProperties>
+  Workspace& WithIamProperties(IamPropertiesT&& value) {
+    SetIamProperties(std::forward<IamPropertiesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The properties of the WorkSpace.</p>
    */
   inline const WorkspaceProperties& GetWorkspaceProperties() const { return m_workspaceProperties; }
@@ -492,6 +513,8 @@ class Workspace {
 
   Aws::String m_workspaceName;
 
+  IamProperties m_iamProperties;
+
   WorkspaceProperties m_workspaceProperties;
 
   Aws::Vector<ModificationState> m_modificationStates;
@@ -518,6 +541,7 @@ class Workspace {
   bool m_userVolumeEncryptionEnabledHasBeenSet = false;
   bool m_rootVolumeEncryptionEnabledHasBeenSet = false;
   bool m_workspaceNameHasBeenSet = false;
+  bool m_iamPropertiesHasBeenSet = false;
   bool m_workspacePropertiesHasBeenSet = false;
   bool m_modificationStatesHasBeenSet = false;
   bool m_relatedWorkspacesHasBeenSet = false;

@@ -22,6 +22,10 @@ MxfSettings& MxfSettings::operator=(JsonView jsonValue) {
     m_afdSignaling = MxfAfdSignalingMapper::GetMxfAfdSignalingForName(jsonValue.GetString("afdSignaling"));
     m_afdSignalingHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("as10ProfileSettings")) {
+    m_as10ProfileSettings = jsonValue.GetObject("as10ProfileSettings");
+    m_as10ProfileSettingsHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("profile")) {
     m_profile = MxfProfileMapper::GetMxfProfileForName(jsonValue.GetString("profile"));
     m_profileHasBeenSet = true;
@@ -43,6 +47,10 @@ JsonValue MxfSettings::Jsonize() const {
 
   if (m_afdSignalingHasBeenSet) {
     payload.WithString("afdSignaling", MxfAfdSignalingMapper::GetNameForMxfAfdSignaling(m_afdSignaling));
+  }
+
+  if (m_as10ProfileSettingsHasBeenSet) {
+    payload.WithObject("as10ProfileSettings", m_as10ProfileSettings.Jsonize());
   }
 
   if (m_profileHasBeenSet) {

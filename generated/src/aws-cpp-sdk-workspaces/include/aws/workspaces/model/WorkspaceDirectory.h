@@ -13,6 +13,7 @@
 #include <aws/workspaces/model/DefaultWorkspaceCreationProperties.h>
 #include <aws/workspaces/model/EndpointEncryptionMode.h>
 #include <aws/workspaces/model/IDCConfig.h>
+#include <aws/workspaces/model/IamProperties.h>
 #include <aws/workspaces/model/MicrosoftEntraConfig.h>
 #include <aws/workspaces/model/SamlProperties.h>
 #include <aws/workspaces/model/SelfservicePermissions.h>
@@ -604,6 +605,27 @@ class WorkspaceDirectory {
 
   ///@{
   /**
+   * <p>The default IAM role for the WorkSpaces in the directory. A WorkSpace that
+   * has a role of its own uses that role instead. This is not the role that Amazon
+   * WorkSpaces itself assumes to call other services on your behalf, which is
+   * reported by <code>IamRoleId</code>.</p>
+   */
+  inline const IamProperties& GetIamProperties() const { return m_iamProperties; }
+  inline bool IamPropertiesHasBeenSet() const { return m_iamPropertiesHasBeenSet; }
+  template <typename IamPropertiesT = IamProperties>
+  void SetIamProperties(IamPropertiesT&& value) {
+    m_iamPropertiesHasBeenSet = true;
+    m_iamProperties = std::forward<IamPropertiesT>(value);
+  }
+  template <typename IamPropertiesT = IamProperties>
+  WorkspaceDirectory& WithIamProperties(IamPropertiesT&& value) {
+    SetIamProperties(std::forward<IamPropertiesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The error message returned.</p>
    */
   inline const Aws::String& GetErrorMessage() const { return m_errorMessage; }
@@ -678,6 +700,8 @@ class WorkspaceDirectory {
 
   WorkspaceOSUserMode m_workspaceOsUserMode{WorkspaceOSUserMode::NOT_SET};
 
+  IamProperties m_iamProperties;
+
   Aws::String m_errorMessage;
   bool m_directoryIdHasBeenSet = false;
   bool m_aliasHasBeenSet = false;
@@ -708,6 +732,7 @@ class WorkspaceDirectory {
   bool m_activeDirectoryConfigHasBeenSet = false;
   bool m_streamingPropertiesHasBeenSet = false;
   bool m_workspaceOsUserModeHasBeenSet = false;
+  bool m_iamPropertiesHasBeenSet = false;
   bool m_errorMessageHasBeenSet = false;
 };
 

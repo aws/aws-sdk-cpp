@@ -8,6 +8,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/crt/cbor/Cbor.h>
 #include <aws/workspaces/WorkSpaces_EXPORTS.h>
+#include <aws/workspaces/model/IamProperties.h>
 #include <aws/workspaces/model/Tag.h>
 #include <aws/workspaces/model/WorkspaceProperties.h>
 
@@ -263,6 +264,25 @@ class WorkspaceRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The IAM role to associate with the WorkSpace. Omit this member to have the
+   * WorkSpace use the default role of its directory.</p>
+   */
+  inline const IamProperties& GetIamProperties() const { return m_iamProperties; }
+  inline bool IamPropertiesHasBeenSet() const { return m_iamPropertiesHasBeenSet; }
+  template <typename IamPropertiesT = IamProperties>
+  void SetIamProperties(IamPropertiesT&& value) {
+    m_iamPropertiesHasBeenSet = true;
+    m_iamProperties = std::forward<IamPropertiesT>(value);
+  }
+  template <typename IamPropertiesT = IamProperties>
+  WorkspaceRequest& WithIamProperties(IamPropertiesT&& value) {
+    SetIamProperties(std::forward<IamPropertiesT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_directoryId;
 
@@ -285,6 +305,8 @@ class WorkspaceRequest {
   Aws::String m_ipv6Address;
 
   Aws::String m_agenticPersonaConfigurationId;
+
+  IamProperties m_iamProperties;
   bool m_directoryIdHasBeenSet = false;
   bool m_userNameHasBeenSet = false;
   bool m_bundleIdHasBeenSet = false;
@@ -296,6 +318,7 @@ class WorkspaceRequest {
   bool m_workspaceNameHasBeenSet = false;
   bool m_ipv6AddressHasBeenSet = false;
   bool m_agenticPersonaConfigurationIdHasBeenSet = false;
+  bool m_iamPropertiesHasBeenSet = false;
 };
 
 }  // namespace Model

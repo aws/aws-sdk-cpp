@@ -1,3 +1,18 @@
+# 1.11.958 (2026-12-28)
+
+## SDK Highlights
+* **Bug Fix**: Resolve JSON error types from the "code" body field and from bodyless responses with X-Amzn-ErrorType, strip both the namespace prefix and the URI suffix from error names, and resolve query-compatible errors by their x-amzn-query-error code, so these errors no longer come back as UNKNOWN.
+* **Removal**: Remove deprecated services: AWS Proton (proton), Amazon Lookout for Equipment (lookoutequipment)
+
+## Service Updates
+* **Agent Registry Control**: Update API parameter public documentation.
+* **Connect**: This release makes AfterContactWorkTimeLimit optional and adds AfterContactWorkMode to AfterContactWorkConfig, letting agents enter after contact work always, never, or on demand per channel. Also adds AgentContactHandlingConfig to UpdateContact and DescribeContact .
+* **Kiro Admin**: Initial release of the Kiro Admin API, which lets administrators subscribe users and groups to Kiro subscription tiers, and manage credit pools and credit usage limits for their organization.
+* **MediaConvert**: This release adds final segment fill for HLS, DASH ISO, and CMAF outputs, border width for Dynamic Multiview, Duration and EndTime settings for motion image overlays, and support for the AS-10 MXF profile.
+* **MediaLive**: Adds support for switching set IDs for CMAF ingest Outputs and AC4 Encode.
+* **SageMaker**: This release adds t3 instance types for SageMaker inference endpoints.
+* **WorkSpaces**: This release adds support for IAM roles for WorkSpaces. Use the new ModifyWorkspaceIamProperties API to set the IAM role for a WorkSpace or the default role for a directory, and the new IamProperties member to set a role when you create a WorkSpace.
+
 # 1.11.957 (2026-12-23)
 
 ## Service Updates

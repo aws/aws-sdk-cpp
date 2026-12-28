@@ -3360,6 +3360,47 @@ class AWS_WORKSPACES_API WorkSpacesClient : public Aws::Client::AWSRpcV2CborClie
   }
 
   /**
+   * <p>Modifies the IAM role associated with a WorkSpace or with a WorkSpace
+   * directory.</p> <p>Specify the identifier of a WorkSpace to set the role for that
+   * WorkSpace, or the identifier of a directory to set the default role for the
+   * WorkSpaces in that directory. WorkSpaces that have a role of their own keep it;
+   * a WorkSpace that has no role of its own uses the default role of its
+   * directory.</p> <p>To remove a role instead of replacing it, specify
+   * <code>WORKSPACE_IAM_ROLE_ARN</code> in <code>PropertiesToDelete</code>.</p>
+   *  <p>Removing or replacing a role does not revoke credentials that a
+   * WorkSpace already obtained for it. Those credentials remain valid until they
+   * expire. To end them sooner, revoke the active sessions for the role in IAM.</p>
+   * <p>Revoking sessions affects every use of the role, not only the WorkSpaces that
+   * you changed. A WorkSpace that still uses the role obtains new credentials the
+   * next time it requests them.</p> <p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ModifyWorkspaceIamProperties">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::ModifyWorkspaceIamPropertiesOutcome ModifyWorkspaceIamProperties(
+      const Model::ModifyWorkspaceIamPropertiesRequest& request) const;
+
+  /**
+   * A Callable wrapper for ModifyWorkspaceIamProperties that returns a future to the operation so that it can be executed in parallel to
+   * other requests.
+   */
+  template <typename ModifyWorkspaceIamPropertiesRequestT = Model::ModifyWorkspaceIamPropertiesRequest>
+  Model::ModifyWorkspaceIamPropertiesOutcomeCallable ModifyWorkspaceIamPropertiesCallable(
+      const ModifyWorkspaceIamPropertiesRequestT& request) const {
+    return SubmitCallable(&WorkSpacesClient::ModifyWorkspaceIamProperties, request);
+  }
+
+  /**
+   * An Async wrapper for ModifyWorkspaceIamProperties that queues the request into a thread executor and triggers associated callback when
+   * operation has finished.
+   */
+  template <typename ModifyWorkspaceIamPropertiesRequestT = Model::ModifyWorkspaceIamPropertiesRequest>
+  void ModifyWorkspaceIamPropertiesAsync(const ModifyWorkspaceIamPropertiesRequestT& request,
+                                         const ModifyWorkspaceIamPropertiesResponseReceivedHandler& handler,
+                                         const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&WorkSpacesClient::ModifyWorkspaceIamProperties, request, handler, context);
+  }
+
+  /**
    * <p>Modifies the specified WorkSpace properties. For important information about
    * how to modify the size of the root and user volumes, see <a
    * href="https://docs.aws.amazon.com/workspaces/latest/adminguide/modify-workspaces.html">

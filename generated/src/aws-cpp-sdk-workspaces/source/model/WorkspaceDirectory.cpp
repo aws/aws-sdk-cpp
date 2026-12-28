@@ -732,6 +732,11 @@ WorkspaceDirectory& WorkspaceDirectory::operator=(const std::shared_ptr<Aws::Crt
                 m_workspaceOsUserModeHasBeenSet = true;
               }
 
+              else if (initialKeyStr == "IamProperties") {
+                m_iamProperties = IamProperties(decoder);
+                m_iamPropertiesHasBeenSet = true;
+              }
+
               else if (initialKeyStr == "ErrorMessage") {
                 auto peekType = decoder->PeekType();
                 if (peekType.has_value()) {
@@ -1488,6 +1493,11 @@ WorkspaceDirectory& WorkspaceDirectory::operator=(const std::shared_ptr<Aws::Crt
               m_workspaceOsUserModeHasBeenSet = true;
             }
 
+            else if (initialKeyStr == "IamProperties") {
+              m_iamProperties = IamProperties(decoder);
+              m_iamPropertiesHasBeenSet = true;
+            }
+
             else if (initialKeyStr == "ErrorMessage") {
               auto peekType = decoder->PeekType();
               if (peekType.has_value()) {
@@ -1617,6 +1627,9 @@ void WorkspaceDirectory::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const 
     mapSize++;
   }
   if (m_workspaceOsUserModeHasBeenSet) {
+    mapSize++;
+  }
+  if (m_iamPropertiesHasBeenSet) {
     mapSize++;
   }
   if (m_errorMessageHasBeenSet) {
@@ -1783,6 +1796,11 @@ void WorkspaceDirectory::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const 
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("WorkspaceOsUserMode"));
     encoder.WriteText(
         Aws::Crt::ByteCursorFromCString(WorkspaceOSUserModeMapper::GetNameForWorkspaceOSUserMode(m_workspaceOsUserMode).c_str()));
+  }
+
+  if (m_iamPropertiesHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("IamProperties"));
+    m_iamProperties.CborEncode(encoder);
   }
 
   if (m_errorMessageHasBeenSet) {

@@ -10,7 +10,7 @@
 namespace Aws {
 namespace MediaConvert {
 namespace Model {
-enum class MxfProfile { NOT_SET, D_10, XDCAM, OP1A, XAVC, XDCAM_RDD9 };
+enum class MxfProfile { NOT_SET, D_10, XDCAM, OP1A, XAVC, XDCAM_RDD9, AS10 };
 
 namespace MxfProfileMapper {
 AWS_MEDIACONVERT_API MxfProfile GetMxfProfileForName(const Aws::String& name);

@@ -178,6 +178,7 @@
 #include <aws/workspaces/model/DefaultImportClientBrandingAttributes.h>
 #include <aws/workspaces/model/DefaultWorkspaceCreationProperties.h>
 #include <aws/workspaces/model/DeletableCertificateBasedAuthProperty.h>
+#include <aws/workspaces/model/DeletableIamProperty.h>
 #include <aws/workspaces/model/DeletableSamlProperty.h>
 #include <aws/workspaces/model/DeleteAccountLinkInvitationRequest.h>
 #include <aws/workspaces/model/DeleteAccountLinkInvitationResult.h>
@@ -297,6 +298,7 @@
 #include <aws/workspaces/model/GlobalAcceleratorForDirectory.h>
 #include <aws/workspaces/model/GlobalAcceleratorForWorkSpace.h>
 #include <aws/workspaces/model/IDCConfig.h>
+#include <aws/workspaces/model/IamProperties.h>
 #include <aws/workspaces/model/ImageAssociatedResourceType.h>
 #include <aws/workspaces/model/ImageComputeType.h>
 #include <aws/workspaces/model/ImagePermission.h>
@@ -370,6 +372,8 @@
 #include <aws/workspaces/model/ModifyWorkspaceAccessPropertiesResult.h>
 #include <aws/workspaces/model/ModifyWorkspaceCreationPropertiesRequest.h>
 #include <aws/workspaces/model/ModifyWorkspaceCreationPropertiesResult.h>
+#include <aws/workspaces/model/ModifyWorkspaceIamPropertiesRequest.h>
+#include <aws/workspaces/model/ModifyWorkspaceIamPropertiesResult.h>
 #include <aws/workspaces/model/ModifyWorkspacePropertiesRequest.h>
 #include <aws/workspaces/model/ModifyWorkspacePropertiesResult.h>
 #include <aws/workspaces/model/ModifyWorkspaceStateRequest.h>

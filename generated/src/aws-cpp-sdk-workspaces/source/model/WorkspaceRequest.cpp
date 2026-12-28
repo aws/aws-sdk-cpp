@@ -288,6 +288,11 @@ WorkspaceRequest& WorkspaceRequest::operator=(const std::shared_ptr<Aws::Crt::Cb
                   }
                 }
                 m_agenticPersonaConfigurationIdHasBeenSet = true;
+              }
+
+              else if (initialKeyStr == "IamProperties") {
+                m_iamProperties = IamProperties(decoder);
+                m_iamPropertiesHasBeenSet = true;
               } else {
                 // Unknown key, skip the value
                 decoder->ConsumeNextWholeDataItem();
@@ -573,6 +578,11 @@ WorkspaceRequest& WorkspaceRequest::operator=(const std::shared_ptr<Aws::Crt::Cb
                 }
               }
               m_agenticPersonaConfigurationIdHasBeenSet = true;
+            }
+
+            else if (initialKeyStr == "IamProperties") {
+              m_iamProperties = IamProperties(decoder);
+              m_iamPropertiesHasBeenSet = true;
             } else {
               // Unknown key, skip the value
               decoder->ConsumeNextWholeDataItem();
@@ -620,6 +630,9 @@ void WorkspaceRequest::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
     mapSize++;
   }
   if (m_agenticPersonaConfigurationIdHasBeenSet) {
+    mapSize++;
+  }
+  if (m_iamPropertiesHasBeenSet) {
     mapSize++;
   }
 
@@ -681,6 +694,11 @@ void WorkspaceRequest::CborEncode(Aws::Crt::Cbor::CborEncoder& encoder) const {
   if (m_agenticPersonaConfigurationIdHasBeenSet) {
     encoder.WriteText(Aws::Crt::ByteCursorFromCString("AgenticPersonaConfigurationId"));
     encoder.WriteText(Aws::Crt::ByteCursorFromCString(m_agenticPersonaConfigurationId.c_str()));
+  }
+
+  if (m_iamPropertiesHasBeenSet) {
+    encoder.WriteText(Aws::Crt::ByteCursorFromCString("IamProperties"));
+    m_iamProperties.CborEncode(encoder);
   }
 }
 

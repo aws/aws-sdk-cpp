@@ -83,6 +83,10 @@ HlsGroupSettings& HlsGroupSettings::operator=(JsonView jsonValue) {
     m_encryption = jsonValue.GetObject("encryption");
     m_encryptionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("finalSegmentFill")) {
+    m_finalSegmentFill = HlsFinalSegmentFillMapper::GetHlsFinalSegmentFillForName(jsonValue.GetString("finalSegmentFill"));
+    m_finalSegmentFillHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("imageBasedTrickPlay")) {
     m_imageBasedTrickPlay = HlsImageBasedTrickPlayMapper::GetHlsImageBasedTrickPlayForName(jsonValue.GetString("imageBasedTrickPlay"));
     m_imageBasedTrickPlayHasBeenSet = true;
@@ -244,6 +248,10 @@ JsonValue HlsGroupSettings::Jsonize() const {
 
   if (m_encryptionHasBeenSet) {
     payload.WithObject("encryption", m_encryption.Jsonize());
+  }
+
+  if (m_finalSegmentFillHasBeenSet) {
+    payload.WithString("finalSegmentFill", HlsFinalSegmentFillMapper::GetNameForHlsFinalSegmentFill(m_finalSegmentFill));
   }
 
   if (m_imageBasedTrickPlayHasBeenSet) {

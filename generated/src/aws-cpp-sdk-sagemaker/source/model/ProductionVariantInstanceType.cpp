@@ -19,6 +19,10 @@ static const int ml_t2_medium_HASH = HashingUtils::HashString("ml.t2.medium");
 static const int ml_t2_large_HASH = HashingUtils::HashString("ml.t2.large");
 static const int ml_t2_xlarge_HASH = HashingUtils::HashString("ml.t2.xlarge");
 static const int ml_t2_2xlarge_HASH = HashingUtils::HashString("ml.t2.2xlarge");
+static const int ml_t3_medium_HASH = HashingUtils::HashString("ml.t3.medium");
+static const int ml_t3_large_HASH = HashingUtils::HashString("ml.t3.large");
+static const int ml_t3_xlarge_HASH = HashingUtils::HashString("ml.t3.xlarge");
+static const int ml_t3_2xlarge_HASH = HashingUtils::HashString("ml.t3.2xlarge");
 static const int ml_m4_xlarge_HASH = HashingUtils::HashString("ml.m4.xlarge");
 static const int ml_m4_2xlarge_HASH = HashingUtils::HashString("ml.m4.2xlarge");
 static const int ml_m4_4xlarge_HASH = HashingUtils::HashString("ml.m4.4xlarge");
@@ -310,6 +314,18 @@ static bool GetEnumForNameHelper0(int hashCode, ProductionVariantInstanceType& e
     return true;
   } else if (hashCode == ml_t2_2xlarge_HASH) {
     enumValue = ProductionVariantInstanceType::ml_t2_2xlarge;
+    return true;
+  } else if (hashCode == ml_t3_medium_HASH) {
+    enumValue = ProductionVariantInstanceType::ml_t3_medium;
+    return true;
+  } else if (hashCode == ml_t3_large_HASH) {
+    enumValue = ProductionVariantInstanceType::ml_t3_large;
+    return true;
+  } else if (hashCode == ml_t3_xlarge_HASH) {
+    enumValue = ProductionVariantInstanceType::ml_t3_xlarge;
+    return true;
+  } else if (hashCode == ml_t3_2xlarge_HASH) {
+    enumValue = ProductionVariantInstanceType::ml_t3_2xlarge;
     return true;
   } else if (hashCode == ml_m4_xlarge_HASH) {
     enumValue = ProductionVariantInstanceType::ml_m4_xlarge;
@@ -653,7 +669,11 @@ static bool GetEnumForNameHelper0(int hashCode, ProductionVariantInstanceType& e
   } else if (hashCode == ml_r8g_16xlarge_HASH) {
     enumValue = ProductionVariantInstanceType::ml_r8g_16xlarge;
     return true;
-  } else if (hashCode == ml_r8g_24xlarge_HASH) {
+  }
+  return false;
+}
+static bool GetEnumForNameHelper1(int hashCode, ProductionVariantInstanceType& enumValue) {
+  if (hashCode == ml_r8g_24xlarge_HASH) {
     enumValue = ProductionVariantInstanceType::ml_r8g_24xlarge;
     return true;
   } else if (hashCode == ml_r8g_48xlarge_HASH) {
@@ -665,11 +685,7 @@ static bool GetEnumForNameHelper0(int hashCode, ProductionVariantInstanceType& e
   } else if (hashCode == ml_g6e_2xlarge_HASH) {
     enumValue = ProductionVariantInstanceType::ml_g6e_2xlarge;
     return true;
-  }
-  return false;
-}
-static bool GetEnumForNameHelper1(int hashCode, ProductionVariantInstanceType& enumValue) {
-  if (hashCode == ml_g6e_4xlarge_HASH) {
+  } else if (hashCode == ml_g6e_4xlarge_HASH) {
     enumValue = ProductionVariantInstanceType::ml_g6e_4xlarge;
     return true;
   } else if (hashCode == ml_g6e_8xlarge_HASH) {
@@ -1023,7 +1039,11 @@ static bool GetEnumForNameHelper1(int hashCode, ProductionVariantInstanceType& e
   } else if (hashCode == ml_c8g_2xlarge_HASH) {
     enumValue = ProductionVariantInstanceType::ml_c8g_2xlarge;
     return true;
-  } else if (hashCode == ml_c8g_4xlarge_HASH) {
+  }
+  return false;
+}
+static bool GetEnumForNameHelper2(int hashCode, ProductionVariantInstanceType& enumValue) {
+  if (hashCode == ml_c8g_4xlarge_HASH) {
     enumValue = ProductionVariantInstanceType::ml_c8g_4xlarge;
     return true;
   } else if (hashCode == ml_c8g_8xlarge_HASH) {
@@ -1035,11 +1055,7 @@ static bool GetEnumForNameHelper1(int hashCode, ProductionVariantInstanceType& e
   } else if (hashCode == ml_c8g_16xlarge_HASH) {
     enumValue = ProductionVariantInstanceType::ml_c8g_16xlarge;
     return true;
-  }
-  return false;
-}
-static bool GetEnumForNameHelper2(int hashCode, ProductionVariantInstanceType& enumValue) {
-  if (hashCode == ml_c8g_24xlarge_HASH) {
+  } else if (hashCode == ml_c8g_24xlarge_HASH) {
     enumValue = ProductionVariantInstanceType::ml_c8g_24xlarge;
     return true;
   } else if (hashCode == ml_c8g_48xlarge_HASH) {
@@ -1155,6 +1171,18 @@ static bool GetNameForEnumHelper0(ProductionVariantInstanceType enumValue, Aws::
       return true;
     case ProductionVariantInstanceType::ml_t2_2xlarge:
       value = "ml.t2.2xlarge";
+      return true;
+    case ProductionVariantInstanceType::ml_t3_medium:
+      value = "ml.t3.medium";
+      return true;
+    case ProductionVariantInstanceType::ml_t3_large:
+      value = "ml.t3.large";
+      return true;
+    case ProductionVariantInstanceType::ml_t3_xlarge:
+      value = "ml.t3.xlarge";
+      return true;
+    case ProductionVariantInstanceType::ml_t3_2xlarge:
+      value = "ml.t3.2xlarge";
       return true;
     case ProductionVariantInstanceType::ml_m4_xlarge:
       value = "ml.m4.xlarge";
@@ -1498,6 +1526,12 @@ static bool GetNameForEnumHelper0(ProductionVariantInstanceType enumValue, Aws::
     case ProductionVariantInstanceType::ml_r8g_16xlarge:
       value = "ml.r8g.16xlarge";
       return true;
+    default:
+      return false;
+  }
+}
+static bool GetNameForEnumHelper1(ProductionVariantInstanceType enumValue, Aws::String& value) {
+  switch (enumValue) {
     case ProductionVariantInstanceType::ml_r8g_24xlarge:
       value = "ml.r8g.24xlarge";
       return true;
@@ -1510,12 +1544,6 @@ static bool GetNameForEnumHelper0(ProductionVariantInstanceType enumValue, Aws::
     case ProductionVariantInstanceType::ml_g6e_2xlarge:
       value = "ml.g6e.2xlarge";
       return true;
-    default:
-      return false;
-  }
-}
-static bool GetNameForEnumHelper1(ProductionVariantInstanceType enumValue, Aws::String& value) {
-  switch (enumValue) {
     case ProductionVariantInstanceType::ml_g6e_4xlarge:
       value = "ml.g6e.4xlarge";
       return true;
@@ -1870,6 +1898,12 @@ static bool GetNameForEnumHelper1(ProductionVariantInstanceType enumValue, Aws::
     case ProductionVariantInstanceType::ml_c8g_2xlarge:
       value = "ml.c8g.2xlarge";
       return true;
+    default:
+      return false;
+  }
+}
+static bool GetNameForEnumHelper2(ProductionVariantInstanceType enumValue, Aws::String& value) {
+  switch (enumValue) {
     case ProductionVariantInstanceType::ml_c8g_4xlarge:
       value = "ml.c8g.4xlarge";
       return true;
@@ -1882,12 +1916,6 @@ static bool GetNameForEnumHelper1(ProductionVariantInstanceType enumValue, Aws::
     case ProductionVariantInstanceType::ml_c8g_16xlarge:
       value = "ml.c8g.16xlarge";
       return true;
-    default:
-      return false;
-  }
-}
-static bool GetNameForEnumHelper2(ProductionVariantInstanceType enumValue, Aws::String& value) {
-  switch (enumValue) {
     case ProductionVariantInstanceType::ml_c8g_24xlarge:
       value = "ml.c8g.24xlarge";
       return true;

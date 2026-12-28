@@ -147,6 +147,7 @@
 #include <aws/workspaces/model/ModifyStreamingPropertiesResult.h>
 #include <aws/workspaces/model/ModifyWorkspaceAccessPropertiesResult.h>
 #include <aws/workspaces/model/ModifyWorkspaceCreationPropertiesResult.h>
+#include <aws/workspaces/model/ModifyWorkspaceIamPropertiesResult.h>
 #include <aws/workspaces/model/ModifyWorkspacePropertiesResult.h>
 #include <aws/workspaces/model/ModifyWorkspaceStateResult.h>
 #include <aws/workspaces/model/RebootWorkspacesResult.h>
@@ -311,6 +312,7 @@ class ModifySelfservicePermissionsRequest;
 class ModifyStreamingPropertiesRequest;
 class ModifyWorkspaceAccessPropertiesRequest;
 class ModifyWorkspaceCreationPropertiesRequest;
+class ModifyWorkspaceIamPropertiesRequest;
 class ModifyWorkspacePropertiesRequest;
 class ModifyWorkspaceStateRequest;
 class RebootWorkspacesRequest;
@@ -442,6 +444,7 @@ typedef Aws::Utils::Outcome<ModifySelfservicePermissionsResult, WorkSpacesError>
 typedef Aws::Utils::Outcome<ModifyStreamingPropertiesResult, WorkSpacesError> ModifyStreamingPropertiesOutcome;
 typedef Aws::Utils::Outcome<ModifyWorkspaceAccessPropertiesResult, WorkSpacesError> ModifyWorkspaceAccessPropertiesOutcome;
 typedef Aws::Utils::Outcome<ModifyWorkspaceCreationPropertiesResult, WorkSpacesError> ModifyWorkspaceCreationPropertiesOutcome;
+typedef Aws::Utils::Outcome<ModifyWorkspaceIamPropertiesResult, WorkSpacesError> ModifyWorkspaceIamPropertiesOutcome;
 typedef Aws::Utils::Outcome<ModifyWorkspacePropertiesResult, WorkSpacesError> ModifyWorkspacePropertiesOutcome;
 typedef Aws::Utils::Outcome<ModifyWorkspaceStateResult, WorkSpacesError> ModifyWorkspaceStateOutcome;
 typedef Aws::Utils::Outcome<RebootWorkspacesResult, WorkSpacesError> RebootWorkspacesOutcome;
@@ -573,6 +576,7 @@ typedef std::future<ModifySelfservicePermissionsOutcome> ModifySelfservicePermis
 typedef std::future<ModifyStreamingPropertiesOutcome> ModifyStreamingPropertiesOutcomeCallable;
 typedef std::future<ModifyWorkspaceAccessPropertiesOutcome> ModifyWorkspaceAccessPropertiesOutcomeCallable;
 typedef std::future<ModifyWorkspaceCreationPropertiesOutcome> ModifyWorkspaceCreationPropertiesOutcomeCallable;
+typedef std::future<ModifyWorkspaceIamPropertiesOutcome> ModifyWorkspaceIamPropertiesOutcomeCallable;
 typedef std::future<ModifyWorkspacePropertiesOutcome> ModifyWorkspacePropertiesOutcomeCallable;
 typedef std::future<ModifyWorkspaceStateOutcome> ModifyWorkspaceStateOutcomeCallable;
 typedef std::future<RebootWorkspacesOutcome> RebootWorkspacesOutcomeCallable;
@@ -951,6 +955,10 @@ typedef std::function<void(const WorkSpacesClient*, const Model::ModifyWorkspace
                            const Model::ModifyWorkspaceCreationPropertiesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ModifyWorkspaceCreationPropertiesResponseReceivedHandler;
+typedef std::function<void(const WorkSpacesClient*, const Model::ModifyWorkspaceIamPropertiesRequest&,
+                           const Model::ModifyWorkspaceIamPropertiesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    ModifyWorkspaceIamPropertiesResponseReceivedHandler;
 typedef std::function<void(const WorkSpacesClient*, const Model::ModifyWorkspacePropertiesRequest&,
                            const Model::ModifyWorkspacePropertiesOutcome&, const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     ModifyWorkspacePropertiesResponseReceivedHandler;

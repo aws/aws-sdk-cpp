@@ -244,6 +244,7 @@
 #include <aws/kinesisanalytics/KinesisAnalyticsClient.h>
 #include <aws/kinesisanalyticsv2/KinesisAnalyticsV2Client.h>
 #include <aws/kinesisvideo/KinesisVideoClient.h>
+#include <aws/kiro-admin/KiroAdminClient.h>
 #include <aws/kms/KMSClient.h>
 #include <aws/lakeformation/LakeFormationClient.h>
 #include <aws/lambda-core/LambdaCoreClient.h>
