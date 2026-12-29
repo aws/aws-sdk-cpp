@@ -182,6 +182,7 @@ TEST_F(CredentialTrackingTest, TestProfileCredentialsTracking)
         {"AWS_CONFIG_FILE", configFile.GetFileName().c_str()},
         {"AWS_PROFILE", ""},
     }};
+    Aws::Config::ReloadCachedConfigFile();
 
     auto credsProvider = Aws::MakeShared<Aws::Auth::ProfileCredentialsProvider>(TEST_LOG_TAG);
     RunTestWithCredentialsProvider(std::move(credsProvider), "n");
