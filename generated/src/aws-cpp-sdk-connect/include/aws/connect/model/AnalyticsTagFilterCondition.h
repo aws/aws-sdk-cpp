@@ -35,7 +35,12 @@ class AnalyticsTagFilterCondition {
 
   ///@{
   /**
-   * <p>The resource type that the tags belong to.</p>
+   * <p>The resource type that the tags belong to.</p> <p>Valid resource types:
+   * <code>AGENT</code> | <code>CONTACT_CATEGORY</code> |
+   * <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> |
+   * <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> |
+   * <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code>
+   * | <code>TEST_CASE</code> | </p>
    */
   inline const Aws::String& GetResourceType() const { return m_resourceType; }
   inline bool ResourceTypeHasBeenSet() const { return m_resourceTypeHasBeenSet; }

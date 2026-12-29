@@ -27,6 +27,10 @@ Aws::String UpdateGraphRequest::SerializePayload() const {
     payload.WithBool("deletionProtection", m_deletionProtection);
   }
 
+  if (m_replicaCountHasBeenSet) {
+    payload.WithInteger("replicaCount", m_replicaCount);
+  }
+
   return payload.View().WriteReadable();
 }
 

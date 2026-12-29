@@ -290,9 +290,13 @@ class CreateClusterRequest : public DSQLRequest {
   /**
    * <p>The early-access features to enable for the cluster. Each feature can appear
    * only once. For example:</p> <dl> <dt>version-upgrades</dt> <dd> <p>Makes the
-   * cluster eligible for a major version upgrade. To upgrade the cluster, use the
-   * Aurora DSQL console.</p> </dd> <dt>preview-versions</dt> <dd> <p>You can create
-   * the cluster on a preview major version. You must specify the preview version in
+   * cluster eligible for a major version upgrade. To upgrade the cluster, specify
+   * <code>versions</code> in <i>UpdateCluster</i> or use the Aurora DSQL console.
+   * For more information, see <a
+   * href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html">Upgrading
+   * cluster versions in Aurora DSQL</a> in the <i>Aurora DSQL User Guide</i>.</p>
+   * </dd> <dt>preview-versions</dt> <dd> <p>You can create the cluster on a preview
+   * major version. You must specify the preview version in
    * <code>versions</code>.</p> </dd> </dl> <p>Both <code>version-upgrades</code> and
    * <code>preview-versions</code> require an ephemeral cluster, so you must also
    * specify <code>ephemeral</code>:</p> <ul> <li> <p>To create an ephemeral cluster
@@ -303,7 +307,11 @@ class CreateClusterRequest : public DSQLRequest {
    * <code>version-upgrades</code> in <code>earlyAccess</code>, and omit
    * <code>versions</code>. You can't specify <code>preview-versions</code> together
    * with <code>source</code>.</p> </li> </ul> <p>You can't add or remove
-   * early-access features after you create the cluster.</p>
+   * early-access features after you create the cluster.</p> <p>For more information,
+   * see <a
+   * href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html">Early-access
+   * features and ephemeral clusters in Aurora DSQL</a> in the <i>Aurora DSQL User
+   * Guide</i>.</p>
    */
   inline const Aws::Vector<Aws::String>& GetEarlyAccess() const { return m_earlyAccess; }
   inline bool EarlyAccessHasBeenSet() const { return m_earlyAccessHasBeenSet; }

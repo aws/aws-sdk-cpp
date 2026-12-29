@@ -27,5 +27,18 @@ Aws::String UpdateMetricContentRequest::SerializePayload() const {
     payload.WithString("PositiveTrendIndicator", TrendIndicatorMapper::GetNameForTrendIndicator(m_positiveTrendIndicator));
   }
 
+  if (m_relatedEventSourcesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> relatedEventSourcesJsonList(m_relatedEventSources.size());
+    for (unsigned relatedEventSourcesIndex = 0; relatedEventSourcesIndex < relatedEventSourcesJsonList.GetLength();
+         ++relatedEventSourcesIndex) {
+      relatedEventSourcesJsonList[relatedEventSourcesIndex].AsObject(m_relatedEventSources[relatedEventSourcesIndex].Jsonize());
+    }
+    payload.WithArray("RelatedEventSources", std::move(relatedEventSourcesJsonList));
+  }
+
+  if (m_primaryEventSourceHasBeenSet) {
+    payload.WithString("PrimaryEventSource", m_primaryEventSource);
+  }
+
   return payload.View().WriteReadable();
 }

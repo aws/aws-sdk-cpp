@@ -68,12 +68,40 @@ class CompleteResourceTokenAuthRequest : public BedrockAgentCoreRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The single-use code issued for this authorization session. AgentCore Identity
+   * appends this code to the authorization redirect as the
+   * <code>completion_code</code> query parameter. Read the value from the redirect
+   * that your application endpoint received, and pass that value through
+   * unchanged.</p> <p>Treat the completion code as a secret for your session,
+   * because any system that has the code can complete that session. Don't write the
+   * code to logs, metrics, or error messages. Don't store the code. Don't reuse a
+   * code for another session.</p>
+   */
+  inline const Aws::String& GetCompletionCode() const { return m_completionCode; }
+  inline bool CompletionCodeHasBeenSet() const { return m_completionCodeHasBeenSet; }
+  template <typename CompletionCodeT = Aws::String>
+  void SetCompletionCode(CompletionCodeT&& value) {
+    m_completionCodeHasBeenSet = true;
+    m_completionCode = std::forward<CompletionCodeT>(value);
+  }
+  template <typename CompletionCodeT = Aws::String>
+  CompleteResourceTokenAuthRequest& WithCompletionCode(CompletionCodeT&& value) {
+    SetCompletionCode(std::forward<CompletionCodeT>(value));
+    return *this;
+  }
+  ///@}
  private:
   UserIdentifier m_userIdentifier;
 
   Aws::String m_sessionUri;
+
+  Aws::String m_completionCode;
   bool m_userIdentifierHasBeenSet = false;
   bool m_sessionUriHasBeenSet = false;
+  bool m_completionCodeHasBeenSet = false;
 };
 
 }  // namespace Model

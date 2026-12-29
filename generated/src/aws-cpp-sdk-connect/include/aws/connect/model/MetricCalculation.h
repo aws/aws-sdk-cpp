@@ -63,6 +63,15 @@ class MetricCalculation {
   /**
    * <p>The formula expression that defines how the metric is calculated. Uses
    * component aliases (for example, <code>100 * SUM(M1) / SUM(M2)</code>).</p>
+   * <p>When the metric has <code>RelatedEventSources</code>, the formula must follow
+   * these rules:</p> <ul> <li> <p>Wrap every component in a statistic, for example
+   * <code>SUM(M1)</code>.</p> </li> <li> <p>Use every declared component.</p> </li>
+   * <li> <p>Comparisons aren't allowed inside a statistic.</p> </li> <li> <p>
+   * <code>COUNT</code> and <code>DISTINCT_COUNT</code> take exactly one
+   * component.</p> </li> <li> <p>A statistic applies to a component or an arithmetic
+   * expression of components. Don't wrap a single component in extra parentheses,
+   * for example use <code>SUM(M1)</code>, not <code>SUM((M1))</code>.</p> </li>
+   * </ul>
    */
   inline const Aws::String& GetCalculation() const { return m_calculation; }
   inline bool CalculationHasBeenSet() const { return m_calculationHasBeenSet; }

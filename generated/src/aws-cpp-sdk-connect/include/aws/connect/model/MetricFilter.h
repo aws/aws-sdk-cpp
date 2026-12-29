@@ -38,7 +38,25 @@ class MetricFilter {
 
   ///@{
   /**
-   * <p>The key identifying the field to filter on.</p>
+   * <p>The key identifying the field to filter on. Without
+   * <code>RelatedEventSources</code>, use a filter key that the component's metric
+   * supports. When the metric has <code>RelatedEventSources</code>, use one of these
+   * forms:</p> <ul> <li> <p>To filter on an attribute of the primary event source,
+   * use a filter key that the component's metric supports. These filters are
+   * supported only when <code>PrimaryEventSource</code> is
+   * <code>contact_record</code>.</p> </li> <li> <p>
+   * <code>&lt;Alias&gt;.&lt;attribute&gt;</code> filters on an attribute of a
+   * related event source that has a <code>TO_ONE</code> relationship or uses
+   * <code>SingleEventSelection</code>.</p> </li> <li> <p>
+   * <code>&lt;Alias&gt;.&lt;aggregateAlias&gt;</code> filters on an aggregate
+   * <code>Alias</code> of a related event source that uses
+   * <code>AggregateReduction</code>. Use a <code>NumberCondition</code>.</p> </li>
+   * <li> <p> <code>&lt;Alias&gt;.$COUNT</code> filters on the number of related
+   * rows. Use a <code>NumberCondition</code>. The related event source must have a
+   * <code>TO_MANY</code> relationship and no
+   * <code>RelationshipCardinalityReduction</code>.</p> </li> <li> <p>
+   * <code>&lt;Alias&gt;.$EXISTS</code> filters on whether any related row exists.
+   * Use a <code>BooleanCondition</code>.</p> </li> </ul>
    */
   inline const Aws::String& GetMetricFilterKey() const { return m_metricFilterKey; }
   inline bool MetricFilterKeyHasBeenSet() const { return m_metricFilterKeyHasBeenSet; }

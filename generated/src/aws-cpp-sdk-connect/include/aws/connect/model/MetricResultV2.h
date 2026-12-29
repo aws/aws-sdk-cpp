@@ -7,6 +7,7 @@
 #include <aws/connect/Connect_EXPORTS.h>
 #include <aws/connect/model/MetricDataV2.h>
 #include <aws/connect/model/MetricInterval.h>
+#include <aws/connect/model/MetricResultType.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
@@ -37,6 +38,26 @@ class MetricResultV2 {
 
   ///@{
   /**
+   * <p>The type of the result. <code>INTERVAL</code> means that the result covers
+   * the time range from <code>StartTime</code> to <code>EndTime</code>.
+   * <code>SNAPSHOT</code> means that the result is the value at one timestamp from
+   * <code>SnapshotTimes</code>.</p> <p>Valid values: <code>INTERVAL</code> |
+   * <code>SNAPSHOT</code> </p>
+   */
+  inline MetricResultType GetMetricResultType() const { return m_metricResultType; }
+  inline bool MetricResultTypeHasBeenSet() const { return m_metricResultTypeHasBeenSet; }
+  inline void SetMetricResultType(MetricResultType value) {
+    m_metricResultTypeHasBeenSet = true;
+    m_metricResultType = value;
+  }
+  inline MetricResultV2& WithMetricResultType(MetricResultType value) {
+    SetMetricResultType(value);
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>The dimension for the metrics.</p>
    */
   inline const Aws::Map<Aws::String, Aws::String>& GetDimensions() const { return m_dimensions; }
@@ -61,7 +82,10 @@ class MetricResultV2 {
 
   ///@{
   /**
-   * <p>The interval period with the start and end time for the metrics.</p>
+   * <p>The interval period with the start and end time for the metrics. For a result
+   * with a <code>MetricResultType</code> of <code>SNAPSHOT</code>,
+   * <code>StartTime</code> and <code>EndTime</code> both equal the snapshot
+   * time.</p>
    */
   inline const MetricInterval& GetMetricInterval() const { return m_metricInterval; }
   inline bool MetricIntervalHasBeenSet() const { return m_metricIntervalHasBeenSet; }
@@ -101,11 +125,14 @@ class MetricResultV2 {
   }
   ///@}
  private:
+  MetricResultType m_metricResultType{MetricResultType::NOT_SET};
+
   Aws::Map<Aws::String, Aws::String> m_dimensions;
 
   MetricInterval m_metricInterval;
 
   Aws::Vector<MetricDataV2> m_collections;
+  bool m_metricResultTypeHasBeenSet = false;
   bool m_dimensionsHasBeenSet = false;
   bool m_metricIntervalHasBeenSet = false;
   bool m_collectionsHasBeenSet = false;

@@ -40,6 +40,10 @@ MetricSearchCriteria& MetricSearchCriteria::operator=(JsonView jsonValue) {
     m_booleanCondition = jsonValue.GetObject("BooleanCondition");
     m_booleanConditionHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("DateTimeCondition")) {
+    m_dateTimeCondition = jsonValue.GetObject("DateTimeCondition");
+    m_dateTimeConditionHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -68,6 +72,10 @@ JsonValue MetricSearchCriteria::Jsonize() const {
 
   if (m_booleanConditionHasBeenSet) {
     payload.WithObject("BooleanCondition", m_booleanCondition.Jsonize());
+  }
+
+  if (m_dateTimeConditionHasBeenSet) {
+    payload.WithObject("DateTimeCondition", m_dateTimeCondition.Jsonize());
   }
 
   return payload;

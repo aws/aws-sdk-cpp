@@ -50,9 +50,9 @@ class DescribeMetricRequest : public ConnectRequest {
 
   ///@{
   /**
-   * <p>The identifier of the metric to describe. Adding the <code>$SAVED</code>
-   * qualifier will describe the saved version of the metric. Adding
-   * <code>$LATEST</code> or omitting a qualifier will describe the published
+   * <p>The identifier of the metric to describe. Add the <code>$SAVED</code>
+   * qualifier to describe the saved version of the metric. Add the
+   * <code>$LATEST</code> qualifier or omit a qualifier to describe the published
    * version.</p>
    */
   inline const Aws::String& GetMetricId() const { return m_metricId; }

@@ -107,6 +107,14 @@ MetricDefinition& MetricDefinition::operator=(JsonView jsonValue) {
     m_primaryEventSource = jsonValue.GetString("PrimaryEventSource");
     m_primaryEventSourceHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("RelatedEventSources")) {
+    Aws::Utils::Array<JsonView> relatedEventSourcesJsonList = jsonValue.GetArray("RelatedEventSources");
+    for (unsigned relatedEventSourcesIndex = 0; relatedEventSourcesIndex < relatedEventSourcesJsonList.GetLength();
+         ++relatedEventSourcesIndex) {
+      m_relatedEventSources.push_back(relatedEventSourcesJsonList[relatedEventSourcesIndex].AsObject());
+    }
+    m_relatedEventSourcesHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("PrimaryEventSourceEffectiveTimestampType")) {
     m_primaryEventSourceEffectiveTimestampType = jsonValue.GetString("PrimaryEventSourceEffectiveTimestampType");
     m_primaryEventSourceEffectiveTimestampTypeHasBeenSet = true;
@@ -234,6 +242,15 @@ JsonValue MetricDefinition::Jsonize() const {
 
   if (m_primaryEventSourceHasBeenSet) {
     payload.WithString("PrimaryEventSource", m_primaryEventSource);
+  }
+
+  if (m_relatedEventSourcesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> relatedEventSourcesJsonList(m_relatedEventSources.size());
+    for (unsigned relatedEventSourcesIndex = 0; relatedEventSourcesIndex < relatedEventSourcesJsonList.GetLength();
+         ++relatedEventSourcesIndex) {
+      relatedEventSourcesJsonList[relatedEventSourcesIndex].AsObject(m_relatedEventSources[relatedEventSourcesIndex].Jsonize());
+    }
+    payload.WithArray("RelatedEventSources", std::move(relatedEventSourcesJsonList));
   }
 
   if (m_primaryEventSourceEffectiveTimestampTypeHasBeenSet) {

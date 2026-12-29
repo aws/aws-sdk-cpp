@@ -1,6 +1,0 @@
-{
-  "type": "bugfix",
-  "category": "aws-cpp-sdk-s3-crt",
-  "contributor": "sbiscigl",
-  "description": "Fix S3CrtClient hanging in its destructor when the underlying aws_s3_client could not be created."
-}

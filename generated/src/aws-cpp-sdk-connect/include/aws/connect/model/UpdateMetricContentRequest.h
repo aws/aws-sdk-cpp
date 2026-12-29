@@ -8,8 +8,10 @@
 #include <aws/connect/Connect_EXPORTS.h>
 #include <aws/connect/model/MetricCalculation.h>
 #include <aws/connect/model/MetricUnit.h>
+#include <aws/connect/model/RelatedEventSource.h>
 #include <aws/connect/model/TrendIndicator.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 
 #include <utility>
 
@@ -53,10 +55,9 @@ class UpdateMetricContentRequest : public ConnectRequest {
 
   ///@{
   /**
-   * <p>The identifier of the metric to update. Adding the <code>$SAVED</code>
-   * qualifier will update the saved version of the metric. Adding
-   * <code>$LATEST</code> or omitting a qualifier will update the published
-   * version.</p>
+   * <p>The identifier of the metric to update. Add the <code>$SAVED</code> qualifier
+   * to update the saved version of the metric. Add the <code>$LATEST</code>
+   * qualifier or omit a qualifier to update the published version.</p>
    */
   inline const Aws::String& GetMetricId() const { return m_metricId; }
   inline bool MetricIdHasBeenSet() const { return m_metricIdHasBeenSet; }
@@ -122,6 +123,57 @@ class UpdateMetricContentRequest : public ConnectRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The related event sources that the metric joins onto its primary event
+   * source. Each related event source contributes attributes to the metric,
+   * qualified by its <code>Alias</code>. If you omit this field, the existing
+   * related event sources remain unchanged. An empty list removes all related event
+   * sources.</p>
+   */
+  inline const Aws::Vector<RelatedEventSource>& GetRelatedEventSources() const { return m_relatedEventSources; }
+  inline bool RelatedEventSourcesHasBeenSet() const { return m_relatedEventSourcesHasBeenSet; }
+  template <typename RelatedEventSourcesT = Aws::Vector<RelatedEventSource>>
+  void SetRelatedEventSources(RelatedEventSourcesT&& value) {
+    m_relatedEventSourcesHasBeenSet = true;
+    m_relatedEventSources = std::forward<RelatedEventSourcesT>(value);
+  }
+  template <typename RelatedEventSourcesT = Aws::Vector<RelatedEventSource>>
+  UpdateMetricContentRequest& WithRelatedEventSources(RelatedEventSourcesT&& value) {
+    SetRelatedEventSources(std::forward<RelatedEventSourcesT>(value));
+    return *this;
+  }
+  template <typename RelatedEventSourcesT = RelatedEventSource>
+  UpdateMetricContentRequest& AddRelatedEventSources(RelatedEventSourcesT&& value) {
+    m_relatedEventSourcesHasBeenSet = true;
+    m_relatedEventSources.emplace_back(std::forward<RelatedEventSourcesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The event source whose rows the metric computes values for, for example
+   * <code>contact_record</code>. You must provide it if
+   * <code>RelatedEventSources</code> in the request is non-empty, and you can't
+   * provide it otherwise. If you omit both this field and
+   * <code>RelatedEventSources</code>, the primary event source remains
+   * unchanged.</p>
+   */
+  inline const Aws::String& GetPrimaryEventSource() const { return m_primaryEventSource; }
+  inline bool PrimaryEventSourceHasBeenSet() const { return m_primaryEventSourceHasBeenSet; }
+  template <typename PrimaryEventSourceT = Aws::String>
+  void SetPrimaryEventSource(PrimaryEventSourceT&& value) {
+    m_primaryEventSourceHasBeenSet = true;
+    m_primaryEventSource = std::forward<PrimaryEventSourceT>(value);
+  }
+  template <typename PrimaryEventSourceT = Aws::String>
+  UpdateMetricContentRequest& WithPrimaryEventSource(PrimaryEventSourceT&& value) {
+    SetPrimaryEventSource(std::forward<PrimaryEventSourceT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_instanceId;
 
@@ -132,11 +184,17 @@ class UpdateMetricContentRequest : public ConnectRequest {
   MetricUnit m_unit{MetricUnit::NOT_SET};
 
   TrendIndicator m_positiveTrendIndicator{TrendIndicator::NOT_SET};
+
+  Aws::Vector<RelatedEventSource> m_relatedEventSources;
+
+  Aws::String m_primaryEventSource;
   bool m_instanceIdHasBeenSet = false;
   bool m_metricIdHasBeenSet = false;
   bool m_metricCalculationHasBeenSet = false;
   bool m_unitHasBeenSet = false;
   bool m_positiveTrendIndicatorHasBeenSet = false;
+  bool m_relatedEventSourcesHasBeenSet = false;
+  bool m_primaryEventSourceHasBeenSet = false;
 };
 
 }  // namespace Model

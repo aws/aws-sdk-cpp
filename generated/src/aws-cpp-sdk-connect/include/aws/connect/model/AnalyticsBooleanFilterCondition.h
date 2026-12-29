@@ -34,7 +34,7 @@ class AnalyticsBooleanFilterCondition {
 
   ///@{
   /**
-   * <p>The filter key.</p>
+   * <p>The filter key. Valid values: <code>Q_CONNECT_ENABLED</code>.</p>
    */
   inline const Aws::String& GetKey() const { return m_key; }
   inline bool KeyHasBeenSet() const { return m_keyHasBeenSet; }

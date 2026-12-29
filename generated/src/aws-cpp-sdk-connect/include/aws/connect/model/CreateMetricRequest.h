@@ -9,10 +9,12 @@
 #include <aws/connect/model/MetricCalculation.h>
 #include <aws/connect/model/MetricStatus.h>
 #include <aws/connect/model/MetricUnit.h>
+#include <aws/connect/model/RelatedEventSource.h>
 #include <aws/connect/model/TrendIndicator.h>
 #include <aws/core/utils/UUID.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
+#include <aws/core/utils/memory/stl/AWSVector.h>
 
 #include <utility>
 
@@ -127,6 +129,61 @@ class CreateMetricRequest : public ConnectRequest {
 
   ///@{
   /**
+   * <p>The related event sources that the metric joins onto its primary event
+   * source. Each related event source adds data to the metric. Calculation
+   * components and metric filters refer to that data with the related event source's
+   * <code>Alias</code> as a prefix. A metric can use at most three related event
+   * sources, and each related event source can be at most two relationships away
+   * from the primary event source. If you omit this field, the metric uses only its
+   * primary event source. When you provide related event sources, each calculation
+   * component must name its metric with <code>MetricName</code>, not
+   * <code>MetricId</code>.</p>
+   */
+  inline const Aws::Vector<RelatedEventSource>& GetRelatedEventSources() const { return m_relatedEventSources; }
+  inline bool RelatedEventSourcesHasBeenSet() const { return m_relatedEventSourcesHasBeenSet; }
+  template <typename RelatedEventSourcesT = Aws::Vector<RelatedEventSource>>
+  void SetRelatedEventSources(RelatedEventSourcesT&& value) {
+    m_relatedEventSourcesHasBeenSet = true;
+    m_relatedEventSources = std::forward<RelatedEventSourcesT>(value);
+  }
+  template <typename RelatedEventSourcesT = Aws::Vector<RelatedEventSource>>
+  CreateMetricRequest& WithRelatedEventSources(RelatedEventSourcesT&& value) {
+    SetRelatedEventSources(std::forward<RelatedEventSourcesT>(value));
+    return *this;
+  }
+  template <typename RelatedEventSourcesT = RelatedEventSource>
+  CreateMetricRequest& AddRelatedEventSources(RelatedEventSourcesT&& value) {
+    m_relatedEventSourcesHasBeenSet = true;
+    m_relatedEventSources.emplace_back(std::forward<RelatedEventSourcesT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The event source whose rows the metric computes values for. Valid values:
+   * <code>contact_record</code>, <code>contact_evaluation_record</code>, and
+   * <code>contact_flow_events</code>. You must provide it if
+   * <code>RelatedEventSources</code> is non-empty, and you can't provide it
+   * otherwise. If you omit it, Amazon Connect infers the primary event source from
+   * the first calculation component.</p>
+   */
+  inline const Aws::String& GetPrimaryEventSource() const { return m_primaryEventSource; }
+  inline bool PrimaryEventSourceHasBeenSet() const { return m_primaryEventSourceHasBeenSet; }
+  template <typename PrimaryEventSourceT = Aws::String>
+  void SetPrimaryEventSource(PrimaryEventSourceT&& value) {
+    m_primaryEventSourceHasBeenSet = true;
+    m_primaryEventSource = std::forward<PrimaryEventSourceT>(value);
+  }
+  template <typename PrimaryEventSourceT = Aws::String>
+  CreateMetricRequest& WithPrimaryEventSource(PrimaryEventSourceT&& value) {
+    SetPrimaryEventSource(std::forward<PrimaryEventSourceT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>A unique, case-sensitive identifier that you provide to ensure the
    * idempotency of the request. If not provided, the Amazon Web Services SDK
    * populates this field. For more information about idempotency, see <a
@@ -217,6 +274,10 @@ class CreateMetricRequest : public ConnectRequest {
 
   MetricStatus m_status{MetricStatus::NOT_SET};
 
+  Aws::Vector<RelatedEventSource> m_relatedEventSources;
+
+  Aws::String m_primaryEventSource;
+
   Aws::String m_clientToken{Aws::Utils::UUID::PseudoRandomUUID()};
 
   Aws::String m_description;
@@ -229,6 +290,8 @@ class CreateMetricRequest : public ConnectRequest {
   bool m_metricCalculationHasBeenSet = false;
   bool m_unitHasBeenSet = false;
   bool m_statusHasBeenSet = false;
+  bool m_relatedEventSourcesHasBeenSet = false;
+  bool m_primaryEventSourceHasBeenSet = false;
   bool m_clientTokenHasBeenSet = true;
   bool m_descriptionHasBeenSet = false;
   bool m_positiveTrendIndicatorHasBeenSet = false;

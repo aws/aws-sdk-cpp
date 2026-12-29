@@ -9,6 +9,7 @@
 #include <aws/mediapackagev2/model/Encryption.h>
 #include <aws/mediapackagev2/model/OutputTimestampMode.h>
 #include <aws/mediapackagev2/model/Scte.h>
+#include <aws/mediapackagev2/model/TsId3Configuration.h>
 
 #include <utility>
 
@@ -187,6 +188,26 @@ class Segment {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>This setting controls the ID3 header of packed-audio segments. It applies
+   * only to origin endpoints with a <code>ContainerType</code> of <code>TS</code> on
+   * channels with an <code>InputType</code> of <code>HLS</code>.</p>
+   */
+  inline const TsId3Configuration& GetTsId3Configuration() const { return m_tsId3Configuration; }
+  inline bool TsId3ConfigurationHasBeenSet() const { return m_tsId3ConfigurationHasBeenSet; }
+  template <typename TsId3ConfigurationT = TsId3Configuration>
+  void SetTsId3Configuration(TsId3ConfigurationT&& value) {
+    m_tsId3ConfigurationHasBeenSet = true;
+    m_tsId3Configuration = std::forward<TsId3ConfigurationT>(value);
+  }
+  template <typename TsId3ConfigurationT = TsId3Configuration>
+  Segment& WithTsId3Configuration(TsId3ConfigurationT&& value) {
+    SetTsId3Configuration(std::forward<TsId3ConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   int m_segmentDurationSeconds{0};
 
@@ -203,6 +224,8 @@ class Segment {
   Encryption m_encryption;
 
   OutputTimestampMode m_outputTimestampMode{OutputTimestampMode::NOT_SET};
+
+  TsId3Configuration m_tsId3Configuration;
   bool m_segmentDurationSecondsHasBeenSet = false;
   bool m_segmentNameHasBeenSet = false;
   bool m_tsUseAudioRenditionGroupHasBeenSet = false;
@@ -211,6 +234,7 @@ class Segment {
   bool m_scteHasBeenSet = false;
   bool m_encryptionHasBeenSet = false;
   bool m_outputTimestampModeHasBeenSet = false;
+  bool m_tsId3ConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model

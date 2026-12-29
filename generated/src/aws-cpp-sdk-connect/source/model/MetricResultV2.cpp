@@ -18,6 +18,10 @@ namespace Model {
 MetricResultV2::MetricResultV2(JsonView jsonValue) { *this = jsonValue; }
 
 MetricResultV2& MetricResultV2::operator=(JsonView jsonValue) {
+  if (jsonValue.ValueExists("MetricResultType")) {
+    m_metricResultType = MetricResultTypeMapper::GetMetricResultTypeForName(jsonValue.GetString("MetricResultType"));
+    m_metricResultTypeHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("Dimensions")) {
     Aws::Map<Aws::String, JsonView> dimensionsJsonMap = jsonValue.GetObject("Dimensions").GetAllObjects();
     for (auto& dimensionsItem : dimensionsJsonMap) {
@@ -41,6 +45,10 @@ MetricResultV2& MetricResultV2::operator=(JsonView jsonValue) {
 
 JsonValue MetricResultV2::Jsonize() const {
   JsonValue payload;
+
+  if (m_metricResultTypeHasBeenSet) {
+    payload.WithString("MetricResultType", MetricResultTypeMapper::GetNameForMetricResultType(m_metricResultType));
+  }
 
   if (m_dimensionsHasBeenSet) {
     JsonValue dimensionsJsonMap;

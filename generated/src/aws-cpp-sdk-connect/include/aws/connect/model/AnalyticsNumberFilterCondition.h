@@ -36,7 +36,8 @@ class AnalyticsNumberFilterCondition {
 
   ///@{
   /**
-   * <p>The filter key.</p>
+   * <p>The filter key. Valid values are a predefined attribute key, followed by a
+   * double colon and a value. An example is <code>Language::English</code>.</p>
    */
   inline const Aws::String& GetKey() const { return m_key; }
   inline bool KeyHasBeenSet() const { return m_keyHasBeenSet; }
@@ -95,7 +96,7 @@ class AnalyticsNumberFilterCondition {
 
   ///@{
   /**
-   * <p>The type of the filter key.</p>
+   * <p>The type of the filter key. Valid values: <code>PROFICIENCY</code>.</p>
    */
   inline const Aws::String& GetFilterKeyType() const { return m_filterKeyType; }
   inline bool FilterKeyTypeHasBeenSet() const { return m_filterKeyTypeHasBeenSet; }

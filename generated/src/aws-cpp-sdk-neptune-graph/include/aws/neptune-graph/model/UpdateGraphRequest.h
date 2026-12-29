@@ -107,6 +107,25 @@ class UpdateGraphRequest : public NeptuneGraphRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The number of replicas to run for the graph in other Availability Zones. For
+   * example, set this to <code>2</code> to run two replicas alongside the
+   * primary.</p>  <p>Additional charges equivalent to the m-NCUs selected
+   * for the graph apply for each replica.</p>
+   */
+  inline int GetReplicaCount() const { return m_replicaCount; }
+  inline bool ReplicaCountHasBeenSet() const { return m_replicaCountHasBeenSet; }
+  inline void SetReplicaCount(int value) {
+    m_replicaCountHasBeenSet = true;
+    m_replicaCount = value;
+  }
+  inline UpdateGraphRequest& WithReplicaCount(int value) {
+    SetReplicaCount(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_graphIdentifier;
 
@@ -115,10 +134,13 @@ class UpdateGraphRequest : public NeptuneGraphRequest {
   ComputeConfiguration m_computeConfiguration;
 
   bool m_deletionProtection{false};
+
+  int m_replicaCount{0};
   bool m_graphIdentifierHasBeenSet = false;
   bool m_publicConnectivityHasBeenSet = false;
   bool m_computeConfigurationHasBeenSet = false;
   bool m_deletionProtectionHasBeenSet = false;
+  bool m_replicaCountHasBeenSet = false;
 };
 
 }  // namespace Model

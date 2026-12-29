@@ -27,6 +27,14 @@ Aws::String GetMetricDataV2Request::SerializePayload() const {
     payload.WithDouble("EndTime", m_endTime.SecondsWithMSPrecision());
   }
 
+  if (m_snapshotTimesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> snapshotTimesJsonList(m_snapshotTimes.size());
+    for (unsigned snapshotTimesIndex = 0; snapshotTimesIndex < snapshotTimesJsonList.GetLength(); ++snapshotTimesIndex) {
+      snapshotTimesJsonList[snapshotTimesIndex].AsDouble(m_snapshotTimes[snapshotTimesIndex].SecondsWithMSPrecision());
+    }
+    payload.WithArray("SnapshotTimes", std::move(snapshotTimesJsonList));
+  }
+
   if (m_intervalHasBeenSet) {
     payload.WithObject("Interval", m_interval.Jsonize());
   }

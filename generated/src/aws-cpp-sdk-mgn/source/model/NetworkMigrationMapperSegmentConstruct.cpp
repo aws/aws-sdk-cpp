@@ -68,6 +68,10 @@ NetworkMigrationMapperSegmentConstruct& NetworkMigrationMapperSegmentConstruct::
     m_configuration = jsonValue.GetObject("configuration");
     m_configurationHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("resourceConfiguration")) {
+    m_resourceConfiguration = jsonValue.GetObject("resourceConfiguration");
+    m_resourceConfigurationHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -124,6 +128,10 @@ JsonValue NetworkMigrationMapperSegmentConstruct::Jsonize() const {
 
   if (m_configurationHasBeenSet) {
     payload.WithObject("configuration", m_configuration.Jsonize());
+  }
+
+  if (m_resourceConfigurationHasBeenSet) {
+    payload.WithObject("resourceConfiguration", m_resourceConfiguration.Jsonize());
   }
 
   return payload;

@@ -31,6 +31,19 @@ Aws::String CreateMetricRequest::SerializePayload() const {
     payload.WithString("Status", MetricStatusMapper::GetNameForMetricStatus(m_status));
   }
 
+  if (m_relatedEventSourcesHasBeenSet) {
+    Aws::Utils::Array<JsonValue> relatedEventSourcesJsonList(m_relatedEventSources.size());
+    for (unsigned relatedEventSourcesIndex = 0; relatedEventSourcesIndex < relatedEventSourcesJsonList.GetLength();
+         ++relatedEventSourcesIndex) {
+      relatedEventSourcesJsonList[relatedEventSourcesIndex].AsObject(m_relatedEventSources[relatedEventSourcesIndex].Jsonize());
+    }
+    payload.WithArray("RelatedEventSources", std::move(relatedEventSourcesJsonList));
+  }
+
+  if (m_primaryEventSourceHasBeenSet) {
+    payload.WithString("PrimaryEventSource", m_primaryEventSource);
+  }
+
   if (m_clientTokenHasBeenSet) {
     payload.WithString("ClientToken", m_clientToken);
   }

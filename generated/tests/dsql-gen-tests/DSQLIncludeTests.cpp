@@ -86,6 +86,7 @@
 #include <aws/dsql/model/ValidationExceptionField.h>
 #include <aws/dsql/model/ValidationExceptionReason.h>
 #include <aws/dsql/model/VersionAction.h>
+#include <aws/dsql/model/VersionEntryRequest.h>
 #include <aws/dsql/model/VersionEntryResponse.h>
 #include <aws/dsql/model/VersionStatus.h>
 

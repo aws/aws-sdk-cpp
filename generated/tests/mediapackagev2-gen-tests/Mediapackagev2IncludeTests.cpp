@@ -145,6 +145,7 @@
 #include <aws/mediapackagev2/model/ResourceNotFoundException.h>
 #include <aws/mediapackagev2/model/ResourceTypeNotFound.h>
 #include <aws/mediapackagev2/model/S3DestinationConfig.h>
+#include <aws/mediapackagev2/model/SampleAesAudioSetupInformationTag.h>
 #include <aws/mediapackagev2/model/Scte.h>
 #include <aws/mediapackagev2/model/ScteDash.h>
 #include <aws/mediapackagev2/model/ScteFilter.h>
@@ -158,6 +159,7 @@
 #include <aws/mediapackagev2/model/StreamNameOutputMode.h>
 #include <aws/mediapackagev2/model/TagResourceRequest.h>
 #include <aws/mediapackagev2/model/TsEncryptionMethod.h>
+#include <aws/mediapackagev2/model/TsId3Configuration.h>
 #include <aws/mediapackagev2/model/UntagResourceRequest.h>
 #include <aws/mediapackagev2/model/UpdateChannelGroupRequest.h>
 #include <aws/mediapackagev2/model/UpdateChannelGroupResult.h>

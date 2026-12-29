@@ -178,6 +178,10 @@ static const int MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH_HASH = HashingUtils::Has
 static const int MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED_HASH = HashingUtils::HashString("MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED");
 static const int MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED_HASH =
     HashingUtils::HashString("MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED");
+static const int TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE_HASH =
+    HashingUtils::HashString("TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE");
+static const int TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE_HASH =
+    HashingUtils::HashString("TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE");
 
 /*
 The if-else chains in this file are converted into a jump table by the compiler,
@@ -602,6 +606,12 @@ static bool GetEnumForNameHelper1(int hashCode, ValidationExceptionType& enumVal
     return true;
   } else if (hashCode == MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED_HASH) {
     enumValue = ValidationExceptionType::MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED;
+    return true;
+  } else if (hashCode == TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE_HASH) {
+    enumValue = ValidationExceptionType::TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE;
+    return true;
+  } else if (hashCode == TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE_HASH) {
+    enumValue = ValidationExceptionType::TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE;
     return true;
   }
   return false;
@@ -1028,6 +1038,12 @@ static bool GetNameForEnumHelper1(ValidationExceptionType enumValue, Aws::String
       return true;
     case ValidationExceptionType::MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED:
       value = "MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED";
+      return true;
+    case ValidationExceptionType::TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE:
+      value = "TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE";
+      return true;
+    case ValidationExceptionType::TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE:
+      value = "TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE";
       return true;
     default:
       return false;

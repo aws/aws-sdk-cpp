@@ -43,5 +43,13 @@ Aws::String UpdateClusterRequest::SerializePayload() const {
     payload.WithArray("metricGroups", std::move(metricGroupsJsonList));
   }
 
+  if (m_versionsHasBeenSet) {
+    Aws::Utils::Array<JsonValue> versionsJsonList(m_versions.size());
+    for (unsigned versionsIndex = 0; versionsIndex < versionsJsonList.GetLength(); ++versionsIndex) {
+      versionsJsonList[versionsIndex].AsObject(m_versions[versionsIndex].Jsonize());
+    }
+    payload.WithArray("versions", std::move(versionsJsonList));
+  }
+
   return payload.View().WriteReadable();
 }

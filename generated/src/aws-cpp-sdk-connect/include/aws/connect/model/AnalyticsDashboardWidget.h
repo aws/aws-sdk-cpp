@@ -150,7 +150,39 @@ class AnalyticsDashboardWidget {
 
   ///@{
   /**
-   * <p>The filters that users viewing an inline widget can change.</p>
+   * <p>The filters that users viewing an inline widget can change.</p> <p>Valid
+   * filter options: <code>AGENT</code> | <code>AGENT_STATUS</code> |
+   * <code>AI_AGENT_NAME</code> | <code>AI_AGENT_TYPE</code> |
+   * <code>AI_PROMPT_TYPE</code> | <code>AI_TOOL_NAME</code> |
+   * <code>AI_USE_CASE</code> | <code>AGENT_HIERARCHY_LEVEL_ONE</code> |
+   * <code>AGENT_HIERARCHY_LEVEL_TWO</code> |
+   * <code>AGENT_HIERARCHY_LEVEL_THREE</code> |
+   * <code>AGENT_HIERARCHY_LEVEL_FOUR</code> |
+   * <code>AGENT_HIERARCHY_LEVEL_FIVE</code> | <code>ASSIGNED_USER</code> |
+   * <code>BOT_ID</code> | <code>BOT_LOCALE</code> | <code>BOT_VERSION</code> |
+   * <code>CAMPAIGN</code> | <code>CAMPAIGN_DELIVERY_EVENT_TYPE</code> |
+   * <code>CASE_STATUS</code> | <code>CASE_TEMPLATE_ARN</code> | <code>CHANNEL</code>
+   * | <code>CONTACT_CATEGORY</code> | <code>CONTACT_STATE</code> |
+   * <code>contact/segmentAttributes/connect:Subtype</code> |
+   * <code>contact/segmentAttributes/connect:ValidationTestType</code> |
+   * <code>contact/segmentAttributes/connect:WorkloadType</code> |
+   * <code>CURRENT_ACTIVE_SLOTS</code> | <code>CURRENT_AGENT_ADHERENCE_STATUS</code>
+   * | <code>CURRENT_AGENT_SCHEDULED_ACTIVITY</code> |
+   * <code>CURRENT_AGENT_ADHERENCE_STATUS_DURATION</code> |
+   * <code>CURRENT_AGENT_SCHEDULE_ADHERENCE</code> |
+   * <code>CURRENT_SLOTS_ACTIVE</code> | <code>DELIVERY_DISPOSITION</code> |
+   * <code>EMAIL_ADDRESS</code> | <code>EVALUATED_PARTICIPANT_ID</code> |
+   * <code>EVALUATED_PARTICIPANT_TYPE</code> | <code>EVALUATION_FORM</code> |
+   * <code>EVALUATION_QUESTION</code> | <code>EVALUATION_SECTION</code> |
+   * <code>EVALUATION_SOURCE</code> | <code>EVALUATOR_ID</code> |
+   * <code>FLOW_TYPE</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> |
+   * <code>FLOWS_RESOURCE_ID</code> | <code>INITIATING_FLOW</code> |
+   * <code>LAST_UPDATED_USER</code> | <code>LIFETIME_VALUE</code> |
+   * <code>PERFORMED_BY_USER_ARN</code> | <code>PROFICIENCY</code> |
+   * <code>Q_CONNECT_ENABLED</code> | <code>QUEUE</code> | <code>REPEAT_CALLER</code>
+   * | <code>ROUTING_PROFILE</code> | <code>ROUTING_STEP_EXPRESSION</code> |
+   * <code>SLA_NAME</code> | <code>SLA_STATUS</code> | <code>TELEPHONE_NUMBER</code>
+   * | <code>TEST_CASE</code> | <code>TEST_CASE_EXECUTION_RESULT</code> | </p>
    */
   inline const Aws::Vector<AnalyticsFilterOption>& GetFilterOptions() const { return m_filterOptions; }
   inline bool FilterOptionsHasBeenSet() const { return m_filterOptionsHasBeenSet; }

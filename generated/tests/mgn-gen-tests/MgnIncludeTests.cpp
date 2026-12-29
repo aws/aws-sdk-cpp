@@ -363,6 +363,7 @@
 #include <aws/mgn/model/ReplicationConfigurationReplicatedDiskStagingDiskType.h>
 #include <aws/mgn/model/ReplicationConfigurationTemplate.h>
 #include <aws/mgn/model/ReplicationType.h>
+#include <aws/mgn/model/ResourceConfiguration.h>
 #include <aws/mgn/model/ResourceNotFoundException.h>
 #include <aws/mgn/model/ResumeReplicationRequest.h>
 #include <aws/mgn/model/ResumeReplicationResult.h>
@@ -425,6 +426,7 @@
 #include <aws/mgn/model/StopReplicationResult.h>
 #include <aws/mgn/model/StorageConfiguration.h>
 #include <aws/mgn/model/StorageType.h>
+#include <aws/mgn/model/SubnetConfiguration.h>
 #include <aws/mgn/model/TagResourceRequest.h>
 #include <aws/mgn/model/TargetDeployment.h>
 #include <aws/mgn/model/TargetInstanceTypeRightSizingMethod.h>

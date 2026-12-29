@@ -47,6 +47,7 @@
 #include <aws/connect/model/AgentStatusSummary.h>
 #include <aws/connect/model/AgentStatusType.h>
 #include <aws/connect/model/AgentsCriteria.h>
+#include <aws/connect/model/AggregateReduction.h>
 #include <aws/connect/model/AiAgentInfo.h>
 #include <aws/connect/model/AiAgentInput.h>
 #include <aws/connect/model/AiAgentSearchCriteria.h>
@@ -726,7 +727,9 @@
 #include <aws/connect/model/EvaluationTranscriptType.h>
 #include <aws/connect/model/EvaluationType.h>
 #include <aws/connect/model/EvaluatorUserUnion.h>
+#include <aws/connect/model/EventAggregate.h>
 #include <aws/connect/model/EventBridgeActionDefinition.h>
+#include <aws/connect/model/EventPosition.h>
 #include <aws/connect/model/EventSourceName.h>
 #include <aws/connect/model/ExecutionRecord.h>
 #include <aws/connect/model/ExecutionRecordStatus.h>
@@ -1109,6 +1112,7 @@
 #include <aws/connect/model/MetricFilterStringConditionComparison.h>
 #include <aws/connect/model/MetricFilterV2.h>
 #include <aws/connect/model/MetricInterval.h>
+#include <aws/connect/model/MetricResultType.h>
 #include <aws/connect/model/MetricResultV2.h>
 #include <aws/connect/model/MetricSearchCriteria.h>
 #include <aws/connect/model/MetricSearchFilter.h>
@@ -1290,6 +1294,11 @@
 #include <aws/connect/model/ReferenceSummary.h>
 #include <aws/connect/model/ReferenceType.h>
 #include <aws/connect/model/RehydrationType.h>
+#include <aws/connect/model/RelatedEventSource.h>
+#include <aws/connect/model/RelatedEventSourceAttributeCondition.h>
+#include <aws/connect/model/RelatedEventSourceCondition.h>
+#include <aws/connect/model/RelationshipCardinality.h>
+#include <aws/connect/model/RelationshipCardinalityReduction.h>
 #include <aws/connect/model/ReleasePhoneNumberRequest.h>
 #include <aws/connect/model/ReplicateInstanceRequest.h>
 #include <aws/connect/model/ReplicateInstanceResult.h>
@@ -1463,6 +1472,7 @@
 #include <aws/connect/model/SessionEntityType.h>
 #include <aws/connect/model/SignInConfig.h>
 #include <aws/connect/model/SignInDistribution.h>
+#include <aws/connect/model/SingleEventSelection.h>
 #include <aws/connect/model/SingleSelectQuestionAutomationRule.h>
 #include <aws/connect/model/SingleSelectQuestionRuleCategoryAutomation.h>
 #include <aws/connect/model/SingleSelectQuestionRuleCategoryAutomationCondition.h>

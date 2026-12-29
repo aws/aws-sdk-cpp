@@ -35,7 +35,11 @@ class AnalyticsMetricFilterCondition {
 
   ///@{
   /**
-   * <p>The alias of the metric.</p>
+   * <p>The alias of the metric.</p> <p> Valid metrics for filtering include:
+   * <code>CURRENT_ACTIVE_SLOTS</code> |
+   * <code>CURRENT_AGENT_ADHERENCE_STATUS_DURATION</code> |
+   * <code>CURRENT_AGENT_SCHEDULE_ADHERENCE</code> |
+   * <code>CURRENT_SLOTS_ACTIVE</code>. </p>
    */
   inline const Aws::String& GetMetricAlias() const { return m_metricAlias; }
   inline bool MetricAliasHasBeenSet() const { return m_metricAliasHasBeenSet; }

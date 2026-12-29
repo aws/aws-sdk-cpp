@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/connect/Connect_EXPORTS.h>
 #include <aws/connect/model/BooleanCondition.h>
+#include <aws/connect/model/DateTimeCondition.h>
 #include <aws/connect/model/StringCondition.h>
 #include <aws/core/utils/memory/stl/AWSVector.h>
 
@@ -114,6 +115,22 @@ class MetricSearchCriteria {
     return *this;
   }
   ///@}
+
+  ///@{
+
+  inline const DateTimeCondition& GetDateTimeCondition() const { return m_dateTimeCondition; }
+  inline bool DateTimeConditionHasBeenSet() const { return m_dateTimeConditionHasBeenSet; }
+  template <typename DateTimeConditionT = DateTimeCondition>
+  void SetDateTimeCondition(DateTimeConditionT&& value) {
+    m_dateTimeConditionHasBeenSet = true;
+    m_dateTimeCondition = std::forward<DateTimeConditionT>(value);
+  }
+  template <typename DateTimeConditionT = DateTimeCondition>
+  MetricSearchCriteria& WithDateTimeCondition(DateTimeConditionT&& value) {
+    SetDateTimeCondition(std::forward<DateTimeConditionT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::Vector<MetricSearchCriteria> m_orConditions;
 
@@ -122,10 +139,13 @@ class MetricSearchCriteria {
   StringCondition m_stringCondition;
 
   BooleanCondition m_booleanCondition;
+
+  DateTimeCondition m_dateTimeCondition;
   bool m_orConditionsHasBeenSet = false;
   bool m_andConditionsHasBeenSet = false;
   bool m_stringConditionHasBeenSet = false;
   bool m_booleanConditionHasBeenSet = false;
+  bool m_dateTimeConditionHasBeenSet = false;
 };
 
 }  // namespace Model

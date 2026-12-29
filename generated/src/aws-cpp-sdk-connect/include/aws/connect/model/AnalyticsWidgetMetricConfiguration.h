@@ -147,7 +147,12 @@ class AnalyticsWidgetMetricConfiguration {
 
   ///@{
   /**
-   * <p>The default resource type of the widget.</p>
+   * <p>The default resource type of the widget.</p> <p>Valid resource types:
+   * <code>AGENT</code> | <code>CONTACT_CATEGORY</code> |
+   * <code>EVALUATION_FORM</code> | <code>EVALUATOR_ID</code> |
+   * <code>FLOWS_RESOURCE_ID</code> | <code>FLOWS_MODULE_RESOURCE_ID</code> |
+   * <code>INITIATING_FLOW</code> | <code>QUEUE</code> | <code>ROUTING_PROFILE</code>
+   * | <code>TEST_CASE</code> | </p>
    */
   inline const Aws::String& GetDefaultResourceType() const { return m_defaultResourceType; }
   inline bool DefaultResourceTypeHasBeenSet() const { return m_defaultResourceTypeHasBeenSet; }

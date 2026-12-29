@@ -50,6 +50,10 @@ Segment& Segment::operator=(JsonView jsonValue) {
     m_outputTimestampMode = OutputTimestampModeMapper::GetOutputTimestampModeForName(jsonValue.GetString("OutputTimestampMode"));
     m_outputTimestampModeHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("TsId3Configuration")) {
+    m_tsId3Configuration = jsonValue.GetObject("TsId3Configuration");
+    m_tsId3ConfigurationHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -86,6 +90,10 @@ JsonValue Segment::Jsonize() const {
 
   if (m_outputTimestampModeHasBeenSet) {
     payload.WithString("OutputTimestampMode", OutputTimestampModeMapper::GetNameForOutputTimestampMode(m_outputTimestampMode));
+  }
+
+  if (m_tsId3ConfigurationHasBeenSet) {
+    payload.WithObject("TsId3Configuration", m_tsId3Configuration.Jsonize());
   }
 
   return payload;

@@ -23,5 +23,9 @@ Aws::String CompleteResourceTokenAuthRequest::SerializePayload() const {
     payload.WithString("sessionUri", m_sessionUri);
   }
 
+  if (m_completionCodeHasBeenSet) {
+    payload.WithString("completionCode", m_completionCode);
+  }
+
   return payload.View().WriteReadable();
 }

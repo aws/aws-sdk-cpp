@@ -26,6 +26,11 @@ McpLambdaTargetConfiguration& McpLambdaTargetConfiguration::operator=(JsonView j
     m_toolSchema = jsonValue.GetObject("toolSchema");
     m_toolSchemaHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("propagatedHeadersEncoding")) {
+    m_propagatedHeadersEncoding =
+        PropagatedHeadersEncodingMapper::GetPropagatedHeadersEncodingForName(jsonValue.GetString("propagatedHeadersEncoding"));
+    m_propagatedHeadersEncodingHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -38,6 +43,11 @@ JsonValue McpLambdaTargetConfiguration::Jsonize() const {
 
   if (m_toolSchemaHasBeenSet) {
     payload.WithObject("toolSchema", m_toolSchema.Jsonize());
+  }
+
+  if (m_propagatedHeadersEncodingHasBeenSet) {
+    payload.WithString("propagatedHeadersEncoding",
+                       PropagatedHeadersEncodingMapper::GetNameForPropagatedHeadersEncoding(m_propagatedHeadersEncoding));
   }
 
   return payload;

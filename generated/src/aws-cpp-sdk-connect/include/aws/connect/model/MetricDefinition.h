@@ -12,6 +12,7 @@
 #include <aws/connect/model/MetricStatus.h>
 #include <aws/connect/model/MetricType.h>
 #include <aws/connect/model/MetricUnit.h>
+#include <aws/connect/model/RelatedEventSource.h>
 #include <aws/connect/model/TrendIndicator.h>
 #include <aws/core/utils/DateTime.h>
 #include <aws/core/utils/memory/stl/AWSMap.h>
@@ -365,7 +366,7 @@ class MetricDefinition {
   ///@{
   /**
    * <p>Specifies whether the metric can be used inside aggregating statistical
-   * functions (SUM, AVG, etc.) in custom metric calculations.</p>
+   * functions, such as SUM and AVG, in custom metric calculations.</p>
    */
   inline bool GetSupportsPreaggregateCalculation() const { return m_supportsPreaggregateCalculation; }
   inline bool SupportsPreaggregateCalculationHasBeenSet() const { return m_supportsPreaggregateCalculationHasBeenSet; }
@@ -398,7 +399,10 @@ class MetricDefinition {
 
   ///@{
   /**
-   * <p>The primary event source for the metric data.</p>
+   * <p>The primary event source for the metric data. For a custom metric with
+   * non-empty <code>RelatedEventSources</code>, this is the value that you
+   * specified. For other custom metrics, Amazon Connect infers it from the first
+   * calculation component.</p>
    */
   inline const Aws::String& GetPrimaryEventSource() const { return m_primaryEventSource; }
   inline bool PrimaryEventSourceHasBeenSet() const { return m_primaryEventSourceHasBeenSet; }
@@ -410,6 +414,33 @@ class MetricDefinition {
   template <typename PrimaryEventSourceT = Aws::String>
   MetricDefinition& WithPrimaryEventSource(PrimaryEventSourceT&& value) {
     SetPrimaryEventSource(std::forward<PrimaryEventSourceT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The related event sources that the metric joins onto its primary event
+   * source. Calculation components and metric filters can read a related event
+   * source's attributes, qualified by its <code>Alias</code>, alongside the primary
+   * event source's own attributes.</p>
+   */
+  inline const Aws::Vector<RelatedEventSource>& GetRelatedEventSources() const { return m_relatedEventSources; }
+  inline bool RelatedEventSourcesHasBeenSet() const { return m_relatedEventSourcesHasBeenSet; }
+  template <typename RelatedEventSourcesT = Aws::Vector<RelatedEventSource>>
+  void SetRelatedEventSources(RelatedEventSourcesT&& value) {
+    m_relatedEventSourcesHasBeenSet = true;
+    m_relatedEventSources = std::forward<RelatedEventSourcesT>(value);
+  }
+  template <typename RelatedEventSourcesT = Aws::Vector<RelatedEventSource>>
+  MetricDefinition& WithRelatedEventSources(RelatedEventSourcesT&& value) {
+    SetRelatedEventSources(std::forward<RelatedEventSourcesT>(value));
+    return *this;
+  }
+  template <typename RelatedEventSourcesT = RelatedEventSource>
+  MetricDefinition& AddRelatedEventSources(RelatedEventSourcesT&& value) {
+    m_relatedEventSourcesHasBeenSet = true;
+    m_relatedEventSources.emplace_back(std::forward<RelatedEventSourcesT>(value));
     return *this;
   }
   ///@}
@@ -590,6 +621,8 @@ class MetricDefinition {
 
   Aws::String m_primaryEventSource;
 
+  Aws::Vector<RelatedEventSource> m_relatedEventSources;
+
   Aws::String m_primaryEventSourceEffectiveTimestampType;
 
   Aws::Utils::DateTime m_createdTime{};
@@ -623,6 +656,7 @@ class MetricDefinition {
   bool m_supportsPreaggregateCalculationHasBeenSet = false;
   bool m_supportsCustomCalculationHasBeenSet = false;
   bool m_primaryEventSourceHasBeenSet = false;
+  bool m_relatedEventSourcesHasBeenSet = false;
   bool m_primaryEventSourceEffectiveTimestampTypeHasBeenSet = false;
   bool m_createdTimeHasBeenSet = false;
   bool m_createdUserHasBeenSet = false;

@@ -524,13 +524,14 @@ class AWS_DSQL_API DSQLClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>The <i>UpdateCluster</i> API allows you to modify both single-Region and
+   * <p>With the <i>UpdateCluster</i> API, you can modify both single-Region and
    * multi-Region cluster configurations. Use the <i>multiRegionProperties</i>
    * parameter to set the peer clusters of a multi-Region cluster. For a cluster that
-   * has a witness Region, you can also set the witness Region.</p>  <p>
-   * <i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a multi-Region
-   * cluster is in the <code>PENDING_SETUP</code> state. After peering completes,
-   * <i>UpdateCluster</i> rejects any request that includes
+   * has a witness Region, you can also set the witness Region. Use the
+   * <i>versions</i> parameter to start and manage a major version upgrade.</p>
+   *  <p> <i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a
+   * multi-Region cluster is in the <code>PENDING_SETUP</code> state. After peering
+   * completes, <i>UpdateCluster</i> rejects any request that includes
    * <i>multiRegionProperties</i>. To use a different witness Region or peer
    * clusters, create a new multi-Region cluster.</p> <p>Note that updating
    * multi-Region clusters requires additional IAM permissions beyond those needed
@@ -542,6 +543,12 @@ class AWS_DSQL_API DSQLClient : public Aws::Client::AWSJsonClient,
    * <dd> <p>With this permission, you can set the cluster's recovery period. You
    * need this permission when you specify <code>recoveryPeriodInDays</code>.</p>
    * <p>Resources:
+   * <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
+   * </code> </p> </dd> </dl> <dl> <dt>dsql:UpdateClusterVersions</dt> <dd> <p>To
+   * specify <code>versions</code> in <i>UpdateCluster</i>, you must have the
+   * <code>dsql:UpdateClusterVersions</code> permission. You specify
+   * <code>versions</code> to start and manage a major version upgrade of the
+   * cluster.</p> <p>Resources:
    * <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i>
    * </code> </p> </dd> </dl> <dl> <dt>dsql:PutMultiRegionProperties</dt> <dd>
    * <p>Permission to configure multi-Region properties for a cluster.</p>

@@ -1,3 +1,18 @@
+# 1.11.959 (2026-12-29)
+
+## SDK Highlights
+* **Bug Fix**: Fix S3CrtClient hanging in its destructor when the underlying aws_s3_client could not be created.
+* **Documentation**: Require an agreed issue before pull requests that add features, change public API, or change observable behavior.
+
+## Service Updates
+* **Bedrock AgentCore Control**: Amazon Bedrock AgentCore Gateway Lambda targets now support an optional propagatedHeadersEncoding setting which now optionally passes propagated headers and query parameters as strings to strongly typed functions.
+* **Bedrock AgentCore**: Adds a completionCode parameter to CompleteResourceTokenAuth. Pass back the single-use code that is appended to the authorization redirect, so that completing a session requires having received that redirect rather than only knowing the session URI.
+* **Connect**: Amazon Connect custom metrics can now read data from related event sources via RelatedEventSources and PrimaryEventSource in CreateMetric and UpdateMetricContent. DescribeMetric and SearchMetrics return them. GetMetricDataV2 adds SnapshotTimes to return select metrics at specific instants.
+* **DSQL**: Adds support for major version upgrades in Amazon Aurora DSQL with UpdateCluster
+* **MediaPackageV2**: This feature adds an option to MediaPackage v2 TS origin endpoints to write the SAMPLE-AES audio setup information and transport stream timestamp in a single ID3 tag in packed audio segments
+* **Neptune Graph**: Adds support for updating replicaCount on provisioned graphs and updates validations for new fields introduced with Graph Sessions.
+* **mgn**: AWS Transform for migrations now returns the Availability Zone ID of each subnet in network migration mapper segment constructs, so you can see the zone that a subnet is placed in.
+
 # 1.11.958 (2026-12-28)
 
 ## SDK Highlights

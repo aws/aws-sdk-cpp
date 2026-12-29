@@ -10,6 +10,7 @@
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/mgn/Mgn_EXPORTS.h>
 #include <aws/mgn/model/OperationConfigurationUnion.h>
+#include <aws/mgn/model/ResourceConfiguration.h>
 
 #include <utility>
 
@@ -248,6 +249,24 @@ class NetworkMigrationMapperSegmentConstruct {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>Details of the AWS resource that the construct represents.</p>
+   */
+  inline const ResourceConfiguration& GetResourceConfiguration() const { return m_resourceConfiguration; }
+  inline bool ResourceConfigurationHasBeenSet() const { return m_resourceConfigurationHasBeenSet; }
+  template <typename ResourceConfigurationT = ResourceConfiguration>
+  void SetResourceConfiguration(ResourceConfigurationT&& value) {
+    m_resourceConfigurationHasBeenSet = true;
+    m_resourceConfiguration = std::forward<ResourceConfigurationT>(value);
+  }
+  template <typename ResourceConfigurationT = ResourceConfiguration>
+  NetworkMigrationMapperSegmentConstruct& WithResourceConfiguration(ResourceConfigurationT&& value) {
+    SetResourceConfiguration(std::forward<ResourceConfigurationT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_constructID;
 
@@ -270,6 +289,8 @@ class NetworkMigrationMapperSegmentConstruct {
   Aws::Map<Aws::String, Aws::Utils::Document> m_enrichedProperties;
 
   OperationConfigurationUnion m_configuration;
+
+  ResourceConfiguration m_resourceConfiguration;
   bool m_constructIDHasBeenSet = false;
   bool m_constructTypeHasBeenSet = false;
   bool m_nameHasBeenSet = false;
@@ -281,6 +302,7 @@ class NetworkMigrationMapperSegmentConstruct {
   bool m_propertiesHasBeenSet = false;
   bool m_enrichedPropertiesHasBeenSet = false;
   bool m_configurationHasBeenSet = false;
+  bool m_resourceConfigurationHasBeenSet = false;
 };
 
 }  // namespace Model
