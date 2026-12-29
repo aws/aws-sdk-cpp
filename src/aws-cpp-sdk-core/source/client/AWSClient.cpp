@@ -19,6 +19,7 @@
 #include <aws/core/client/CoreErrors.h>
 #include <aws/core/client/RequestCompression.h>
 #include <aws/core/client/RetryStrategy.h>
+#include <aws/core/client/UserAgent.h>
 #include <aws/core/http/HttpClient.h>
 #include <aws/core/http/HttpClientFactory.h>
 #include <aws/core/http/HttpResponse.h>
@@ -1155,6 +1156,9 @@ StreamOutcome AWSClient::MakeRequestWithUnparsedResponse(const Aws::AmazonWebSer
                                                          const char* signerServiceNameOverride) const
 {
     const Aws::Http::URI& uri = endpoint.GetURI();
+    if (endpoint.IsEndpointOverride()) {
+      request.AddUserAgentFeature(Aws::Client::UserAgentFeature::ENDPOINT_OVERRIDE);
+    }
     if (endpoint.GetAttributes()) {
         signerName = endpoint.GetAttributes()->authScheme.GetName().c_str();
         if (endpoint.GetAttributes()->authScheme.GetSigningRegion()) {
@@ -1179,6 +1183,9 @@ XmlOutcome AWSXMLClient::MakeRequestWithEventStream(const Aws::AmazonWebServiceR
                                                     const char* signerServiceNameOverride) const
 {
     const Aws::Http::URI& uri = endpoint.GetURI();
+    if (endpoint.IsEndpointOverride()) {
+      request.AddUserAgentFeature(Aws::Client::UserAgentFeature::ENDPOINT_OVERRIDE);
+    }
     if (endpoint.GetAttributes()) {
         signerName = endpoint.GetAttributes()->authScheme.GetName().c_str();
         if (endpoint.GetAttributes()->authScheme.GetSigningRegion()) {

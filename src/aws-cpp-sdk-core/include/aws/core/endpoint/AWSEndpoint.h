@@ -66,6 +66,13 @@ namespace Aws
             Crt::Optional<EndpointAttributes>& AccessAttributes();
             void SetAttributes(EndpointAttributes&& attributes);
 
+            /**
+             * Whether the endpoint was resolved from a user-provided endpoint
+             * (endpointOverride, AWS_ENDPOINT_URL, endpoint_url or OverrideEndpoint()).
+             */
+            inline bool IsEndpointOverride() const { return m_isEndpointOverride; }
+            inline void SetEndpointOverride(bool isEndpointOverride) { m_isEndpointOverride = isEndpointOverride; }
+
             const Aws::UnorderedMap<Aws::String, Aws::String>& GetHeaders() const;
             void SetHeaders(Aws::UnorderedMap<Aws::String, Aws::String> headers);
 
@@ -79,6 +86,8 @@ namespace Aws
             // A map of additional headers to be set when calling the endpoint.
             // Note: the values in these maps are Lists to support multi-value headers.
             Aws::UnorderedMap<Aws::String, Aws::String> m_headers;
+
+            bool m_isEndpointOverride = false;
         };
     }
 }

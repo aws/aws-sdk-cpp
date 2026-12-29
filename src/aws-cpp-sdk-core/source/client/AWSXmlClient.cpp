@@ -59,6 +59,9 @@ XmlOutcome AWSXMLClient::MakeRequest(const Aws::AmazonWebServiceRequest& request
     if (endpoint.GetAttributes() && endpoint.GetAttributes()->backend == "S3Express") {
       request.AddUserAgentFeature(Aws::Client::UserAgentFeature::S3_EXPRESS_BUCKET);
     }
+    if (endpoint.IsEndpointOverride()) {
+      request.AddUserAgentFeature(Aws::Client::UserAgentFeature::ENDPOINT_OVERRIDE);
+    }
     if (endpoint.GetAttributes()) {
         signerName = endpoint.GetAttributes()->authScheme.GetName().c_str();
         if (endpoint.GetAttributes()->authScheme.GetSigningRegion()) {

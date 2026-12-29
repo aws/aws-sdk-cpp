@@ -61,6 +61,8 @@ const std::pair<UserAgentFeature, const char*> BUSINESS_METRIC_MAPPING[] = {
     {UserAgentFeature::FLEXIBLE_CHECKSUMS_REQ_XXHASH128, "AI"},
     {UserAgentFeature::PAGINATOR, "C"},
     {UserAgentFeature::WAITER, "B"},
+    {UserAgentFeature::CREDENTIALS_PROCESS, "w"},
+    {UserAgentFeature::ENDPOINT_OVERRIDE, "N"},
 };
 
 const std::pair<const char*, UserAgentFeature> RETRY_FEATURE_MAPPING[] = {
@@ -142,6 +144,11 @@ UserAgent::UserAgent(const ClientConfiguration& clientConfiguration,
   if (accountIdMode.has_value()) {
     m_features.emplace(accountIdMode.value());
   }
+  // Endpoints from AWS_ENDPOINT_URL[_<SERVICE>], endpoint_url or OverrideEndpoint() are reported per request from the
+  // resolved endpoint. Operations without a request object only report an endpoint set on the client configuration.
+  if (!clientConfiguration.endpointOverride.empty()) {
+    m_features.emplace(UserAgentFeature::ENDPOINT_OVERRIDE);
+  }
 }
 
 Aws::String UserAgent::SerializeWithFeatures(const Aws::Set<UserAgentFeature>& features) const {
@@ -212,8 +219,12 @@ Aws::String UserAgent::SerializeWithFeatures(const Aws::Set<UserAgentFeature>& f
     }
   }
 
-  auto EncodeFeatures = [&encodedMetrics](const Aws::Set<UserAgentFeature>& features) -> void {
+  const auto EncodeFeatures = [&encodedMetrics](const Aws::Set<UserAgentFeature>& features,
+                                                const Aws::Set<UserAgentFeature>& alreadyEncoded) -> void {
     for (const auto& feature : features) {
+      if (alreadyEncoded.find(feature) != alreadyEncoded.end()) {
+        continue;
+      }
       auto encodedValue = BusinessMetricForFeature(feature);
       if (!encodedValue.empty()) {
         encodedMetrics.emplace_back(std::move(encodedValue));
@@ -222,8 +233,9 @@ Aws::String UserAgent::SerializeWithFeatures(const Aws::Set<UserAgentFeature>& f
   };
 
   // add all features attached to request.
-  EncodeFeatures(features);
-  EncodeFeatures(m_features);
+  EncodeFeatures(features, {});
+  // client features the request already carries are not repeated
+  EncodeFeatures(m_features, features);
 
   // serialize the business metrics string.
   if (!encodedMetrics.empty()) {

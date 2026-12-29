@@ -61,8 +61,19 @@ namespace Aws {
             }
 
             ResolveEndpointOutcome ResolveEndpoint(const EndpointParameters &endpointParameters) const override {
-                return ResolveFn(m_crtEngine, m_builtInParameters.GetAllParameters(),
-                                 m_clientContextParameters.GetAllParameters(), endpointParameters);
+              static const char *SDK_ENDPOINT = "Endpoint";
+              auto outcome = ResolveFn(m_crtEngine, m_builtInParameters.GetAllParameters(), m_clientContextParameters.GetAllParameters(),
+                                       endpointParameters);
+              if (outcome.IsSuccess()) {
+                // scan the parameters directly: GetParameter() allocates a static placeholder when the parameter is not set
+                for (const auto &parameter : m_builtInParameters.GetAllParameters()) {
+                  if (parameter.GetName() == SDK_ENDPOINT) {
+                    outcome.GetResult().SetEndpointOverride(true);
+                    break;
+                  }
+                }
+              }
+              return outcome;
             };
 
             const ClientContextParametersT &GetClientContextParameters() const override {

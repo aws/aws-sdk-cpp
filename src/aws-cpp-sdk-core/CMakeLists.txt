@@ -712,7 +712,8 @@ set(AWS_INSTALLED_INTERNAL_HEADERS ${AWS_INTERNAL_HEADERS})
 # Used only to build core; not part of the installed SDK.
 list(REMOVE_ITEM AWS_INSTALLED_INTERNAL_HEADERS
     "${CMAKE_CURRENT_SOURCE_DIR}/include/aws/core/internal/RetryErrorClassification.h"
-    "${CMAKE_CURRENT_SOURCE_DIR}/include/aws/core/internal/RetryStrategyImpl.h")
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/aws/core/internal/RetryStrategyImpl.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/aws/core/internal/ProfileCredentialProcess.h")
 install (FILES ${AWS_INSTALLED_INTERNAL_HEADERS} DESTINATION ${INCLUDE_DIRECTORY}/aws/core/internal)
 install (FILES ${NET_HEADERS} DESTINATION ${INCLUDE_DIRECTORY}/aws/core/net)
 install (FILES ${HTTP_HEADERS} DESTINATION ${INCLUDE_DIRECTORY}/aws/core/http)
