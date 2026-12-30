@@ -106,6 +106,7 @@ TEST_F(ProfileCredentialsProviderFileTest, TestDefaultConfig)
     credsFile << "aws_session_token=SomebodyElseAgainSessionToken" << std::endl;
     credsFile << "aws_account_id=333333333333" << std::endl;
     credsFile.close();
+    Aws::Config::ReloadCachedConfigFile();
 
     ProfileCredentialsProvider provider;
     EXPECT_STREQ("DefaultAccessKey", provider.GetAWSCredentials().GetAWSAccessKeyId().c_str());
@@ -163,6 +164,7 @@ TEST_F(EnvironmentModifyingTest, TestAwsProfileIsUsedAndAwsDefaultProfileIsIgnor
     credsFile << std::endl;
 
     credsFile.close();
+    Aws::Config::ReloadCachedConfigFile();
 
     Aws::Environment::EnvironmentRAII testEnvironment{{
       {"AWS_DEFAULT_PROFILE", ""},
@@ -211,6 +213,7 @@ TEST_F(EnvironmentModifyingTest, ProfileConfigTestWithEnvVars)
     credsFile << "aws_session_token=SomeProfileSessionToken " << std::endl;
     credsFile << std::endl;
     credsFile.close();
+    Aws::Config::ReloadCachedConfigFile();
 
     ProfileCredentialsProvider provider;
     EXPECT_STREQ("SomeProfileAccessKey", provider.GetAWSCredentials().GetAWSAccessKeyId().c_str());
@@ -238,6 +241,7 @@ TEST_F(EnvironmentModifyingTest, ProfileConfigTestWithEnvVarsButSpecifiedProfile
     credsFile << "aws_session_token=customProfileSessionToken" << std::endl;
     credsFile << std::endl;
     credsFile.close();
+    Aws::Config::ReloadCachedConfigFile();
 
     ProfileCredentialsProvider provider("customProfile");
     EXPECT_STREQ("customProfileAccessKey", provider.GetAWSCredentials().GetAWSAccessKeyId().c_str());
@@ -300,6 +304,7 @@ TEST_F(EnvironmentModifyingTest, TestDefaultAWSCredentialsProviderChainWithConfi
     credsFile << "aws_access_key_id = CustomProfileAccessKey" << std::endl;
     credsFile << "aws_secret_access_key = CustomProfileSecretKey" << std::endl;
     credsFile.close();
+    Aws::Config::ReloadCachedConfigFile();
 
     // Create config with custom profile
     Aws::Client::ClientConfiguration::CredentialProviderConfiguration config;
@@ -517,6 +522,7 @@ TEST_F(ProcessCredentialsProviderTest, TestProcessCredentialsProviderExpiredThen
     configFile << "[default]" << std::endl;
     configFile << "credential_process = " << PrintFileCommand(outputFileName) << std::endl;
     configFile.close();
+    Aws::Config::ReloadCachedConfigFile();
 
     ProfileCredentialsProvider provider;
     Aws::Auth::AWSCredentials credsOne = provider.GetAWSCredentials();
@@ -542,6 +548,7 @@ TEST_F(ProcessCredentialsProviderTest, TestProcessCredentialsProviderAcceptsOthe
     configFileNew << "[default]" << std::endl;
     configFileNew << "credential_process = echo " << WrapEchoStringWithSingleQuoteForUnixShell("{\"Version\": 2, \"AccessKeyId\": \"AccessKey321\", \"SecretAccessKey\": \"SecretKey123\"}") << std::endl;
     configFileNew.close();
+    Aws::Config::ReloadCachedConfigFile();
 
     ProfileCredentialsProvider provider;
     const auto credentials = provider.GetAWSCredentials();
@@ -562,6 +569,7 @@ TEST_F(ProcessCredentialsProviderTest, TestProcessCredentialsProviderDoNotRefres
     configFile << "[default]" << std::endl;
     configFile << "credential_process = " << PrintFileCommand(outputFileName) << std::endl;
     configFile.close();
+    Aws::Config::ReloadCachedConfigFile();
 
     ProfileCredentialsProvider provider;
     Aws::Auth::AWSCredentials credsOne = provider.GetAWSCredentials();
@@ -1252,6 +1260,7 @@ TEST_F(EnvironmentModifyingTest, TestChainOrderProfileSecond)
     credsFile << "aws_access_key_id = ProfileAccessKey" << std::endl;
     credsFile << "aws_secret_access_key = ProfileSecretKey" << std::endl;
     credsFile.close();
+    Aws::Config::ReloadCachedConfigFile();
 
     DefaultAWSCredentialsProviderChain chain;
     auto creds = chain.GetAWSCredentials();
@@ -1270,6 +1279,7 @@ TEST_F(EnvironmentModifyingTest, TestChainCachesSuccessfulProvider)
     credsFile << "aws_access_key_id = ProfileAccessKey" << std::endl;
     credsFile << "aws_secret_access_key = ProfileSecretKey" << std::endl;
     credsFile.close();
+    Aws::Config::ReloadCachedConfigFile();
 
     // Small delay to ensure file is flushed to disk before CRT reads it
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
@@ -1299,6 +1309,7 @@ TEST_F(EnvironmentModifyingTest, TestChainWithEC2MetadataDisabled)
     credsFile << "aws_access_key_id = ProfileAccessKey" << std::endl;
     credsFile << "aws_secret_access_key = ProfileSecretKey" << std::endl;
     credsFile.close();
+    Aws::Config::ReloadCachedConfigFile();
 
     DefaultAWSCredentialsProviderChain chain;
     auto creds = chain.GetAWSCredentials();
@@ -1554,6 +1565,7 @@ TEST_F(EnvironmentModifyingTest, TestChainSkipsContainerCredentialsWhenNotConfig
     credsFile << "aws_access_key_id = ProfileKey" << std::endl;
     credsFile << "aws_secret_access_key = ProfileSecret" << std::endl;
     credsFile.close();
+    Aws::Config::ReloadCachedConfigFile();
 
     DefaultAWSCredentialsProviderChain chain;
     auto creds = chain.GetAWSCredentials();

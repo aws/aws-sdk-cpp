@@ -17,7 +17,7 @@ static void WriteDefaultConfigFile(Aws::OStream& stream, bool useProfilePrefix =
     stream << "[" << profilePrefix << "default ]" << std::endl;
     stream << "aws_access_key_id=AKIAKEY" << std::endl;
     stream << "aws_secret_access_key=foobarbarfoo  " << std::endl;
-    stream << "  aws_session_token= \"tokentokentoken==\"" << std::endl;
+    stream << "aws_session_token= \"tokentokentoken==\"" << std::endl;
     stream << "region=us-east-1" << std::endl << std::endl;
     stream << "s3=" << std::endl;
     stream << "    max_concurrent_requests=10;" << std::endl;
@@ -199,7 +199,7 @@ bool WriteConfigFileWithSSO(Aws::OStream& stream, const char* profileNameC, cons
     const Aws::String profileName(profileNameC);
     const Aws::String configFileContent =
             R"([ default]
-  aws_access_key_id = ACCESS_KEY_0
+aws_access_key_id = ACCESS_KEY_0
 aws_secret_access_key = SECRET_KEY_0
 
 
@@ -345,17 +345,17 @@ TEST_F(AWSConfigFileProfileConfigLoaderTest, TestCredentialsFileCredentialsProce
     const Aws::String profileFileContent = \
 R"(
 # Here is the example of .awsprofile
-     ;another comment
+;another comment
 [  default ]
 source_profile   =   base)" "\t" R"(
 credential_process = echo '{ "Version": 1, "AccessKeyId": "ASIARTESTID", "SecretAccessKey": "TESTSECRETKEY", "SessionToken": "TESTSESSIONTOKEN", "Expiration": "2022-05-02T18:36:00+00:00" }' #COMMENT
- ; Comment to be ignored
+;Comment to be ignored
 )"
 R"(                  )" // to avoid blank space removals by an IDE.
 R"(
 [  profile   )" "\t\t\t" R"(    base  ]
-    region  =   us-east-1 #sa-east-3
-    #region = commented-out region
+region  =   us-east-1 #sa-east-3
+#region = commented-out region
 )";
 
     configFile << profileFileContent;
@@ -446,10 +446,10 @@ region   = us-east-1
 R"(                  )"
 R"(
 aws_access_key_id =   incorrect_key
-   aws_secret_access_key = incorrect_secret
+aws_secret_access_key = incorrect_secret
 [   profile      some-thing:long/the_one%only.foo@bar+  ]
 region = us-east-2
- aws_access_key_id = correct_key
+aws_access_key_id = correct_key
 aws_secret_access_key =   correct_secret)";
 
     std::replace(profileFileContent.begin(), profileFileContent.end(), ' ', '\t');

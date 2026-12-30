@@ -66,6 +66,7 @@ TEST_F(ProfileCredentialsProviderTests, LoadStaticCredentials) {
   creds << "aws_access_key_id = AKIATEST123\n";
   creds << "aws_secret_access_key = SecretKey456\n";
   creds.close();
+  Aws::Config::ReloadCachedConfigFile();
 
   ProfileCredentialsProvider provider;
   auto credentials = provider.GetAWSCredentials();
@@ -80,6 +81,7 @@ TEST_F(ProfileCredentialsProviderTests, NullProfileUsesDefaultProfile) {
   creds << "aws_access_key_id = AKIATEST123\n";
   creds << "aws_secret_access_key = SecretKey456\n";
   creds.close();
+  Aws::Config::ReloadCachedConfigFile();
 
   ProfileCredentialsProvider provider(nullptr);
   auto credentials = provider.GetAWSCredentials();
@@ -95,6 +97,7 @@ TEST_F(ProfileCredentialsProviderTests, LoadAccountIdFromCredentialsFile) {
   creds << "aws_secret_access_key = SecretKey456\n";
   creds << "aws_account_id = 111122223333\n";
   creds.close();
+  Aws::Config::ReloadCachedConfigFile();
 
   ProfileCredentialsProvider provider;
   auto credentials = provider.GetAWSCredentials();
@@ -113,6 +116,7 @@ TEST_F(ProfileCredentialsProviderTests, LoadNamedProfile) {
   creds << "aws_access_key_id = TestKey\n";
   creds << "aws_secret_access_key = TestSecret\n";
   creds.close();
+  Aws::Config::ReloadCachedConfigFile();
 
   ProfileCredentialsProvider provider("test-profile");
   auto credentials = provider.GetAWSCredentials();
@@ -128,6 +132,7 @@ TEST_F(ProfileCredentialsProviderTests, LoadWithSessionToken) {
   creds << "aws_secret_access_key = SecretKey\n";
   creds << "aws_session_token = SessionToken123\n";
   creds.close();
+  Aws::Config::ReloadCachedConfigFile();
 
   ProfileCredentialsProvider provider;
   auto credentials = provider.GetAWSCredentials();
@@ -155,6 +160,7 @@ TEST_F(ProfileCredentialsProviderTests, ProcessCredentials) {
   config << "[default]\n";
   config << "credential_process = echo " << WrapEchoStringWithSingleQuoteForUnixShell("{\"Version\": 1, \"AccessKeyId\": \"ProcessKey\", \"SecretAccessKey\": \"ProcessSecret\"}") << "\n";
   config.close();
+  Aws::Config::ReloadCachedConfigFile();
 
   ProfileCredentialsProvider provider;
   auto credentials = provider.GetAWSCredentials();
@@ -172,6 +178,7 @@ TEST_F(ProfileCredentialsProviderTests, ProcessCredentialsAccountId) {
              "{\"Version\": 1, \"AccessKeyId\": \"ProcessKey\", \"SecretAccessKey\": \"ProcessSecret\", \"AccountId\": \"444455556666\"}")
       << "\n";
   config.close();
+  Aws::Config::ReloadCachedConfigFile();
 
   ProfileCredentialsProvider provider;
   auto credentials = provider.GetAWSCredentials();

@@ -203,7 +203,6 @@ TEST_F(DefaultCredentialsProviderChainIntegrationTest, ChainHandlesSessionToken)
     }};
 
     Aws::Config::ReloadCachedConfigFile();
-    Aws::Config::ReloadCachedCredentialsFile();
 
     DefaultAWSCredentialsProviderChain chain;
     auto creds = chain.GetAWSCredentials();

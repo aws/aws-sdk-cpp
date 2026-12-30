@@ -12,12 +12,14 @@
 #include <aws/core/auth/AWSCredentials.h>
 #include <aws/core/utils/threading/ReaderWriterLock.h>
 
+#include <memory>
+
 namespace Aws
 {
     namespace Config
     {
         /**
-         * Stores the contents of config file and credentials file to avoid multiple file readings.
+         * Parses the config and credentials files once and keeps the result.
          * At the same time provides the flexibility to reload from file.
          */
         class AWS_CORE_API ConfigAndCredentialsCacheManager
@@ -26,8 +28,6 @@ namespace Aws
             ConfigAndCredentialsCacheManager();
 
             void ReloadConfigFile();
-
-            void ReloadCredentialsFile();
 
             bool HasConfigProfile(const Aws::String& profileName) const;
 
@@ -49,30 +49,15 @@ namespace Aws
              */
             Aws::String GetConfig(const Aws::String& profileName, const Aws::String& key) const;
 
-            bool HasCredentialsProfile(const Aws::String& profileName) const;
             /**
-             * Returns cached credentials profile with the specified profile name.
-             * Using copy instead of const reference to avoid reading bad contents due to thread contention.
+             * Returns the merged config and credentials profiles, for the CRT credentials providers.
              */
-            Aws::Config::Profile GetCredentialsProfile(const Aws::String& profileName) const;
-
-            /**
-             * Returns cached credentials profiles.
-             * Using copy instead of const reference to avoid reading bad contents due to thread contention.
-             */
-            Aws::Map<Aws::String, Aws::Config::Profile> GetCredentialsProfiles() const;
-
-            /**
-             * Returns cached credentials with the specified profile name.
-             * Using copy instead of const reference to avoid reading bad contents due to thread contention.
-             */
-            Aws::Auth::AWSCredentials GetCredentials(const Aws::String& profileName) const;
+            std::shared_ptr<Aws::Crt::ProfileCollection> GetMergedProfileCollection() const;
 
         private:
-            mutable Aws::Utils::Threading::ReaderWriterLock m_credentialsLock;
-            Aws::Config::AWSConfigFileProfileConfigLoader m_credentialsFileLoader;
             mutable Aws::Utils::Threading::ReaderWriterLock m_configLock;
             Aws::Config::AWSConfigFileProfileConfigLoader m_configFileLoader;
+            std::shared_ptr<Aws::Crt::ProfileCollection> m_mergedCollection;
         };
 
         AWS_CORE_API void InitConfigAndCredentialsCacheManager();
@@ -80,8 +65,6 @@ namespace Aws
         AWS_CORE_API void CleanupConfigAndCredentialsCacheManager();
 
         AWS_CORE_API void ReloadCachedConfigFile();
-
-        AWS_CORE_API void ReloadCachedCredentialsFile();
 
         AWS_CORE_API bool HasCachedConfigProfile(const Aws::String& profileName);
 
@@ -93,12 +76,6 @@ namespace Aws
 
         AWS_CORE_API Aws::String GetCachedConfigValue(const Aws::String& key);
 
-        AWS_CORE_API bool HasCachedCredentialsProfile(const Aws::String &profileName);
-
-        AWS_CORE_API Aws::Config::Profile GetCachedCredentialsProfile(const Aws::String& profileName);
-
-        AWS_CORE_API Aws::Auth::AWSCredentials GetCachedCredentials(const Aws::String& profileName);
-
-        AWS_CORE_API Aws::Map<Aws::String, Aws::Config::Profile> GetCachedCredentialsProfiles();
+        AWS_CORE_API std::shared_ptr<Aws::Crt::ProfileCollection> GetCachedMergedProfileCollection();
     }
 }
