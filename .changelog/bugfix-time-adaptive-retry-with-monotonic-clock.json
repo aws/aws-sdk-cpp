@@ -1,0 +1,6 @@
+{
+  "type": "bugfix",
+  "category": "aws-cpp-sdk-core",
+  "contributor": "carrollco",
+  "description": "Adaptive retry's token bucket now measures elapsed time with a monotonic clock, so a system clock set back no longer drops a client that was recently throttled to one request every two seconds until the clock catches up."
+}

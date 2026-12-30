@@ -40,10 +40,11 @@ public:
     /**
      * Update limiter's client sending rate during the request bookkeeping process
      * based on a service response.
+     * A caller that passes its own timestamp must take it from the clock Acquire() reads, a monotonic one.
      */
-    void UpdateClientSendingRate(bool throttlingResponse, const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now());
+    void UpdateClientSendingRate(bool throttlingResponse, const Aws::Utils::DateTime& now = MonotonicNow());
 
-protected:
+   protected:
     /**
      * Internal C-tor for unit testing
      */
@@ -52,12 +53,18 @@ protected:
                      size_t requestCount, bool enabled, double lastMaxRate, const Aws::Utils::DateTime& lastThrottleTime);
 
     /**
+     * Internal method to read the clock the token bucket is timed with: milliseconds of a monotonic clock, not a date.
+     * The bucket needs elapsed time, and the system clock can be set back while the client runs.
+     */
+    static Aws::Utils::DateTime MonotonicNow();
+
+    /**
      * Internal method to update the token bucket's fill rate when we receive a response from the service.
      * The update amount will depend on whether or not a throttling response is received from a service.
      * The request rate is measured using an exponentially smoothed average,
      * with the rate being updated in half second buckets.
      */
-    void UpdateMeasuredRate(const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now());
+    void UpdateMeasuredRate(const Aws::Utils::DateTime& now = MonotonicNow());
 
     /**
      * Internal method to enable rate limiting.
@@ -67,12 +74,12 @@ protected:
     /**
      * Internal method to refill and update refill rate with a new refill rate.
      */
-    void UpdateRate(double newRps, const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now());
+    void UpdateRate(double newRps, const Aws::Utils::DateTime& now = MonotonicNow());
 
     /**
      * Internal method to refill send tokens based on a current fill rate.
      */
-    void Refill(const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now());
+    void Refill(const Aws::Utils::DateTime& now = MonotonicNow());
 
     /**
      * Internal method to compute time window for a last max fill rate.

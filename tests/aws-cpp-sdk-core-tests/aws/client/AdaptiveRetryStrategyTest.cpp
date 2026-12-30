@@ -3,10 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
-
-#include <aws/testing/AwsCppSdkGTestSuite.h>
 #include <aws/core/client/AdaptiveRetryStrategy.h>
 #include <aws/core/utils/Outcome.h>
+#include <aws/testing/AwsCppSdkGTestSuite.h>
+
+#include <chrono>
 
 using namespace Aws::Client;
 using namespace Aws::Http;
@@ -53,6 +54,8 @@ public:
     {
         return m_measuredTxRate;
     }
+    const Aws::Utils::DateTime& T_GetLastTimestamp() const { return m_lastTimestamp; }
+    const Aws::Utils::DateTime& T_GetLastThrottleTime() const { return m_lastThrottleTime; }
 };
 
 struct CUBICTestCaseParams
@@ -202,4 +205,24 @@ TEST_F(AdaptiveRetryStrategyTest, TestRetryTokenBucketDateInFutureRuns) {
     auto oneDayMillis = 86400000;
     retryTokenBucket.UpdateClientSendingRate(true, Aws::Utils::DateTime::Now() + std::chrono::milliseconds(oneDayMillis));
     ASSERT_TRUE(retryTokenBucket.Acquire(1));
+}
+
+// The system clock can be set back while a client runs, so the token bucket has to time itself with a monotonic clock.
+TEST_F(AdaptiveRetryStrategyTest, TestRetryTokenBucketUsesMonotonicClock) {
+  auto steadyMillis = [] {
+    return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+  };
+  MockRetryTokenBucket retryTokenBucket(0, 1, 1, Aws::Utils::DateTime(), 0, 0, 0, false, 0, Aws::Utils::DateTime());
+
+  auto before = steadyMillis();
+  retryTokenBucket.UpdateClientSendingRate(true);
+  auto after = steadyMillis();
+  EXPECT_LE(before, retryTokenBucket.T_GetLastThrottleTime().Millis());
+  EXPECT_GE(after, retryTokenBucket.T_GetLastThrottleTime().Millis());
+
+  before = steadyMillis();
+  ASSERT_TRUE(retryTokenBucket.Acquire(1));
+  after = steadyMillis();
+  EXPECT_LE(before, retryTokenBucket.T_GetLastTimestamp().Millis());
+  EXPECT_GE(after, retryTokenBucket.T_GetLastTimestamp().Millis());
 }
