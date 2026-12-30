@@ -108,10 +108,16 @@ std::shared_ptr<HttpRequest> HttpClientProtocol::SetServiceEndpoint(const std::s
   return attempt;
 }
 
-std::shared_ptr<HttpRequest> HttpClientProtocol::NewHttpRequest(Aws::Http::HttpMethod method) {
+std::shared_ptr<HttpRequest> HttpClientProtocol::NewHttpRequest(Aws::Http::HttpMethod method) const {
   Aws::Http::URI uri;
   uri.SetRfc3986Encoded(true);
-  return Aws::Http::CreateHttpRequest(uri, method, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
+  auto request = Aws::Http::CreateHttpRequest(uri, method, Aws::Utils::Stream::DefaultResponseStreamFactoryMethod);
+  if (request) {
+    for (const auto& header : m_serviceHeaders) {
+      request->SetHeaderValue(header.first, header.second);
+    }
+  }
+  return request;
 }
 
 void HttpClientProtocol::SetBody(HttpRequest& request, const OperationRequestContext& operation, const Aws::String* body,

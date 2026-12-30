@@ -68,13 +68,22 @@ class SMITHY_API HttpClientProtocol : public HttpClientProtocolBase {
   /** Reads a body in the protocol's body format. */
   virtual Aws::UniquePtr<ShapeDeserializer> CreateOutputDeserializer(Aws::Crt::ByteCursor data) const = 0;
 
+  /**
+   * Headers the service sends with every request, such as x-amz-api-version and, for a query-compatible service,
+   * x-amzn-query-mode. The protocol's own headers and the operation's members replace one of the same name.
+   */
+  void SetServiceHeaders(Aws::Http::HeaderValueCollection headers) { m_serviceHeaders = std::move(headers); }
+
  protected:
-  /** A request with an RFC 3986 encoded URI that has no endpoint yet. */
-  static std::shared_ptr<Aws::Http::HttpRequest> NewHttpRequest(Aws::Http::HttpMethod method);
+  /** A request with an RFC 3986 encoded URI that has no endpoint yet, carrying the service's headers. */
+  std::shared_ptr<Aws::Http::HttpRequest> NewHttpRequest(Aws::Http::HttpMethod method) const;
   /** Attaches the body (or none) with its Content-Length, Content-Type and, when the operation requires it, Content-MD5. */
   static void SetBody(Aws::Http::HttpRequest& request, const OperationRequestContext& operation, const Aws::String* body,
                       const Aws::String& contentType);
   static Aws::String ReadBody(Aws::Http::HttpResponse& response);
+
+ private:
+  Aws::Http::HeaderValueCollection m_serviceHeaders;
 };
 
 /** restJson1 and restXml: members are bound to the path, query, headers, status and payload; the rest go in the body. */
