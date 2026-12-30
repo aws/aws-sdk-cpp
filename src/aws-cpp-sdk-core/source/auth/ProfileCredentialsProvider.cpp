@@ -101,7 +101,9 @@ class ProfileCredentialsProvider::ProfileCredentialsProviderImp : public CrtCred
   ProfileCredentialsProviderImp(const Aws::Client::ClientConfiguration::CredentialProviderConfiguration* credentialsConfig,
                                 std::shared_ptr<Aws::Crt::ProfileCollection> profiles)
       : CrtCredentialsProvider(
-            [credentialsConfig, profiles]() { return CreateCrtProfileProvider(credentialsConfig, profiles); },
+            [hasConfig = credentialsConfig != nullptr,
+             config = credentialsConfig ? *credentialsConfig : Aws::Client::ClientConfiguration::CredentialProviderConfiguration{},
+             profiles]() { return CreateCrtProfileProvider(hasConfig ? &config : nullptr, profiles); },
             std::chrono::milliseconds(DEFAULT_REFRESH_RATE_MS),
             profiles ? GetProfileUserAgentFeature(*profiles, GetProfileName(credentialsConfig)) : UserAgentFeature::CREDENTIALS_PROFILE,
             "ProfileCredentialsProvider") {}
