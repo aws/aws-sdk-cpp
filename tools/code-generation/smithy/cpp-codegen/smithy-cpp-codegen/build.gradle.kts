@@ -24,8 +24,8 @@ dependencies {
     implementation("software.amazon.smithy:smithy-aws-endpoints:$smithyVersion")
     implementation("software.amazon.smithy:smithy-aws-iam-traits:$smithyVersion")
     implementation("software.amazon.smithy:smithy-protocol-traits:$smithyVersion")
-    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.2")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.14.5")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.14.5")
 }
 
 tasks.test {

@@ -26,9 +26,9 @@ dependencies {
 
     testImplementation(test.junit.jupiter.api)
     testRuntimeOnly(test.junit.jupiter.engine)
-    implementation("ch.qos.logback:logback-classic:1.4.7") // Adding Logback for SLF4J
-    implementation("com.google.code.gson:gson:2.10.1")// Use the latest version
-    implementation("com.google.guava:guava:32.1.2-jre")
+    implementation("ch.qos.logback:logback-classic:1.6.10") // Adding Logback for SLF4J
+    implementation("com.google.code.gson:gson:2.15.0")// Use the latest version
+    implementation("com.google.guava:guava:33.8.0-jre")
 }
 
 tasks.test {

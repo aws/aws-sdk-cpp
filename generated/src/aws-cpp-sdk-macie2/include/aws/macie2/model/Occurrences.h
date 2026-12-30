@@ -98,7 +98,7 @@ class Occurrences {
 
   ///@{
   /**
-   *  <p>Reserved for future use.</p>
+   * <p>Reserved for future use.</p>
    */
   inline const Aws::Vector<Range>& GetOffsetRanges() const { return m_offsetRanges; }
   inline bool OffsetRangesHasBeenSet() const { return m_offsetRangesHasBeenSet; }

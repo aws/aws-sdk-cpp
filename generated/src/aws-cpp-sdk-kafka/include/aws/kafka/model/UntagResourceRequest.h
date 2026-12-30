@@ -88,7 +88,7 @@ class UntagResourceRequest : public KafkaRequest {
    * and the following special characters: _ . / = + -
                    @.</p>
 
-   *             </li>
+   * </li>
           </ul>
 
    */

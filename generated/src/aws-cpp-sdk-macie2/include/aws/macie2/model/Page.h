@@ -34,7 +34,7 @@ class Page {
 
   ///@{
   /**
-   *  <p>Reserved for future use.</p>
+   * <p>Reserved for future use.</p>
    */
   inline const Range& GetLineRange() const { return m_lineRange; }
   inline bool LineRangeHasBeenSet() const { return m_lineRangeHasBeenSet; }
@@ -52,7 +52,7 @@ class Page {
 
   ///@{
   /**
-   *  <p>Reserved for future use.</p>
+   * <p>Reserved for future use.</p>
    */
   inline const Range& GetOffsetRange() const { return m_offsetRange; }
   inline bool OffsetRangeHasBeenSet() const { return m_offsetRangeHasBeenSet; }

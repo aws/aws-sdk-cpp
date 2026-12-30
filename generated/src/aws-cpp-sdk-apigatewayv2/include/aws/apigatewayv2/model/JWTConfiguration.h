@@ -66,7 +66,7 @@ class JWTConfiguration {
    * example, an Amazon Cognito user pool has the following format:
    * https://cognito-idp.<replaceable>{region}</replaceable>.amazonaws.com/<replaceable>{userPoolId}</replaceable>
 
-   *        . Required for the JWT authorizer type. Supported only for HTTP APIs.</p>
+   * . Required for the JWT authorizer type. Supported only for HTTP APIs.</p>
    */
   inline const Aws::String& GetIssuer() const { return m_issuer; }
   inline bool IssuerHasBeenSet() const { return m_issuerHasBeenSet; }

@@ -83,7 +83,7 @@ class JourneySchedule {
 
    * UTC-02:30, UTC-03, UTC-03:30, UTC-04, UTC-05, UTC-06, UTC-07, UTC-08, UTC-09,
 
-   *                UTC-09:30, UTC-10, and UTC-11.</p>
+   * UTC-09:30, UTC-10, and UTC-11.</p>
    */
   inline const Aws::String& GetTimezone() const { return m_timezone; }
   inline bool TimezoneHasBeenSet() const { return m_timezoneHasBeenSet; }

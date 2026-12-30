@@ -61,7 +61,7 @@ class EventStream {
    * </p> <p>For a Kinesis Data Firehose delivery stream, the ARN format is:
    * arn:aws:firehose:<replaceable>region</replaceable>:<replaceable>account-id</replaceable>:deliverystream/<replaceable>stream_name</replaceable>
 
-   *               </p>
+   * </p>
    */
   inline const Aws::String& GetDestinationStreamArn() const { return m_destinationStreamArn; }
   inline bool DestinationStreamArnHasBeenSet() const { return m_destinationStreamArnHasBeenSet; }
