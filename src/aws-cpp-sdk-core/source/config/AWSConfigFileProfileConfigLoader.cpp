@@ -335,8 +335,12 @@ namespace Aws
         bool AWSConfigFileProfileConfigLoader::Load(const std::shared_ptr<Aws::Crt::ProfileCollection>& profiles)
         {
             m_profiles = profiles ? BuildProfiles(*profiles) : ProfilesContainer{};
+            if (m_profiles.empty())
+            {
+                return false;
+            }
             m_lastLoadTime = DateTime::Now();
-            return m_profiles.size() > 0;
+            return true;
         }
 
         bool AWSConfigFileProfileConfigLoader::PersistInternal(const Aws::Map<Aws::String, Profile>& profiles)
