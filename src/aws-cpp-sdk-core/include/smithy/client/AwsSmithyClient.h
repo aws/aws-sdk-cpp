@@ -262,31 +262,32 @@ namespace client
           return GetContextEndpointParametersImpl(ctx);
         }
 
-        // A schema-serde operation: the client's protocol builds the request once from the input, and reads the
-        // response into the result. RequestT is the schema-serde shape; ResultT is too, or Aws::NoResult.
+        // An operation of a schema-serde client: the client's protocol reads the response into the result, which is
+        // a schema-serde shape or Aws::NoResult. When RequestT is a schema-serde shape the protocol also builds the
+        // request once from it. A request that streams its payload or events is not one, and builds its request
+        // itself every attempt, with endpointCallback placing it on the endpoint.
         template <typename OutcomeT, typename ResultT, typename RequestT>
-        OutcomeT MakeRequestDeserialize(const smithy::schema::OperationRequestContext& operation, const RequestT& request) const
+        OutcomeT MakeRequestDeserialize(const smithy::schema::OperationRequestContext& operation, const RequestT& request,
+                                        EndpointUpdateCallback&& endpointCallback = [](Aws::Endpoint::AWSEndpoint&) {}) const
         {
-          static_assert(std::is_base_of<smithy::schema::SerializableStruct, RequestT>::value,
-                        "A schema-serde request must derive from smithy::schema::SerializableStruct");
-          const auto& protocol = this->GetClientProtocol();
-          if (!protocol) {
-            return OutcomeT(Aws::Client::AWSError<Aws::Client::CoreErrors>(Aws::Client::CoreErrors::INTERNAL_FAILURE, "SerializationException",
-                                                                           "This client has no protocol to build the request with", false));
+          if (!this->GetClientProtocol()) {
+            return OutcomeT(MissingProtocolError());
           }
-          auto built = protocol->SerializeRequest(operation, request);
-          if (!built.IsSuccess()) {
-            AWS_LOGSTREAM_ERROR(GetServiceClientName(), "Request serialization failed: " << built.GetError().GetMessage());
-            return OutcomeT(built.GetError());
-          }
-          auto hostPrefix = smithy::schema::ExpandHostPrefix(operation.hostPrefix, request);
-          if (!hostPrefix.IsSuccess()) {
-            return OutcomeT(hostPrefix.GetError());
-          }
-          return SendRequest<OutcomeT>(&request, request.GetServiceRequestName(), operation.method, [](Aws::Endpoint::AWSEndpoint&) {}, nullptr,
-                                       built.GetResultWithOwnership(), hostPrefix.GetResultWithOwnership(),
-                                       [this, operation](HttpResponseOutcome&& response) { return ReadResult<OutcomeT, ResultT>(operation, std::move(response)); });
+          return SendSchemaSerdeRequest<OutcomeT>(operation, request, std::move(endpointCallback),
+              [this, operation](HttpResponseOutcome&& response) { return ReadResult<OutcomeT, ResultT>(operation, std::move(response)); });
         }
+
+        // An operation of a schema-serde client whose response streams its payload or events: the response body is
+        // handed back unread. The protocol builds the request as in MakeRequestDeserialize.
+        template <typename RequestT>
+        StreamOutcome MakeRequestWithUnparsedResponse(const smithy::schema::OperationRequestContext& operation, const RequestT& request,
+                                                      EndpointUpdateCallback&& endpointCallback = [](Aws::Endpoint::AWSEndpoint&) {}) const
+        {
+          return SendSchemaSerdeRequest<StreamOutcome>(operation, request, std::move(endpointCallback),
+              [](HttpResponseOutcome&& response) { return ProcessUnparsedResponse(response); });
+        }
+
+        using AwsSmithyClientBase::MakeRequestWithUnparsedResponse;
 
         ResponseT MakeRequestDeserialize(Aws::AmazonWebServiceRequest const * const request,
                                      const char* requestName,
@@ -301,6 +302,41 @@ namespace client
         }
 
     private:
+        static Aws::Client::AWSError<Aws::Client::CoreErrors> MissingProtocolError()
+        {
+          return Aws::Client::AWSError<Aws::Client::CoreErrors>(Aws::Client::CoreErrors::INTERNAL_FAILURE, "SerializationException",
+                                                                "This client has no protocol to build the request with", false);
+        }
+
+        // Builds a schema-serde request through the client's protocol, then sends it on the one send path. A
+        // request that is not a schema-serde shape is sent as it builds itself.
+        template <typename OutcomeT, typename RequestT, typename ReadT>
+        OutcomeT SendSchemaSerdeRequest(const smithy::schema::OperationRequestContext& operation, const RequestT& request,
+                                        EndpointUpdateCallback&& endpointCallback, ReadT&& read) const
+        {
+          std::shared_ptr<Aws::Http::HttpRequest> builtRequest;
+          Aws::String hostPrefix;
+          if constexpr (std::is_base_of<smithy::schema::SerializableStruct, RequestT>::value) {
+            const auto& protocol = this->GetClientProtocol();
+            if (!protocol) {
+              return OutcomeT(MissingProtocolError());
+            }
+            auto built = protocol->SerializeRequest(operation, request);
+            if (!built.IsSuccess()) {
+              AWS_LOGSTREAM_ERROR(GetServiceClientName(), "Request serialization failed: " << built.GetError().GetMessage());
+              return OutcomeT(built.GetError());
+            }
+            auto expanded = smithy::schema::ExpandHostPrefix(operation.hostPrefix, request);
+            if (!expanded.IsSuccess()) {
+              return OutcomeT(expanded.GetError());
+            }
+            builtRequest = built.GetResultWithOwnership();
+            hostPrefix = expanded.GetResultWithOwnership();
+          }
+          return SendRequest<OutcomeT>(&request, request.GetServiceRequestName(), operation.method, std::move(endpointCallback), nullptr,
+                                       std::move(builtRequest), std::move(hostPrefix), std::forward<ReadT>(read));
+        }
+
         // The one send path: sync, or async when the request carries an async operation state. Only reading the
         // response differs between operations.
         template <typename OutcomeT, typename ReadT>

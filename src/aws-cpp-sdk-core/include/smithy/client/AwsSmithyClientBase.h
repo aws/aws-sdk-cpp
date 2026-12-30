@@ -258,9 +258,10 @@ namespace client
         std::shared_ptr<smithy::client::UserAgentInterceptor> m_userAgentInterceptor;
         mutable std::shared_ptr<Aws::Internal::ClientSkew> m_clientSkew;
         std::shared_ptr<smithy::schema::HttpClientProtocol> m_clientProtocol;
+
+        static StreamOutcome ProcessUnparsedResponse(HttpResponseOutcome& httpResponseOutcome);
     private:
         void UpdateAuthSchemeFromEndpoint(const Aws::Endpoint::AWSEndpoint& endpoint, AuthSchemeOption& authscheme) const;
-        static StreamOutcome ProcessUnparsedResponse(HttpResponseOutcome& httpResponseOutcome);
         std::shared_ptr<AwsSmithyClientAsyncRequestContext> CreateRequestContext(Aws::AmazonWebServiceRequest const * const request,
                                                                                 const char* requestName,
                                                                                 Aws::Http::HttpMethod method,
