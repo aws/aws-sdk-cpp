@@ -74,6 +74,7 @@ namespace Aws
 }
 
 namespace smithy {
+namespace schema { class HttpClientProtocol; }
 namespace client
 {
     class AwsSmithyClientAsyncRequestContext;
@@ -150,13 +151,17 @@ namespace client
                               EndpointUpdateCallback&& endpointCallback,
                               ResponseHandlerFunc&& responseHandler,
                               AuthResolvedCallback&& authCallback,
-                              std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor = nullptr) const;
+                              std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor = nullptr,
+                              std::shared_ptr<Aws::Http::HttpRequest> builtRequest = nullptr,
+                              Aws::String hostPrefix = {}) const;
 
         HttpResponseOutcome MakeRequestSync(Aws::AmazonWebServiceRequest const * const request,
                                             const char* requestName,
                                             Aws::Http::HttpMethod method,
                                             EndpointUpdateCallback&& endpointCallback,
-                                            AuthResolvedCallback&& authCallback) const;
+                                            AuthResolvedCallback&& authCallback,
+                                            std::shared_ptr<Aws::Http::HttpRequest> builtRequest = nullptr,
+                              Aws::String hostPrefix = {}) const;
 
         StreamOutcome MakeRequestWithUnparsedResponse(Aws::AmazonWebServiceRequest const * const request,
                                 const char* requestName,
@@ -169,6 +174,10 @@ namespace client
         inline virtual const char* GetServiceClientName() const { return m_serviceName.c_str(); }
         inline virtual const std::shared_ptr<Aws::Http::HttpClient>& GetHttpClient() { return m_httpClient; }
         const std::shared_ptr<Aws::Http::HttpClient>& GetHttpClient() const { return m_httpClient; }
+
+        /** The protocol that writes requests and reads responses for schema-serde shapes; null for legacy clients. */
+        void SetClientProtocol(const std::shared_ptr<smithy::schema::HttpClientProtocol>& protocol) { m_clientProtocol = protocol; }
+        const std::shared_ptr<smithy::schema::HttpClientProtocol>& GetClientProtocol() const { return m_clientProtocol; }
 
     protected:
         template <typename OutcomeT, typename ClientT, typename RequestT, typename HandlerT>
@@ -230,6 +239,11 @@ namespace client
             Aws::AmazonWebServiceRequest const * const request,
             const char* requestName,
             EndpointUpdateCallback&& endpointCallback) const;
+        /**
+         * Whether the @endpoint host prefix is added to the host. AwsSmithyClientT reads it from the service's client
+         * configuration; services without the setting keep it on, as in C2J.
+         */
+        virtual bool IsHostPrefixInjectionEnabled() const { return true; }
 
         /* AwsSmithyClientT class binds its config reference to this pointer, so don't remove const and don't re-allocate it.
          * This is done to avoid duplication of config object between this base and actual service template classes.
@@ -243,16 +257,20 @@ namespace client
         Aws::Vector<std::shared_ptr<smithy::interceptor::Interceptor>> m_interceptors{};
         std::shared_ptr<smithy::client::UserAgentInterceptor> m_userAgentInterceptor;
         mutable std::shared_ptr<Aws::Internal::ClientSkew> m_clientSkew;
+        std::shared_ptr<smithy::schema::HttpClientProtocol> m_clientProtocol;
+
+        static StreamOutcome ProcessUnparsedResponse(HttpResponseOutcome& httpResponseOutcome);
     private:
         void UpdateAuthSchemeFromEndpoint(const Aws::Endpoint::AWSEndpoint& endpoint, AuthSchemeOption& authscheme) const;
-        static StreamOutcome ProcessUnparsedResponse(HttpResponseOutcome& httpResponseOutcome);
         std::shared_ptr<AwsSmithyClientAsyncRequestContext> CreateRequestContext(Aws::AmazonWebServiceRequest const * const request,
                                                                                 const char* requestName,
                                                                                 Aws::Http::HttpMethod method,
                                                                                 EndpointUpdateCallback&& endpointCallback,
                                                                                 ResponseHandlerFunc&& responseHandler,
                                                                                 AuthResolvedCallback&& authCallback,
-                                                                                std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor) const;
+                                                                                std::shared_ptr<Aws::Utils::Threading::Executor> pExecutor,
+                                                                                std::shared_ptr<Aws::Http::HttpRequest> builtRequest,
+                                                                                Aws::String hostPrefix) const;
         void RunAttemptsAsync(const std::shared_ptr<AwsSmithyClientAsyncRequestContext>& pRequestCtx) const;
         void RunAttemptsBlocking(const std::shared_ptr<AwsSmithyClientAsyncRequestContext>& pRequestCtx) const;
 

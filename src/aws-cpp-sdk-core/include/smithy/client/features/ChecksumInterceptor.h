@@ -58,7 +58,11 @@ class ChecksumInterceptor : public smithy::interceptor::Interceptor {
   ChecksumInterceptor& operator=(const ChecksumInterceptor& other) = delete;
   ChecksumInterceptor& operator=(ChecksumInterceptor&& other) noexcept = default;
 
-  static std::shared_ptr<Aws::IOStream> GetBodyStream(const Aws::AmazonWebServiceRequest& request) {
+  // The body the HTTP request will send, whatever built it; the modeled request's body if none is attached yet.
+  static std::shared_ptr<Aws::IOStream> GetBodyStream(const Aws::AmazonWebServiceRequest& request, const Aws::Http::HttpRequest& httpRequest) {
+    if (httpRequest.GetContentBody() != nullptr) {
+      return httpRequest.GetContentBody();
+    }
     if (request.GetBody() != nullptr) {
       return request.GetBody();
     }
@@ -84,7 +88,12 @@ class ChecksumInterceptor : public smithy::interceptor::Interceptor {
       if (!checksumAlgorithmName.empty()) {
         // Check if user has provided a checksum value for the specified algorithm
         const Aws::String checksumType = "x-amz-checksum-" + checksumAlgorithmName;
-        const HeaderValueCollection& headers = request.GetHeaders();
+        // The value may be on the modeled request's headers or, for a request the client's protocol built, only on
+        // the HTTP request.
+        HeaderValueCollection headers = request.GetHeaders();
+        if (headers.find(checksumType) == headers.end() && httpRequest->HasHeader(checksumType.c_str())) {
+          headers.emplace(checksumType, httpRequest->GetHeaderValue(checksumType.c_str()));
+        }
         const auto checksumHeader = headers.find(checksumType);
         bool checksumValueAndAlgorithmProvided = checksumHeader != headers.end();
 
@@ -255,7 +264,12 @@ class ChecksumInterceptor : public smithy::interceptor::Interceptor {
         httpRequest->SetRequestHash(algorithm, it->second.createHash());
       }
     } else {
-      httpRequest->SetHeaderValue(checksumType, it->second.calculateHash(*GetBodyStream(request)));
+      const auto body = GetBodyStream(request, *httpRequest);
+      body->clear();
+      body->seekg(0, std::ios_base::beg);
+      httpRequest->SetHeaderValue(checksumType, it->second.calculateHash(*body));
+      body->clear();
+      body->seekg(0, std::ios_base::beg);
     }
   }
 

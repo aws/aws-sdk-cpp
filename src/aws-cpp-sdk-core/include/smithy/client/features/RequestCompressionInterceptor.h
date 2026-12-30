@@ -8,6 +8,7 @@
 #include <aws/core/client/UserAgent.h>
 #include <aws/core/http/HttpClient.h>
 #include <aws/core/http/HttpRequest.h>
+#include <aws/core/utils/StringUtils.h>
 #include <smithy/client/features/RequestPayloadCompression.h>
 #include <smithy/interceptor/Interceptor.h>
 
@@ -36,17 +37,25 @@ class RequestCompressionInterceptor : public smithy::interceptor::Interceptor {
       return httpRequest;
     }
 
+    if (!httpRequest->GetContentBody()) {
+      return httpRequest;
+    }
+    // A body smaller than the minimum is sent as it is. The size is the body's Content-Length, whatever built it;
+    // a streaming body's size is left to the operation.
+    if (!request.IsStreaming()) {
+      const int64_t size = httpRequest->HasHeader(Aws::Http::CONTENT_LENGTH_HEADER)
+                               ? Aws::Utils::StringUtils::ConvertToInt64(httpRequest->GetContentLength().c_str())
+                               : 0;
+      if (size < static_cast<int64_t>(m_compressionConfig.requestMinCompressionSizeBytes)) {
+        return httpRequest;
+      }
+    }
+
     const auto algorithm = request.GetSelectedCompressionAlgorithm(m_compressionConfig);
     if (algorithm == Aws::Client::CompressionAlgorithm::NONE) {
       return httpRequest;
     }
 
-    // The client already attached the uncompressed body. Drop the headers computed from it
-    // so they are recomputed for the compressed body.
-    httpRequest->DeleteHeader(Aws::Http::CONTENT_LENGTH_HEADER);
-    if (request.ShouldComputeContentMd5()) {
-      httpRequest->DeleteHeader(Aws::Http::CONTENT_MD5_HEADER);
-    }
     smithy::client::RequestPayloadCompression::AddCompressedContentBodyToRequest(&request, httpRequest, algorithm, m_httpClient);
 
     if (algorithm == Aws::Client::CompressionAlgorithm::GZIP) {

@@ -257,6 +257,15 @@ void URI::SetPath(const Aws::String& value)
     AddPathSegments(value);
 }
 
+void URI::AppendPath(const URI& other)
+{
+    m_pathSegments.insert(m_pathSegments.end(), other.m_pathSegments.begin(), other.m_pathSegments.end());
+    if (!other.m_pathSegments.empty() || other.m_pathHasTrailingSlash)
+    {
+        m_pathHasTrailingSlash = other.m_pathHasTrailingSlash;
+    }
+}
+
 //ugh, this isn't even part of the canonicalization spec. It is part of how our services have implemented their signers though....
 //it doesn't really hurt anything to reorder it though, so go ahead and sort the values for parameters with the same key
 void InsertValueOrderedParameter(QueryStringParameterCollection& queryParams, const Aws::String& key, const Aws::String& value)

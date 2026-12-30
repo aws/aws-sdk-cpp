@@ -10,6 +10,7 @@
 #include <aws/core/utils/component-registry/ComponentRegistry.h>
 #include <aws/core/client/AsyncOperationState.h>
 #include <aws/core/NoResult.h>
+#include <smithy/client/schema/SerializableStruct.h>
 
 namespace Aws
 {
@@ -51,16 +52,20 @@ namespace Client
         using type = typename std::decay<RequestT>::type;
     };
 
-    template<typename ClientT, typename OutcomeT>
+    template<typename ClientT, typename OutcomeT, typename RequestT>
     struct AWS_CORE_LOCAL ProtocolOutcomeOf;
 
-    template<typename ClientT, typename ResultT, typename ErrorT>
-    struct AWS_CORE_LOCAL ProtocolOutcomeOf<ClientT, Utils::Outcome<ResultT, ErrorT>>
+    // A request that is a schema-serde shape is sent by the client's protocol, which also reads the response, so the
+    // operation completes with its own outcome.
+    template<typename ClientT, typename ResultT, typename ErrorT, typename RequestT>
+    struct AWS_CORE_LOCAL ProtocolOutcomeOf<ClientT, Utils::Outcome<ResultT, ErrorT>, RequestT>
     {
         using type = typename std::conditional<
             std::is_constructible<ResultT, AmazonWebServiceResult<Utils::Stream::ResponseStream>&&>::value && !std::is_same<ResultT, NoResult>::value,
             Utils::Outcome<AmazonWebServiceResult<Utils::Stream::ResponseStream>, AWSError<CoreErrors>>,
-            typename ClientT::OUTCOME>::type;
+            typename std::conditional<std::is_base_of<smithy::schema::SerializableStruct, RequestT>::value,
+                Utils::Outcome<ResultT, ErrorT>,
+                typename ClientT::OUTCOME>::type>::type;
     };
 
 
@@ -286,7 +291,7 @@ namespace Client
             const AwsServiceClientT* clientThis = static_cast<const AwsServiceClientT*>(this);
             auto operationGuard = Aws::MakeShared<Aws::Utils::RAIICounter>(AwsServiceClientT::GetAllocationTag(), m_operationsProcessed, &m_shutdownSignal);
             auto asyncIOOperationGuard = Aws::MakeShared<Aws::Utils::RAIICounter>(AwsServiceClientT::GetAllocationTag(), m_asyncIOOperationsProcessed, &m_shutdownSignal);
-            auto state = Aws::MakeShared<Aws::Client::OutcomeAsyncOperationState<OutcomeT, typename ProtocolOutcomeOf<AwsServiceClientT, OutcomeT>::type>>(AwsServiceClientT::GetAllocationTag(),
+            auto state = Aws::MakeShared<Aws::Client::OutcomeAsyncOperationState<OutcomeT, typename ProtocolOutcomeOf<AwsServiceClientT, OutcomeT, typename std::decay<typename OperationRequestOf<OperationFuncT>::type>::type>::type>>(AwsServiceClientT::GetAllocationTag(),
                 clientThis->m_clientConfiguration.executor);
             auto pRequest = Aws::MakeShared<Aws::Client::AsyncOperationRequest<typename OperationRequestOf<OperationFuncT>::type>>(AwsServiceClientT::GetAllocationTag(), request, state);
             ReattachEventStreamHandler(*pRequest, IsEventStream());

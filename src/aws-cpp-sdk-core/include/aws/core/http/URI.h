@@ -157,6 +157,11 @@ namespace Aws
             }
 
             /**
+             * Appends the path segments of another uri, and its trailing slash, to this uri's path.
+             */
+            void AppendPath(const URI& other);
+
+            /**
             * Gets the raw query string including the ?
             */
             inline const Aws::String& GetQueryString() const { return m_queryString; }
