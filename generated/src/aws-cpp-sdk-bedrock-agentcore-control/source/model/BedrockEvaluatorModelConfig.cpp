@@ -30,6 +30,10 @@ BedrockEvaluatorModelConfig& BedrockEvaluatorModelConfig::operator=(JsonView jso
     m_additionalModelRequestFields = jsonValue.GetObject("additionalModelRequestFields");
     m_additionalModelRequestFieldsHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("promptCachingConfig")) {
+    m_promptCachingConfig = jsonValue.GetObject("promptCachingConfig");
+    m_promptCachingConfigHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -48,6 +52,10 @@ JsonValue BedrockEvaluatorModelConfig::Jsonize() const {
     if (!m_additionalModelRequestFields.View().IsNull()) {
       payload.WithObject("additionalModelRequestFields", JsonValue(m_additionalModelRequestFields.View()));
     }
+  }
+
+  if (m_promptCachingConfigHasBeenSet) {
+    payload.WithObject("promptCachingConfig", m_promptCachingConfig.Jsonize());
   }
 
   return payload;

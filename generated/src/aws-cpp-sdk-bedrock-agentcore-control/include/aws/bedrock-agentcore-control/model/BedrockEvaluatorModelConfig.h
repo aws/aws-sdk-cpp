@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/bedrock-agentcore-control/BedrockAgentCoreControl_EXPORTS.h>
 #include <aws/bedrock-agentcore-control/model/InferenceConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/PromptCachingConfiguration.h>
 #include <aws/core/utils/Document.h>
 #include <aws/core/utils/memory/stl/AWSString.h>
 
@@ -91,15 +92,38 @@ class BedrockEvaluatorModelConfig {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p> The prompt caching configuration for the evaluator's model calls. If you
+   * don't specify this configuration, the default mode is
+   * <code>MODEL_DEFAULT</code>. </p>
+   */
+  inline const PromptCachingConfiguration& GetPromptCachingConfig() const { return m_promptCachingConfig; }
+  inline bool PromptCachingConfigHasBeenSet() const { return m_promptCachingConfigHasBeenSet; }
+  template <typename PromptCachingConfigT = PromptCachingConfiguration>
+  void SetPromptCachingConfig(PromptCachingConfigT&& value) {
+    m_promptCachingConfigHasBeenSet = true;
+    m_promptCachingConfig = std::forward<PromptCachingConfigT>(value);
+  }
+  template <typename PromptCachingConfigT = PromptCachingConfiguration>
+  BedrockEvaluatorModelConfig& WithPromptCachingConfig(PromptCachingConfigT&& value) {
+    SetPromptCachingConfig(std::forward<PromptCachingConfigT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_modelId;
 
   InferenceConfiguration m_inferenceConfig;
 
   Aws::Utils::Document m_additionalModelRequestFields;
+
+  PromptCachingConfiguration m_promptCachingConfig;
   bool m_modelIdHasBeenSet = false;
   bool m_inferenceConfigHasBeenSet = false;
   bool m_additionalModelRequestFieldsHasBeenSet = false;
+  bool m_promptCachingConfigHasBeenSet = false;
 };
 
 }  // namespace Model

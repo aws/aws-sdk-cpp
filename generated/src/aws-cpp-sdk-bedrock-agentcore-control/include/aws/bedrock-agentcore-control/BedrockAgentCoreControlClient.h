@@ -1702,9 +1702,9 @@ class AWS_BEDROCKAGENTCORECONTROL_API BedrockAgentCoreControlClient
   }
 
   /**
-   * <p>Returns the account's service-defined default Agent Insight Store. The
-   * logical default exists for every enrolled account; its backing state may be
-   * initialized on first access.</p><p><h3>See Also:</h3>   <a
+   * <p>Gets the default Agent Insight Store for your account. AgentCore provides one
+   * Agent Insight Store for each account, so you don't create it
+   * yourself.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetAgentInsightStore">AWS
    * API Reference</a></p>
    */
@@ -2651,8 +2651,8 @@ class AWS_BEDROCKAGENTCORECONTROL_API BedrockAgentCoreControlClient
   }
 
   /**
-   * <p>Lists the account's service-defined default Agent Insight Store. The
-   * singleton backing state may be initialized on first access.</p><p><h3>See
+   * <p>Lists the Agent Insight Stores in your account. Each account has one default
+   * Agent Insight Store, so the response contains at most one store.</p><p><h3>See
    * Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/ListAgentInsightStores">AWS
    * API Reference</a></p>

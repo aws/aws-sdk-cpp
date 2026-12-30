@@ -10,7 +10,7 @@
 namespace Aws {
 namespace Connect {
 namespace Model {
-enum class StringComparisonType { NOT_SET, STARTS_WITH, CONTAINS, EXACT };
+enum class StringComparisonType { NOT_SET, STARTS_WITH, CONTAINS, EXACT, RELEVANCE };
 
 namespace StringComparisonTypeMapper {
 AWS_CONNECT_API StringComparisonType GetStringComparisonTypeForName(const Aws::String& name);

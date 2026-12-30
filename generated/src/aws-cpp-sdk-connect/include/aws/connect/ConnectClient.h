@@ -9478,6 +9478,33 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
+   * <p>Searches task templates in an Connect Customer instance, with optional
+   * filtering.</p><p><h3>See Also:</h3>   <a
+   * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchTaskTemplates">AWS
+   * API Reference</a></p>
+   */
+  virtual Model::SearchTaskTemplatesOutcome SearchTaskTemplates(const Model::SearchTaskTemplatesRequest& request) const;
+
+  /**
+   * A Callable wrapper for SearchTaskTemplates that returns a future to the operation so that it can be executed in parallel to other
+   * requests.
+   */
+  template <typename SearchTaskTemplatesRequestT = Model::SearchTaskTemplatesRequest>
+  Model::SearchTaskTemplatesOutcomeCallable SearchTaskTemplatesCallable(const SearchTaskTemplatesRequestT& request) const {
+    return SubmitCallable(&ConnectClient::SearchTaskTemplates, request);
+  }
+
+  /**
+   * An Async wrapper for SearchTaskTemplates that queues the request into a thread executor and triggers associated callback when operation
+   * has finished.
+   */
+  template <typename SearchTaskTemplatesRequestT = Model::SearchTaskTemplatesRequest>
+  void SearchTaskTemplatesAsync(const SearchTaskTemplatesRequestT& request, const SearchTaskTemplatesResponseReceivedHandler& handler,
+                                const std::shared_ptr<const Aws::Client::AsyncCallerContext>& context = nullptr) const {
+    return SubmitAsync(&ConnectClient::SearchTaskTemplates, request, handler, context);
+  }
+
+  /**
    * <p>Searches for test cases in the specified Amazon Connect instance, with
    * optional filtering.</p><p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SearchTestCases">AWS
@@ -12007,8 +12034,8 @@ class AWS_CONNECT_API ConnectClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Updates a phone number���s metadata.</p>  <p>To verify the status
-   * of a previous UpdatePhoneNumberMetadata operation, call the <a
+   * <p>Updates a phone number’s metadata.</p>  <p>To verify the status of
+   * a previous UpdatePhoneNumberMetadata operation, call the <a
    * href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribePhoneNumber.html">DescribePhoneNumber</a>
    * API.</p> <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdatePhoneNumberMetadata">AWS

@@ -38,6 +38,10 @@ OpenResponsesEvaluatorModelConfig& OpenResponsesEvaluatorModelConfig::operator=(
     m_reasoning = jsonValue.GetObject("reasoning");
     m_reasoningHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("promptCachingConfig")) {
+    m_promptCachingConfig = jsonValue.GetObject("promptCachingConfig");
+    m_promptCachingConfigHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -62,6 +66,10 @@ JsonValue OpenResponsesEvaluatorModelConfig::Jsonize() const {
 
   if (m_reasoningHasBeenSet) {
     payload.WithObject("reasoning", m_reasoning.Jsonize());
+  }
+
+  if (m_promptCachingConfigHasBeenSet) {
+    payload.WithObject("promptCachingConfig", m_promptCachingConfig.Jsonize());
   }
 
   return payload;

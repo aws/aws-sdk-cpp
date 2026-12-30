@@ -8,6 +8,7 @@
 #include <aws/sagemaker/SageMakerRequest.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
 #include <aws/sagemaker/model/HubContentType.h>
+#include <aws/sagemaker/model/IncludedData.h>
 
 #include <utility>
 
@@ -100,6 +101,41 @@ class DescribeHubContentRequest : public SageMakerRequest {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The hub content data to include in the response. Use this parameter to call
+   * <code>DescribeHubContent</code> without <code>kms:Decrypt</code> permission on
+   * the hub's customer managed key in KMS.</p> <ul> <li> <p> <code>AllData</code>:
+   * Returns the full hub content, including the full <code>HubContentDocument</code>
+   * and <code>HubContentMarkdown</code>. If the hub uses a customer managed key, you
+   * need <code>kms:Decrypt</code> permission on the key. This is the default.</p>
+   * </li> <li> <p> <code>MetadataOnly</code>: Returns a
+   * <code>HubContentDocument</code> that holds only the document fields that a
+   * customer managed key doesn't protect, and no <code>HubContentMarkdown</code>.
+   * For hub content encrypted with a customer managed key, it also returns no
+   * <code>HubContentDependencies</code>. The response includes every other member
+   * that <code>AllData</code> returns. This option makes no call to the key, so you
+   * don't need any KMS permission. For the document fields that it returns, see
+   * <code>HubContentDocument</code>.</p> </li> </ul> <p>If you don't specify a
+   * value, SageMaker returns <code>AllData</code>.</p> <p>If a hub that another
+   * account shares with you uses a customer managed key, SageMaker doesn't support
+   * <code>MetadataOnly</code> for DataSet content in that hub and returns a
+   * <code>ValidationException</code>. To read that content, set
+   * <code>IncludedData</code> to <code>AllData</code>. For that read, you need
+   * <code>kms:Decrypt</code> permission on the hub's customer managed key.</p>
+   */
+  inline IncludedData GetIncludedData() const { return m_includedData; }
+  inline bool IncludedDataHasBeenSet() const { return m_includedDataHasBeenSet; }
+  inline void SetIncludedData(IncludedData value) {
+    m_includedDataHasBeenSet = true;
+    m_includedData = value;
+  }
+  inline DescribeHubContentRequest& WithIncludedData(IncludedData value) {
+    SetIncludedData(value);
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_hubName;
 
@@ -108,10 +144,13 @@ class DescribeHubContentRequest : public SageMakerRequest {
   Aws::String m_hubContentName;
 
   Aws::String m_hubContentVersion;
+
+  IncludedData m_includedData{IncludedData::NOT_SET};
   bool m_hubNameHasBeenSet = false;
   bool m_hubContentTypeHasBeenSet = false;
   bool m_hubContentNameHasBeenSet = false;
   bool m_hubContentVersionHasBeenSet = false;
+  bool m_includedDataHasBeenSet = false;
 };
 
 }  // namespace Model

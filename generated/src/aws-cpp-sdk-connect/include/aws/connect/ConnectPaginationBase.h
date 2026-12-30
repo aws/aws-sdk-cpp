@@ -96,6 +96,7 @@
 #include <aws/connect/model/SearchRoutingProfilesPaginationTraits.h>
 #include <aws/connect/model/SearchRulesPaginationTraits.h>
 #include <aws/connect/model/SearchSecurityProfilesPaginationTraits.h>
+#include <aws/connect/model/SearchTaskTemplatesPaginationTraits.h>
 #include <aws/connect/model/SearchTestCasesPaginationTraits.h>
 #include <aws/connect/model/SearchUserHierarchyGroupsPaginationTraits.h>
 #include <aws/connect/model/SearchUsersPaginationTraits.h>
@@ -1180,6 +1181,18 @@ class ConnectPaginationBase {
     request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
     return Aws::Utils::Pagination::Paginator<DerivedClient, Model::SearchSecurityProfilesRequest,
                                              Pagination::SearchSecurityProfilesPaginationTraits<DerivedClient>>{
+        static_cast<DerivedClient*>(this), request};
+  }
+
+  /**
+   * Create a paginator for SearchTaskTemplates operation
+   */
+  Aws::Utils::Pagination::Paginator<DerivedClient, Model::SearchTaskTemplatesRequest,
+                                    Pagination::SearchTaskTemplatesPaginationTraits<DerivedClient>>
+  SearchTaskTemplatesPaginator(const Model::SearchTaskTemplatesRequest& request) {
+    request.AddUserAgentFeature(Aws::Client::UserAgentFeature::PAGINATOR);
+    return Aws::Utils::Pagination::Paginator<DerivedClient, Model::SearchTaskTemplatesRequest,
+                                             Pagination::SearchTaskTemplatesPaginationTraits<DerivedClient>>{
         static_cast<DerivedClient*>(this), request};
   }
 

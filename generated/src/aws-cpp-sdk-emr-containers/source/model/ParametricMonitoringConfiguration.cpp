@@ -30,6 +30,10 @@ ParametricMonitoringConfiguration& ParametricMonitoringConfiguration::operator=(
     m_s3MonitoringConfiguration = jsonValue.GetObject("s3MonitoringConfiguration");
     m_s3MonitoringConfigurationHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("managedLogs")) {
+    m_managedLogs = jsonValue.GetObject("managedLogs");
+    m_managedLogsHasBeenSet = true;
+  }
   return *this;
 }
 
@@ -46,6 +50,10 @@ JsonValue ParametricMonitoringConfiguration::Jsonize() const {
 
   if (m_s3MonitoringConfigurationHasBeenSet) {
     payload.WithObject("s3MonitoringConfiguration", m_s3MonitoringConfiguration.Jsonize());
+  }
+
+  if (m_managedLogsHasBeenSet) {
+    payload.WithObject("managedLogs", m_managedLogs.Jsonize());
   }
 
   return payload;

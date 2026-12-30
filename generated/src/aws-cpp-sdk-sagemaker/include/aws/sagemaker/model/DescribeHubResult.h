@@ -10,6 +10,7 @@
 #include <aws/core/utils/memory/stl/AWSVector.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
 #include <aws/sagemaker/model/HubS3StorageConfig.h>
+#include <aws/sagemaker/model/HubSecurityConfig.h>
 #include <aws/sagemaker/model/HubStatus.h>
 #include <aws/sagemaker/model/UserContext.h>
 
@@ -136,6 +137,25 @@ class DescribeHubResult {
   template <typename S3StorageConfigT = HubS3StorageConfig>
   DescribeHubResult& WithS3StorageConfig(S3StorageConfigT&& value) {
     SetS3StorageConfig(std::forward<S3StorageConfigT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
+   * <p>The security configuration used to protect hub content, including the
+   * customer managed key that encrypts it. If the hub uses an Amazon Web Services
+   * owned key, the response doesn't include <code>SecurityConfig</code>.</p>
+   */
+  inline const HubSecurityConfig& GetSecurityConfig() const { return m_securityConfig; }
+  template <typename SecurityConfigT = HubSecurityConfig>
+  void SetSecurityConfig(SecurityConfigT&& value) {
+    m_securityConfigHasBeenSet = true;
+    m_securityConfig = std::forward<SecurityConfigT>(value);
+  }
+  template <typename SecurityConfigT = HubSecurityConfig>
+  DescribeHubResult& WithSecurityConfig(SecurityConfigT&& value) {
+    SetSecurityConfig(std::forward<SecurityConfigT>(value));
     return *this;
   }
   ///@}
@@ -269,6 +289,8 @@ class DescribeHubResult {
 
   HubS3StorageConfig m_s3StorageConfig;
 
+  HubSecurityConfig m_securityConfig;
+
   HubStatus m_hubStatus{HubStatus::NOT_SET};
 
   Aws::String m_failureReason;
@@ -289,6 +311,7 @@ class DescribeHubResult {
   bool m_hubDescriptionHasBeenSet = false;
   bool m_hubSearchKeywordsHasBeenSet = false;
   bool m_s3StorageConfigHasBeenSet = false;
+  bool m_securityConfigHasBeenSet = false;
   bool m_hubStatusHasBeenSet = false;
   bool m_failureReasonHasBeenSet = false;
   bool m_creationTimeHasBeenSet = false;

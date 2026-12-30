@@ -1051,6 +1051,7 @@
 #include <aws/sagemaker/model/HubContentType.h>
 #include <aws/sagemaker/model/HubInfo.h>
 #include <aws/sagemaker/model/HubS3StorageConfig.h>
+#include <aws/sagemaker/model/HubSecurityConfig.h>
 #include <aws/sagemaker/model/HubSortBy.h>
 #include <aws/sagemaker/model/HubStatus.h>
 #include <aws/sagemaker/model/HumanLoopActivationConditionsConfig.h>

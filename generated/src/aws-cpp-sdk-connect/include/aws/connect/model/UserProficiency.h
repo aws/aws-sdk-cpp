@@ -71,7 +71,9 @@ class UserProficiency {
 
   ///@{
   /**
-   * <p>The level of the proficiency. The valid values are 1, 2, 3, 4 and 5.</p>
+   * <p>The level of the proficiency. Valid values are whole numbers from 0 to
+   * 10:</p> <ul> <li> <p> <code>0</code> - The lowest proficiency level.</p> </li>
+   * <li> <p> <code>10</code> - The highest proficiency level.</p> </li> </ul>
    */
   inline double GetLevel() const { return m_level; }
   inline bool LevelHasBeenSet() const { return m_levelHasBeenSet; }

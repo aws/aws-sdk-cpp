@@ -96,6 +96,7 @@
 #include <aws/connect/model/SearchRoutingProfilesPaginationTraits.h>
 #include <aws/connect/model/SearchRulesPaginationTraits.h>
 #include <aws/connect/model/SearchSecurityProfilesPaginationTraits.h>
+#include <aws/connect/model/SearchTaskTemplatesPaginationTraits.h>
 #include <aws/connect/model/SearchTestCasesPaginationTraits.h>
 #include <aws/connect/model/SearchUserHierarchyGroupsPaginationTraits.h>
 #include <aws/connect/model/SearchUsersPaginationTraits.h>
@@ -333,6 +334,8 @@ using SearchRulesPaginator =
 using SearchSecurityProfilesPaginator =
     Aws::Utils::Pagination::Paginator<ConnectClient, Model::SearchSecurityProfilesRequest,
                                       Pagination::SearchSecurityProfilesPaginationTraits<ConnectClient>>;
+using SearchTaskTemplatesPaginator = Aws::Utils::Pagination::Paginator<ConnectClient, Model::SearchTaskTemplatesRequest,
+                                                                       Pagination::SearchTaskTemplatesPaginationTraits<ConnectClient>>;
 using SearchTestCasesPaginator = Aws::Utils::Pagination::Paginator<ConnectClient, Model::SearchTestCasesRequest,
                                                                    Pagination::SearchTestCasesPaginationTraits<ConnectClient>>;
 using SearchUserHierarchyGroupsPaginator =

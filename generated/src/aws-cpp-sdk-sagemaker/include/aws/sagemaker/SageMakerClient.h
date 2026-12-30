@@ -6411,7 +6411,12 @@ class AWS_SAGEMAKER_API SageMakerClient : public Aws::Client::AWSJsonClient,
   }
 
   /**
-   * <p>Describe the content of a hub.</p><p><h3>See Also:</h3>   <a
+   * <p>Describe the content of a hub.</p>  <p>To read hub content
+   * metadata without <code>kms:Decrypt</code> permission on the hub's customer
+   * managed key in KMS, set <code>IncludedData</code> to <code>MetadataOnly</code>.
+   * The default is <code>AllData</code>, which returns the full hub content. If the
+   * hub uses a customer managed key, you need <code>kms:Decrypt</code> permission on
+   * the key for <code>AllData</code>.</p> <p><h3>See Also:</h3>   <a
    * href="http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeHubContent">AWS
    * API Reference</a></p>
    */

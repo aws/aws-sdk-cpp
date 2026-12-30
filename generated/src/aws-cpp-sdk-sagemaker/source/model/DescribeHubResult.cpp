@@ -49,6 +49,10 @@ DescribeHubResult& DescribeHubResult::operator=(const Aws::AmazonWebServiceResul
     m_s3StorageConfig = jsonValue.GetObject("S3StorageConfig");
     m_s3StorageConfigHasBeenSet = true;
   }
+  if (jsonValue.ValueExists("SecurityConfig")) {
+    m_securityConfig = jsonValue.GetObject("SecurityConfig");
+    m_securityConfigHasBeenSet = true;
+  }
   if (jsonValue.ValueExists("HubStatus")) {
     m_hubStatus = HubStatusMapper::GetHubStatusForName(jsonValue.GetString("HubStatus"));
     m_hubStatusHasBeenSet = true;

@@ -9,6 +9,7 @@
 #include <aws/sagemaker/SageMakerRequest.h>
 #include <aws/sagemaker/SageMaker_EXPORTS.h>
 #include <aws/sagemaker/model/HubS3StorageConfig.h>
+#include <aws/sagemaker/model/HubSecurityConfig.h>
 #include <aws/sagemaker/model/Tag.h>
 
 #include <utility>
@@ -131,6 +132,27 @@ class CreateHubRequest : public SageMakerRequest {
 
   ///@{
   /**
+   * <p>The security configuration for the hub, including the customer managed key
+   * that encrypts hub content. If you don't specify a customer managed key, an
+   * Amazon Web Services owned key encrypts hub content. You can't add, change, or
+   * remove the key after you create the hub.</p>
+   */
+  inline const HubSecurityConfig& GetSecurityConfig() const { return m_securityConfig; }
+  inline bool SecurityConfigHasBeenSet() const { return m_securityConfigHasBeenSet; }
+  template <typename SecurityConfigT = HubSecurityConfig>
+  void SetSecurityConfig(SecurityConfigT&& value) {
+    m_securityConfigHasBeenSet = true;
+    m_securityConfig = std::forward<SecurityConfigT>(value);
+  }
+  template <typename SecurityConfigT = HubSecurityConfig>
+  CreateHubRequest& WithSecurityConfig(SecurityConfigT&& value) {
+    SetSecurityConfig(std::forward<SecurityConfigT>(value));
+    return *this;
+  }
+  ///@}
+
+  ///@{
+  /**
    * <p>Any tags to associate with the hub.</p>
    */
   inline const Aws::Vector<Tag>& GetTags() const { return m_tags; }
@@ -163,12 +185,15 @@ class CreateHubRequest : public SageMakerRequest {
 
   HubS3StorageConfig m_s3StorageConfig;
 
+  HubSecurityConfig m_securityConfig;
+
   Aws::Vector<Tag> m_tags;
   bool m_hubNameHasBeenSet = false;
   bool m_hubDescriptionHasBeenSet = false;
   bool m_hubDisplayNameHasBeenSet = false;
   bool m_hubSearchKeywordsHasBeenSet = false;
   bool m_s3StorageConfigHasBeenSet = false;
+  bool m_securityConfigHasBeenSet = false;
   bool m_tagsHasBeenSet = false;
 };
 

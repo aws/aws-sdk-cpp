@@ -59,5 +59,13 @@ Aws::String CreateTaskTemplateRequest::SerializePayload() const {
     payload.WithString("ClientToken", m_clientToken);
   }
 
+  if (m_tagsHasBeenSet) {
+    JsonValue tagsJsonMap;
+    for (auto& tagsItem : m_tags) {
+      tagsJsonMap.WithString(tagsItem.first, tagsItem.second);
+    }
+    payload.WithObject("Tags", std::move(tagsJsonMap));
+  }
+
   return payload.View().WriteReadable();
 }

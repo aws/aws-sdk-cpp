@@ -284,6 +284,7 @@
 #include <aws/connect/model/SearchRoutingProfilesResult.h>
 #include <aws/connect/model/SearchRulesResult.h>
 #include <aws/connect/model/SearchSecurityProfilesResult.h>
+#include <aws/connect/model/SearchTaskTemplatesResult.h>
 #include <aws/connect/model/SearchTestCasesResult.h>
 #include <aws/connect/model/SearchUserHierarchyGroupsResult.h>
 #include <aws/connect/model/SearchUsersResult.h>
@@ -705,6 +706,7 @@ class SearchResourceTagsRequest;
 class SearchRoutingProfilesRequest;
 class SearchRulesRequest;
 class SearchSecurityProfilesRequest;
+class SearchTaskTemplatesRequest;
 class SearchTestCasesRequest;
 class SearchUserHierarchyGroupsRequest;
 class SearchUsersRequest;
@@ -1127,6 +1129,7 @@ typedef Aws::Utils::Outcome<SearchResourceTagsResult, ConnectError> SearchResour
 typedef Aws::Utils::Outcome<SearchRoutingProfilesResult, ConnectError> SearchRoutingProfilesOutcome;
 typedef Aws::Utils::Outcome<SearchRulesResult, ConnectError> SearchRulesOutcome;
 typedef Aws::Utils::Outcome<SearchSecurityProfilesResult, ConnectError> SearchSecurityProfilesOutcome;
+typedef Aws::Utils::Outcome<SearchTaskTemplatesResult, ConnectError> SearchTaskTemplatesOutcome;
 typedef Aws::Utils::Outcome<SearchTestCasesResult, ConnectError> SearchTestCasesOutcome;
 typedef Aws::Utils::Outcome<SearchUserHierarchyGroupsResult, ConnectError> SearchUserHierarchyGroupsOutcome;
 typedef Aws::Utils::Outcome<SearchUsersResult, ConnectError> SearchUsersOutcome;
@@ -1549,6 +1552,7 @@ typedef std::future<SearchResourceTagsOutcome> SearchResourceTagsOutcomeCallable
 typedef std::future<SearchRoutingProfilesOutcome> SearchRoutingProfilesOutcomeCallable;
 typedef std::future<SearchRulesOutcome> SearchRulesOutcomeCallable;
 typedef std::future<SearchSecurityProfilesOutcome> SearchSecurityProfilesOutcomeCallable;
+typedef std::future<SearchTaskTemplatesOutcome> SearchTaskTemplatesOutcomeCallable;
 typedef std::future<SearchTestCasesOutcome> SearchTestCasesOutcomeCallable;
 typedef std::future<SearchUserHierarchyGroupsOutcome> SearchUserHierarchyGroupsOutcomeCallable;
 typedef std::future<SearchUsersOutcome> SearchUsersOutcomeCallable;
@@ -2641,6 +2645,9 @@ typedef std::function<void(const ConnectClient*, const Model::SearchRulesRequest
 typedef std::function<void(const ConnectClient*, const Model::SearchSecurityProfilesRequest&, const Model::SearchSecurityProfilesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     SearchSecurityProfilesResponseReceivedHandler;
+typedef std::function<void(const ConnectClient*, const Model::SearchTaskTemplatesRequest&, const Model::SearchTaskTemplatesOutcome&,
+                           const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
+    SearchTaskTemplatesResponseReceivedHandler;
 typedef std::function<void(const ConnectClient*, const Model::SearchTestCasesRequest&, const Model::SearchTestCasesOutcome&,
                            const std::shared_ptr<const Aws::Client::AsyncCallerContext>&)>
     SearchTestCasesResponseReceivedHandler;

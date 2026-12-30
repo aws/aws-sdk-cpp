@@ -39,6 +39,10 @@ Aws::String CreateHubRequest::SerializePayload() const {
     payload.WithObject("S3StorageConfig", m_s3StorageConfig.Jsonize());
   }
 
+  if (m_securityConfigHasBeenSet) {
+    payload.WithObject("SecurityConfig", m_securityConfig.Jsonize());
+  }
+
   if (m_tagsHasBeenSet) {
     Aws::Utils::Array<JsonValue> tagsJsonList(m_tags.size());
     for (unsigned tagsIndex = 0; tagsIndex < tagsJsonList.GetLength(); ++tagsIndex) {

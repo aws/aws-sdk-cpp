@@ -50,9 +50,31 @@ class ParametricS3MonitoringConfiguration {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The Amazon Resource Name (ARN) of the encryption key used to encrypt the logs
+   * stored in Amazon S3, specified using job template parameters.</p>
+   */
+  inline const Aws::String& GetEncryptionKeyArn() const { return m_encryptionKeyArn; }
+  inline bool EncryptionKeyArnHasBeenSet() const { return m_encryptionKeyArnHasBeenSet; }
+  template <typename EncryptionKeyArnT = Aws::String>
+  void SetEncryptionKeyArn(EncryptionKeyArnT&& value) {
+    m_encryptionKeyArnHasBeenSet = true;
+    m_encryptionKeyArn = std::forward<EncryptionKeyArnT>(value);
+  }
+  template <typename EncryptionKeyArnT = Aws::String>
+  ParametricS3MonitoringConfiguration& WithEncryptionKeyArn(EncryptionKeyArnT&& value) {
+    SetEncryptionKeyArn(std::forward<EncryptionKeyArnT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_logUri;
+
+  Aws::String m_encryptionKeyArn;
   bool m_logUriHasBeenSet = false;
+  bool m_encryptionKeyArnHasBeenSet = false;
 };
 
 }  // namespace Model

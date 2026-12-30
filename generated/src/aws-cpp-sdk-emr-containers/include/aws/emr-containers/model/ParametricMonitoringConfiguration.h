@@ -6,6 +6,7 @@
 #pragma once
 #include <aws/core/utils/memory/stl/AWSString.h>
 #include <aws/emr-containers/EMRContainers_EXPORTS.h>
+#include <aws/emr-containers/model/ManagedLogs.h>
 #include <aws/emr-containers/model/ParametricCloudWatchMonitoringConfiguration.h>
 #include <aws/emr-containers/model/ParametricS3MonitoringConfiguration.h>
 
@@ -89,15 +90,38 @@ class ParametricMonitoringConfiguration {
     return *this;
   }
   ///@}
+
+  ///@{
+  /**
+   * <p>The managed logs configuration for the job run. Use this parameter to
+   * configure managed logs settings, such as whether logs can be retained by Amazon
+   * Web Services and the encryption key to use, through job template parameters.</p>
+   */
+  inline const ManagedLogs& GetManagedLogs() const { return m_managedLogs; }
+  inline bool ManagedLogsHasBeenSet() const { return m_managedLogsHasBeenSet; }
+  template <typename ManagedLogsT = ManagedLogs>
+  void SetManagedLogs(ManagedLogsT&& value) {
+    m_managedLogsHasBeenSet = true;
+    m_managedLogs = std::forward<ManagedLogsT>(value);
+  }
+  template <typename ManagedLogsT = ManagedLogs>
+  ParametricMonitoringConfiguration& WithManagedLogs(ManagedLogsT&& value) {
+    SetManagedLogs(std::forward<ManagedLogsT>(value));
+    return *this;
+  }
+  ///@}
  private:
   Aws::String m_persistentAppUI;
 
   ParametricCloudWatchMonitoringConfiguration m_cloudWatchMonitoringConfiguration;
 
   ParametricS3MonitoringConfiguration m_s3MonitoringConfiguration;
+
+  ManagedLogs m_managedLogs;
   bool m_persistentAppUIHasBeenSet = false;
   bool m_cloudWatchMonitoringConfigurationHasBeenSet = false;
   bool m_s3MonitoringConfigurationHasBeenSet = false;
+  bool m_managedLogsHasBeenSet = false;
 };
 
 }  // namespace Model

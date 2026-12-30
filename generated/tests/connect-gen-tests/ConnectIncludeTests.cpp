@@ -1420,6 +1420,9 @@
 #include <aws/connect/model/SearchSecurityProfilesPaginationTraits.h>
 #include <aws/connect/model/SearchSecurityProfilesRequest.h>
 #include <aws/connect/model/SearchSecurityProfilesResult.h>
+#include <aws/connect/model/SearchTaskTemplatesPaginationTraits.h>
+#include <aws/connect/model/SearchTaskTemplatesRequest.h>
+#include <aws/connect/model/SearchTaskTemplatesResult.h>
 #include <aws/connect/model/SearchTestCasesPaginationTraits.h>
 #include <aws/connect/model/SearchTestCasesRequest.h>
 #include <aws/connect/model/SearchTestCasesResult.h>
@@ -1556,6 +1559,8 @@
 #include <aws/connect/model/TargetListType.h>
 #include <aws/connect/model/TaskActionDefinition.h>
 #include <aws/connect/model/TaskAttachment.h>
+#include <aws/connect/model/TaskTemplateAttributeAndCondition.h>
+#include <aws/connect/model/TaskTemplateAttributeFilter.h>
 #include <aws/connect/model/TaskTemplateConstraints.h>
 #include <aws/connect/model/TaskTemplateContactHooks.h>
 #include <aws/connect/model/TaskTemplateDefaultFieldValue.h>
@@ -1565,6 +1570,9 @@
 #include <aws/connect/model/TaskTemplateFieldType.h>
 #include <aws/connect/model/TaskTemplateInfoV2.h>
 #include <aws/connect/model/TaskTemplateMetadata.h>
+#include <aws/connect/model/TaskTemplateSearchCriteria.h>
+#include <aws/connect/model/TaskTemplateSearchFilter.h>
+#include <aws/connect/model/TaskTemplateSearchSummary.h>
 #include <aws/connect/model/TaskTemplateStatus.h>
 #include <aws/connect/model/TelephonyConfig.h>
 #include <aws/connect/model/TemplateAttributes.h>

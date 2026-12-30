@@ -18,6 +18,7 @@ namespace StringComparisonTypeMapper {
 static const int STARTS_WITH_HASH = HashingUtils::HashString("STARTS_WITH");
 static const int CONTAINS_HASH = HashingUtils::HashString("CONTAINS");
 static const int EXACT_HASH = HashingUtils::HashString("EXACT");
+static const int RELEVANCE_HASH = HashingUtils::HashString("RELEVANCE");
 
 StringComparisonType GetStringComparisonTypeForName(const Aws::String& name) {
   int hashCode = HashingUtils::HashString(name.c_str());
@@ -27,6 +28,8 @@ StringComparisonType GetStringComparisonTypeForName(const Aws::String& name) {
     return StringComparisonType::CONTAINS;
   } else if (hashCode == EXACT_HASH) {
     return StringComparisonType::EXACT;
+  } else if (hashCode == RELEVANCE_HASH) {
+    return StringComparisonType::RELEVANCE;
   }
   EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
   if (overflowContainer) {
@@ -47,6 +50,8 @@ Aws::String GetNameForStringComparisonType(StringComparisonType enumValue) {
       return "CONTAINS";
     case StringComparisonType::EXACT:
       return "EXACT";
+    case StringComparisonType::RELEVANCE:
+      return "RELEVANCE";
     default:
       EnumParseOverflowContainer* overflowContainer = Aws::GetEnumOverflowContainer();
       if (overflowContainer) {

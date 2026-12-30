@@ -749,6 +749,8 @@
 #include <aws/bedrock-agentcore-control/model/PrivateKeyJwtConfig.h>
 #include <aws/bedrock-agentcore-control/model/PrivateKeySource.h>
 #include <aws/bedrock-agentcore-control/model/PrivilegeMode.h>
+#include <aws/bedrock-agentcore-control/model/PromptCachingConfiguration.h>
+#include <aws/bedrock-agentcore-control/model/PromptCachingMode.h>
 #include <aws/bedrock-agentcore-control/model/PropagatedHeadersEncoding.h>
 #include <aws/bedrock-agentcore-control/model/ProtocolConfiguration.h>
 #include <aws/bedrock-agentcore-control/model/Provider.h>

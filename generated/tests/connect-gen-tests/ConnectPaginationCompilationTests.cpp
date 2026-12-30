@@ -70,6 +70,7 @@
 #include <aws/connect/model/ListExtractionDefinitionsPaginationTraits.h>
 #include <aws/connect/model/ListRoutingProfilesPaginationTraits.h>
 #include <aws/connect/model/SearchSecurityProfilesPaginationTraits.h>
+#include <aws/connect/model/SearchTaskTemplatesPaginationTraits.h>
 #include <aws/connect/model/GetMetricDataPaginationTraits.h>
 #include <aws/connect/model/SearchHoursOfOperationsPaginationTraits.h>
 #include <aws/connect/model/SearchMetricsPaginationTraits.h>

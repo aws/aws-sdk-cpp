@@ -141,10 +141,12 @@ class MCPGatewayConfiguration {
   /**
    * <p>Specifies whether the gateway disables pagination for the Model Context
    * Protocol (MCP) <code>tools/list</code> operation. When set to <code>true</code>,
-   * the gateway returns the complete list of tools in a single response without a
-   * pagination cursor. When set to <code>false</code> or omitted, the gateway
-   * returns tools in paginated responses. For information about changing this value
-   * on an existing gateway, see <a
+   * the gateway returns the complete list of tools (up to 200) in a single response
+   * without a pagination cursor. When set to <code>false</code> or omitted, the
+   * gateway returns tools in paginated responses. To set this value to
+   * <code>true</code>, the account must be allowlisted. The <code>tools/list</code>
+   * request with pagination disabled fails if the gateway has more than 200 tools.
+   * For information about changing this value on an existing gateway, see <a
    * href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html">UpdateGateway</a>.</p>
    */
   inline bool GetDisableMcpListToolsPagination() const { return m_disableMcpListToolsPagination; }

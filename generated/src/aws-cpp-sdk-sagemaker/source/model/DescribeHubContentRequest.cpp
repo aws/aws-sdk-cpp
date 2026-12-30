@@ -31,6 +31,10 @@ Aws::String DescribeHubContentRequest::SerializePayload() const {
     payload.WithString("HubContentVersion", m_hubContentVersion);
   }
 
+  if (m_includedDataHasBeenSet) {
+    payload.WithString("IncludedData", IncludedDataMapper::GetNameForIncludedData(m_includedData));
+  }
+
   return payload.View().WriteReadable();
 }
 
