@@ -47,7 +47,7 @@ class ClientProtocol {
 };
 
 using HttpClientProtocolBase = ClientProtocol<std::shared_ptr<Aws::Http::HttpRequest>, std::shared_ptr<Aws::Http::HttpResponse>>;
-extern template class SMITHY_API ClientProtocol<std::shared_ptr<Aws::Http::HttpRequest>, std::shared_ptr<Aws::Http::HttpResponse>>;
+extern template class ClientProtocol<std::shared_ptr<Aws::Http::HttpRequest>, std::shared_ptr<Aws::Http::HttpResponse>>;
 
 /** A protocol over HTTP. The body format comes from the concrete protocol. */
 class SMITHY_API HttpClientProtocol : public HttpClientProtocolBase {

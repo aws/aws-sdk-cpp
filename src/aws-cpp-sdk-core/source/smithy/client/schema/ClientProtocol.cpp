@@ -22,7 +22,13 @@ using Aws::Http::HttpResponse;
 
 namespace smithy {
 namespace schema {
-template class ClientProtocol<std::shared_ptr<Aws::Http::HttpRequest>, std::shared_ptr<Aws::Http::HttpResponse>>;
+#if defined(_MSC_VER) && defined(USE_IMPORT_EXPORT)
+#define SMITHY_TEMPLATE_EXPORT __declspec(dllexport)
+#else
+#define SMITHY_TEMPLATE_EXPORT
+#endif
+
+template class SMITHY_TEMPLATE_EXPORT ClientProtocol<std::shared_ptr<Aws::Http::HttpRequest>, std::shared_ptr<Aws::Http::HttpResponse>>;
 }  // namespace schema
 }  // namespace smithy
 
