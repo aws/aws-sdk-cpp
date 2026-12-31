@@ -806,6 +806,60 @@ TEST_F(AWSClientTestSuite, TestBuildHttpRequestWithHeadersAndBody)
     ASSERT_EQ(contentLengthExpected.str(), finalHeaders[Http::CONTENT_LENGTH_HEADER]);
 }
 
+namespace
+{
+    // A read-only stream buffer that refuses every seek, like a pipe- or socket-backed request body.
+    class NonSeekableStreamBuf : public std::streambuf
+    {
+    public:
+        explicit NonSeekableStreamBuf(const Aws::String& data) : m_data(data)
+        {
+            setg(&m_data[0], &m_data[0], &m_data[0] + m_data.size());
+        }
+
+    protected:
+        pos_type seekoff(off_type, std::ios_base::seekdir, std::ios_base::openmode) override
+        {
+            return pos_type(off_type(-1));
+        }
+
+        pos_type seekpos(pos_type, std::ios_base::openmode) override
+        {
+            return pos_type(off_type(-1));
+        }
+
+    private:
+        Aws::String m_data;
+    };
+}
+
+TEST_F(AWSClientTestSuite, TestBuildHttpRequestWithNonSeekableBody)
+{
+    const Aws::String payload = "test";
+
+    AmazonWebServiceRequestMock amazonWebServiceRequest;
+    auto streamBuf = Aws::MakeShared<NonSeekableStreamBuf>(ALLOCATION_TAG, payload);
+    auto body = Aws::MakeShared<Aws::IOStream>(ALLOCATION_TAG, streamBuf.get());
+    amazonWebServiceRequest.SetBody(body);
+
+    URI uri("http://www.uri.com");
+    std::shared_ptr<Standard::StandardHttpRequest> httpRequest = Aws::MakeShared<Standard::StandardHttpRequest>(ALLOCATION_TAG, uri, HttpMethod::HTTP_POST);
+
+    AccessViolatingAWSClient awsClient;
+    awsClient.InvokeBuildHttpRequest(amazonWebServiceRequest, httpRequest);
+
+    // The length of a non-seekable body can not be computed, so content-length must not be set...
+    ASSERT_FALSE(httpRequest->HasHeader(Http::CONTENT_LENGTH_HEADER));
+
+    // ...and the failed seek must not leave the body stream in a state where its payload can not be read.
+    ASSERT_TRUE(body->good());
+    Aws::String actualPayload(payload.size(), '\0');
+    body->read(&actualPayload[0], static_cast<std::streamsize>(actualPayload.size()));
+    ASSERT_EQ(static_cast<std::streamsize>(payload.size()), body->gcount());
+    ASSERT_TRUE(body->good());
+    ASSERT_EQ(payload, actualPayload);
+}
+
 TEST_F(AWSClientTestSuite, TestBuildHttpRequestWithAdditionalHeadersAndBody)
 {
     HeaderValueCollection headerValues;
