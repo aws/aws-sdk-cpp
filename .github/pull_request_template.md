@@ -4,6 +4,7 @@
 
 *Check all that applies:*
 - [ ] Did a review by yourself.
+- [ ] Added a changelog fragment with `tools/scripts/new-change` (required: the SDK build doesn't start without one; see [CONTRIBUTING.md](https://github.com/aws/aws-sdk-cpp/blob/main/CONTRIBUTING.md#changelog)).
 - [ ] Added proper tests to cover this PR. (If tests are not applicable, explain.)
 - [ ] Checked if this PR is a breaking (APIs have been changed) change.
 - [ ] Checked if this PR will _not_ introduce cross-platform inconsistent behavior.

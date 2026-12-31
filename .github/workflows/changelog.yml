@@ -1,0 +1,69 @@
+name: Changelog
+# Checks that a pull request adds or modifies a .changelog/*.json entry, or has
+# the skip label. The "Build SDK" workflow calls this as a job and starts the
+# Catapult build only after it passes. The pull_request trigger runs the check
+# on its own as well, including on label changes, which don't start "Build SDK".
+on:
+  pull_request:
+    types: [ opened, synchronize, reopened, ready_for_review, labeled, unlabeled ]
+  workflow_call:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+env:
+  SKIP_LABEL: 'changelog-not-required'
+
+jobs:
+  changelog-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check for the skip label
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "merge_group" ]; then
+            echo "Merge queue run: the changelog entry was checked on the pull request."
+            echo "required=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Read labels live, not from the event payload, so a re-run sees
+          # labels added after the original run.
+          labels=$(gh api --paginate "repos/$REPO/issues/$PR_NUMBER/labels" --jq '.[].name')
+          if grep -qxF "$SKIP_LABEL" <<<"$labels"; then
+            echo "::notice::The '$SKIP_LABEL' label is set; no changelog entry is required."
+            echo "required=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "required=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout the merge commit
+        if: steps.decide.outputs.required == 'true'
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout: .changelog
+          persist-credentials: false
+
+      - name: Check for a .changelog/*.json entry
+        if: steps.decide.outputs.required == 'true'
+        run: |
+          set -euo pipefail
+          # HEAD is the PR merge commit, HEAD^1 the base branch tip.
+          count=$(git diff --diff-filter=AMR --name-only HEAD^1 HEAD -- .changelog/ | grep -cE '^\.changelog/[^/]+\.json$' || true)
+          if [ "$count" -gt 0 ]; then
+            echo "Found $count changelog entr(y/ies) in .changelog/."
+            exit 0
+          fi
+          echo "::error::This pull request doesn't add or modify a .changelog/*.json entry."
+          echo "::error::Run 'tools/scripts/new-change' (see https://github.com/${GITHUB_REPOSITORY}/blob/main/CONTRIBUTING.md#changelog), commit the file it writes to .changelog/ and push."
+          echo "::error::Or a maintainer can add the '${SKIP_LABEL}' label and re-run the failed jobs of the 'Build SDK' workflow."
+          exit 1
