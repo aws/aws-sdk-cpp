@@ -9,6 +9,7 @@
 #include <aws/core/client/RetryStrategy.h>
 #include <aws/core/utils/DateTime.h>
 
+#include <chrono>
 #include <condition_variable>
 #include <mutex>
 
@@ -40,10 +41,12 @@ public:
     /**
      * Update limiter's client sending rate during the request bookkeeping process
      * based on a service response.
+     * A caller that passes its own timestamp must take it from the clock Acquire() reads, a monotonic one.
      */
-    void UpdateClientSendingRate(bool throttlingResponse, const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now());
+    void UpdateClientSendingRate(bool throttlingResponse,
+                                 const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now<std::chrono::steady_clock>());
 
-protected:
+   protected:
     /**
      * Internal C-tor for unit testing
      */
@@ -57,7 +60,7 @@ protected:
      * The request rate is measured using an exponentially smoothed average,
      * with the rate being updated in half second buckets.
      */
-    void UpdateMeasuredRate(const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now());
+    void UpdateMeasuredRate(const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now<std::chrono::steady_clock>());
 
     /**
      * Internal method to enable rate limiting.
@@ -67,12 +70,12 @@ protected:
     /**
      * Internal method to refill and update refill rate with a new refill rate.
      */
-    void UpdateRate(double newRps, const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now());
+    void UpdateRate(double newRps, const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now<std::chrono::steady_clock>());
 
     /**
      * Internal method to refill send tokens based on a current fill rate.
      */
-    void Refill(const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now());
+    void Refill(const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now<std::chrono::steady_clock>());
 
     /**
      * Internal method to compute time window for a last max fill rate.

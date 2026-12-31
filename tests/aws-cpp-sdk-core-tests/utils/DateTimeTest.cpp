@@ -426,3 +426,36 @@ TEST_F(DateTimeTest, TestAutoDetectBasicPreservesMilliseconds)
     ASSERT_EQ(16, parsed.Millis() % 1000);
     ASSERT_EQ(DateTime(basicMsDate, DateFormat::ISO_8601_BASIC), parsed);
 }
+
+TEST_F(DateTimeTest, TestNowWithSteadyClock) {
+  auto steadyMillis = [] {
+    return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+  };
+
+  const auto before = steadyMillis();
+  const DateTime first = DateTime::Now<std::chrono::steady_clock>();
+  const DateTime second = DateTime::Now<std::chrono::steady_clock>();
+  const auto after = steadyMillis();
+
+  // The clock's own reading in milliseconds, and it never goes backward.
+  ASSERT_LE(before, first.Millis());
+  ASSERT_LE(first, second);
+  ASSERT_GE(after, second.Millis());
+}
+
+TEST_F(DateTimeTest, TestNowStillReadsSystemClock) {
+  auto systemMillis = [] {
+    return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
+  };
+
+  const auto before = systemMillis();
+  const DateTime plain = DateTime::Now();
+  const DateTime named = DateTime::Now<std::chrono::system_clock>();
+  const auto after = systemMillis();
+
+  // Now() with no clock named reads the system clock, as before, and so does the system clock named explicitly.
+  ASSERT_LE(before, plain.Millis());
+  ASSERT_LE(plain.Millis(), after);
+  ASSERT_LE(before, named.Millis());
+  ASSERT_LE(named.Millis(), after);
+}

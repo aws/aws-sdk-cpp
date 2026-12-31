@@ -3,12 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0.
  */
 
-#include <aws/core/client/AdaptiveRetryStrategy.h>
-
 #include <aws/core/client/AWSError.h>
+#include <aws/core/client/AdaptiveRetryStrategy.h>
 #include <aws/core/client/CoreErrors.h>
 #include <aws/core/utils/memory/stl/AWSSet.h>
 
+#include <chrono>
 #include <cmath>
 #include <thread>
 
@@ -61,7 +61,7 @@ namespace Aws
             {
                 std::chrono::duration<double> const waitTime((amount - m_currentCapacity) / m_fillRate);
                 m_capacityCV.wait_for(locker, std::chrono::duration_cast<std::chrono::nanoseconds>(waitTime));
-                Refill(Aws::Utils::DateTime::Now());
+                Refill();
             }
             m_currentCapacity -= amount;
             return true;

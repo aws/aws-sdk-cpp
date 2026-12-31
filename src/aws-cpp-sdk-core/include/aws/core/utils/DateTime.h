@@ -223,6 +223,18 @@ namespace Aws
             static DateTime Now();
 
             /**
+             * Get an instance of DateTime holding the current reading of the clock given as the template argument,
+             * in milliseconds, e.g. DateTime::Now<std::chrono::steady_clock>().
+             * For std::chrono::steady_clock the result is elapsed time with no calendar meaning: compare it only
+             * with, or subtract it from, other readings of the same clock.
+             */
+            template <typename ClockT>
+            static DateTime Now() {
+              const auto sinceEpoch = std::chrono::duration_cast<std::chrono::milliseconds>(ClockT::now().time_since_epoch());
+              return DateTime(static_cast<int64_t>(sinceEpoch.count()));
+            }
+
+            /**
              * Get the millis since epoch representing this very instant.
              */
             static int64_t CurrentTimeMillis();
