@@ -396,3 +396,41 @@ TEST_F(ServiceEndpointsConfigFileLoaderTest, TestMixedDuplicateEndpoints)
     ASSERT_EQ("https://s3-last.example.com", endpoints.at("S3"));
     ASSERT_EQ("https://dynamo.example.com", endpoints.at("DYNAMODB"));
 }
+
+TEST_F(ServiceEndpointsConfigFileLoaderTest, TestEndpointsWithBracketsInUrl)
+{
+    TempFile configFile(std::ios_base::out | std::ios_base::trunc);
+    ASSERT_TRUE(configFile.good());
+
+    configFile << "[profile default]\n";
+    configFile << "region = us-west-2\n";
+    configFile << "endpoint_url = http://[::1]:9000\n";
+    configFile << "services = myservices\n";
+    configFile << "\n[services myservices]\n";
+    configFile << "s3 =\n";
+    configFile << "  endpoint_url = http://[2001:db8::1]:9000\n";
+    configFile << "dynamodb =\n";
+    configFile << "  endpoint_url = http://localhost:8000\n";
+    configFile.flush();
+
+    AWSConfigFileProfileConfigLoader loader(configFile.GetFileName(), true);
+    ASSERT_TRUE(loader.Load());
+    auto profiles = loader.GetProfiles();
+
+    ASSERT_EQ(1u, profiles.size());
+    auto profileIt = profiles.find("default");
+    ASSERT_NE(profiles.end(), profileIt);
+    const auto& profile = profileIt->second;
+
+    // A global endpoint_url with an IPv6 literal is a property, not a section declaration
+    ASSERT_EQ("http://[::1]:9000", profile.GetGlobalEndpointUrl());
+    ASSERT_EQ("myservices", profile.GetValue("services"));
+
+    // Service endpoints with IPv6 literals are parsed, and the services that follow them are not dropped
+    const auto& services = profile.GetServices();
+    ASSERT_TRUE(services.IsSet());
+    const auto& endpoints = services.GetEndpoints();
+    ASSERT_EQ(2u, endpoints.size());
+    ASSERT_EQ("http://[2001:db8::1]:9000", endpoints.at("S3"));
+    ASSERT_EQ("http://localhost:8000", endpoints.at("DYNAMODB"));
+}
