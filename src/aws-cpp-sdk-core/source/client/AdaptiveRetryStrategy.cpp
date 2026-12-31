@@ -67,11 +67,6 @@ namespace Aws
             return true;
         }
 
-        Aws::Utils::DateTime RetryTokenBucket::MonotonicNow() {
-          const auto sinceEpoch = std::chrono::steady_clock::now().time_since_epoch();
-          return Aws::Utils::DateTime(static_cast<int64_t>(std::chrono::duration_cast<std::chrono::milliseconds>(sinceEpoch).count()));
-        }
-
         void RetryTokenBucket::Refill(const Aws::Utils::DateTime& now)
         {
             if (0 == m_lastTimestamp.Millis()) {

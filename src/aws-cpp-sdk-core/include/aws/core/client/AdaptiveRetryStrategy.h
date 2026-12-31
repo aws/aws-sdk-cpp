@@ -9,6 +9,7 @@
 #include <aws/core/client/RetryStrategy.h>
 #include <aws/core/utils/DateTime.h>
 
+#include <chrono>
 #include <condition_variable>
 #include <mutex>
 
@@ -42,7 +43,8 @@ public:
      * based on a service response.
      * A caller that passes its own timestamp must take it from the clock Acquire() reads, a monotonic one.
      */
-    void UpdateClientSendingRate(bool throttlingResponse, const Aws::Utils::DateTime& now = MonotonicNow());
+    void UpdateClientSendingRate(bool throttlingResponse,
+                                 const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now<std::chrono::steady_clock>());
 
    protected:
     /**
@@ -53,18 +55,12 @@ public:
                      size_t requestCount, bool enabled, double lastMaxRate, const Aws::Utils::DateTime& lastThrottleTime);
 
     /**
-     * Internal method to read the clock the token bucket is timed with: milliseconds of a monotonic clock, not a date.
-     * The bucket needs elapsed time, and the system clock can be set back while the client runs.
-     */
-    static Aws::Utils::DateTime MonotonicNow();
-
-    /**
      * Internal method to update the token bucket's fill rate when we receive a response from the service.
      * The update amount will depend on whether or not a throttling response is received from a service.
      * The request rate is measured using an exponentially smoothed average,
      * with the rate being updated in half second buckets.
      */
-    void UpdateMeasuredRate(const Aws::Utils::DateTime& now = MonotonicNow());
+    void UpdateMeasuredRate(const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now<std::chrono::steady_clock>());
 
     /**
      * Internal method to enable rate limiting.
@@ -74,12 +70,12 @@ public:
     /**
      * Internal method to refill and update refill rate with a new refill rate.
      */
-    void UpdateRate(double newRps, const Aws::Utils::DateTime& now = MonotonicNow());
+    void UpdateRate(double newRps, const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now<std::chrono::steady_clock>());
 
     /**
      * Internal method to refill send tokens based on a current fill rate.
      */
-    void Refill(const Aws::Utils::DateTime& now = MonotonicNow());
+    void Refill(const Aws::Utils::DateTime& now = Aws::Utils::DateTime::Now<std::chrono::steady_clock>());
 
     /**
      * Internal method to compute time window for a last max fill rate.

@@ -209,9 +209,7 @@ TEST_F(AdaptiveRetryStrategyTest, TestRetryTokenBucketDateInFutureRuns) {
 
 // The system clock can be set back while a client runs, so the token bucket has to time itself with a monotonic clock.
 TEST_F(AdaptiveRetryStrategyTest, TestRetryTokenBucketUsesMonotonicClock) {
-  auto steadyMillis = [] {
-    return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
-  };
+  auto steadyMillis = [] { return Aws::Utils::DateTime::Now<std::chrono::steady_clock>().Millis(); };
   MockRetryTokenBucket retryTokenBucket(0, 1, 1, Aws::Utils::DateTime(), 0, 0, 0, false, 0, Aws::Utils::DateTime());
 
   auto before = steadyMillis();

@@ -118,7 +118,7 @@ class AWS_CORE_LOCAL CredentialsCachingState {
 
   explicit CredentialsCachingState(RetrieveFunction retrieve, IdentifierFunction identifier,
                                    std::shared_ptr<const RefreshFailureStrategy> failureStrategy,
-                                   ClockFunction clock = &Aws::Utils::DateTime::Now,
+                                   ClockFunction clock = static_cast<Aws::Utils::DateTime (*)()>(&Aws::Utils::DateTime::Now),
                                    JitterFunction jitter = &CredentialsCachingState::DefaultJitter)
       : m_retrieve(std::move(retrieve)),
         m_identifier(std::move(identifier)),
