@@ -96,7 +96,23 @@ class ModelUtils(object):
             return dict((k, self.models_available[k]) for k in clients_to_build if k in clients_to_build)
 
     @staticmethod
-    def _resolve_service_key(raw_key: str, model_filename: str, models_dir: str, service_map: dict) -> str:
+    def load_service_map(models_dir: str) -> dict:
+        """Load the smithy2c2j service map: serviceId-derived path (key) -> released
+        folder name (value), for services whose folder diverges from the derived path.
+        """
+        service_map_path = os.path.normpath(
+            os.path.join(models_dir, "../smithy/cpp-codegen/smithy2c2j_service_map.json"))
+        service_map = {}
+        if os.path.exists(service_map_path):
+            try:
+                with open(service_map_path, 'r') as f:
+                    service_map = json.load(f)
+            except (json.JSONDecodeError, IOError):
+                pass
+        return service_map
+
+    @staticmethod
+    def resolve_service_key(raw_key: str, model_filename: str, models_dir: str, service_map: dict) -> str:
         """Resolve the package directory name for a service from its serviceId.
 
         1. Edge services whose model has no serviceId (importexport, sdb): keep the
@@ -131,17 +147,7 @@ class ModelUtils(object):
         :param endpoint_rules_dir: path to the directory with endpoints dir models
         :return: dict<service_name, model_file_name> in models dir
         """
-        # Load the smithy2c2j service map: serviceId-derived path (key) -> released
-        # folder name (value), for services whose folder diverges from the derived path.
-        service_map_path = os.path.normpath(
-            os.path.join(models_dir, "../smithy/cpp-codegen/smithy2c2j_service_map.json"))
-        service_map = {}
-        if os.path.exists(service_map_path):
-            try:
-                with open(service_map_path, 'r') as f:
-                    service_map = json.load(f)
-            except (json.JSONDecodeError, IOError):
-                pass
+        service_map = ModelUtils.load_service_map(models_dir)
 
         model_files = os.listdir(models_dir)
         service_name_to_model_filename_date = dict()
@@ -165,7 +171,7 @@ class ModelUtils(object):
         service_name_to_model_filename = dict()
         missing = set()
         for raw_key, model_file_date in service_name_to_model_filename_date.items():
-            key = ModelUtils._resolve_service_key(raw_key, model_file_date[0], models_dir, service_map)
+            key = ModelUtils.resolve_service_key(raw_key, model_file_date[0], models_dir, service_map)
 
             # fetch endpoint-rules filename which is based on ServiceId in c2j models:
             try:

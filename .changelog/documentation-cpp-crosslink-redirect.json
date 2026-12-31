@@ -1,0 +1,6 @@
+{
+  "type": "documentation",
+  "category": "tools",
+  "contributor": "Madrigal",
+  "description": "Fix the \"See Also\" links from the AWS API references to the C++ API reference, which landed on an index page instead of the operation's or data type's class."
+}
