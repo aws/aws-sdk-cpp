@@ -15,8 +15,18 @@ env:
   SCRIPT_LOCATION: 'workflows/start-pull-request-build/pull-request-build-v1.sh'
 
 jobs:
+  changelog-check:
+    uses: ./.github/workflows/changelog.yml
+    permissions:
+      contents: read
+      pull-requests: read
+
   aws-sdk-pr-build:
-    if: github.event.pull_request.draft == false || github.event_name == 'merge_group'
+    needs: changelog-check
+    # !cancelled() keeps this job from being skipped when changelog-check
+    # fails: aws-sdk-pr-build is the required status check, and a skipped
+    # required check counts as passing. The first step fails it instead.
+    if: ${{ !cancelled() && (github.event.pull_request.draft == false || github.event_name == 'merge_group') }}
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -24,6 +34,13 @@ jobs:
       pull-requests: write
       contents: read
     steps:
+      - name: Require a changelog fragment
+        if: needs.changelog-check.result != 'success'
+        env:
+          CHECK_RESULT: ${{ needs.changelog-check.result }}
+        run: |
+          echo "::error::changelog-check finished with '$CHECK_RESULT', so the Catapult build was not started. See the changelog-check job for how to fix it."
+          exit 1
       - name: Checkout merge group (shallow)
         if: github.event_name == 'merge_group'
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1

@@ -1,0 +1,6 @@
+{
+  "type": "bugfix",
+  "category": "tools",
+  "contributor": "Madrigal",
+  "description": "Require a changelog fragment in .changelog/ (or the changelog-not-required label) on pull requests before the Catapult build starts."
+}

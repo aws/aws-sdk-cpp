@@ -1,0 +1,150 @@
+name: Changelog
+# Checks that a pull request adds or modifies a valid changelog fragment in
+# .changelog/, or carries the skip label. The "Build SDK" workflow calls this as
+# a job, and the Catapult build there runs only after the check passes. The
+# pull_request trigger below re-runs the check when labels change, so a label
+# edit never starts a new "Build SDK" run.
+#
+# The check reads the PR's labels and diff and parses the fragment files as
+# JSON. It doesn't run any code from the pull request.
+on:
+  pull_request:
+    types: [ labeled, unlabeled ]
+  workflow_call:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+env:
+  SKIP_LABEL: 'changelog-not-required'
+
+jobs:
+  changelog-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Decide whether a fragment is required
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "merge_group" ]; then
+            echo "Merge queue run: the fragment was checked on the pull request."
+            echo "required=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Read labels live rather than from the event payload, so that
+          # re-running this job after a label change sees the current labels.
+          labels=$(gh api --paginate "repos/$REPO/issues/$PR_NUMBER/labels" --jq '.[].name')
+          if grep -qxF "$SKIP_LABEL" <<<"$labels"; then
+            echo "::notice::The '$SKIP_LABEL' label is set; no changelog fragment is required."
+            echo "required=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "required=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout .changelog of the merge commit
+        if: steps.decide.outputs.required == 'true'
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout: .changelog
+          persist-credentials: false
+
+      - name: Validate changelog fragments
+        if: steps.decide.outputs.required == 'true'
+        run: |
+          set -euo pipefail
+          fail() {
+            for line in "$@"; do echo "::error::$line"; done
+            echo "::error::To fix this, run 'tools/scripts/new-change' (see https://github.com/${GITHUB_REPOSITORY}/blob/main/CONTRIBUTING.md#changelog), commit the file it writes to .changelog/ and push."
+            echo "::error::For test-only, CI-only or doc-only changes, a maintainer can add the '${SKIP_LABEL}' label instead and then re-run the failed jobs of the 'Build SDK' workflow."
+            {
+              echo "### Changelog fragment required"
+              for line in "$@"; do echo "- $line"; done
+              echo
+              echo "Run \`tools/scripts/new-change\` ([CONTRIBUTING.md](https://github.com/${GITHUB_REPOSITORY}/blob/main/CONTRIBUTING.md#changelog)), commit the file it writes to \`.changelog/\` and push."
+              echo "For test-only, CI-only or doc-only changes, a maintainer can add the \`${SKIP_LABEL}\` label and re-run the failed jobs of the **Build SDK** workflow."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+
+          # HEAD is the PR merge commit, HEAD^1 the base branch tip.
+          changed=$(git diff --no-renames --diff-filter=AM --name-only HEAD^1 HEAD -- .changelog/)
+          fragments=()
+          unsupported=0
+          while IFS= read -r path; do
+            [ -n "$path" ] || continue
+            case "$path" in
+              *.json) ;;
+              *) continue ;;
+            esac
+            if [[ "$path" =~ ^\.changelog/[A-Za-z0-9._-]+\.json$ ]]; then
+              fragments+=("$path")
+            else
+              unsupported=$((unsupported + 1))
+            fi
+          done <<<"$changed"
+
+          if [ "$unsupported" -gt 0 ]; then
+            fail "$unsupported changed .json file(s) under .changelog/ are in a subdirectory or have characters outside [A-Za-z0-9._-] in the name. Fragments go directly in .changelog/."
+          fi
+          if [ "${#fragments[@]}" -eq 0 ]; then
+            fail "This pull request doesn't add or modify a changelog fragment (.changelog/*.json)."
+          fi
+
+          # Keep VALID_TYPES in sync with tools/scripts/new-change. Messages
+          # print the file name (restricted above) but never file contents.
+          if ! python3 -I - "${fragments[@]}" <<'PY'
+          import json
+          import sys
+
+          VALID_TYPES = ['feature', 'bugfix', 'deprecation', 'removal',
+                         'documentation', 'dependency', 'breaking-change']
+          ALLOWED_KEYS = {'type', 'category', 'contributor', 'description'}
+
+          failed = False
+          for path in sys.argv[1:]:
+              errors = []
+              try:
+                  with open(path, encoding='utf-8') as f:
+                      data = json.load(f)
+              except (OSError, UnicodeDecodeError, ValueError) as e:
+                  pos = ''
+                  if isinstance(e, json.JSONDecodeError):
+                      pos = ' (line %d, column %d)' % (e.lineno, e.colno)
+                  errors.append('is not valid JSON%s' % pos)
+                  data = None
+              if data is not None and not isinstance(data, dict):
+                  errors.append('must be a JSON object')
+              elif isinstance(data, dict):
+                  for key in ('type', 'category', 'description'):
+                      value = data.get(key)
+                      if not isinstance(value, str) or not value.strip():
+                          errors.append('needs a non-empty string "%s"' % key)
+                  if isinstance(data.get('type'), str) and data['type'].strip() \
+                          and data['type'] not in VALID_TYPES:
+                      errors.append('has a "type" that is not one of: %s' % ', '.join(VALID_TYPES))
+                  if 'contributor' in data and not isinstance(data['contributor'], str):
+                      errors.append('needs "contributor" to be a string (it may be empty)')
+                  unknown = sorted(k for k in data if k not in ALLOWED_KEYS)
+                  if unknown:
+                      errors.append('has %d unknown key(s); allowed keys are: %s'
+                                    % (len(unknown), ', '.join(sorted(ALLOWED_KEYS))))
+              if errors:
+                  failed = True
+                  for err in errors:
+                      print('::error file=%s::%s %s' % (path, path, err))
+              else:
+                  print('%s: valid %s fragment' % (path, data['type']))
+          sys.exit(1 if failed else 0)
+          PY
+          then
+            fail "One or more changelog fragments are invalid (see the errors above)."
+          fi
