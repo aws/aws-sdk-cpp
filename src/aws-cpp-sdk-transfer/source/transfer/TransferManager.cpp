@@ -494,6 +494,16 @@ namespace Aws
                 auto lengthToWrite = partsIter->second->GetSizeInBytes();
                 streamToPut->seekg((partsIter->first - 1) * m_transferConfig.bufferSize);
                 streamToPut->read(reinterpret_cast<char*>(buffer), lengthToWrite);
+                if (static_cast<uint64_t>(streamToPut->gcount()) != lengthToWrite) {
+                  m_bufferManager.Release(buffer);
+                  const Aws::Client::AWSError<Aws::S3::S3Errors> error(Aws::S3::S3Errors::INTERNAL_FAILURE, "IncompleteRead",
+                                                                       "Read fewer bytes than expected from the upload source", false);
+                  AWS_LOGSTREAM_ERROR(CLASS_TAG, "Transfer handle [" << handle->GetId() << "] Failed to read part ["
+                                                                     << partsIter->first << "]. " << error);
+                  handle->SetError(error);
+                  TriggerErrorCallback(handle, error);
+                  break;
+                }
 
                 if (fullObjectHashCalculator) {
                     fullObjectHashCalculator->Update(buffer, static_cast<size_t>(lengthToWrite));
@@ -615,6 +625,19 @@ namespace Aws
 
             auto lengthToWrite = (std::min)(m_transferConfig.bufferSize, handle->GetBytesTotalSize());
             streamToPut->read((char*)buffer, lengthToWrite);
+            if (static_cast<uint64_t>(streamToPut->gcount()) != lengthToWrite) {
+              m_bufferManager.Release(buffer);
+              const Aws::Client::AWSError<Aws::S3::S3Errors> error(Aws::S3::S3Errors::INTERNAL_FAILURE, "IncompleteRead",
+                                                                   "Read fewer bytes than expected from the upload source", false);
+              AWS_LOGSTREAM_ERROR(CLASS_TAG, "Transfer handle [" << handle->GetId() << "] Failed to read upload source. " << error);
+              handle->ChangePartToFailed(partState);
+              handle->SetError(error);
+              handle->UpdateStatus(DetermineIfFailedOrCanceled(*handle));
+              TriggerErrorCallback(handle, error);
+              TriggerTransferStatusUpdatedCallback(handle);
+              return;
+            }
+
             auto streamBuf = Aws::New<Aws::Utils::Stream::PreallocatedStreamBuf>(CLASS_TAG, buffer, static_cast<size_t>(lengthToWrite));
             auto preallocatedStreamReader = Aws::MakeShared<Aws::IOStream>(CLASS_TAG, streamBuf);
 

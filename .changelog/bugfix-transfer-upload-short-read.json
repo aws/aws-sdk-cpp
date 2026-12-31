@@ -1,0 +1,6 @@
+{
+  "type": "bugfix",
+  "category": "aws-cpp-sdk-transfer",
+  "contributor": "sbiscigl",
+  "description": "Fix TransferManager uploads to fail when fewer bytes than expected are read from the source."
+}

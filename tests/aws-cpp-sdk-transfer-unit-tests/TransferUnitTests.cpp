@@ -6,9 +6,14 @@
 #include <aws/s3/model/GetObjectResult.h>
 #include <aws/s3/model/HeadObjectRequest.h>
 #include <aws/s3/model/HeadObjectResult.h>
+#include <aws/s3/model/CompleteMultipartUploadRequest.h>
+#include <aws/s3/model/CreateMultipartUploadRequest.h>
+#include <aws/s3/model/PutObjectRequest.h>
+#include <aws/s3/model/UploadPartRequest.h>
 #include <aws/transfer/TransferManager.h>
 #include <aws/testing/AwsTestHelpers.h>
 #include <aws/testing/MemoryTesting.h>
+#include <atomic>
 #include <sstream>
 #include <fstream>
 #include <aws/core/utils/FileSystemUtils.h>
@@ -114,12 +119,70 @@ public:
     }
 };
 
+class MockUploadS3Client : public S3Client {
+public:
+    mutable std::atomic<int> bodiesSent{0};
+
+    PutObjectOutcome PutObject(const PutObjectRequest&) const override {
+        ++bodiesSent;
+        return PutObjectOutcome(PutObjectResult());
+    }
+
+    CreateMultipartUploadOutcome CreateMultipartUpload(const CreateMultipartUploadRequest&) const override {
+        CreateMultipartUploadResult result;
+        result.SetUploadId("test-upload-id");
+        return CreateMultipartUploadOutcome(std::move(result));
+    }
+
+    UploadPartOutcome UploadPart(const UploadPartRequest&) const override {
+        ++bodiesSent;
+        return UploadPartOutcome(UploadPartResult());
+    }
+
+    CompleteMultipartUploadOutcome CompleteMultipartUpload(const CompleteMultipartUploadRequest&) const override {
+        return CompleteMultipartUploadOutcome(CompleteMultipartUploadResult());
+    }
+};
+
 class TransferUnitTest : public testing::Test {
 protected:
     void SetUp() override {
         executor = Aws::MakeShared<PooledThreadExecutor>(ALLOCATION_TAG, 1);
         mockS3Client = Aws::MakeShared<MockS3Client>(ALLOCATION_TAG);
         mockMultipartS3Client = Aws::MakeShared<MockMultipartS3Client>(ALLOCATION_TAG, "u5EvMU0xv5s=");
+    }
+
+    void UploadFileTruncatedBeforeRead(size_t fileSize, bool expectMultipart) {
+        auto client = Aws::MakeShared<MockUploadS3Client>(ALLOCATION_TAG);
+        Utils::TempFile tempFile(std::ios_base::out | std::ios_base::binary | std::ios_base::trunc);
+        tempFile << Aws::String(fileSize, 'a');
+        tempFile.close();
+        const Aws::String fileName = tempFile.GetFileName();
+
+        std::atomic<int> errors{0};
+        TransferManagerConfiguration config(executor.get());
+        config.s3Client = client;
+        config.bufferSize = 5242880;
+        config.transferStatusUpdatedCallback = [fileName](const TransferManager*, const std::shared_ptr<const TransferHandle>& handle) {
+            if (handle->GetStatus() == TransferStatus::IN_PROGRESS) {
+                std::ofstream truncate(fileName.c_str(), std::ios_base::binary | std::ios_base::trunc);
+            }
+        };
+        config.errorCallback = [&errors](const TransferManager*, const std::shared_ptr<const TransferHandle>&,
+                                         const Aws::Client::AWSError<S3Errors>&) { ++errors; };
+        auto transferManager = TransferManager::Create(config);
+
+        auto handle = transferManager->UploadFile(fileName, "test-bucket", "test-key", "text/plain", {});
+        handle->WaitUntilFinished();
+        transferManager->WaitUntilAllFinished();
+
+        EXPECT_EQ(expectMultipart, handle->IsMultipart());
+        EXPECT_EQ(TransferStatus::FAILED, handle->GetStatus());
+        EXPECT_EQ("IncompleteRead", handle->GetLastError().GetExceptionName());
+        EXPECT_EQ(0u, handle->GetPendingParts().size());
+        EXPECT_EQ(0u, handle->GetQueuedParts().size());
+        EXPECT_EQ(1, errors.load());
+        EXPECT_EQ(0, client->bodiesSent.load());
     }
 
     static void SetUpTestSuite() {
@@ -152,6 +215,14 @@ TEST_F(TransferUnitTest, ContentValidationShouldFail) {
     handle->WaitUntilFinished();
 
     EXPECT_EQ(TransferStatus::FAILED, handle->GetStatus());
+}
+
+TEST_F(TransferUnitTest, SinglePartUploadShouldFailOnShortRead) {
+    UploadFileTruncatedBeforeRead(1024, false);
+}
+
+TEST_F(TransferUnitTest, MultipartUploadShouldFailOnShortRead) {
+    UploadFileTruncatedBeforeRead(5242880 * 2 + 1, true);
 }
 
 TEST_F(TransferUnitTest, MultipartDownloadTest) {
