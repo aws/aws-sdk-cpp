@@ -78,16 +78,11 @@ Code contributions to the SDK are done through [Pull Requests][pull-requests]. P
 
 ## Changelog
 
-Every PR needs a changelog fragment. Run `tools/scripts/new-change` to generate one interactively, or use `tools/scripts/new-change --auto` to auto-detect from your branch. Commit the generated file in `.changelog/` with your changes.
-
-The `changelog-check` job in the **Build SDK** workflow checks that the PR adds or modifies at least one `.changelog/*.json` file, and that every such file is a JSON object with a non-empty `type`, `category` and `description` and an optional `contributor`. If the check fails, the SDK build doesn't start. For test-only, CI-only or doc-only changes, a maintainer can add the `changelog-not-required` label instead and then re-run the failed jobs of the **Build SDK** workflow.
+Every PR needs a changelog fragment. Run `tools/scripts/new-change` to generate one interactively, or use `tools/scripts/new-change --auto` to auto-detect from your branch. Commit the generated file in `.changelog/` with your changes. The SDK build doesn't start until the PR adds or modifies a `.changelog/*.json` file.
 
 Valid fragment types:
 - `feature` - new functionality
 - `bugfix` - a bug fix
-- `deprecation` - deprecates an API or feature
-- `removal` - removes an API, client or feature
-- `documentation` - documentation-only change
 - `dependency` - dependency update (e.g. CRT bump)
 - `breaking-change` - ABI/API breaking change
 
