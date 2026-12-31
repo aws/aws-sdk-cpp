@@ -164,7 +164,7 @@ class Schedule {
                 UTC+10,
    * UTC+10:30, UTC+11, UTC+12, UTC+13, UTC-02, UTC-03, UTC-04, UTC-05, UTC-06,
 
-   *             UTC-07, UTC-08, UTC-09, UTC-10, and UTC-11.</p>
+   * UTC-07, UTC-08, UTC-09, UTC-10, and UTC-11.</p>
    */
   inline const Aws::String& GetTimezone() const { return m_timezone; }
   inline bool TimezoneHasBeenSet() const { return m_timezoneHasBeenSet; }

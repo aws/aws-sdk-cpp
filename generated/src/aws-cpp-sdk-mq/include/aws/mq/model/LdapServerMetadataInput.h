@@ -64,7 +64,7 @@ class LdapServerMetadataInput {
    * <p>The distinguished name of the node in the directory information tree (DIT) to
    * search for roles or groups. For example, ou=group, ou=corp, dc=corp,
 
-   *       dc=example, dc=com.</p>
+   * dc=example, dc=com.</p>
    */
   inline const Aws::String& GetRoleBase() const { return m_roleBase; }
   inline bool RoleBaseHasBeenSet() const { return m_roleBaseHasBeenSet; }

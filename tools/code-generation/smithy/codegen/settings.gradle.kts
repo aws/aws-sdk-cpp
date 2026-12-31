@@ -14,7 +14,7 @@ dependencyResolutionManagement {
     versionCatalogs {
         create("codegen") {
             // Smithy dependencies
-            version("smithy", "1.74.1")  // Centralize the version for Smithy-related dependencies
+            version("smithy", "1.75.1")  // Centralize the version for Smithy-related dependencies
             library("model", "software.amazon.smithy", "smithy-model").versionRef("smithy")
             library("aws-traits", "software.amazon.smithy", "smithy-aws-traits").versionRef("smithy")
             library("codegen-core", "software.amazon.smithy", "smithy-codegen-core").versionRef("smithy")
@@ -30,15 +30,15 @@ dependencyResolutionManagement {
             library("aws-endpoints", "software.amazon.smithy", "smithy-aws-endpoints").versionRef("smithy")
 
             // Other dependencies
-            library("guava", "com.google.guava", "guava").version("32.0.1-jre")
-            library("lombok", "org.projectlombok", "lombok").version("1.18.30")
-            library("commons-cli", "commons-cli", "commons-cli").version("1.9.0")
-            library("commons-io", "commons-io", "commons-io").version("2.16.1")
-            library("slf4j","org.slf4j","slf4j-simple").version("1.7.30")
+            library("guava", "com.google.guava", "guava").version("33.8.0-jre")
+            library("lombok", "org.projectlombok", "lombok").version("1.18.48")
+            library("commons-cli", "commons-cli", "commons-cli").version("1.11.0")
+            library("commons-io", "commons-io", "commons-io").version("2.22.0")
+            library("slf4j","org.slf4j","slf4j-simple").version("2.0.20")
         }
 
          create("test") {
-            version("junit", "5.8.1")  // Centralize JUnit version
+            version("junit", "5.14.5")  // Centralize JUnit version
             library("junit-jupiter-api", "org.junit.jupiter", "junit-jupiter-api").versionRef("junit")
             library("junit-jupiter-engine", "org.junit.jupiter", "junit-jupiter-engine").versionRef("junit")
         }

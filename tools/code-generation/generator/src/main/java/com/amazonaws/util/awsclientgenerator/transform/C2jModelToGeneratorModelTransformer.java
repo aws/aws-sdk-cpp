@@ -21,7 +21,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import lombok.Data;
 import lombok.Value;
-import org.apache.commons.lang.WordUtils;
+import org.apache.commons.lang3.text.WordUtils;
 
 import java.util.*;
 import java.util.stream.Collectors;

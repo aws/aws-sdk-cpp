@@ -223,7 +223,7 @@ class NumberValidateResponse {
   /**
    * <p>The description of the phone type. Valid values are: MOBILE, LANDLINE, VOIP,
 
-   *                  INVALID, PREPAID, and OTHER.</p>
+   * INVALID, PREPAID, and OTHER.</p>
    */
   inline const Aws::String& GetPhoneType() const { return m_phoneType; }
   inline bool PhoneTypeHasBeenSet() const { return m_phoneTypeHasBeenSet; }

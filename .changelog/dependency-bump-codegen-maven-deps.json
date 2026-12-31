@@ -1,0 +1,6 @@
+{
+  "type": "dependency",
+  "category": "aws-cpp-sdk-core",
+  "contributor": "sbiscigl",
+  "description": "Bump Maven and Gradle dependencies to latest versions in the code generator"
+}
