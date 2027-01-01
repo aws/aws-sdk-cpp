@@ -15,6 +15,9 @@ if (AWSSDK_CRYPTO_IN_SOURCE_BUILD)
     find_dependency(crypto)
     find_dependency(ssl)
 endif()
+if(@ENABLE_CURL_CLIENT@)
+    find_dependency(CURL)
+endif()
 set(BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS_PREV})
 # A static aws-cpp-sdk-core carries its PRIVATE ZLIB::ZLIB dependency in its
 # exported link interface, so consumers must be able to resolve that target.
